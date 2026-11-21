@@ -1,0 +1,403 @@
+import CrescimentoExponencial from '../../../components/simulacoes/CrescimentoExponencial'
+import CrescimentoLogistico from '../../../components/simulacoes/CrescimentoLogistico'
+import PredadorEPresa from '../../../components/simulacoes/PredadorEPresa'
+import MarcaERecaptura from '../../../components/simulacoes/MarcaERecaptura'
+import BalancoDaPopulacao from '../../../components/simulacoes/BalancoDaPopulacao'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Population ecology, Exponential growth, Logistic function, Carrying capacity, Lotka-Volterra equations, Thomas Robert Malthus, Mark and recapture, Rabbits in Australia, World population), listadas no meta.ts. Os números das simulações são inventados. */}
+
+<Etapa id="gancho">
+
+Em 1859, um fazendeiro australiano soltou **24 coelhos** europeus em sua terra, para poder caçar por esporte. Eram poucos. Mas não havia raposas nem lobos por lá, e coelho **se reproduz muito rápido**. Em poucas décadas, os coelhos tomaram boa parte do continente, e a Austrália teve de construir **cercas de milhares de quilômetros** para tentar segurá-los.
+
+Se os coelhos tivessem crescido **para sempre**, hoje não haveria mais capim, nem terra, nem espaço. Só que isso nunca acontece. **Alguma coisa sempre freia** o crescimento. O que será?
+
+<Palpite
+  chave="inicial"
+  pergunta="Uma população de coelhos dobra a cada ano. Se nada a limitasse, o que você acha que aconteceria?"
+  opcoes={['Ela cresceria em ritmo constante, o mesmo número a mais por ano', 'Ela cresceria cada vez mais rápido, porque cada novo coelho também tem filhotes', 'Ela pararia de crescer depois de 3 anos, por natureza']}
+/>
+
+Nesta cápsula você vai ver como o **tamanho de uma população** muda, por que o crescimento **sem limites** é uma ilusão, como os **predadores** entram na conta e como os cientistas **contam bichos** sem contar um por um.
+
+</Etapa>
+
+<Etapa id="historia">
+
+As pessoas sempre notaram que animais e gente se multiplicam. A pergunta é **até quando**.
+
+<LinhaDoTempo marcos={[
+  { ano: '1798', texto: 'Thomas Malthus publica o Ensaio sobre o Princípio da População.' },
+  { ano: '1838', texto: 'Pierre Verhulst propõe a curva logística, que tem limite.' },
+  { ano: '1859', texto: 'Cerca de 24 coelhos são soltos na Austrália.' },
+  { ano: '1925', texto: 'Alfred Lotka escreve as equações de predador e presa. Vito Volterra chega às mesmas equações em 1926.' },
+  { ano: '1950', texto: 'A Austrália libera o vírus da mixomatose para controlar os coelhos.' },
+  { ano: '2022', texto: 'A população humana chega a 8 bilhões de pessoas, segundo a ONU.' },
+]} />
+
+## O pastor pessimista
+
+O inglês **Thomas Malthus** era pastor e estudioso de economia. Em 1798, escreveu um ensaio famoso com um argumento simples: a **população cresce muito mais depressa** do que a produção de **alimentos**. Quando os dois se encontram, vêm a **fome, as doenças e as guerras**, que freiam o crescimento. A previsão dele para a humanidade não se confirmou porque a agricultura melhorou muito, mas a **ideia de limite** ficou, e influenciou Darwin ao pensar na seleção natural.
+
+## A curva que tem limite
+
+Em 1838, o matemático belga **Pierre-François Verhulst** quis dar uma forma de conta à ideia de Malthus. Ele criou uma equação em que o crescimento **desacelera** à medida que a população se aproxima de um teto. Sua curva em **S** se chama **logística** (ou curva de Verhulst) e é usada até hoje.
+
+## Os coelhos e a raposa que faltava
+
+Na Austrália, os coelhos soltos em 1859 não tinham predadores naturais nem doenças. Em cerca de 50 anos, se espalharam pelo país. Comeram a vegetação, e disputaram o espaço com animais nativos. Em 1950, as autoridades soltaram o vírus da **mixomatose**, que matou a grande maioria. Com o tempo, os coelhos que sobraram **ficaram resistentes**, e o vírus perdeu força. É um caso de população sem freio, e de seleção natural em ação.
+
+## As ondas de lince e lebre
+
+Por mais de cem anos, a **Companhia da Baía de Hudson**, no Canadá, comprou peles de caçadores e **anotou quantas** recebia de cada animal. Os registros mostram que o número de peles de **lebre** e de **lince** sobe e desce em ciclos de cerca de **10 anos**, com o lince **atrasado** em relação à lebre. Os ecólogos usaram esses dados para testar uma teoria nova.
+
+## A conta do pescador
+
+Depois da Primeira Guerra Mundial, o biólogo italiano **Umberto D'Ancona** notou que, nos anos de guerra, quase não se pescou no mar Adriático, e **peixes predadores** (como tubarões e raias) **aumentaram** nas redes quando a pesca voltou. Ele pediu ajuda ao sogro, o matemático **Vito Volterra**. Em 1926, Volterra publicou as equações de **predador e presa**, que o americano **Alfred Lotka** já tinha escrito em 1925, e que hoje levam o nome dos dois.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O que é uma população
+
+Em ecologia, **população** é o grupo de seres da **mesma espécie** que vivem **no mesmo lugar e ao mesmo tempo**: os jacarés de uma lagoa, os ipês de um parque, as pessoas de uma cidade. Várias populações de espécies diferentes que vivem juntas formam uma **comunidade**.
+
+Duas medidas ajudam a descrever uma população:
+
+- **Tamanho:** quantos indivíduos há.
+- **Densidade:** quantos indivíduos por **área** (ou volume). Uma floresta com muitas árvores por hectare tem densidade alta.
+
+## 2. Quatro coisas decidem o tamanho
+
+O número de indivíduos muda por **quatro** motivos, dois para cima e dois para baixo:
+
+- **Natalidade:** quem nasce (aumenta).
+- **Imigração:** quem chega de fora (aumenta).
+- **Mortalidade:** quem morre (diminui).
+- **Emigração:** quem vai embora (diminui).
+
+O **saldo** do ano é: nascimentos menos mortes, mais os que chegam, menos os que saem.
+
+## 3. Quando nada freia
+
+Imagine uma população com **muita comida, espaço e nenhum predador**. Cada filhote, quando cresce, também tem filhotes. Então o número **dobra, dobra, dobra**. O crescimento é **exponencial**: a cada ano, o aumento é **maior** que no ano anterior.
+
+<Brincando titulo="Crescimento: a bola de neve">
+
+Uma bola de neve rolando morro abaixo **pega mais neve** a cada volta, e quanto maior fica, **mais neve pega**. Com a população é igual: cada indivíduo novo também tem filhotes, então o total cresce **sobre o total**. O gráfico fica como uma curva que **entorta para cima**. Mas uma bola de neve para: o morro acaba, a neve fica rala. Na natureza, a comida e o espaço também **acabam**.
+
+</Brincando>
+
+## 4. Quando chega o limite
+
+Em algum momento falta comida, espaço, água ou esconderijo, ou os predadores e as doenças aumentam. O crescimento **desacelera** e a população se **estabiliza**. O tamanho que o ambiente consegue **sustentar** por muito tempo se chama **capacidade de suporte**, ou **K**.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Uma população de 1.000 animais cresce 20% ao ano, sem limite. Em quantos anos, mais ou menos, ela dobra?"
+  opcoes={['Cerca de 4 anos', 'Cerca de 10 anos', 'Cerca de 20 anos']}
+  correta={0}
+  explicacao="Com 20% ao ano, a população dobra em cerca de 3,8 anos. Em 4 anos, 1.000 vira cerca de 2.074. A cada dobra, o próximo aumento é maior."
+>
+
+Mude a taxa de crescimento e a população inicial. Veja como a curva em J se comporta:
+
+<CrescimentoExponencial />
+
+Agora acrescente o limite. A curva em S mostra o que acontece quando o ambiente só sustenta K indivíduos:
+
+<CrescimentoLogistico />
+
+Volte ao palpite do começo: o que acontece com uma população que dobra todo ano, sem nenhum freio?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Ela cresceria em ritmo constante, o mesmo número a mais por ano', 'Ela cresceria cada vez mais rápido, porque cada novo coelho também tem filhotes', 'Ela pararia de crescer depois de 3 anos, por natureza']}
+  correta={1}
+  seAcertou="Certo: cada novo indivíduo também se reproduz, então o aumento fica cada vez maior. Um crescimento exponencial."
+  seErrou="O certo é a segunda: dobrar a cada ano faz o aumento ficar cada vez maior (1, 2, 4, 8, 16...), porque cada novo indivíduo também se reproduz. Só os limites do ambiente freiam isso."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Tamanho e densidade
+
+A **densidade** é o tamanho dividido pela área:
+
+<Formula>
+  <Linha>densidade = número de indivíduos ÷ área</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Densidade de uma população">
+  <Passo>Numa reserva de **150 km²** vivem **300** antas.</Passo>
+  <Passo>A densidade é 300 ÷ 150 = **2 antas por km²**.</Passo>
+  <Passo>Se a reserva fosse a metade do tamanho (75 km²) e as antas fossem as mesmas 300, a densidade seria 300 ÷ 75 = **4 por km²**.</Passo>
+  <Passo>Mais gente na mesma área significa **mais disputa** por comida e espaço.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa reserva de 150 km² vivem 300 antas. Quantas antas por km²?" resposta="2" dica="Divida 300 por 150." resolucao="300 ÷ 150 = 2 antas por km²." />
+
+<Exercicio enunciado="Uma floresta de 20 hectares tem 6.000 árvores de uma espécie. Quantas árvores por hectare?" resposta="300" dica="Divida 6.000 por 20." resolucao="6.000 ÷ 20 = 300 árvores por hectare." />
+
+<Exercicio enunciado="Numa cidade de 2.000 habitantes, nasceram 30 bebês em um ano. Quantos nascimentos por mil habitantes?" resposta="15" dica="30 em 2.000 é o mesmo que quanto em 1.000?" resolucao="30 ÷ 2 = 15 nascimentos por mil habitantes." />
+
+## O saldo da população
+
+O tamanho muda por **quatro** movimentos. Use a simulação para ver como se combinam:
+
+<BalancoDaPopulacao />
+
+<ExemploResolvido titulo="Saldo de um ano">
+  <Passo>Numa ilha, nasceram **120** animais e morreram **80** em um ano.</Passo>
+  <Passo>Chegaram **15** de outras ilhas e partiram **25**.</Passo>
+  <Passo>O saldo é 120 − 80 + 15 − 25 = **30**.</Passo>
+  <Passo>Se a ilha tinha 1.000 animais, passa a ter **1.030**. A taxa de crescimento é 30 ÷ 1.000 = **3% ao ano**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Nasceram 120 animais, morreram 80, chegaram 15 e saíram 25. Qual foi o saldo do ano?" resposta="30" dica="120 − 80 + 15 − 25." resolucao="120 − 80 = 40, 40 + 15 = 55, 55 − 25 = 30." />
+
+<Exercicio enunciado="Uma população de 1.000 animais passou a ter 1.100 em um ano. Qual foi a taxa de crescimento, em porcentagem?" resposta="10" dica="Divida o aumento pelo total do começo." resolucao="100 ÷ 1.000 = 0,10, ou 10%." />
+
+## Crescimento exponencial
+
+Quando a taxa é **a mesma todo ano**, a população se multiplica por um **fator fixo**. Com taxa de 20% ao ano, o fator é 1,2:
+
+<Formula>
+  <Linha>N depois de t anos = N inicial · (1 + taxa) elevado a t</Linha>
+</Formula>
+
+Você viu essa conta na cápsula **Exponencial**, da Matemática. Os mesmos juros compostos que fazem uma dívida crescer fazem uma população crescer.
+
+<ExemploResolvido titulo="Crescendo 20% ao ano">
+  <Passo>A população começa com **100** indivíduos e cresce **20% ao ano**. O fator é 1,2.</Passo>
+  <Passo>Depois de 1 ano: 100 · 1,2 = **120**.</Passo>
+  <Passo>Depois de 2 anos: 120 · 1,2 = **144**.</Passo>
+  <Passo>Depois de 3 anos: 144 · 1,2 = **172,8**, ou seja, cerca de 173. Repare que o aumento de cada ano **é maior** que o anterior (20, 24, 28,8).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma população de 100 indivíduos cresce 20% ao ano. Quantos há depois de 2 anos?" resposta="144" dica="Multiplique por 1,2 duas vezes." resolucao="100 · 1,2 = 120, e 120 · 1,2 = 144." />
+
+<Exercicio enunciado="Uma população de 1.000 animais dobra a cada ano. Quantos há depois de 5 anos?" resposta="32000" dica="São 5 dobras: 2 elevado a 5, vezes 1.000." resolucao="2 elevado a 5 = 32, e 32 · 1.000 = 32.000." />
+
+<Exercicio enunciado="Se os 24 coelhos de 1859 dobrassem de número todo ano, quantos haveria depois de 5 anos?" resposta="768" dica="24 vezes 2 cinco vezes." resolucao="2 elevado a 5 = 32, e 24 · 32 = 768." />
+
+<Exercicio enunciado="A população mundial chegou a 7 bilhões em 2011 e a 8 bilhões em 2022. Quantos anos levou para somar 1 bilhão?" resposta="11" dica="Subtraia os anos." resolucao="2022 − 2011 = 11 anos." />
+
+<Aprofundar titulo="Tempo de dobra: a regra do 70">
+
+Quanto tempo uma população leva para **dobrar**? Uma regra prática (usada também em finanças) diz: **tempo de dobra, em anos, é cerca de 70 dividido pela taxa em porcentagem ao ano**. Com 7% ao ano, dobra em cerca de 10 anos. Com 2% ao ano, em cerca de 35 anos. A conta exata usa logaritmos: tempo = ln 2 ÷ ln(1 + taxa). É a mesma ideia do tempo de dobra das bactérias, só que mais lenta.
+
+</Aprofundar>
+
+## Os limites e a curva em S
+
+Nenhum ambiente aguenta crescimento sem fim. Os **fatores limitantes** são:
+
+- **Falta de comida, água e espaço.**
+- **Predadores** e **parasitas**.
+- **Doenças**, que se espalham mais rápido quando a população é densa.
+- **Competição:** pela comida, por abrigo e por parceiros.
+- **Clima:** secas, frio, enchentes.
+
+O resultado é a **curva logística**, em **S**: começa devagar, acelera no meio e **para** perto de K. A população **cresce mais rápido** quando está **na metade** de K, porque aí há muitos indivíduos para se reproduzir e ainda sobra espaço.
+
+<ExemploResolvido titulo="A velocidade da curva em S">
+  <Passo>A fórmula simples do crescimento logístico é: aumento por ano = r · N · (1 − N ÷ K).</Passo>
+  <Passo>Um lago aguenta **K = 1.000** peixes. A taxa de reprodução é **r = 0,5** por ano.</Passo>
+  <Passo>Com N = 200: aumento = 0,5 · 200 · (1 − 0,2) = 0,5 · 200 · 0,8 = **80**.</Passo>
+  <Passo>Com N = 500 (metade de K): 0,5 · 500 · 0,5 = **125**, o maior possível. Com N = 1.000: 0,5 · 1.000 · 0 = **0**. A população para.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num lago com K = 1.000 e r = 0,5, qual é o aumento anual quando há 200 peixes? Use r · N · (1 − N/K)." resposta="80" dica="0,5 vezes 200 vezes 0,8." resolucao="1 − 200/1.000 = 0,8, e 0,5 · 200 · 0,8 = 80." />
+
+<Exercicio enunciado="Numa população logística com K = 1.000, em que tamanho o crescimento é mais rápido?" resposta="500" dica="É na metade de K." resolucao="K ÷ 2 = 500." />
+
+<Brincando titulo="Curva em S: o ônibus lotando">
+
+Pense num ônibus com **40 lugares**. No começo, ele está vazio: as pessoas entram devagar porque há poucas no ponto. No meio da linha, **muita gente entra rápido** e ele enche depressa. Perto da lotação, **só entra quem sair alguém**, e o ônibus para de encher. Os 40 lugares são o **K**: a população (passageiros) cresce devagar, acelera e **estabiliza** quando o espaço acaba.
+
+</Brincando>
+
+<Aprofundar titulo="Estratégias r e K">
+
+Algumas espécies apostam em **muitos filhotes** e pouco cuidado (moscas, ratos, ervas daninhas). Elas crescem rápido quando há espaço. Chamam-se **estrategistas r**. Outras apostam em **poucos filhotes** e muito cuidado (elefantes, baleias, seres humanos). Vivem perto do K e crescem devagar. Chamam-se **estrategistas K**. A divisão é uma simplificação útil, e a maioria das espécies fica **no meio** do caminho.
+
+</Aprofundar>
+
+## Predador e presa
+
+As populações **não vivem sozinhas**. Coelhos e raposas, por exemplo, se **influenciam**:
+
+- Muitos coelhos significam **muita comida**, então as raposas se multiplicam.
+- Muitas raposas **comem muitos coelhos**, e eles diminuem.
+- Poucos coelhos significam **pouca comida**, e as raposas passam fome e diminuem.
+- Com poucas raposas, os coelhos voltam a aumentar... e tudo recomeça.
+
+O resultado são **ondas**, uma atrás da outra, com os predadores **atrasados** em relação às presas. Foi o que Lotka e Volterra descreveram em equações, e o que se vê nos dados de **lebre e lince** do Canadá.
+
+<PredadorEPresa />
+
+<Exercicio enunciado="O ciclo de lebres e linces dura cerca de 10 anos. Quantos picos de lebres se esperam em 50 anos?" resposta="5" dica="50 dividido por 10." resolucao="50 ÷ 10 = 5 picos." />
+
+<Brincando titulo="Predador e presa: o balanço da gangorra">
+
+Numa gangorra, quando um lado **sobe**, o outro **desce**, e os dois se alternam. Com predadores e presas é parecido. Quando as presas estão em alta, os predadores **ganham comida** e sobem, e quando os predadores estão em alta, as presas **caem**. Só que, ao contrário da gangorra, os dois lados têm um **atraso**: a onda dos predadores vem **depois** da das presas. E ambos oscilam em torno de um ponto de equilíbrio, que no modelo da simulação fica em 20 presas e 10 predadores.
+
+</Brincando>
+
+<Aprofundar titulo="As equações de Lotka e Volterra">
+
+O modelo usa duas equações. As presas **crescem** sozinhas a uma taxa a, e **morrem** quando encontram predadores, em proporção ao número de encontros (presas vezes predadores). Os predadores **ganham** energia dos encontros e **morrem** a uma taxa fixa. Ao resolver no computador, as duas populações descrevem **ciclos fechados**, sempre no mesmo desenho. Na natureza, claro, outros fatores (clima, doenças, outras presas) **bagunçam** o modelo, mas ele revelou algo importante: a oscilação nasce da **própria relação** entre os dois.
+
+</Aprofundar>
+
+## Como contar os bichos?
+
+Contar **todos** os peixes de um lago é impossível. Os biólogos usam um truque: **marca e recaptura**.
+
+1. **Pesque** alguns peixes (M), **marque** e **solte**.
+2. Espere eles se misturarem. **Pesque de novo** um grupo (C).
+3. Veja quantos dos pescados têm **marca** (R).
+
+A ideia é a de uma **proporção**: a fração de marcados na segunda pesca deve ser igual à fração de marcados no lago inteiro.
+
+<Formula>
+  <Linha>população estimada N = M · C ÷ R</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Estimando os peixes de um lago">
+  <Passo>Foram marcados e soltos **M = 50** peixes.</Passo>
+  <Passo>Na segunda pesca, vieram **C = 40** peixes, e **R = 5** tinham marca.</Passo>
+  <Passo>A fração marcada na amostra é 5 ÷ 40 = **1/8**.</Passo>
+  <Passo>Se os 50 marcados são 1/8 do lago, o lago tem 50 · 8 = **400** peixes. Pela fórmula: 50 · 40 ÷ 5 = **400**.</Passo>
+</ExemploResolvido>
+
+<MarcaERecaptura />
+
+<Exercicio enunciado="Foram marcados 50 peixes. Na segunda pesca vieram 40, e 5 tinham marca. Quantos peixes há no lago, aproximadamente?" resposta="400" dica="50 · 40 ÷ 5." resolucao="50 · 40 = 2.000, e 2.000 ÷ 5 = 400." />
+
+<Exercicio enunciado="Foram marcados 100 animais. Na segunda captura, vieram 30, e 6 tinham marca. Qual é a estimativa da população?" resposta="500" dica="100 · 30 ÷ 6." resolucao="100 · 30 = 3.000, e 3.000 ÷ 6 = 500." />
+
+<Aprofundar titulo="Quando a marca e recaptura erra">
+
+O método supõe coisas que nem sempre são verdadeiras: que as marcas não caem, que os marcados **se misturam** bem aos outros, que **nenhum** nasce ou morre entre as duas coletas e que os marcados **não ficam mais espertos** (ou mais fáceis de pegar). Se o peixe marcado tem medo da armadilha e evita voltar, a conta superestima o tamanho. Amostras maiores e várias repetições ajudam a diminuir o erro.
+
+</Aprofundar>
+
+## Seres humanos: população e pirâmide de idades
+
+A população humana também segue essas regras, mas com um acréscimo: a **estrutura de idades**. Países com **muitos jovens** têm uma pirâmide larga na base e crescem rápido. Países com natalidade baixa têm uma pirâmide mais **reta** ou até com o topo largo, e a população **envelhece**. Em 2022, a população do planeta chegou a **8 bilhões**, segundo a ONU. A taxa de crescimento vem **diminuindo** há décadas, e as projeções da ONU indicam um possível pico ainda neste século.
+
+## Quando uma espécie é nova no lugar
+
+Uma espécie que chega a um lugar novo, sem predadores e doenças de origem, pode virar **praga**, como os coelhos na Austrália. O mesmo acontece no Brasil com o **mexilhão-dourado**, o **javali** e o **capim-braquiária**, que vieram de outros lugares. São **espécies invasoras**, e um dos maiores problemas ambientais do mundo.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é uma população, em ecologia?',
+    opcoes: ['Indivíduos da mesma espécie vivendo no mesmo lugar e ao mesmo tempo', 'Todas as espécies de uma floresta', 'Somente os animais de uma cidade'],
+    correta: 0,
+    explicacao: 'População é um grupo de uma só espécie. Várias populações juntas formam uma comunidade.',
+  },
+  {
+    enunciado: 'Quais fatores aumentam o tamanho de uma população?',
+    opcoes: ['Natalidade e imigração', 'Mortalidade e emigração', 'Só a natalidade'],
+    correta: 0,
+    explicacao: 'Quem nasce e quem chega aumentam. Quem morre e quem sai diminuem.',
+  },
+  {
+    enunciado: 'Numa reserva de 100 km² vivem 400 animais. Qual a densidade?',
+    opcoes: ['4 por km²', '40 por km²', '0,25 por km²'],
+    correta: 0,
+    explicacao: '400 ÷ 100 = 4 animais por km².',
+  },
+  {
+    enunciado: 'Nasceram 50, morreram 30, chegaram 10 e saíram 5. Qual o saldo?',
+    opcoes: ['25', '15', '35'],
+    correta: 0,
+    explicacao: '50 − 30 + 10 − 5 = 25.',
+  },
+  {
+    enunciado: 'Como é o crescimento exponencial?',
+    opcoes: ['O aumento fica cada vez maior, numa curva em J', 'O aumento é igual todo ano', 'A população para de crescer logo'],
+    correta: 0,
+    explicacao: 'Cada indivíduo novo também se reproduz, e por isso o aumento cresce sobre o total.',
+  },
+  {
+    enunciado: 'Uma população de 100 cresce 20% ao ano. Quantos há depois de 2 anos?',
+    opcoes: ['140', '144', '120'],
+    correta: 1,
+    explicacao: '100 · 1,2 = 120 e 120 · 1,2 = 144. O aumento do segundo ano é maior que o do primeiro.',
+  },
+  {
+    enunciado: 'O que é capacidade de suporte (K)?',
+    opcoes: ['O número máximo que o ambiente sustenta por muito tempo', 'A velocidade de reprodução', 'O peso dos animais da população'],
+    correta: 0,
+    explicacao: 'É o teto dado pela comida, pela água e pelo espaço disponíveis.',
+  },
+  {
+    enunciado: 'A forma da curva logística é:',
+    opcoes: ['Em S: começa devagar, acelera e se estabiliza perto de K', 'Em J: sobe sempre', 'Uma reta'],
+    correta: 0,
+    explicacao: 'O crescimento desacelera à medida que se aproxima do limite do ambiente.',
+  },
+  {
+    enunciado: 'Em que tamanho a população logística cresce mais rápido?',
+    opcoes: ['Na metade de K', 'Perto de zero', 'Quando chega em K'],
+    correta: 0,
+    explicacao: 'Na metade de K há muitos indivíduos reproduzindo e ainda sobra espaço.',
+  },
+  {
+    enunciado: 'O que acontece com predadores e presas no modelo de Lotka e Volterra?',
+    opcoes: ['As duas populações sobem e descem em ondas, com os predadores atrasados', 'As presas sempre vencem', 'Os dois crescem sem parar'],
+    correta: 0,
+    explicacao: 'Muitas presas alimentam mais predadores, que reduzem as presas, e o ciclo recomeça.',
+  },
+  {
+    enunciado: 'Foram marcados 20 animais. Na 2ª captura vieram 30, e 3 tinham marca. Qual a estimativa?',
+    opcoes: ['200', '2.000', '90'],
+    correta: 0,
+    explicacao: '20 · 30 ÷ 3 = 600 ÷ 3 = 200.',
+  },
+  {
+    enunciado: 'Por que os coelhos viraram praga na Austrália?',
+    opcoes: ['Não tinham predadores naturais nem doenças, e o ambiente tinha comida de sobra', 'Porque a Austrália é maior que a Europa', 'Porque eram muito fortes'],
+    correta: 0,
+    explicacao: 'Sem os freios que tinham na Europa, a população cresceu muito rápido.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **População:** indivíduos da mesma espécie num mesmo lugar. Mede-se pelo tamanho e pela densidade (indivíduos por área).
+- **Quatro movimentos:** nascimentos e imigração aumentam, mortes e emigração diminuem. O saldo é nascimentos − mortes + imigração − emigração.
+- **Exponencial:** sem limites, o aumento cresce sobre o total (curva em J). Cada ano multiplica pelo mesmo fator.
+- **Logístico:** com limites, a curva é em S e se estabiliza em K, a capacidade de suporte. O crescimento é mais rápido em K ÷ 2.
+- **Predador e presa:** as populações oscilam em ondas, e os predadores vêm atrasados.
+- **Marca e recaptura:** N = M · C ÷ R estima uma população sem contar um por um.
+
+**Um pouco de história.** Malthus alertou sobre os limites em 1798, e Verhulst criou a curva logística em 1838. Os coelhos foram soltos na Austrália em 1859, e Lotka e Volterra descreveram predador e presa em 1925 e 1926. A população humana chegou a 8 bilhões em 2022.
+
+</Resumo>
+
+Os seres vivos estão sempre trocando energia e matéria. Para ver o caminho da matéria que nunca se perde, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

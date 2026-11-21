@@ -1,0 +1,371 @@
+import QuemComeQuem from '../../../components/simulacoes/QuemComeQuem'
+import PiramideDeEnergia from '../../../components/simulacoes/PiramideDeEnergia'
+import TeiaERemocao from '../../../components/simulacoes/TeiaERemocao'
+import LobosEVegetacao from '../../../components/simulacoes/LobosEVegetacao'
+import Bioacumulacao from '../../../components/simulacoes/Bioacumulacao'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Food chain, Food web, Trophic level, Ecological pyramid, Trophic cascade, Wolves in Yellowstone, Biomagnification, Silent Spring, Raymond Lindeman), listadas no meta.ts. A regra dos 10% é uma média aproximada. Os números das simulações são inventados. */}
+
+<Etapa id="gancho">
+
+Um **gavião** pousa num galho. Ele comeu uma cobra, que comeu um sapo, que comeu um gafanhoto, que comeu capim. No fim, toda a energia que move o gavião **veio do Sol**, passou pelo capim e foi **passada de boca em boca**.
+
+Agora uma pergunta curiosa. Para sustentar **um único gavião**, quantas plantas são necessárias? A resposta é: **muitas, muitas mesmo**. A cada passo, quase toda a energia **se perde**. Por isso existem milhares de capins para poucos gaviões, e não o contrário.
+
+<Palpite
+  chave="inicial"
+  pergunta="Num campo, os gafanhotos comem capim, e os sapos comem gafanhotos. Se os sapos sumirem de repente, o que você acha que acontece com o capim?"
+  opcoes={['Nada, porque sapo não come capim', 'O capim pode diminuir, porque os gafanhotos vão se multiplicar e comer mais', 'O capim cresce mais, porque sobra mais espaço']}
+/>
+
+Nesta cápsula você vai entender **quem come quem**, por que a energia **diminui** a cada passo, o que acontece quando um ser some de uma teia e como **venenos** podem se acumular no topo da cadeia.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Desde sempre, os caçadores sabiam que a natureza tem uma **ordem de quem come quem**. Mas transformar isso em ciência levou séculos.
+
+<LinhaDoTempo marcos={[
+  { ano: '1866', texto: 'Ernst Haeckel cunha a palavra "ecologia", o estudo das relações entre os seres vivos e o ambiente.' },
+  { ano: '1927', texto: 'Charles Elton descreve as cadeias alimentares e as pirâmides de números no livro Animal Ecology.' },
+  { ano: '1935', texto: 'Arthur Tansley propõe a palavra "ecossistema".' },
+  { ano: '1942', texto: 'Raymond Lindeman mostra que a energia passa de nível em nível e que boa parte se perde. Nasce a ideia dos 10%.' },
+  { ano: '1962', texto: 'Rachel Carson publica Primavera Silenciosa e denuncia o efeito dos pesticidas na cadeia alimentar.' },
+  { ano: '1995', texto: 'Lobos voltam ao Parque Yellowstone, nos Estados Unidos, depois de quase 70 anos de ausência.' },
+]} />
+
+## A palavra "ecologia"
+
+O alemão **Ernst Haeckel**, grande admirador de Darwin, queria uma palavra para estudar a **"casa" dos seres vivos**. Em 1866, juntou duas palavras gregas, *oikos* (casa) e *logos* (estudo), e criou **ecologia**. A ideia era simples: nenhum ser vive sozinho. Cada um depende de outros e do ambiente.
+
+## O inglês que desenhou as cadeias
+
+O zoólogo **Charles Elton**, de Oxford, passou anos estudando animais em ilhas geladas do Ártico. Em 1927, no livro *Animal Ecology*, ele descreveu as **cadeias alimentares** e notou que os animais pequenos são muito mais numerosos que os grandes: nasceu a **pirâmide de números**. Também percebeu que as cadeias são **curtas**, e que há sempre um limite para o tamanho de quem fica no topo.
+
+## O estudante que mediu a energia
+
+Em 1942, o jovem americano **Raymond Lindeman** estudou um lago em Minnesota, o lago Cedar Bog, e mediu **quanta energia entrava e saía de cada nível**. Descobriu que só uma parte pequena, algo em torno de **10%**, passava de um nível para o seguinte. Ele morreu muito novo, com 27 anos, pouco depois de publicar o trabalho. O artigo virou uma das bases da ecologia moderna.
+
+## O livro que acordou o mundo
+
+Na década de 1950, o inseticida **DDT** era usado em todo lugar. A bióloga **Rachel Carson** juntou provas de que ele **passava pela cadeia alimentar** e deixava as cascas dos ovos de aves finas demais. Seu livro, *Primavera Silenciosa* (1962), chamou a atenção do público, e é visto como um dos pontos de partida do movimento ambientalista. O DDT foi proibido para uso agrícola nos Estados Unidos em 1972.
+
+## O retorno dos lobos
+
+No Parque Nacional de Yellowstone, os lobos foram eliminados por caçadores até meados da década de 1920. Sem eles, os alces se multiplicaram. Em **1995 e 1996**, cerca de 30 lobos trazidos do Canadá foram soltos no parque. Os cientistas passaram a acompanhar o que mudou, e o caso virou o exemplo mais famoso de **cascata trófica**, que você vai ver mais adiante.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Todo ser precisa de energia
+
+Para viver, crescer e se mexer, todo ser vivo precisa de **energia**. A pergunta é: **de onde ela vem?**
+
+- **Produtores (autótrofos):** fazem o **próprio alimento**, em geral usando a luz do Sol, como as plantas e as algas, na **fotossíntese**. Estão na **base** de tudo.
+- **Consumidores (heterótrofos):** **não conseguem** fazer o próprio alimento. Precisam **comer** outros seres.
+- **Decompositores:** fungos e bactérias que se alimentam de **restos** (folhas caídas, corpos, fezes) e devolvem os nutrientes ao ambiente.
+
+## 2. A cadeia alimentar
+
+Uma **cadeia alimentar** é uma **fila**: cada ser serve de comida ao seguinte. Os biólogos desenham **setas** entre eles. A seta aponta **para quem recebe a energia**:
+
+capim → gafanhoto → sapo → cobra → gavião
+
+Cada posição é um **nível trófico**:
+
+- **1º nível:** produtores (capim).
+- **2º nível:** consumidores **primários**, que comem produtores (gafanhoto).
+- **3º nível:** consumidores **secundários**, que comem herbívoros (sapo).
+- **4º nível:** consumidores **terciários**, que comem carnívoros (cobra).
+- **5º nível:** consumidores **quaternários** (gavião).
+
+<Brincando titulo="Cadeia alimentar: a fila do bufê">
+
+Imagine uma fila de pessoas, cada uma com um prato. A primeira (o capim) **cozinha** a comida com a luz do Sol. A segunda come e ganha energia, e a terceira come a segunda... Só que, em cada prato, **a maior parte da comida é gasta** para a pessoa **se mexer, respirar e se aquecer**, e só **uma pequena parte** vira "corpo novo", que pode ser comido. Quanto mais longe na fila, **menos comida chega**. É por isso que a fila nunca é muito comprida.
+
+</Brincando>
+
+## 3. Da cadeia para a teia
+
+Na vida real, quase nenhum ser come uma coisa só. O gavião come cobras, mas também coelhos e sapos. Então, em vez de uma fila, o desenho vira uma **rede**: a **teia alimentar**. Quanto mais ligações, **mais forte** é a teia, porque, se um alimento some, o ser pode comer outro.
+
+## 4. A energia se perde
+
+Nenhum ser aproveita **toda a energia** do que come. Uma parte vira **calor** (a respiração gasta energia), outra sai nas **fezes**, e outra fica em partes que **não são comidas** (ossos, pelos, raízes). Por isso só uma fração, **cerca de 10%** em média, vira corpo novo e passa para o nível seguinte.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Os produtores de um campo guardam 10.000 unidades de energia, e só 10% passa de um nível para o seguinte. Quanto chega aos consumidores terciários (4º nível)?"
+  opcoes={['10', '1.000', '5.000']}
+  correta={0}
+  explicacao="10.000 viram 1.000 nos primários, 100 nos secundários e 10 nos terciários. A cada passo, só um décimo passa."
+>
+
+Explore os seres de um campo. Toque em cada um para ver o que ele come e quem come ele:
+
+<QuemComeQuem />
+
+Agora a energia. Mude a energia dos produtores e a fração que passa a cada nível:
+
+<PiramideDeEnergia />
+
+Volte ao palpite do começo: o que acontece com o capim se os sapos sumirem?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Nada, porque sapo não come capim', 'O capim pode diminuir, porque os gafanhotos vão se multiplicar e comer mais', 'O capim cresce mais, porque sobra mais espaço']}
+  correta={1}
+  seAcertou="Isso mesmo: sem os sapos, os gafanhotos aumentam e comem mais capim. Um efeito indireto, que atravessa a cadeia."
+  seErrou="O certo é a segunda: sem os sapos, os gafanhotos se multiplicam e comem mais capim. Mexer num nível muda os outros, mesmo sem comer um ao outro diretamente."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Produtores, consumidores e decompositores
+
+Os três papéis juntos fecham o circuito:
+
+- **Produtores** transformam luz em alimento. Sem eles, quase nada sobreviveria (no fundo do mar, perto de fontes quentes, alguns microrganismos fazem isso com a energia de substâncias químicas, num processo chamado **quimiossíntese**).
+- **Consumidores** são **herbívoros** (comem plantas), **carnívoros** (comem animais) e **onívoros** (comem os dois, como nós). Um **predador** caça uma **presa**.
+- **Decompositores** fecham o ciclo. Sem eles, os corpos se acumulariam, e os nutrientes ficariam presos nos restos. Eles os devolvem ao solo e à água. Há ainda os **detritívoros**, como minhocas e besouros, que comem restos e ajudam os fungos.
+
+Num rio do Pantanal, por exemplo: o **capim** é comido pela **capivara**, e a capivara é a presa da **onça-pintada**. Na água, algas alimentam pequenos peixes, que alimentam o **dourado**, que alimenta o **jacaré** e a **ariranha**. Quando algo morre, **fungos e bactérias** entram em cena.
+
+<Exercicio enunciado="Na cadeia capim, gafanhoto, sapo, cobra, gavião, quantos níveis tróficos existem?" resposta="5" dica="Conte cada ser, começando pelo produtor." resolucao="São 5 níveis: produtor, primário, secundário, terciário e quaternário." />
+
+<Exercicio enunciado="Na mesma cadeia, quantos são consumidores?" resposta="4" dica="O capim é produtor." resolucao="Só o capim é produtor. Gafanhoto, sapo, cobra e gavião são consumidores: 4." />
+
+## Pirâmides ecológicas
+
+Os biólogos desenham a ordem dos níveis em **pirâmides**, com os produtores na base. Há três tipos:
+
+- **Pirâmide de números:** quantos indivíduos há em cada nível. Em geral, muitos produtores e poucos predadores. (Pode ser **invertida**: um só pé de árvore sustenta milhares de insetos.)
+- **Pirâmide de biomassa:** a massa total de seres vivos em cada nível.
+- **Pirâmide de energia:** quanta energia passa por cada nível a cada ano. Esta **nunca é invertida**, porque a energia sempre diminui ao subir.
+
+<PiramideDeEnergia />
+
+<ExemploResolvido titulo="A energia nos quatro níveis">
+  <Passo>Os produtores guardam **10.000** unidades de energia por ano.</Passo>
+  <Passo>Passa **10%** de cada nível para o próximo. Nos primários: 10.000 · 0,1 = **1.000**.</Passo>
+  <Passo>Nos secundários: 1.000 · 0,1 = **100**.</Passo>
+  <Passo>Nos terciários: 100 · 0,1 = **10**. De 10.000 sobrou só **0,1%** do começo.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Os consumidores primários têm 2.000 unidades de energia. Com 10% passando, quantas chegam aos secundários?" resposta="200" dica="Calcule 10% de 2.000." resolucao="2.000 · 0,1 = 200." />
+
+<Exercicio enunciado="Os produtores têm 10.000 unidades. Com 10% passando, quantas chegam aos consumidores terciários?" resposta="10" dica="São três passagens: 10.000, 1.000, 100, 10." resolucao="Três passagens de 10%: 10.000 → 1.000 → 100 → 10." />
+
+<Exercicio enunciado="Se só 10% da energia passa de um nível para o seguinte, que porcentagem da energia dos produtores chega aos terciários?" resposta="0,1" dica="10% de 10% de 10%." resolucao="0,1 · 0,1 · 0,1 = 0,001, ou 0,1%." />
+
+<Brincando titulo="Os 10%: o troco que encolhe">
+
+Você recebe 100 reais e precisa dar 90 por cento para uma pessoa que cuida do aluguel. Sobram 10. A pessoa seguinte também fica com 90 por cento do que recebeu, e te deixa só 1 real. Quem entra no fim da fila recebe quase nada. É o que acontece com a energia: **cada nível "cobra" 90%** (calor, fezes, restos). Por isso quem está no topo é **raro**, e por isso precisa de **uma área gigante** para viver. Uma onça-pintada precisa de dezenas de quilômetros quadrados de mata para ter o que comer.
+
+</Brincando>
+
+## Quantos produtores para um predador?
+
+Dá para fazer a conta ao contrário: se o topo precisa de certa energia, **quanto os produtores precisam produzir**?
+
+<ExemploResolvido titulo="Quanta energia para sustentar o topo">
+  <Passo>Um grupo de consumidores secundários precisa de **50** unidades de energia.</Passo>
+  <Passo>Cada nível passa 10%. Então os primários precisam ter 50 ÷ 0,1 = **500**.</Passo>
+  <Passo>E os produtores precisam ter 500 ÷ 0,1 = **5.000**.</Passo>
+  <Passo>Conclusão: cada unidade no topo exige **100 unidades** na base (duas passagens, 10 vezes cada).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Para sustentar 50 unidades de energia nos consumidores secundários, quantas unidades os produtores precisam ter (10% passando)?" resposta="5000" dica="Divida por 0,1 duas vezes." resolucao="50 ÷ 0,1 = 500 e 500 ÷ 0,1 = 5.000." />
+
+<Exercicio enunciado="Com 20% passando entre os níveis, os produtores têm 5.000 unidades. Quantas chegam aos consumidores secundários?" resposta="200" dica="Duas passagens de 20%." resolucao="5.000 · 0,2 = 1.000 e 1.000 · 0,2 = 200." />
+
+<Exercicio enunciado="Um coelho guarda 1.000 quilocalorias no corpo. Uma raposa aproveita 10% ao comê-lo. Quantas quilocalorias passam para a raposa?" resposta="100" dica="10% de 1.000." resolucao="1.000 · 0,1 = 100 quilocalorias." />
+
+## Comer grão ou comer carne?
+
+A regra dos 10% tem uma consequência prática para os seres humanos. Se uma pessoa **come o grão direto**, ela pega a energia **do 1º nível**. Se o grão antes passa por um **boi**, só uma fração chega à pessoa.
+
+<ExemploResolvido titulo="Grão direto ou grão passando pelo boi">
+  <Passo>Uma plantação rende **10.000** quilocalorias em grãos.</Passo>
+  <Passo>Se a pessoa **comer o grão direto**, em teoria recebe até **10.000** (menos o que se perde na colheita e no preparo).</Passo>
+  <Passo>Se o grão for dado ao boi, só cerca de **10%** vira carne: 10.000 · 0,1 = **1.000**.</Passo>
+  <Passo>Por isso, em média, **produzir carne exige mais terra** do que produzir grão para a mesma energia. Os números reais variam bastante por animal e sistema de criação.</Passo>
+</ExemploResolvido>
+
+## Da cadeia para a teia
+
+Na teia, os desenhos têm **muitas ligações**. Isso dá **estabilidade**: se um alimento falta, o predador pode trocar de presa.
+
+<TeiaERemocao />
+
+Experimente tirar o **capim**: todo o resto cai em cascata. Tire o **gavião**: nada some, mas cobras, coelhos e sapos ficam com **menos predadores** e podem aumentar. Tire só o **sapo**: o gavião ainda tem outras presas, mas os gafanhotos perdem um predador.
+
+<Exercicio enunciado="Uma teia tem 20 espécies. Quatro foram removidas e, por falta de comida, mais três desapareceram. Quantas restam?" resposta="13" dica="Subtraia as duas perdas." resolucao="20 − 4 − 3 = 13 espécies." />
+
+<Aprofundar titulo="Espécies-chave: quando uma só segura a teia">
+
+O ecólogo **Robert Paine** fez, nos anos 1960, um experimento famoso na costa do Pacífico dos Estados Unidos. Ele tirou a **estrela-do-mar** *Pisaster*, que comia mexilhões. Sem ela, os mexilhões tomaram as pedras, e a variedade de espécies caiu bastante. Paine chamou esse tipo de ser de **espécie-chave**: um ser que tem **efeito muito maior do que o tamanho da sua população** faria supor. Há exemplos como a lontra-marinha, o lobo e certos peixes de recife.
+
+</Aprofundar>
+
+## Cascata trófica
+
+Mudar o topo da teia pode **balançar tudo o que está embaixo**. É o que se chama de **cascata trófica**.
+
+O exemplo clássico é **Yellowstone**. Sem lobos desde os anos 1920, os alces comiam as mudas de árvores à beira dos rios. Com a volta dos lobos, em 1995, os alces diminuíram de número e **passaram a evitar certos lugares**. Em vários trechos, a vegetação voltou, e com ela aves, castores e outros bichos. Os cientistas ainda discutem **quanto** do efeito se deve aos lobos, porque o clima e outros fatores também mudaram, mas o caso mostra bem a ideia.
+
+Outro exemplo vem do mar: **lontras** comem **ouriços-do-mar**, que comem **algas gigantes (kelp)**. Quando caçaram as lontras por causa da pele, os ouriços se multiplicaram e devoraram as florestas de algas.
+
+<LobosEVegetacao />
+
+<Exercicio enunciado="Os lobos foram reintroduzidos em Yellowstone em 1995. Quantos anos se passaram até 2025?" resposta="30" dica="Subtraia os anos." resolucao="2025 − 1995 = 30 anos." />
+
+<Brincando titulo="Cascata: o dominó das cadeias">
+
+Pense numa fila de dominós em pé: lobo, alce, planta, ave. Se você **tira ou coloca** uma peça lá do começo, a queda (ou o equilíbrio) **percorre toda a fila**. A diferença é que, na natureza, os dominós se ajeitam em novas posições. Mas o recado é o mesmo: **você nunca mexe só numa peça**.
+
+</Brincando>
+
+## Substâncias que se acumulam
+
+Alguns venenos, como o **mercúrio** (usado no garimpo) e o **DDT** (inseticida), têm uma propriedade perversa: o corpo **não consegue eliminá-los**. Um peixe pequeno come muitos organismos contaminados, **guarda** o veneno e passa tudo para o peixe maior que o come. A cada nível, o veneno se **concentra mais**. Isso se chama **bioacumulação** (ou biomagnificação, quando se fala da concentração ao longo dos níveis).
+
+Um caso trágico foi o de **Minamata**, no Japão: de 1930 a 1960, uma fábrica despejou mercúrio na baía, e a doença que atingiu pescadores e suas famílias foi reconhecida em 1956.
+
+<Bioacumulacao />
+
+<ExemploResolvido titulo="Veneno que sobe a cadeia">
+  <Passo>A água tem **2 unidades** de um veneno. As algas concentram **10 vezes**: 2 · 10 = **20**.</Passo>
+  <Passo>Pequenos animais comem as algas e concentram mais 10 vezes: 20 · 10 = **200**.</Passo>
+  <Passo>O peixe pequeno chega a 200 · 10 = **2.000**.</Passo>
+  <Passo>O peixe grande tem **20.000**. Do começo ao fim, são **10.000 vezes** a quantidade da água.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A água tem 2 unidades de veneno e cada nível concentra 10 vezes. Quantas unidades há no peixe pequeno, 3 níveis acima da água?" resposta="2000" dica="2 · 10 · 10 · 10." resolucao="2 · 10 = 20, 20 · 10 = 200, 200 · 10 = 2.000." />
+
+<Exercicio enunciado="Se o veneno na água é de 5 unidades e cada nível concentra 4 vezes, quantas unidades há no 2º nível acima da água?" resposta="80" dica="5 · 4 · 4." resolucao="5 · 4 = 20 e 20 · 4 = 80." />
+
+<Exercicio enunciado="Os produtores têm 8.000 kg de massa, e os consumidores primários têm 900 kg. Quantos quilogramas a menos têm os primários?" resposta="7100" dica="Subtraia." resolucao="8.000 − 900 = 7.100 kg a menos." />
+
+<Aprofundar titulo="Pirâmides de biomassa invertidas no mar">
+
+No oceano, a pirâmide de **biomassa** às vezes aparece **de cabeça para baixo**: há mais massa de zooplâncton e peixes, num dado momento, do que de fitoplâncton. Como? O fitoplâncton **se reproduz muito rápido** (em dias) e é comido tão depressa que o estoque fica pequeno, mas a **produção ao longo do ano** é enorme. Já a pirâmide de **energia** nunca fica invertida, porque ela mede o que **passa** por ano, e não o que está parado.
+
+</Aprofundar>
+
+## O que está por trás da energia
+
+O **Sol** mantém a cadeia. A energia entra pelos produtores e vai **escoando** pelos níveis até sair como **calor**. A energia **não circula**, ela só passa. Já a **matéria** (carbono, nitrogênio, água) é **reciclada** pelos decompositores. Por isso o desenho das cadeias se completa com os **ciclos da natureza**, que você vê na cápsula seguinte.
+
+<Exercicio enunciado="Entre a palavra ecologia, criada por Haeckel em 1866, e a palavra ecossistema, proposta por Tansley em 1935, quantos anos se passaram?" resposta="69" dica="Subtraia os anos." resolucao="1935 − 1866 = 69 anos." />
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que são produtores numa cadeia alimentar?',
+    opcoes: ['Seres que fazem o próprio alimento, como plantas e algas', 'Animais que comem plantas', 'Fungos que decompõem restos'],
+    correta: 0,
+    explicacao: 'Os produtores usam a luz do Sol (fotossíntese) e estão na base da cadeia.',
+  },
+  {
+    enunciado: 'Numa cadeia, a seta indica:',
+    opcoes: ['O caminho da energia, de quem é comido para quem come', 'Quem ataca quem, do predador para a presa', 'A direção do vento'],
+    correta: 0,
+    explicacao: 'A seta aponta para quem recebe a energia, ou seja, o que come.',
+  },
+  {
+    enunciado: 'Quem é o consumidor secundário em: capim, gafanhoto, sapo, cobra?',
+    opcoes: ['O sapo', 'O gafanhoto', 'A cobra'],
+    correta: 0,
+    explicacao: 'O gafanhoto é primário (come produtor), e o sapo, secundário (come herbívoro).',
+  },
+  {
+    enunciado: 'Qual a função dos decompositores?',
+    opcoes: ['Devolver nutrientes ao ambiente ao decompor restos', 'Caçar outros animais', 'Fazer fotossíntese'],
+    correta: 0,
+    explicacao: 'Fungos e bactérias reciclam a matéria dos corpos e dos restos.',
+  },
+  {
+    enunciado: 'Por que as cadeias alimentares são curtas?',
+    opcoes: ['Porque a energia diminui muito a cada nível', 'Porque os animais não gostam de variar', 'Porque os predadores são lentos'],
+    correta: 0,
+    explicacao: 'Em média, só cerca de 10% da energia passa para o próximo nível.',
+  },
+  {
+    enunciado: 'Com 10% passando, quanta energia chega aos consumidores secundários, se os produtores têm 10.000?',
+    opcoes: ['100', '1.000', '5.000'],
+    correta: 0,
+    explicacao: '10.000 · 0,1 = 1.000 (primários) e 1.000 · 0,1 = 100 (secundários).',
+  },
+  {
+    enunciado: 'Qual a diferença entre cadeia e teia alimentar?',
+    opcoes: ['A teia é um conjunto de cadeias ligadas entre si', 'São a mesma coisa', 'A teia só existe em ambientes aquáticos'],
+    correta: 0,
+    explicacao: 'Na natureza, quase todo ser tem mais de uma fonte de alimento e mais de um predador.',
+  },
+  {
+    enunciado: 'Qual das pirâmides nunca é invertida?',
+    opcoes: ['A de energia', 'A de números', 'A de biomassa'],
+    correta: 0,
+    explicacao: 'A energia sempre diminui ao subir. As de números e biomassa podem aparecer invertidas.',
+  },
+  {
+    enunciado: 'O que é uma cascata trófica?',
+    opcoes: ['Uma mudança no topo que se espalha pelos níveis de baixo', 'Uma queda d\'água cheia de peixes', 'A morte de todos os produtores'],
+    correta: 0,
+    explicacao: 'Retirar ou devolver um predador, como o lobo em Yellowstone, afeta os herbívoros e as plantas.',
+  },
+  {
+    enunciado: 'Por que carnívoros de topo costumam ser raros?',
+    opcoes: ['Porque chega pouca energia ao topo da cadeia', 'Porque os herbívoros se escondem bem', 'Porque as plantas não gostam deles'],
+    correta: 0,
+    explicacao: 'Com pouca energia no topo, só se sustenta um pequeno número de grandes predadores.',
+  },
+  {
+    enunciado: 'Se a água tem 3 unidades de um veneno e cada nível concentra 10 vezes, quantas há no 2º nível acima da água?',
+    opcoes: ['30', '300', '3.000'],
+    correta: 1,
+    explicacao: '3 · 10 = 30 e 30 · 10 = 300.',
+  },
+  {
+    enunciado: 'Por que os venenos como o mercúrio se acumulam no topo da cadeia?',
+    opcoes: ['O corpo não os elimina, e cada nível come muitos do nível de baixo', 'Porque os predadores gostam de veneno', 'Porque a água fica mais pesada'],
+    correta: 0,
+    explicacao: 'A cada nível, a substância se concentra mais. Quem está no topo recebe a maior dose.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Papéis:** produtores fazem alimento, consumidores comem outros seres e decompositores reciclam os restos.
+- **Cadeia e teia:** a cadeia é uma fila de quem come quem, com a seta indo da presa para o predador. A teia reúne várias cadeias e é mais estável.
+- **Energia:** vem do Sol e só cerca de 10% passa de um nível para o seguinte. Por isso as cadeias são curtas e os predadores de topo, raros.
+- **Pirâmides:** de números, de biomassa e de energia. Só a de energia nunca é invertida.
+- **Cascata trófica:** mudar o topo muda os níveis de baixo, como no caso dos lobos de Yellowstone.
+- **Bioacumulação:** venenos que o corpo não elimina se concentram a cada nível, e o topo recebe a maior dose.
+
+**Um pouco de história.** Haeckel criou a palavra ecologia em 1866, e Elton desenhou as cadeias alimentares em 1927. Tansley propôs o ecossistema em 1935, e Lindeman mediu a energia dos níveis em 1942. Carson alertou, em 1962, sobre os pesticidas na cadeia, e os lobos voltaram a Yellowstone em 1995.
+
+</Resumo>
+
+Agora que você viu o caminho da energia, vale olhar o número de seres em cada nível e como ele muda com o tempo. Siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

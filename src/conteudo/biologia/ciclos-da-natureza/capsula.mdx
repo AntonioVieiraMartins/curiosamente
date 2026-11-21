@@ -1,0 +1,384 @@
+import CicloDaAgua from '../../../components/simulacoes/CicloDaAgua'
+import AguaDoPlaneta from '../../../components/simulacoes/AguaDoPlaneta'
+import CarbonoNaAtmosfera from '../../../components/simulacoes/CarbonoNaAtmosfera'
+import CicloDoNitrogenio from '../../../components/simulacoes/CicloDoNitrogenio'
+import AtomoViajante from '../../../components/simulacoes/AtomoViajante'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Water cycle, Carbon cycle, Nitrogen cycle, Nitrogen fixation, Haber process, Keeling Curve, Carbon dioxide in Earth's atmosphere, Water distribution on Earth, Antoine Lavoisier), listadas no meta.ts. Valores aproximados. As chances da simulação do átomo são inventadas. */}
+
+<Etapa id="gancho">
+
+Quando você respira, **o ar que sai** carrega átomos de carbono que **há poucos dias estavam num pedaço de pão, numa folha de alface ou na carne de um boi**. E o pão veio do trigo, que tirou esse carbono do ar. A **água do seu copo** já foi chuva, rio, nuvem e, quem sabe, parte de um dinossauro.
+
+Os átomos que formam seu corpo **não foram feitos para você**. Eles são **reaproveitados**, vez após vez, por plantas, bichos, rios e rochas. Esse vai e vem se chama **ciclo**, e sem ele a vida **acabaria em poucos anos**, porque os ingredientes essenciais se esgotariam.
+
+<Palpite
+  chave="inicial"
+  opcoes={['Os átomos são consumidos e destruídos ao longo da vida, e a natureza fabrica novos', 'Os átomos são os mesmos, só trocam de lugar e de forma, num ciclo sem fim', 'Cada ser vivo recebe átomos novos ao nascer']}
+  pergunta="De onde vêm os átomos do seu corpo?"
+/>
+
+Nesta cápsula você vai seguir o caminho da **água**, do **carbono** e do **nitrogênio** pelo planeta, ver como a **ação humana** mexe nesses ciclos e entender por que **a matéria circula, mas a energia só passa**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Durante séculos, as pessoas acharam que a matéria podia sumir ou aparecer. Provar que **não** foi um dos grandes passos da ciência.
+
+<LinhaDoTempo marcos={[
+  { ano: '1674', texto: 'Pierre Perrault mostra, medindo a chuva, que ela basta para alimentar o rio Sena.' },
+  { ano: '1771', texto: 'Joseph Priestley descobre que uma planta "renova" o ar em que uma vela se apagou.' },
+  { ano: '1772', texto: 'Daniel Rutherford isola o nitrogênio.' },
+  { ano: '1789', texto: 'Antoine Lavoisier enuncia que, numa reação química, a massa total se conserva.' },
+  { ano: '1888', texto: 'Hellriegel e Wilfarth, depois Beijerinck, mostram que as leguminosas fixam o nitrogênio com ajuda de bactérias.' },
+  { ano: '1909', texto: 'Fritz Haber consegue fazer amônia a partir do nitrogênio do ar.' },
+  { ano: '1913', texto: 'Carl Bosch leva o processo para a indústria. Nascem os adubos nitrogenados em larga escala.' },
+  { ano: '1958', texto: 'Charles Keeling começa a medir o CO₂ do ar no Havaí. A "curva de Keeling" mostra o aumento ano a ano.' },
+]} />
+
+## De onde vem a água dos rios?
+
+Por muito tempo, achava-se que a água dos rios vinha do mar, por caminhos secretos debaixo da terra. Em 1674, o francês **Pierre Perrault** fez uma conta: mediu a chuva que caía na bacia do rio **Sena**, na França, e comparou com a água que o rio levava ao mar. Concluiu que a chuva **sobrava**. A água dos rios vinha do **céu**, e voltava ao céu pelo vapor. Estava aberto o caminho para entender o **ciclo da água**.
+
+## O ar que as plantas renovam
+
+Em 1771, o inglês **Joseph Priestley** prendeu uma vela acesa dentro de um vidro: ela apagou, e o ar ficou "estragado". Colocou uma planta de hortelã no mesmo vidro e, dias depois, a vela voltava a acender. A planta tinha **renovado o ar**. Mais tarde, o holandês **Jan Ingenhousz** mostrou que isso só acontece **com luz**. Era o começo da compreensão do **ciclo do carbono**.
+
+## Nada se perde
+
+O francês **Antoine Lavoisier** pesou tudo com balanças muito precisas. Em 1789, publicou que, numa reação química, **a massa total antes é igual à massa total depois**. Ficou conhecida a frase, atribuída a ele, de que na natureza **nada se cria, nada se perde, tudo se transforma**. É a ideia de todos os ciclos: os átomos **mudam de lugar**, mas **não somem**.
+
+## O segredo das leguminosas
+
+Os agricultores sabiam, havia séculos, que plantar **feijão ou trevo** deixava a terra mais fértil. Só em 1888 os alemães **Hermann Hellriegel** e **Hermann Wilfarth** mostraram por quê: nas raízes dessas plantas, há **nódulos** com bactérias que **pegam o nitrogênio do ar** e entregam à planta. O holandês **Martinus Beijerinck** isolou essas bactérias no mesmo ano. No Brasil, pesquisas da agrônoma **Johanna Döbereiner** e da Embrapa tornaram o uso dessas bactérias comum nas lavouras de soja.
+
+## O pão do ar
+
+O nitrogênio é **78% do ar**, mas quase nenhum ser vivo consegue usá-lo daquele jeito. No começo do século XX, o mundo temia faltar adubo e comida. O alemão **Fritz Haber**, em 1909, achou um jeito de juntar o nitrogênio do ar ao hidrogênio e fazer **amônia**. O engenheiro **Carl Bosch** levou o método para a fábrica em 1913. Os adubos feitos assim ajudam a alimentar **bilhões de pessoas**. Haber ganhou o Nobel de Química em 1918, e Bosch, em 1931. Mas Haber também trabalhou com armas químicas na Primeira Guerra, o que é uma parte difícil da história dele.
+
+## A curva que não para de subir
+
+Em 1958, o americano **Charles Keeling** começou a medir o **gás carbônico (CO₂)** no topo do vulcão Mauna Loa, no Havaí, longe de fábricas e cidades. Naquele ano, o ar tinha cerca de **315 partes por milhão (ppm)** de CO₂. As medições continuam até hoje, e o número passa de **420 ppm**. A linha do gráfico, a **curva de Keeling**, sobe e desce um pouco a cada ano, porque as plantas do hemisfério norte absorvem CO₂ no verão e devolvem no inverno. Mas a tendência é **sempre para cima**.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. A matéria circula, a energia não
+
+Tudo o que existe é feito de **átomos**. Os átomos **não se criam nem se destroem** nas reações da natureza. Eles só **mudam de lugar e de parceiros**. O carbono do ar vira açúcar, que vira você, que vira gás carbônico de novo. É um **ciclo**.
+
+Já a **energia** não faz ciclo. Ela vem do **Sol**, passa pelos seres vivos e sai como **calor**. Foi o que você viu em **Cadeias e teias alimentares**. Por isso, a vida precisa **de Sol todo dia** e de **reciclagem de matéria** sem parar.
+
+## 2. Reservatórios e fluxos
+
+Para entender qualquer ciclo, vale pensar em dois conceitos:
+
+- **Reservatórios:** os "depósitos" onde a substância fica guardada por um tempo (o mar, o ar, as rochas, as plantas).
+- **Fluxos:** os "caminhos" entre eles (evaporação, fotossíntese, respiração...).
+
+Alguns reservatórios guardam por **poucos dias** (a água na atmosfera). Outros, por **milhões de anos** (o carbono nas rochas).
+
+<Brincando titulo="Ciclos: a moeda que passa de mão em mão">
+
+Imagine **uma moeda** que passa de mão em mão numa cidade. Ela **nunca some**, apenas muda de carteira. Num dia, está com a padeira, no outro com o taxista, depois com você. O mesmo vale para um átomo de carbono. Ele está no ar, **vira parte de uma folha**, é comido por uma lagarta, que é comida por uma ave. A ave morre e ele volta ao solo, depois ao ar. A carteira muda, **a moeda é a mesma**.
+
+</Brincando>
+
+## 3. Quem faz girar
+
+Dois motores movem os ciclos:
+
+- **O Sol** fornece a energia para evaporar a água e para a fotossíntese.
+- **Os seres vivos**, em especial as **bactérias, plantas e fungos**, transformam as substâncias de uma forma em outra. Sem os decompositores, tudo ficaria preso nos corpos mortos.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Imagine 100 litros de toda a água da Terra. Mais ou menos quantos litros são água doce?"
+  opcoes={['Cerca de 2,5 litros', 'Cerca de 25 litros', 'Cerca de 50 litros']}
+  correta={0}
+  explicacao="Cerca de 97,5% da água é salgada. A água doce é só cerca de 2,5%, e quase toda está em geleiras ou debaixo da terra."
+>
+
+Siga o caminho de uma gota pelo ciclo da água:
+
+<CicloDaAgua />
+
+E veja quanta água do planeta dá para beber:
+
+<AguaDoPlaneta />
+
+Volte ao palpite do começo: de onde vêm os átomos do seu corpo?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Os átomos são consumidos e destruídos ao longo da vida, e a natureza fabrica novos', 'Os átomos são os mesmos, só trocam de lugar e de forma, num ciclo sem fim', 'Cada ser vivo recebe átomos novos ao nascer']}
+  correta={1}
+  seAcertou="Certo: os átomos são reaproveitados. O carbono do seu corpo já esteve no ar, em plantas e em outros seres."
+  seErrou="O certo é a segunda: os átomos não se criam nem se destroem nessas reações. Só mudam de lugar e de forma, e já passaram por outros seres antes de chegar a você."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O ciclo da água
+
+A água **nunca para de viajar**. A energia do Sol a **evapora** dos oceanos, dos rios, do solo e também das **plantas**, que soltam vapor pelas folhas (a **transpiração**). O vapor sobe, esfria e vira gotinhas (**condensação**), formando nuvens. Quando as gotas ficam pesadas, caem como **chuva**, granizo ou neve (**precipitação**). A água que chega ao chão:
+
+- **escorre** pela superfície e forma rios, que chegam ao mar (**escoamento**);
+- **entra no solo** e abastece os lençóis subterrâneos e as nascentes (**infiltração**);
+- é **usada** pelas plantas e bichos e depois **devolvida** pelo vapor, pelo suor, pela urina.
+
+O ciclo é **fechado**: a quantidade total de água do planeta quase não muda. O que muda é **onde ela está**.
+
+<ExemploResolvido titulo="Quanta água doce há para cada 100 litros?">
+  <Passo>De cada 100 litros de água da Terra, cerca de **97,5 L** são salgados.</Passo>
+  <Passo>A água doce é a parte que sobra: 100 − 97,5 = **2,5 L**.</Passo>
+  <Passo>Da água doce, cerca de 69% está em geleiras e neves, e 30%, debaixo da terra. Sobram cerca de **1%** para rios, lagos e outras fontes.</Passo>
+  <Passo>1% de 2,5 L é 0,025 L, ou **25 mililitros**: uma colher de sopa e meia, mais ou menos, para cada 100 litros de toda a água do planeta.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="De 100 litros de toda a água da Terra, quantos litros são de água doce (cerca de 2,5%)?" resposta="2,5" dica="100 vezes 0,025." resolucao="100 · 0,025 = 2,5 litros." />
+
+<Exercicio enunciado="Se 69% da água doce está em geleiras e neves, que porcentagem NÃO está congelada?" resposta="31" dica="Subtraia de 100." resolucao="100 − 69 = 31%." />
+
+<Exercicio enunciado="De 1.000 litros de água doce, cerca de 1% está em rios e lagos. Quantos litros são?" resposta="10" dica="1% de 1.000." resolucao="1.000 · 0,01 = 10 litros." />
+
+<Brincando titulo="Ciclo da água: a panela com tampa">
+
+Ponha água para ferver numa panela e **tampe**. Depois de um tempo, **gotas se formam na tampa** e caem de volta. Isso é o ciclo da água em miniatura: o fogo (o Sol) **evapora**, a tampa fria (o ar do alto) **condensa**, e as gotas **caem** como chuva. Nada saiu da panela, a água só **mudou de lugar**. A Terra funciona como uma panela gigante, e a "tampa" é a atmosfera.
+
+</Brincando>
+
+<Exercicio enunciado="Em média, a água fica cerca de 9 dias na atmosfera. Em 36 dias, quantas vezes a água do ar se renova?" resposta="4" dica="Divida 36 por 9." resolucao="36 ÷ 9 = 4 vezes." />
+
+<Aprofundar titulo="Rios voadores da Amazônia">
+
+A floresta amazônica **transpira** tanto que forma **massas de vapor** que viajam, levadas pelos ventos, para o Centro-Oeste, o Sudeste e o Sul do Brasil, onde viram chuva. Os cientistas chamam esse fluxo de **rios voadores**. Derrubar a floresta diminui essa transpiração e pode afetar a chuva a milhares de quilômetros dali. É um bom exemplo de como um bioma está ligado ao ciclo da água de um país inteiro.
+
+</Aprofundar>
+
+## O ciclo do carbono
+
+O carbono é o **tijolo** de todo ser vivo: açúcares, gorduras, proteínas, DNA. Seus principais reservatórios são:
+
+- a **atmosfera**, como gás carbônico (CO₂);
+- os **seres vivos** (plantas, animais, micróbios);
+- o **solo** e os restos orgânicos;
+- os **oceanos**, que absorvem CO₂ do ar;
+- as **rochas** (calcário) e os **combustíveis fósseis** (carvão, petróleo e gás), que guardam carbono por **milhões de anos**.
+
+Os principais fluxos:
+
+- **Fotossíntese:** plantas e algas tiram CO₂ do ar e fazem açúcar. O carbono **entra** na cadeia alimentar.
+- **Respiração:** todos os seres, ao "queimar" açúcar, devolvem CO₂ ao ar.
+- **Decomposição:** fungos e bactérias devolvem o carbono dos restos.
+- **Queima:** incêndios e **combustíveis** soltam o carbono guardado.
+
+A reação da fotossíntese mostra que **nenhum átomo some**: do lado esquerdo e do direito, a quantidade de cada átomo é a mesma.
+
+<Formula>
+  <Linha>6 CO₂ + 6 H₂O + luz → C₆H₁₂O₆ + 6 O₂</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Contando átomos na fotossíntese">
+  <Passo>Do lado esquerdo, há **6 moléculas de CO₂**: 6 átomos de carbono e 12 de oxigênio. E 6 moléculas de água: 12 de hidrogênio e 6 de oxigênio.</Passo>
+  <Passo>Do lado direito, a glicose (C₆H₁₂O₆) tem **6 carbonos, 12 hidrogênios e 6 oxigênios**. As 6 moléculas de O₂ têm 12 oxigênios.</Passo>
+  <Passo>Contando o carbono: 6 de cada lado. Hidrogênio: 12 de cada lado. Oxigênio: 12 + 6 = 18 à esquerda e 6 + 12 = 18 à direita.</Passo>
+  <Passo>Os átomos são os mesmos antes e depois. Só **trocaram de parceiros**, como Lavoisier mostrou.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Para fazer uma molécula de glicose (C₆H₁₂O₆), a planta usa 6 átomos de carbono, cada um de uma molécula de CO₂. Quantas moléculas de CO₂?" resposta="6" dica="Cada CO₂ traz um carbono." resolucao="Cada molécula de CO₂ tem 1 átomo de carbono. Para 6 carbonos, são 6 moléculas." />
+
+## Carbono: o que mudou
+
+Durante milhares de anos, o ciclo do carbono esteve **quase equilibrado**: o que as plantas tiravam do ar, os seres devolviam. O CO₂ ficou em cerca de **280 ppm** (partes por milhão) até o século XVIII. Mas, desde a **Revolução Industrial**, queimamos carvão, petróleo e gás, soltando de uma vez carbono guardado por centenas de milhões de anos. E derrubamos florestas, que guardavam carbono. Hoje, o CO₂ passa de **420 ppm**, cerca de **50% a mais**. Cerca de metade do que emitimos fica no ar, e o resto é absorvido por oceanos e plantas.
+
+<CarbonoNaAtmosfera />
+
+<ExemploResolvido titulo="Quanto o CO₂ aumentou">
+  <Passo>Antes da indústria: cerca de **280 ppm**. Hoje: cerca de **420 ppm**.</Passo>
+  <Passo>O aumento é 420 − 280 = **140 ppm**.</Passo>
+  <Passo>Em porcentagem do valor inicial: 140 ÷ 280 = **0,5**, ou **50%**.</Passo>
+  <Passo>Em 1958, quando Keeling começou a medir, eram cerca de 315 ppm. De lá para cá, o aumento foi de 420 − 315 = **105 ppm**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O CO₂ passou de 280 ppm para 420 ppm. Quantos ppm a mais?" resposta="140" dica="Subtraia." resolucao="420 − 280 = 140 ppm." />
+
+<Exercicio enunciado="Esse aumento de 140 ppm sobre os 280 ppm originais é de quantos por cento?" resposta="50" dica="140 dividido por 280." resolucao="140 ÷ 280 = 0,5, ou 50%." />
+
+<Exercicio enunciado="Em 1958 o CO₂ era cerca de 315 ppm. Se hoje é cerca de 420 ppm, quantos ppm subiu desde então?" resposta="105" dica="Subtraia." resolucao="420 − 315 = 105 ppm." />
+
+<Exercicio enunciado="Suponha que a cada 2 bilhões de toneladas de carbono que ficam no ar, o CO₂ suba 1 ppm. Se 8 bilhões de toneladas ficaram no ar num ano, quantos ppm subiu?" resposta="4" dica="Divida 8 por 2." resolucao="8 ÷ 2 = 4 ppm (conta aproximada)." />
+
+<Brincando titulo="Carbono: a banheira e o ralo">
+
+Pense numa banheira. A torneira é o que **soltamos** no ar (combustíveis, queimadas), e o ralo é o que **plantas e oceanos absorvem**. Durante milênios, a torneira e o ralo estavam quase iguais, e o nível ficou estável. Hoje a torneira **está mais aberta** do que o ralo consegue escoar, e o nível sobe. Para o nível parar de subir, precisamos **fechar a torneira**, e não só esperar o ralo trabalhar mais. Na cápsula **Efeito estufa e clima**, você vê por que esse nível importa.
+
+</Brincando>
+
+<AtomoViajante />
+
+<Aprofundar titulo="Carbono nas rochas: o ciclo lento">
+
+Existe um ciclo do carbono **muito mais lento**, que dura milhões de anos. Conchas e corais de organismos marinhos formam o **calcário**. Vulcões soltam CO₂ de volta ao ar. E restos de seres do passado, **soterrados** sem oxigênio por muito tempo, viraram **carvão e petróleo**. Os combustíveis fósseis são carbono que **o ciclo rápido tinha tirado de circulação**. Queimá-los **devolve de uma vez** o que a Terra levou centenas de milhões de anos para guardar.
+
+</Aprofundar>
+
+## O ciclo do nitrogênio
+
+O nitrogênio é essencial para fazer **proteínas** e **DNA**. Está por toda parte: **78% do ar** é nitrogênio (N₂). Mas há um problema: o N₂ é **muito estável**, e plantas e animais **não conseguem usá-lo** do jeito que está. Quem consegue são **certas bactérias**, e os raios.
+
+Os passos do ciclo:
+
+1. **Fixação:** bactérias (nas raízes de leguminosas ou livres no solo) transformam N₂ em **amônia**.
+2. **Nitrificação:** outras bactérias do solo transformam a amônia em **nitrato**, que as raízes absorvem.
+3. **Absorção:** as plantas usam o nitrato para fazer proteínas. Os animais o recebem **comendo**.
+4. **Amonificação:** fungos e bactérias decompõem restos e devolvem **amônio** ao solo.
+5. **Desnitrificação:** bactérias de solos encharcados devolvem **N₂ ao ar**.
+
+<CicloDoNitrogenio />
+
+<ExemploResolvido titulo="Quanto N₂ há no ar">
+  <Passo>O ar tem cerca de **78%** de nitrogênio.</Passo>
+  <Passo>Numa sala com **200 litros** de ar (um volume pequeno, só como exemplo), o N₂ é 200 · 0,78 = **156 litros**.</Passo>
+  <Passo>Esse nitrogênio **não serve direto** para as plantas: elas precisam dele em forma de nitrato ou amônio.</Passo>
+  <Passo>Por isso as bactérias **fixadoras** são tão importantes, e por isso o adubo nitrogenado muda tanto a produção das lavouras.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos litros de nitrogênio há em 200 litros de ar (78%)?" resposta="156" dica="200 vezes 0,78." resolucao="200 · 0,78 = 156 litros." />
+
+<Exercicio enunciado="Quantas etapas tem o ciclo do nitrogênio descrito aqui (fixação, nitrificação, absorção, amonificação, desnitrificação)?" resposta="5" dica="Conte as etapas da lista." resolucao="São 5 etapas." />
+
+<Exercicio enunciado="Suponha que as bactérias da soja fixem 80 kg de nitrogênio por hectare. Quantos quilogramas numa lavoura de 100 hectares?" resposta="8000" dica="80 vezes 100." resolucao="80 · 100 = 8.000 kg (valor de exemplo)." />
+
+<Brincando titulo="Nitrogênio: o cofre que só as bactérias abrem">
+
+O N₂ do ar é como **dinheiro trancado num cofre**: tem de sobra, mas ninguém abre. As **bactérias fixadoras** têm a **chave** e entregam o dinheiro, já trocado em moedas, para as plantas. As plantas gastam, os bichos recebem, e, quando morrem, os decompositores devolvem moedas ao solo. No fim, outras bactérias **guardam o dinheiro de volta no cofre**. A soja tem uma **parceria** com bactérias, que vivem em suas raízes e recebem comida em troca do nitrogênio que fornecem.
+
+</Brincando>
+
+## Os seres humanos e o nitrogênio
+
+Antes do processo de Haber e Bosch, só a natureza fixava nitrogênio, e isso **limitava** a produção de alimentos. Hoje, as fábricas de adubo fixam uma quantidade comparável à que a natureza fixa nos continentes, e os adubos ajudam a alimentar **cerca de metade da humanidade**, segundo estimativas. Mas há um preço. O **excesso** de adubo escorre para rios e lagos, e as algas **explodem em número** (**eutrofização**). Quando elas morrem, os decompositores gastam todo o oxigênio da água, e os peixes morrem. Há "zonas mortas" assim em vários mares do mundo.
+
+<Exercicio enunciado="Haber criou a síntese de amônia em 1909 e Bosch a levou à indústria em 1913. Quantos anos separam os dois feitos?" resposta="4" dica="Subtraia." resolucao="1913 − 1909 = 4 anos." />
+
+<Aprofundar titulo="A fixação biológica no Brasil">
+
+A soja brasileira é um dos maiores exemplos do mundo de **fixação biológica de nitrogênio**. As sementes recebem, antes do plantio, um **inoculante** com bactérias do gênero *Bradyrhizobium*, que formam nódulos nas raízes. Essas bactérias fornecem **quase todo o nitrogênio** que a soja precisa, e por isso o adubo nitrogenado dispensa. As pesquisas da Embrapa, com nomes como Johanna Döbereiner, ajudaram muito. O resultado é menos custo para o agricultor e **menos poluição** nos rios.
+
+</Aprofundar>
+
+## Tudo se liga
+
+Os três ciclos **se cruzam**. A fotossíntese junta a **água** e o **carbono**. As proteínas juntam o **carbono** e o **nitrogênio**. E os decompositores **devolvem tudo** à terra. Mexer num ciclo (como o do carbono, com o aumento do CO₂) afeta os outros, o clima e a vida.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual a diferença entre a matéria e a energia nos ecossistemas?',
+    opcoes: ['A matéria circula e é reciclada, enquanto a energia flui do Sol e se perde como calor', 'As duas circulam', 'A energia circula e a matéria se perde'],
+    correta: 0,
+    explicacao: 'Átomos são reaproveitados em ciclos. A energia entra pelo Sol e sai como calor.',
+  },
+  {
+    enunciado: 'O que move o ciclo da água?',
+    opcoes: ['A energia do Sol, que evapora a água, e a gravidade', 'A energia da Lua', 'A força dos ventos apenas'],
+    correta: 0,
+    explicacao: 'O Sol evapora a água, e a gravidade faz a chuva cair e os rios escorrerem.',
+  },
+  {
+    enunciado: 'O que é a transpiração das plantas?',
+    opcoes: ['A água que sai das folhas como vapor', 'A água que a raiz bebe', 'A chuva que cai nas folhas'],
+    correta: 0,
+    explicacao: 'As plantas puxam água do solo e liberam vapor, o que alimenta o ciclo da água.',
+  },
+  {
+    enunciado: 'Qual a porcentagem aproximada de água doce na Terra?',
+    opcoes: ['2,5%', '25%', '50%'],
+    correta: 0,
+    explicacao: 'Cerca de 97,5% da água é salgada. Da doce, quase tudo está em geleiras e no subsolo.',
+  },
+  {
+    enunciado: 'Qual processo tira CO₂ do ar e o coloca nos seres vivos?',
+    opcoes: ['A fotossíntese', 'A respiração', 'A queima de combustíveis'],
+    correta: 0,
+    explicacao: 'Plantas e algas usam CO₂ e luz para fazer açúcar.',
+  },
+  {
+    enunciado: 'Quais processos devolvem carbono ao ar?',
+    opcoes: ['Respiração, decomposição e queima', 'Só a fotossíntese', 'Só a chuva'],
+    correta: 0,
+    explicacao: 'Todo ser respira, os decompositores liberam CO₂ e queimadas e combustíveis soltam carbono.',
+  },
+  {
+    enunciado: 'Por que queimar petróleo e carvão aumenta o CO₂?',
+    opcoes: ['Porque libera de uma vez o carbono guardado por milhões de anos', 'Porque eles produzem oxigênio', 'Porque os combustíveis são feitos de nitrogênio'],
+    correta: 0,
+    explicacao: 'Combustíveis fósseis são carbono de seres antigos, tirado de circulação. Queimar o devolve ao ar.',
+  },
+  {
+    enunciado: 'De 280 ppm para 420 ppm, qual foi o aumento percentual do CO₂?',
+    opcoes: ['50%', '14%', '140%'],
+    correta: 0,
+    explicacao: '420 − 280 = 140, e 140 ÷ 280 = 0,5, ou 50%.',
+  },
+  {
+    enunciado: 'Por que o nitrogênio do ar precisa ser "fixado"?',
+    opcoes: ['Porque plantas e animais não conseguem usar o N₂ do jeito que está', 'Porque ele é um gás venenoso', 'Porque ele só existe no solo'],
+    correta: 0,
+    explicacao: 'O N₂ é muito estável. Bactérias (e raios, e fábricas) o transformam em formas que os seres usam.',
+  },
+  {
+    enunciado: 'Por que a soja quase dispensa adubo nitrogenado?',
+    opcoes: ['Bactérias das raízes fixam o nitrogênio do ar para ela', 'Porque a soja tira nitrogênio do solo infinitamente', 'Porque a soja não usa nitrogênio'],
+    correta: 0,
+    explicacao: 'Em parceria com bactérias fixadoras, a soja recebe nitrogênio direto do ar.',
+  },
+  {
+    enunciado: 'O que é a eutrofização?',
+    opcoes: ['O crescimento exagerado de algas por excesso de nutrientes, que gasta o oxigênio da água', 'A evaporação de um lago', 'A formação de nuvens'],
+    correta: 0,
+    explicacao: 'O excesso de adubo faz as algas explodirem. Ao morrer, o oxigênio da água é consumido e os peixes morrem.',
+  },
+  {
+    enunciado: 'O que Lavoisier mostrou em 1789?',
+    opcoes: ['Que a massa total se conserva nas reações: os átomos só mudam de lugar', 'Que o ar é feito só de oxigênio', 'Que a água é um elemento químico'],
+    correta: 0,
+    explicacao: 'Por isso falamos em ciclos: nada some, só se transforma.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Matéria e energia:** a matéria circula em ciclos, e a energia vem do Sol, passa e se perde como calor.
+- **Água:** evaporação e transpiração, condensação, precipitação, escoamento e infiltração. Só cerca de 2,5% da água é doce, quase toda em geleiras e no subsolo.
+- **Carbono:** a fotossíntese tira CO₂ do ar, e a respiração, a decomposição e a queima o devolvem. Queimar combustíveis fósseis soltou carbono guardado há milhões de anos, e o CO₂ subiu de 280 para mais de 420 ppm.
+- **Nitrogênio:** 78% do ar, mas só bactérias (e raios e fábricas) o fixam. Segue por nitrificação, absorção, decomposição e desnitrificação.
+- **Ação humana:** adubos, queimadas e combustíveis mudam os ciclos. O excesso de nutrientes causa eutrofização.
+- **Conservação:** os átomos não somem, só trocam de lugar e de parceiros.
+
+**Um pouco de história.** Perrault mostrou o ciclo da água em 1674, e Priestley viu a planta renovar o ar em 1771. Lavoisier enunciou a conservação da massa em 1789, e as bactérias das leguminosas foram descobertas em 1888. Haber e Bosch criaram os adubos nitrogenados em 1909 e 1913, e Keeling começou a medir o CO₂ em 1958.
+
+</Resumo>
+
+Com os ciclos em mente, fica mais fácil entender o que o CO₂ extra faz com a temperatura do planeta e como cada ambiente do Brasil se encaixa nisso. Siga por estas estações:
+
+<Conexoes />
+
+</Etapa>
