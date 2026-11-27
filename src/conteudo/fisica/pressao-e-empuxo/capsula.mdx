@@ -1,0 +1,395 @@
+import PressaoDaFaca from '../../../components/simulacoes/PressaoDaFaca'
+import PressaoNoMergulho from '../../../components/simulacoes/PressaoNoMergulho'
+import PrensaHidraulica from '../../../components/simulacoes/PrensaHidraulica'
+import EmpuxoNoBloco from '../../../components/simulacoes/EmpuxoNoBloco'
+import NavioDeAco from '../../../components/simulacoes/NavioDeAco'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Pressure, Archimedes' principle, Pascal's law, Atmospheric pressure, Torricelli, Magdeburg hemispheres). Nos exemplos usamos g = 10 m/s²; nas simulações, 9,8. */}
+
+<Etapa id="gancho">
+
+Um **prego** de ferro afunda na água na hora. Um **navio** de aço, milhares de vezes mais pesado, flutua tranquilo. Parece contradição: como um objeto muito mais pesado se mantém na superfície, enquanto um pedacinho de ferro vai ao fundo?
+
+E tem mais um mistério: por que os ouvidos **doem** quando você mergulha fundo numa piscina? O que "aperta" lá dentro? Para responder, precisamos de duas ideias: <Termo cor="azul">pressão</Termo>, que mede o quanto uma força "aperta" uma superfície, e <Termo cor="coral">empuxo</Termo>, a força que a água faz **para cima** em tudo que está dentro dela.
+
+<Palpite
+  chave="inicial"
+  pergunta="Um bloco de ferro maciço afunda na água. Se você o transformar numa caixa oca de ferro (com a mesma massa), o que acontece?"
+  opcoes={['Continua afundando, pois o ferro é mais denso que a água', 'Pode flutuar, porque a caixa oca desloca muita água', 'Flutua só se for muito leve']}
+/>
+
+Nesta cápsula você vai ver o que é a **pressão**, como ela cresce com a **profundidade**, o **princípio de Pascal** (a prensa hidráulica), o **princípio de Arquimedes** (o empuxo) e por que alguns corpos **flutuam** e outros afundam.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A ideia de pressão e de empuxo nasceu de perguntas bem práticas: como medir o peso do ar? Como saber se uma coroa era de ouro maciço? Como esmagar uvas com pouco esforço?
+
+<LinhaDoTempo marcos={[
+  { ano: 'Séc. III a.C.', texto: 'Arquimedes, em Siracusa, formula o princípio do empuxo.' },
+  { ano: '1643', texto: 'Evangelista Torricelli enche um tubo de mercúrio e inventa o barômetro: o ar tem peso, e a atmosfera faz pressão.' },
+  { ano: '1654', texto: 'Otto von Guericke mostra, em Magdeburgo, que duas metades de uma esfera, sem ar dentro, não são separadas nem por cavalos.' },
+  { ano: 'Séc. 17', texto: 'Blaise Pascal estuda a pressão nos líquidos e formula o princípio que leva o seu nome.' },
+]} />
+
+## A coroa do rei (uma lenda)
+
+Conta a história que o rei Hierão pediu a Arquimedes que descobrisse se a sua coroa era mesmo de ouro puro, **sem estragá-la**. Ao entrar numa banheira e ver a água subir, Arquimedes teria percebido que o **volume** de água deslocada dava a pista, e saído gritando "Eureca!". É uma **lenda** famosa, e historiadores duvidam dos detalhes. O que é certo é que Arquimedes formulou o princípio do empuxo.
+
+## Torricelli e o peso do ar
+
+Durante séculos, achava-se que o ar não tinha peso. Torricelli encheu um tubo de vidro com mercúrio e o virou numa cuba: a coluna desceu até cerca de **76 cm** e parou. O que a segurava? O **peso do ar** empurrando o mercúrio da cuba. Era o primeiro barômetro.
+
+## Os cavalos de Magdeburgo
+
+Em 1654, Guericke juntou duas semiesferas de cobre, tirou o ar de dentro e mostrou que dois grupos de cavalos não conseguiam separá-las. Não havia "força de vácuo": era o ar de fora empurrando as duas metades uma contra a outra.
+
+## Pascal
+
+Pascal estudou os líquidos e mostrou que a pressão aplicada num ponto se espalha por todo o líquido. Em homenagem a ele, a unidade de pressão se chama **pascal (Pa)**.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Pressão: força espalhada
+
+Você está de pé na neve fofa e afunda. Põe esquis, e ela te segura. O seu **peso** é o mesmo; o que mudou foi a **área** onde esse peso se espalha. Com o esqui, a força fica "espalhada" em mais área. A **pressão** mede isso: **quanta força cai em cada pedacinho de área**.
+
+- **Mesma força, área menor** → pressão **maior** (prego, faca, agulha, salto alto).
+- **Mesma força, área maior** → pressão **menor** (esqui, pneu largo, sapato de neve).
+
+<Brincando titulo="Pressão: o dedo e a ponta do lápis">
+
+Aperte a palma da mão com a ponta de um lápis, e depois com o lado da borracha, usando a mesma força. A ponta dói; a borracha, não. A força é a mesma, mas a ponta tem uma área minúscula, e toda a força cai num pontinho. Esse é o segredo de pregos, agulhas e facas: elas concentram a força numa área bem pequena.
+
+</Brincando>
+
+## 2. Fundo do mar, fundo de piscina
+
+Embaixo da água, você carrega o **peso da água acima de você**. Quanto mais fundo, mais água acima, mais peso, mais pressão. Por isso os ouvidos doem num mergulho. A pressão aumenta com a profundidade, mas **não depende do formato do recipiente**, só da altura da coluna de líquido.
+
+## 3. Empuxo: a água empurra para cima
+
+Segure uma bola de praia embaixo da água: ela é empurrada para cima com força. A água faz uma força para **cima** em tudo o que está dentro dela. É essa força, o <Termo cor="coral">empuxo</Termo>, que faz as coisas flutuarem. Se o empuxo for maior que o peso, o corpo sobe; se for menor, ele afunda; se for igual, ele fica parado, "suspenso".
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Um bloco de madeira (densidade 600 kg/m³) é colocado na água (1.000 kg/m³). Quanto do bloco fica dentro da água?"
+  opcoes={['Cerca de 40%', 'Cerca de 60%', 'Todo o bloco']}
+  correta={1}
+  explicacao="Um corpo que flutua desloca água suficiente para igualar o peso dele. Isso acontece quando a fração submersa é igual à razão das densidades: 600 ÷ 1.000 = 0,6, ou 60%."
+>
+
+Escolha a densidade do bloco e o líquido:
+
+<EmpuxoNoBloco />
+
+Repare que, em quanto o bloco é menos denso que o líquido, ele flutua; quando fica mais denso, afunda. Agora o palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Continua afundando, pois o ferro é mais denso que a água', 'Pode flutuar, porque a caixa oca desloca muita água', 'Flutua só se for muito leve']}
+  correta={1}
+  seAcertou="Certo: o que conta é a densidade média do objeto inteiro (ferro e ar). Uma caixa oca desloca muita água e pode flutuar, como os navios."
+  seErrou="O certo é: pode flutuar. O empuxo depende do volume de água deslocado. Uma caixa oca desloca muita água com a mesma massa, e a densidade média fica menor que a da água."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Pressão
+
+> **p = F ÷ A**
+
+F é a força **perpendicular** à superfície e A é a área de contato. A unidade é o <Termo cor="amarelo">pascal (Pa)</Termo>: **1 Pa = 1 N/m²**. É uma unidade pequena, então se usa muito o kPa (mil pascais).
+
+<PressaoDaFaca />
+
+<Brincando titulo="Pressão: o salto alto e o elefante">
+
+Uma pessoa de 60 kg com salto fino apoia o peso em uma área minúscula, de poucos centímetros quadrados. Um elefante de 4.000 kg tem patas largas, de centenas de centímetros quadrados cada uma. Na conta, o salto fino pode fazer pressão **maior** sobre o chão que o elefante! A pressão não é só peso: é peso dividido pela área.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma força de 100 N age sobre uma área de 0,5 m². Qual a pressão?">
+  <Passo>p = F ÷ A.</Passo>
+  <Passo>p = 100 ÷ 0,5.</Passo>
+  <Passo>p = **200 Pa**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Um prego é empurrado com 20 N. A ponta tem área de 1 cm². Qual a pressão sobre a madeira?">
+  <Passo>A = 0,0001 m² (1 cm²).</Passo>
+  <Passo>p = 20 ÷ 0,0001.</Passo>
+  <Passo>p = **200.000 Pa** (200 kPa). Se a mesma força agisse sobre 1 m², a pressão seria só 20 Pa.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma força de 300 N age sobre uma área de 3 m². Qual a pressão, em pascals?" resposta="100" dica="p = F ÷ A." resolucao="p = 300 ÷ 3 = 100 Pa." />
+
+<Exercicio enunciado="Uma caixa de 200 N apoia-se numa área de 0,25 m². Qual a pressão sobre o chão, em pascals?" resposta="800" dica="p = 200 ÷ 0,25." resolucao="200 ÷ 0,25 = 800 Pa." />
+
+<Exercicio enunciado="Se a área de contato dobra (e a força é a mesma), a pressão fica dividida por quanto?" resposta="2" dica="p = F ÷ A." resolucao="Área duas vezes maior: pressão duas vezes menor (dividida por 2)." />
+
+## A pressão da atmosfera
+
+Estamos no fundo de um "oceano de ar". O peso desse ar sobre nós gera a **pressão atmosférica**: ao nível do mar, cerca de **101.325 Pa**, que se chama **1 atmosfera (atm)**, equivalente a uma coluna de **760 mm de mercúrio** (o resultado de Torricelli). Em cada centímetro quadrado do seu corpo, o ar empurra com cerca de 10 N (o peso de 1 kg!). Você não é esmagado porque **por dentro** do corpo também há pressão igual.
+
+Em lugares altos, há menos ar acima, e a pressão atmosférica diminui.
+
+<Aprofundar titulo="O experimento de Magdeburgo, em números">
+
+Uma esfera de 50 cm de diâmetro tem uma área de contato de cerca de 0,2 m² (para a seção circular). Com vácuo dentro e 1 atm fora (cerca de 10⁵ Pa), a força que junta as metades é de cerca de 10⁵ × 0,2 = 20.000 N, o peso de 2 toneladas. Por isso era tão difícil separá-las, e tão fácil quando o ar voltava a entrar.
+
+</Aprofundar>
+
+## A pressão num líquido
+
+Num líquido de densidade ρ, a pressão a uma profundidade h é:
+
+> **p = p₀ + ρ · g · h**
+
+- p₀ é a pressão na superfície (normalmente a da atmosfera).
+- ρ · g · h é a pressão causada pelo **peso da coluna de líquido** acima.
+
+Na água (ρ = 1.000 kg/m³, g ≈ 10 m/s²), a cada **10 m** de profundidade a pressão sobe cerca de **1 atm** (ρ·g·h = 1.000 × 10 × 10 = 100.000 Pa).
+
+<PressaoNoMergulho />
+
+<Brincando titulo="Profundidade: a pilha de colchões">
+
+Imagine uma pilha de colchões. Quem está na base carrega o peso de todos os de cima; quem está no meio, só metade; quem está no topo, nada. Dentro da água é igual: cada "camada" de água carrega a de cima. Por isso a pressão cresce direto com a profundidade. Dá no mesmo se a piscina é larga ou estreita: só a altura da pilha conta.
+
+</Brincando>
+
+<ExemploResolvido titulo="Qual a pressão causada só pela água a 5 m de profundidade? (ρ = 1.000 kg/m³, g = 10 m/s²)">
+  <Passo>p = ρ · g · h.</Passo>
+  <Passo>p = 1.000 × 10 × 5.</Passo>
+  <Passo>p = **50.000 Pa** (meia atmosfera).</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Qual a pressão total, em atm, a 30 m de profundidade na água? (1 atm na superfície, +1 atm a cada 10 m)">
+  <Passo>A água adiciona 1 atm a cada 10 m: em 30 m, são 3 atm.</Passo>
+  <Passo>Somando a atmosfera na superfície: 1 + 3.</Passo>
+  <Passo>Pressão total: **4 atm**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a pressão, em pascais, causada só pela água a 8 m de profundidade? (ρ = 1.000 kg/m³, g = 10 m/s²)" resposta="80000" dica="p = ρ · g · h." resolucao="p = 1.000 × 10 × 8 = 80.000 Pa." />
+
+<Exercicio enunciado="Qual a pressão total, em atm, a 20 m de profundidade na água? (1 atm na superfície, +1 atm a cada 10 m)" resposta="3" dica="1 + 2." resolucao="1 atm da atmosfera + 2 atm da água = 3 atm." />
+
+<Exercicio enunciado="Num lago, a pressão causada só pela água é de 150.000 Pa. Qual a profundidade, em metros? (ρ = 1.000 kg/m³, g = 10 m/s²)" resposta="15" dica="h = p ÷ (ρ · g)." resolucao="h = 150.000 ÷ 10.000 = 15 m." />
+
+## Princípio de Pascal e a prensa hidráulica
+
+> **A pressão aplicada num ponto de um líquido em equilíbrio se transmite integralmente a todos os pontos.**
+
+Com isso, é possível **multiplicar forças**. Numa <Termo cor="verde">prensa hidráulica</Termo>, dois êmbolos de áreas diferentes são ligados por um líquido. A pressão é a mesma nos dois:
+
+> **F₁ ÷ A₁ = F₂ ÷ A₂**
+
+Se A₂ é 10 vezes maior que A₁, a força F₂ é 10 vezes maior que F₁. É assim que funcionam os **freios hidráulicos**, o macaco do carro e as cadeiras de dentista.
+
+<PrensaHidraulica />
+
+<Brincando titulo="Prensa hidráulica: a alavanca de água">
+
+Pense numa gangorra com uma criança leve longe do centro e um adulto pesado perto: a criança equilibra o adulto. A prensa faz o mesmo com água: o êmbolo pequeno é a criança, o grande é o adulto. Você empurra pouco, por uma distância grande, e o êmbolo grande sobe com muita força, por uma distância pequena. Nada vem de graça: o que você ganha em força, perde em deslocamento.
+
+</Brincando>
+
+<ExemploResolvido titulo="Os êmbolos de uma prensa têm áreas de 2 cm² e 40 cm². Aplica-se 30 N no menor. Qual a força no maior?">
+  <Passo>F₁ ÷ A₁ = F₂ ÷ A₂, então F₂ = F₁ × (A₂ ÷ A₁).</Passo>
+  <Passo>A₂ ÷ A₁ = 40 ÷ 2 = 20.</Passo>
+  <Passo>F₂ = 30 × 20 = **600 N**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num macaco hidráulico, o êmbolo pequeno tem 2 cm² e o grande, 20 cm². Aplicando 50 N no pequeno, que força, em newtons, aparece no grande?" resposta="500" dica="Razão das áreas = 10." resolucao="F₂ = 50 × 20 ÷ 2 = 500 N." />
+
+<Exercicio enunciado="Na mesma prensa (razão de áreas 10), o êmbolo pequeno desce 20 cm. Quantos centímetros sobe o grande?" resposta="2" dica="Volume deslocado é igual nos dois lados." resolucao="O êmbolo grande sobe 10 vezes menos: 20 ÷ 10 = 2 cm." />
+
+<Aprofundar titulo="A conservação da energia na prensa">
+
+Se a força é multiplicada por 10, o êmbolo grande se move 10 vezes menos. O trabalho (força × distância) é igual nos dois lados: F₁ · d₁ = F₂ · d₂. Nenhuma prensa cria energia, apenas troca "força pequena por muita distância" por "força grande por pouca distância". Os freios hidráulicos usam isso: o pé faz pouca força, e as pastilhas apertam o disco com muita.
+
+</Aprofundar>
+
+## Empuxo e o princípio de Arquimedes
+
+> **Todo corpo mergulhado num fluido recebe uma força para cima, o empuxo, igual ao peso do fluido que ele desloca.**
+
+> **E = ρ_fluido · V_deslocado · g**
+
+V é a parte do volume do corpo que está **dentro** do fluido. Quanto mais água deslocada, maior o empuxo.
+
+<Brincando titulo="Empuxo: a água que cedeu o lugar">
+
+Quando você entra na banheira, a água sobe: você ocupou o lugar de uma certa quantidade de água. Essa água "deslocada" é como um vizinho que foi empurrado: o empuxo é o quanto ele "pesa" e empurra você de volta para cima. Se o vizinho (a água deslocada) pesar mais que você, você sobe; se pesar menos, você afunda.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um corpo de 2 litros (0,002 m³) está totalmente submerso em água (ρ = 1.000 kg/m³, g = 10 m/s²). Qual o empuxo?">
+  <Passo>E = ρ · V · g.</Passo>
+  <Passo>E = 1.000 × 0,002 × 10.</Passo>
+  <Passo>E = **20 N**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um corpo de 0,005 m³ está totalmente submerso na água (ρ = 1.000 kg/m³, g = 10 m/s²). Qual o empuxo, em newtons?" resposta="50" dica="E = ρ · V · g." resolucao="E = 1.000 × 0,005 × 10 = 50 N." />
+
+<Exercicio enunciado="Uma pedra pesa 15 N e, mergulhada, sofre empuxo de 20 N (se estivesse solta, tudo dentro). Ela sobe ou afunda? Responda 1 para sobe e 0 para afunda." resposta="1" dica="Compare empuxo e peso." resolucao="Empuxo (20 N) maior que o peso (15 N): a resultante é para cima. Ela sobe (1)." />
+
+## Flutua ou afunda?
+
+Compare a **densidade** do corpo com a do líquido:
+
+- **Menor** que a do líquido: o corpo **flutua**, com uma fração submersa igual à razão das densidades.
+- **Maior**: afunda.
+- **Igual**: fica "parado" em qualquer profundidade.
+
+Exemplos (valores aproximados): madeira, entre 500 e 900 kg/m³ (flutua); gelo, cerca de 920 (flutua na água, com cerca de 90% submerso); ferro, 7.870 (afunda); mercúrio, 13.600 (o ferro flutua nele!).
+
+<Brincando titulo="Iceberg: só a pontinha">
+
+Um iceberg tem densidade de cerca de 90% da da água do mar. Por isso cerca de 90% dele fica **embaixo**, e só a "pontinha" aparece, uns 10%. Navegar perto de um iceberg é arriscado exatamente por isso: a maior parte está escondida. Já uma pessoa flutua mais fácil no mar do que na piscina, porque a água do mar é mais densa (mais sal) e o empuxo é maior.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um bloco de densidade 800 kg/m³ flutua na água (1.000 kg/m³). Que fração fica submersa?">
+  <Passo>Fração = ρ_bloco ÷ ρ_líquido.</Passo>
+  <Passo>800 ÷ 1.000 = 0,8.</Passo>
+  <Passo>**80%** do bloco fica dentro da água.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um bloco de densidade 600 kg/m³ flutua na água (1.000 kg/m³). Qual a porcentagem do volume que fica submersa?" resposta="60" dica="600 ÷ 1.000." resolucao="0,6, ou 60%." />
+
+<Exercicio enunciado="O gelo tem densidade 900 kg/m³ (valor aproximado). Que porcentagem de um cubo de gelo fica fora da água, que tem 1.000 kg/m³?" resposta="10" dica="Parte de fora = 100% − parte de dentro." resolucao="Submerso: 900 ÷ 1.000 = 90%. Fora: 10%." />
+
+## Por que o navio de aço flutua
+
+O aço é cerca de 8 vezes mais denso que a água. Mas um navio **não é um bloco maciço**: o casco é uma "tigela" **oca**, cheia de ar. O que conta é a **densidade média** do conjunto: massa total (aço + ar + carga) dividida pelo volume total do casco. Como o casco desloca um volume enorme de água, o empuxo é gigante, e o navio flutua enquanto o empuxo máximo for maior que o peso total.
+
+<NavioDeAco />
+
+Se for colocada carga demais, o navio **afunda mais** até que a linha da água chegue à borda; passando disso, a água entra e o empuxo some. Por isso os navios têm uma "linha de carga" pintada no casco, que indica até onde podem afundar.
+
+<ExemploResolvido titulo="Um casco de aço de 1.000 kg desloca, no máximo, 1,5 m³ de água (1.000 kg/m³, g = 10 m/s²). Ele flutua?">
+  <Passo>Peso: 1.000 × 10 = **10.000 N**.</Passo>
+  <Passo>Empuxo máximo: 1.000 × 1,5 × 10 = **15.000 N**.</Passo>
+  <Passo>O empuxo máximo (15.000 N) é maior que o peso (10.000 N): ele **flutua**, com 2/3 do casco submerso (10.000 ÷ 15.000).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O mesmo casco (1.000 kg, deslocando no máximo 1,5 m³) recebe carga e passa a ter 2.000 kg no total. Ele flutua? Responda 1 para sim e 0 para não." resposta="0" dica="Empuxo máximo = 15.000 N. Peso novo = ?" resolucao="Peso = 2.000 × 10 = 20.000 N, maior que o empuxo máximo de 15.000 N. Afunda (0)." />
+
+<Aprofundar titulo="Submarinos e balões: mudando a densidade">
+
+Um submarino tem tanques que podem ser enchidos de água (fica mais denso e afunda) ou de ar comprimido (fica menos denso e sobe). Um balão de ar quente funciona ao contrário: o ar quente é menos denso que o ar frio, então o empuxo do ar em volta o faz subir. O princípio de Arquimedes vale para **qualquer fluido**, líquidos e gases.
+
+</Aprofundar>
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual a fórmula da pressão?',
+    opcoes: ['p = F · A', 'p = F ÷ A', 'p = A ÷ F'],
+    correta: 1,
+    explicacao: 'Pressão é a força dividida pela área.',
+  },
+  {
+    enunciado: 'Qual a unidade de pressão no SI?',
+    opcoes: ['Newton', 'Pascal', 'Watt'],
+    correta: 1,
+    explicacao: '1 pascal = 1 newton por metro quadrado.',
+  },
+  {
+    enunciado: 'Uma faca afiada corta melhor porque...',
+    opcoes: ['é mais pesada', 'a área do fio é bem pequena, e a pressão é grande', 'tem mais massa'],
+    correta: 1,
+    explicacao: 'Área pequena, pressão grande, com a mesma força.',
+  },
+  {
+    enunciado: 'A pressão num líquido parado depende de...',
+    opcoes: ['da profundidade e da densidade do líquido', 'só do formato do recipiente', 'só da largura do recipiente'],
+    correta: 0,
+    explicacao: 'p = p₀ + ρ · g · h.',
+  },
+  {
+    enunciado: 'Na água, a pressão sobe cerca de 1 atm a cada...',
+    opcoes: ['1 m', '10 m', '100 m'],
+    correta: 1,
+    explicacao: 'ρ·g·h = 1.000 × 10 × 10 = 100.000 Pa ≈ 1 atm.',
+  },
+  {
+    enunciado: 'Quem inventou o barômetro, em 1643?',
+    opcoes: ['Arquimedes', 'Torricelli', 'Pascal'],
+    correta: 1,
+    explicacao: 'Torricelli mediu a pressão da atmosfera com uma coluna de mercúrio.',
+  },
+  {
+    enunciado: 'Na prensa hidráulica, se a área do êmbolo grande é 10 vezes maior, a força nele é...',
+    opcoes: ['10 vezes menor', 'igual', '10 vezes maior'],
+    correta: 2,
+    explicacao: 'F₂ = F₁ · (A₂ ÷ A₁).',
+  },
+  {
+    enunciado: 'Na prensa, o que se perde ao multiplicar a força?',
+    opcoes: ['Nada', 'Distância percorrida pelo êmbolo grande', 'Pressão'],
+    correta: 1,
+    explicacao: 'O êmbolo grande sobe menos: F₁·d₁ = F₂·d₂ (conserva a energia).',
+  },
+  {
+    enunciado: 'O que diz o princípio de Arquimedes?',
+    opcoes: ['O empuxo é igual ao peso do fluido deslocado', 'O empuxo é igual ao peso do corpo sempre', 'O empuxo não depende do fluido'],
+    correta: 0,
+    explicacao: 'E = ρ_fluido · V_deslocado · g.',
+  },
+  {
+    enunciado: 'Um corpo com densidade menor que a do líquido...',
+    opcoes: ['afunda', 'flutua', 'fica sempre no fundo'],
+    correta: 1,
+    explicacao: 'Menos denso que o líquido: o corpo flutua.',
+  },
+  {
+    enunciado: 'Um bloco de 700 kg/m³ flutua na água. A fração submersa é...',
+    opcoes: ['30%', '70%', '100%'],
+    correta: 1,
+    explicacao: '700 ÷ 1.000 = 0,7, ou 70%.',
+  },
+  {
+    enunciado: 'Por que um navio de aço flutua?',
+    opcoes: ['O aço é leve', 'O casco oco desloca muita água, e a densidade média fica menor que a da água', 'O empuxo não existe no mar'],
+    correta: 1,
+    explicacao: 'O que conta é a densidade média do navio inteiro (aço e ar).',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Pressão:** p = F ÷ A, em pascais (1 Pa = 1 N/m²). Área pequena, pressão grande.
+- **Atmosfera:** 1 atm ≈ 101 kPa ≈ 760 mmHg. A pressão diminui com a altitude.
+- **Num líquido:** p = p₀ + ρ·g·h. Na água, +1 atm a cada 10 m.
+- **Pascal:** a pressão se transmite a todo o líquido. Prensa hidráulica: F₁ ÷ A₁ = F₂ ÷ A₂ (ganha força, perde distância).
+- **Arquimedes:** empuxo = peso do fluido deslocado: E = ρ·V·g.
+- **Flutuação:** menos denso que o líquido, flutua (fração submersa = razão das densidades); mais denso, afunda. Navio: casco oco, densidade média menor que a da água.
+
+**Um pouco de história.** Arquimedes formulou o princípio do empuxo no século 3 a.C., Torricelli inventou o barômetro em 1643, Guericke mostrou o poder do ar em Magdeburgo em 1654, e Pascal deu nome à unidade de pressão.
+
+</Resumo>
+
+Pressão e empuxo se ligam às propriedades da matéria, como a densidade. Para seguir:
+
+<Conexoes />
+
+</Etapa>

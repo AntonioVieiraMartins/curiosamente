@@ -1,0 +1,410 @@
+import TrabalhoDaForca from '../../../components/simulacoes/TrabalhoDaForca'
+import EnergiaDoMovimento from '../../../components/simulacoes/EnergiaDoMovimento'
+import EnergiaDaAltura from '../../../components/simulacoes/EnergiaDaAltura'
+import TrabalhoViraVelocidade from '../../../components/simulacoes/TrabalhoViraVelocidade'
+import PotenciaNaEscada from '../../../components/simulacoes/PotenciaNaEscada'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Work (physics), Kinetic energy, Potential energy, Power (physics), James Prescott Joule, James Watt). Contas feitas com g = 10 m/s² nos exemplos e exercícios, e 9,8 nas simulações. */}
+
+<Etapa id="gancho">
+
+Duas cenas. Na primeira, você **empurra uma parede** com toda a força, até suar. Na segunda, você **sobe uma escada** carregando uma mochila. Em qual delas, para a Física, você **realizou trabalho**?
+
+A resposta surpreende: só na segunda. Na linguagem do dia a dia, "trabalho" é qualquer esforço. Na Física, <Termo cor="azul">trabalho</Termo> tem um significado preciso: é a **energia que uma força transfere** a um corpo quando o **desloca**. A parede não se moveu: nenhum trabalho. A mochila subiu: trabalho, e ela ficou com mais energia.
+
+<Palpite
+  chave="inicial"
+  pergunta="Você segura uma mala pesada, parado no mesmo lugar, por 5 minutos. Para a Física, que trabalho você realiza sobre a mala?"
+  opcoes={['Muito, porque você se cansa', 'Nenhum, porque a mala não se desloca', 'Só se a mala for muito pesada']}
+/>
+
+Nesta cápsula você vai ver o que é **trabalho** (e quando ele é positivo, negativo ou zero), as formas de **energia mecânica** (cinética e potencial), a ligação entre trabalho e velocidade e o que é **potência**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A palavra "energia" é mais nova do que parece. Por muito tempo, não havia um nome único para essa coisa que faz as máquinas andarem, a água cair e o fogo esquentar.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Fim do séc. 17', texto: 'Leibniz fala de uma "força viva" (vis viva), ligada à massa e ao quadrado da velocidade, ideia que mais tarde viraria a energia cinética.' },
+  { ano: 'Séc. 18', texto: 'James Watt aperfeiçoa a máquina a vapor e cria a ideia de medir a potência das máquinas em "cavalos".' },
+  { ano: '1840 a 1850', texto: 'James Prescott Joule faz experimentos mostrando que trabalho mecânico e calor são formas da mesma coisa.' },
+  { ano: 'Séc. 19', texto: 'Cientistas passam a falar em "energia" e a ver que ela se conserva, em todas as suas formas.' },
+]} />
+
+## Watt e os cavalos
+
+Quando as máquinas a vapor começaram a substituir cavalos nas minas, os compradores queriam saber: "quantos cavalos esta máquina vale?". Watt criou a unidade "cavalo-vapor", e hoje a unidade de potência no Sistema Internacional leva o nome dele: o **watt**.
+
+## Joule e a cervejaria
+
+Joule era filho de um dono de cervejaria e fez experimentos cuidadosos com termômetros muito sensíveis. Ele mostrou que, ao mexer a água com pás movidas por pesos que caem, ela **esquenta**: trabalho vira calor. A unidade de energia, o **joule**, é uma homenagem a ele.
+
+## O que a Física ganhou
+
+Com trabalho e energia, é possível resolver problemas de movimento **sem calcular cada instante**: basta olhar o "antes" e o "depois". É um atalho poderoso, usado de foguetes a montanhas-russas.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Energia: a moeda da natureza
+
+Pense na energia como uma **moeda**. Você pode guardá-la, gastá-la ou trocá-la por outra forma: a energia da comida vira energia do movimento; a da bateria vira luz; a de uma pedra no alto vira velocidade na queda. Em todas as trocas, a quantidade total se mantém (veremos isso melhor na próxima cápsula).
+
+- **Energia cinética:** a energia do **movimento**. Tudo o que se move tem.
+- **Energia potencial:** a energia **guardada** pela posição (altura, mola esticada).
+
+## 2. Trabalho: o ato de transferir
+
+<Termo cor="coral">Trabalho</Termo> é a forma de passar energia de um corpo para outro por meio de uma **força que desloca**. Empurrar um carrinho: você transfere energia para ele, e ele ganha velocidade. Frear: o atrito tira energia do carro.
+
+Duas condições para existir trabalho:
+
+- A força precisa **deslocar** o corpo (se não há deslocamento, o trabalho é zero).
+- A força precisa ter uma parte **na direção** do movimento.
+
+<Brincando titulo="Trabalho: empurrar a parede e a geladeira">
+
+Se você empurra uma parede e ela não se move, você se cansa (os seus músculos gastam energia por dentro), mas a parede não ganha nada: sem deslocamento, não há trabalho sobre ela. Agora empurre uma geladeira com rodinhas por 3 metros: ela se move, e você transfere energia para ela. Para a Física, trabalho é como "passar um bastão": só há passagem se o corpo se mover.
+
+</Brincando>
+
+## 3. Potência: a velocidade da troca
+
+Se duas pessoas sobem a mesma escada, com a mesma mochila, **fazem o mesmo trabalho**. Mas quem sobe correndo faz isso em menos tempo: tem mais <Termo cor="verde">potência</Termo>. Potência mede **o quanto de energia se transfere por segundo**.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Você puxa um bloco com uma corda inclinada para cima (uma parte da força levanta um pouco, outra parte o puxa para a frente). Em qual ângulo da corda você realiza mais trabalho para o mesmo deslocamento e a mesma força?"
+  opcoes={['Com a corda na horizontal (0°)', 'Com a corda a 45°', 'Com a corda na vertical (90°)']}
+  correta={0}
+  explicacao="Só a parte da força na direção do deslocamento realiza trabalho, e ela é máxima quando a corda está na horizontal (cos 0° = 1). Na vertical (90°), o trabalho é zero."
+>
+
+Mexa na força, na distância e no ângulo:
+
+<TrabalhoDaForca />
+
+Repare que, a 90°, o trabalho é **zero**, mesmo com muita força. Agora o palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Muito, porque você se cansa', 'Nenhum, porque a mala não se desloca', 'Só se a mala for muito pesada']}
+  correta={1}
+  seAcertou="Certo: sem deslocamento, não há trabalho sobre a mala. O cansaço vem dos músculos, que gastam energia por dentro."
+  seErrou="O certo é: nenhum. Trabalho exige deslocamento. Seus músculos gastam energia (e você cansa), mas sobre a mala o trabalho é zero."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O trabalho de uma força constante
+
+> **W = F · d · cos θ**
+
+- F: o tamanho da força (N).
+- d: o deslocamento (m).
+- θ: o ângulo entre a força e o deslocamento.
+
+A unidade é o <Termo cor="amarelo">joule (J)</Termo>: **1 J = 1 N × 1 m**. Para ter uma ideia: levantar uma maçã pequena (100 g) uns 1 m realiza cerca de 1 J de trabalho.
+
+Casos importantes:
+
+- **θ = 0°** (força e movimento no mesmo sentido): cos 0° = 1, então W = F·d. Trabalho **positivo**: a força dá energia.
+- **θ = 90°**: cos 90° = 0, então W = 0. A força perpendicular não ajuda nem atrapalha.
+- **θ = 180°** (força contra o movimento): cos 180° = −1, então W = −F·d. Trabalho **negativo**: a força tira energia. É o caso do atrito.
+
+<Brincando titulo="O cosseno: empurrar o carrinho de lado">
+
+Empurre um carrinho de mercado com a mão bem em cima do cabo, para a frente: toda a sua força ajuda a andar. Agora empurre inclinando o braço para baixo, ou puxando de lado: parte da força é "desperdiçada" apertando o carrinho contra o chão ou empurrando para o lado, e só uma parte (a que aponta para a frente) realiza trabalho. O cos θ é justamente a "fatia" da força que aponta no sentido do movimento.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma força de 30 N, na mesma direção do movimento, desloca um bloco por 4 m. Qual o trabalho?">
+  <Passo>Mesma direção: θ = 0° e cos 0° = 1.</Passo>
+  <Passo>W = 30 × 4 × 1.</Passo>
+  <Passo>W = **120 J**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Uma criança puxa um carrinho com uma corda a 60° do chão, com força de 50 N, por 10 m. Qual o trabalho? (cos 60° = 0,5)">
+  <Passo>W = F · d · cos θ.</Passo>
+  <Passo>W = 50 × 10 × 0,5.</Passo>
+  <Passo>W = **250 J**. Se a corda fosse horizontal, seriam 500 J.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma força de 20 N desloca um corpo por 5 m, na mesma direção da força. Qual o trabalho, em joules?" resposta="100" dica="W = F · d, pois cos 0° = 1." resolucao="W = 20 × 5 = 100 J." />
+
+<Exercicio enunciado="Um carro é empurrado com 200 N por 30 m, na direção do movimento. Qual o trabalho, em joules?" resposta="6000" dica="W = F · d." resolucao="W = 200 × 30 = 6.000 J." />
+
+<Exercicio enunciado="Uma força de 40 N age a 60° do deslocamento, e o corpo anda 10 m. Qual o trabalho, em joules? (cos 60° = 0,5)" resposta="200" dica="W = F · d · cos θ." resolucao="W = 40 × 10 × 0,5 = 200 J." />
+
+<Exercicio enunciado="Um garçom carrega uma bandeja na horizontal, com a força do braço apontando para cima. Qual o trabalho dessa força sobre a bandeja ao andar 10 m, em joules?" resposta="0" dica="A força é perpendicular ao deslocamento." resolucao="θ = 90°, cos 90° = 0: o trabalho é zero." />
+
+<Aprofundar titulo="Trabalho negativo e trabalho total">
+
+Se várias forças agem no corpo, o trabalho total é a **soma dos trabalhos** de cada uma (com os sinais). O atrito, que aponta contra o movimento, realiza trabalho **negativo**: ele tira energia cinética do corpo. Um carro que freia perde energia cinética porque o trabalho do atrito dos freios é negativo.
+
+</Aprofundar>
+
+## Energia cinética
+
+Quanto mais depressa e mais pesado, mais energia de movimento:
+
+> **Ec = ½ · m · v²**
+
+O "v ao quadrado" é a parte importante: dobrar a velocidade multiplica a energia por **4**. É por isso que um acidente a 100 km/h é muito mais grave que a 50 km/h: não são "o dobro" de energia, e sim **quatro vezes** mais.
+
+<EnergiaDoMovimento />
+
+<Brincando titulo="Energia cinética: a bola de futebol e a de boliche">
+
+Imagine uma bola de futebol e uma bola de boliche rolando na mesma velocidade. Qual dói mais se bater no seu pé? A de boliche, porque a massa é bem maior e a energia é proporcional à massa. Agora, uma bola de futebol a 100 km/h dói **bem mais** que a mesma a 50 km/h: como a velocidade está ao quadrado, 2× a velocidade dá 4× a energia.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um carro de 1.000 kg anda a 20 m/s (72 km/h). Qual a energia cinética? E a 40 m/s?">
+  <Passo>A 20 m/s: Ec = ½ × 1.000 × 20² = 500 × 400 = **200.000 J** (200 kJ).</Passo>
+  <Passo>A 40 m/s: Ec = 500 × 40² = 500 × 1.600 = **800.000 J** (800 kJ).</Passo>
+  <Passo>Dobrou a velocidade, e a energia ficou **4 vezes** maior.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma bola de 2 kg se move a 10 m/s. Qual a energia cinética, em joules?" resposta="100" dica="Ec = ½ · m · v²." resolucao="Ec = ½ × 2 × 100 = 100 J." />
+
+<Exercicio enunciado="Se a velocidade de um corpo dobra (mesma massa), por quanto fica multiplicada a energia cinética?" resposta="4" dica="v está ao quadrado." resolucao="2² = 4: a energia fica 4 vezes maior." />
+
+<Exercicio enunciado="Qual a energia cinética, em joules, de um corpo de 4 kg a 5 m/s?" resposta="50" dica="Ec = ½ · 4 · 25." resolucao="Ec = ½ × 4 × 25 = 50 J." />
+
+## Energia potencial gravitacional
+
+Um tijolo no alto de um prédio tem **energia guardada**: se cair, vai ganhar velocidade. Essa energia depende da massa, da gravidade e da altura:
+
+> **Ep = m · g · h**
+
+A altura h é medida a partir de um **nível de referência** que escolhemos (o chão, a mesa...). O que importa na prática é a **diferença** de energia entre duas posições.
+
+<EnergiaDaAltura />
+
+<Brincando titulo="Energia potencial: a mola de energia da escada">
+
+Cada degrau que você sobe é como "carregar uma bateria" de energia de altura. Lá em cima, você guarda a energia na forma de posição: se pular, ela se transforma em velocidade. Quanto mais pesado você é e quanto mais alto sobe, mais energia guarda. Na Lua, com gravidade menor, subir o mesmo degrau guarda menos energia.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma caixa de 10 kg está sobre uma prateleira a 5 m do chão (g = 10 m/s²). Qual a energia potencial em relação ao chão?">
+  <Passo>Ep = m · g · h.</Passo>
+  <Passo>Ep = 10 × 10 × 5.</Passo>
+  <Passo>Ep = **500 J**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a energia potencial, em joules, de um corpo de 5 kg a 10 m de altura? (g = 10 m/s²)" resposta="500" dica="Ep = m · g · h." resolucao="Ep = 5 × 10 × 10 = 500 J." />
+
+<Exercicio enunciado="Um tijolo de 2 kg está a 3 m do chão (g = 10 m/s²). Qual a energia potencial, em joules?" resposta="60" dica="Ep = 2 × 10 × 3." resolucao="Ep = 60 J." />
+
+### Energia potencial elástica
+
+Uma mola esticada ou comprimida também guarda energia. Para uma mola de constante k deformada por uma distância x:
+
+> **Ep = ½ · k · x²**
+
+<ExemploResolvido titulo="Uma mola de constante k = 100 N/m é comprimida 0,2 m. Qual a energia guardada?">
+  <Passo>Ep = ½ · k · x².</Passo>
+  <Passo>Ep = ½ × 100 × 0,2² = 50 × 0,04.</Passo>
+  <Passo>Ep = **2 J**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma mola de k = 200 N/m é esticada 0,1 m. Qual a energia guardada, em joules?" resposta="1" dica="Ep = ½ · k · x²." resolucao="Ep = ½ × 200 × 0,01 = 1 J." />
+
+## Trabalho vira velocidade
+
+O **teorema trabalho–energia cinética** diz que o trabalho da **força resultante** é igual à **variação da energia cinética**:
+
+> **W = Ec final − Ec inicial**
+
+Isso vale como um atalho: não é preciso calcular aceleração nem tempo. Se você empurra um corpo parado com um trabalho W, ele passa a ter energia cinética W.
+
+<TrabalhoViraVelocidade />
+
+<Brincando titulo="Trabalho vira velocidade: o carrinho de rolimã">
+
+Empurre um carrinho de rolimã numa rua plana. Quanto mais você empurra (ou quanto mais longe empurra), mais energia passa para o carrinho, e ele sai mais rápido. Se um amigo mais pesado sentar nele, a mesma energia que você deu resulta em menos velocidade. O "saldo" de energia (trabalho) vira velocidade, e a massa decide o quanto.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um bloco de 4 kg, parado, recebe uma força resultante de 20 N durante 10 m. Qual a velocidade final?">
+  <Passo>Trabalho: W = 20 × 10 = **200 J**.</Passo>
+  <Passo>Esse trabalho vira energia cinética: ½ × 4 × v² = 200, então 2·v² = 200.</Passo>
+  <Passo>v² = 100, então v = **10 m/s**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um carrinho de 2 kg parte do repouso e recebe um trabalho de 100 J. Qual a velocidade final, em m/s?" resposta="10" dica="½ · 2 · v² = 100." resolucao="v² = 100, então v = 10 m/s." />
+
+<Exercicio enunciado="Um freio realiza trabalho de −400 J sobre um carro que tinha energia cinética de 400 J. Qual a energia cinética final, em joules?" resposta="0" dica="W = Ec final − Ec inicial." resolucao="−400 = Ec final − 400, então Ec final = 0: o carro parou." />
+
+<Aprofundar titulo="Por que a velocidade ao quadrado?">
+
+O trabalho para acelerar um corpo do repouso até v é F·d. Pela 2ª lei, a = F ÷ m, e v² = 2·a·d, então F·d = m·a·d = m·v² ÷ 2. Sai da própria cinemática: a distância para atingir uma certa velocidade cresce com v², e por isso a energia também cresce com v².
+
+</Aprofundar>
+
+## Potência
+
+A <Termo cor="verde">potência</Termo> média é o trabalho (ou a energia transferida) **dividido pelo tempo**:
+
+> **P = W ÷ t**
+
+A unidade é o **watt (W)**: **1 W = 1 J/s**. Uma lâmpada de 10 W transforma 10 joules em luz e calor a cada segundo. Também se usa o **cavalo-vapor** (cv), cerca de 735 W.
+
+<PotenciaNaEscada />
+
+<Brincando titulo="Potência: a mesma escada, dois jeitos">
+
+Duas pessoas sobem a mesma escada com o mesmo peso. Uma sobe devagar, em 20 segundos. A outra corre e sobe em 5 segundos. As duas realizam o **mesmo trabalho** (vencem a mesma altura, com o mesmo peso). Mas a que corre faz isso 4 vezes mais depressa: tem **4 vezes mais potência**. Por isso a corrida cansa mais, e por isso um motor potente "dá conta" de subir uma ladeira mais rápido.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um menino de 60 kg sobe uma escada de 5 m de altura em 10 s (g = 10 m/s²). Qual a potência média dele?">
+  <Passo>Trabalho (contra a gravidade): W = m · g · h = 60 × 10 × 5 = **3.000 J**.</Passo>
+  <Passo>P = W ÷ t = 3.000 ÷ 10.</Passo>
+  <Passo>P = **300 W**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um motor realiza 600 J de trabalho em 20 s. Qual a potência média, em watts?" resposta="30" dica="P = W ÷ t." resolucao="P = 600 ÷ 20 = 30 W." />
+
+<Exercicio enunciado="Um aparelho de 100 W fica ligado por 50 s. Quanta energia ele usa, em joules?" resposta="5000" dica="W = P · t." resolucao="W = 100 × 50 = 5.000 J." />
+
+### Rendimento
+
+Nenhuma máquina real usa toda a energia que recebe: uma parte vira calor. O **rendimento** é a fração útil: **rendimento = potência útil ÷ potência total**. Um motor que recebe 1.000 W e entrega 800 W de potência útil tem rendimento de 0,8, ou 80%.
+
+<Exercicio enunciado="Um motor recebe 500 W e entrega 400 W úteis. Qual o rendimento, em porcentagem?" resposta="80" dica="400 ÷ 500." resolucao="400 ÷ 500 = 0,8, ou 80%." />
+
+## Trabalho e energia no dia a dia
+
+- **Freio de carro:** o atrito dos freios realiza trabalho negativo e tira a energia cinética do carro. Essa energia vira **calor** nas pastilhas.
+- **Subida de ladeira:** o motor realiza trabalho contra a gravidade e o carro "guarda" energia potencial. Na descida, essa energia volta como velocidade (ou o freio a transforma em calor).
+- **Arco e flecha:** esticar o arco guarda energia elástica; ao soltar, ela vira energia cinética da flecha.
+- **Barragem de hidrelétrica:** a água no alto tem energia potencial. Ao cair, vira energia cinética, que gira a turbina e produz eletricidade.
+
+<ExemploResolvido titulo="Uma mochila de 5 kg é levantada do chão até uma prateleira a 2 m de altura, em 4 s (g = 10 m/s²). Qual o trabalho e qual a potência média?">
+  <Passo>Trabalho: W = m · g · h = 5 × 10 × 2 = **100 J**.</Passo>
+  <Passo>Esse trabalho fica guardado como energia potencial da mochila.</Passo>
+  <Passo>Potência: P = 100 ÷ 4 = **25 W**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o trabalho, em joules, para levantar uma caixa de 8 kg a 5 m de altura? (g = 10 m/s²)" resposta="400" dica="W = m · g · h." resolucao="W = 8 × 10 × 5 = 400 J." />
+
+<Aprofundar titulo="Joule, caloria e quilowatt-hora">
+
+Joule também mediu a ligação entre trabalho e calor: 1 caloria equivale a cerca de 4,18 joules. Nos rótulos de alimentos, a "caloria" é a quilocaloria (kcal), cerca de 4.184 J. Já a sua conta de luz mede a energia em **quilowatt-hora**: 1 kWh = 1.000 W × 3.600 s = 3,6 milhões de joules.
+
+</Aprofundar>
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Para a Física, quando uma força realiza trabalho sobre um corpo?',
+    opcoes: ['Quando a força é grande', 'Quando a força desloca o corpo (com parte na direção do movimento)', 'Quando a pessoa se cansa'],
+    correta: 1,
+    explicacao: 'Sem deslocamento, ou com força perpendicular ao movimento, o trabalho é zero.',
+  },
+  {
+    enunciado: 'Qual a unidade de trabalho no SI?',
+    opcoes: ['Newton', 'Watt', 'Joule'],
+    correta: 2,
+    explicacao: '1 joule = 1 newton × 1 metro.',
+  },
+  {
+    enunciado: 'Uma força de 10 N desloca um corpo por 6 m, na mesma direção. O trabalho vale...',
+    opcoes: ['16 J', '60 J', '0,6 J'],
+    correta: 1,
+    explicacao: 'W = F · d = 10 × 6 = 60 J.',
+  },
+  {
+    enunciado: 'O trabalho de uma força perpendicular ao deslocamento é...',
+    opcoes: ['máximo', 'zero', 'negativo'],
+    correta: 1,
+    explicacao: 'cos 90° = 0.',
+  },
+  {
+    enunciado: 'O atrito que freia um carro realiza trabalho...',
+    opcoes: ['positivo', 'nulo', 'negativo'],
+    correta: 2,
+    explicacao: 'A força do atrito aponta contra o movimento (θ = 180°), então o trabalho é negativo e tira energia cinética.',
+  },
+  {
+    enunciado: 'Qual a fórmula da energia cinética?',
+    opcoes: ['m · g · h', '½ · m · v²', 'F · d'],
+    correta: 1,
+    explicacao: 'Ec = ½ · m · v².',
+  },
+  {
+    enunciado: 'Dobrando a velocidade de um carro, a energia cinética...',
+    opcoes: ['dobra', 'quadruplica', 'cai pela metade'],
+    correta: 1,
+    explicacao: 'v está ao quadrado, então 2² = 4.',
+  },
+  {
+    enunciado: 'Um corpo de 3 kg está a 2 m de altura (g = 10 m/s²). Sua energia potencial é...',
+    opcoes: ['6 J', '60 J', '600 J'],
+    correta: 1,
+    explicacao: 'Ep = 3 × 10 × 2 = 60 J.',
+  },
+  {
+    enunciado: 'O que diz o teorema trabalho–energia cinética?',
+    opcoes: ['W = ΔEc (variação da energia cinética)', 'W = m · g', 'W = P ÷ t'],
+    correta: 0,
+    explicacao: 'O trabalho da força resultante é a variação da energia cinética.',
+  },
+  {
+    enunciado: 'Qual a unidade de potência?',
+    opcoes: ['Joule', 'Watt', 'Newton'],
+    correta: 1,
+    explicacao: '1 watt = 1 joule por segundo.',
+  },
+  {
+    enunciado: 'Dois alunos sobem a mesma escada com a mesma mochila; um sobe em metade do tempo. Eles têm...',
+    opcoes: ['trabalhos e potências iguais', 'o mesmo trabalho e potências diferentes', 'trabalhos diferentes e a mesma potência'],
+    correta: 1,
+    explicacao: 'O trabalho é o mesmo (mesmo peso e mesma altura), mas quem sobe mais depressa tem o dobro da potência.',
+  },
+  {
+    enunciado: 'Um motor recebe 1.000 W e entrega 800 W úteis. O rendimento é...',
+    opcoes: ['20%', '80%', '125%'],
+    correta: 1,
+    explicacao: '800 ÷ 1.000 = 0,8 = 80%. Rendimento nunca passa de 100%.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Trabalho:** energia transferida por uma força que desloca. W = F · d · cos θ, em joules (1 J = 1 N·m).
+- **Sinais:** θ = 0°, trabalho positivo; θ = 90°, zero; contra o movimento (180°), negativo (como o atrito).
+- **Energia cinética:** ½ · m · v². Dobrar a velocidade quadruplica a energia.
+- **Energia potencial:** gravitacional m · g · h; elástica ½ · k · x².
+- **Teorema trabalho–energia:** o trabalho da resultante é a variação da energia cinética.
+- **Potência:** P = W ÷ t, em watts (1 W = 1 J/s). **Rendimento** = potência útil ÷ potência total.
+
+**Um pouco de história.** Leibniz falou da "força viva" no fim do século 17, Watt deu nome à potência com os "cavalos" das máquinas a vapor, e Joule mostrou, nos anos 1840, que trabalho e calor são a mesma coisa.
+
+</Resumo>
+
+Agora que você sabe contar a energia, falta o grande segredo: ela **se conserva**. É o assunto da próxima cápsula. Para seguir:
+
+<Conexoes />
+
+</Etapa>

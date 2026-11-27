@@ -1,0 +1,398 @@
+import FreadaDoCarro from '../../../components/simulacoes/FreadaDoCarro'
+import ForcaMassaAceleracao from '../../../components/simulacoes/ForcaMassaAceleracao'
+import ParDeAcaoEReacao from '../../../components/simulacoes/ParDeAcaoEReacao'
+import CabaDeGuerraDeForcas from '../../../components/simulacoes/CabaDeGuerraDeForcas'
+import PesoNosMundos from '../../../components/simulacoes/PesoNosMundos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Newton's laws of motion, Principia, Isaac Newton, Inertia). Valores das simulações usam g = 9,8 m/s² e desprezam o atrito. */}
+
+<Etapa id="gancho">
+
+Você está de carona num carro a 72 km/h. O motorista pisa fundo no freio. O carro para, mas **você continua indo para a frente**, e só não atravessa o para-brisa porque o cinto de segurança segura o seu corpo. Quem "puxou" você para a frente? Ninguém. O seu corpo simplesmente **não quis mudar** o que estava fazendo.
+
+Esse "não querer mudar" tem nome e é a primeira de três leis simples que explicam desde o chute numa bola até o foguete que sobe ao espaço. Foram escritas por **Isaac Newton**, há mais de 300 anos, e continuam valendo todos os dias.
+
+<Palpite
+  chave="inicial"
+  pergunta="Uma nave está longe de qualquer planeta, com os motores desligados, a 1.000 km/h. O que acontece com ela?"
+  opcoes={['Vai diminuindo até parar', 'Continua a 1.000 km/h, em linha reta, para sempre', 'Acelera sozinha']}
+/>
+
+Nesta cápsula você vai ver as **três leis do movimento**: a da **inércia**, a de **F = m × a** e a da **ação e reação**. Vai aprender a diferença entre **massa** e **peso**, a somar forças e a calcular acelerações.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Por quase 2.000 anos, as pessoas acreditaram em Aristóteles: "para um corpo continuar andando, alguma coisa precisa empurrá-lo o tempo todo". Faz sentido no dia a dia, porque uma bola rolando no chão **para sozinha**. O que ninguém via era o culpado escondido: o **atrito**.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Séc. IV a.C.', texto: 'Aristóteles ensina que o estado natural dos corpos na Terra é o repouso: sem empurrão, tudo para.' },
+  { ano: '1638', texto: 'Galileu argumenta, com planos inclinados, que um corpo sem atrito continuaria em movimento para sempre.' },
+  { ano: '1687', texto: 'Newton publica os "Principia" (Princípios Matemáticos da Filosofia Natural), com as três leis do movimento.' },
+  { ano: 'Hoje', texto: 'As leis de Newton projetam pontes, carros, aviões e sondas espaciais. Só falham para velocidades altíssimas e para o mundo dos átomos.' },
+]} />
+
+## O mundo antes de Newton
+
+Para Aristóteles, a pergunta era: "o que mantém uma flecha voando depois de sair do arco?" As respostas eram complicadas, e todas partiam da ideia de que **movimento exige força contínua**.
+
+## Galileu muda a pergunta
+
+Galileu soltava bolas em rampas e percebeu: quanto mais **liso** o chão, mais longe a bola rola. Ele imaginou o caso extremo, **sem nenhum atrito**: a bola nunca pararia. Parar não é o estado natural; **é preciso uma força para parar**. Essa foi a semente da primeira lei.
+
+## Newton junta tudo
+
+Newton nasceu na Inglaterra, em 1642 (pelo calendário usado lá na época; 1643 pelo calendário de hoje). Nos Principia, publicados em **1687**, ele organizou o movimento em **três leis** e mostrou que **a mesma gravidade** que derruba uma maçã mantém a Lua em órbita. Pela primeira vez, a Terra e o céu seguiam as mesmas regras.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Inércia: a preguiça dos corpos
+
+Todo corpo é "preguiçoso": quer **continuar exatamente como está**. Se está parado, quer ficar parado. Se está andando, quer seguir em **linha reta** e na **mesma velocidade**. Essa preguiça se chama <Termo cor="azul">inércia</Termo>.
+
+- Quando o ônibus **arranca**, você é jogado para trás: seu corpo queria ficar parado.
+- Quando o ônibus **freia**, você vai para a frente: seu corpo queria continuar andando.
+- Quando o ônibus **faz a curva**, você escorrega para fora: seu corpo queria seguir reto.
+
+Em nenhum desses casos alguém "puxou" você. O ônibus é que mudou, e você demorou para acompanhar.
+
+<Brincando titulo="Inércia: a toalha e os copos">
+
+Existe um truque de mágica: puxe a toalha de uma mesa com um tranco rápido e os copos ficam no lugar. Como o puxão é rápido, a toalha quase não tem tempo de "convencer" os copos a se mexerem. Os copos são preguiçosos: querem ficar parados. Se você puxar devagar, a toalha leva os copos junto. A inércia é a mesma, o tempo é que muda.
+
+</Brincando>
+
+## 2. Quanto maior a massa, maior a inércia
+
+Empurrar um carrinho de supermercado vazio é fácil. Cheio, é difícil, e **parar** o carrinho cheio também é difícil. A diferença é a <Termo cor="coral">massa</Termo>: quanto **mais massa**, mais inércia, mais difícil mudar o movimento.
+
+## 3. Força muda o movimento
+
+A única coisa capaz de vencer a inércia é uma <Termo cor="verde">força</Termo>: um empurrão ou puxão. A força é o que muda a **velocidade** (aumenta, diminui ou muda a direção). Sem força, a velocidade fica como está.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Um carro a 72 km/h freia forte. Um passageiro sem cinto está sentado. O que acontece com ele?"
+  opcoes={['Para junto com o carro', 'Continua para a frente a 72 km/h, até algo o parar', 'Vai para trás']}
+  correta={1}
+  explicacao="Nada puxa o passageiro para trás: a força do freio age no carro, não nele. Pela inércia, ele continua com a velocidade que tinha, até bater em algo. O cinto existe para fazer essa força."
+>
+
+Mude a força do freio e ligue o cinto:
+
+<FreadaDoCarro />
+
+Repare que, **sem cinto**, o corpo bate no painel em menos de um segundo, e a pancada é a **diferença de velocidade** entre o corpo e o carro. Agora o palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Vai diminuindo até parar', 'Continua a 1.000 km/h, em linha reta, para sempre', 'Acelera sozinha']}
+  correta={1}
+  seAcertou="Certo: no espaço não há atrito nem ar para frear a nave. Sem força, a velocidade não muda."
+  seErrou="O certo é: continua a 1.000 km/h, em linha reta. Sem força nenhuma, a velocidade não muda. É a primeira lei de Newton."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## 1ª lei de Newton: a lei da inércia
+
+> **Se a força resultante sobre um corpo é zero, ele continua parado ou em movimento retilíneo uniforme (MRU).**
+
+Isso inclui o repouso. Um livro sobre a mesa está **em equilíbrio**: o peso puxa para baixo, a mesa empurra para cima, as duas forças se cancelam. Um carro a 80 km/h numa reta, com a força do motor igual ao atrito e ao ar, também está em equilíbrio, **mesmo andando**.
+
+<Brincando titulo="Equilíbrio: andar não é desequilíbrio">
+
+Muita gente acha que "andando" significa "tem força sobrando". Não. Pense no patinador que desliza sobre gelo liso: ele vai reto e firme sem ninguém empurrar. O que precisa de força é **mudar** a velocidade, e não **manter** a velocidade. Equilíbrio de forças quer dizer aceleração zero, e não velocidade zero.
+
+</Brincando>
+
+### Força resultante
+
+A <Termo cor="amarelo">força resultante</Termo> é a soma das forças, **com sinal**. Escolhemos um sentido como positivo (por exemplo, para a direita). Forças para o outro lado entram com sinal negativo.
+
+<CabaDeGuerraDeForcas />
+
+<ExemploResolvido titulo="Um bloco recebe 40 N para a direita e 25 N para a esquerda. Qual a força resultante e para onde vai o bloco?">
+  <Passo>Direita é positivo: +40. Esquerda é negativo: −25.</Passo>
+  <Passo>Soma: 40 − 25 = **+15 N**.</Passo>
+  <Passo>O sinal é positivo, então a resultante aponta para a **direita**: o bloco acelera para a direita.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma caixa é puxada com 50 N para a direita e com 30 N para a esquerda. Qual a força resultante, em newtons?" resposta="20" dica="Subtraia a menor da maior." resolucao="50 − 30 = 20 N, para a direita." />
+
+<Exercicio enunciado="Quanto vale a força resultante sobre um livro parado numa mesa? (em newtons)" resposta="0" dica="Ele está em equilíbrio." resolucao="O peso e a força da mesa se cancelam: a resultante é 0 N." />
+
+## 2ª lei de Newton: F = m × a
+
+> **A força resultante é igual à massa vezes a aceleração: F = m · a.**
+
+Duas ideias dentro da fórmula:
+
+- **Mais força, mais aceleração** (com a mesma massa).
+- **Mais massa, menos aceleração** (com a mesma força).
+
+A unidade de força é o <Termo cor="coral">newton (N)</Termo>: **1 N** é a força que dá a um corpo de 1 kg a aceleração de 1 m/s². Para achar cada letra: F = m·a, a = F ÷ m, m = F ÷ a.
+
+<ForcaMassaAceleracao />
+
+<Brincando titulo="F = m·a: empurrando o carrinho de mercado">
+
+Empurre um carrinho vazio com a força de uma mão: ele arranca ligeiro. Coloque nele um saco de arroz de 5 kg, depois outro: com a **mesma** força, ele arranca cada vez mais devagar. É a fórmula a = F ÷ m: a massa está embaixo, então quanto maior a massa, menor a aceleração. Se quiser a mesma arrancada com o carrinho cheio, precisa empurrar com **mais força**.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma força resultante de 60 N age num corpo de 12 kg. Qual a aceleração?">
+  <Passo>Fórmula: a = F ÷ m.</Passo>
+  <Passo>a = 60 ÷ 12 = **5 m/s²**.</Passo>
+  <Passo>Em cada segundo, a velocidade aumenta 5 m/s.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Um carro de 1.000 kg precisa acelerar a 3 m/s². Que força resultante é necessária?">
+  <Passo>Fórmula: F = m · a.</Passo>
+  <Passo>F = 1.000 × 3 = **3.000 N**.</Passo>
+  <Passo>É a resultante: o motor precisa empurrar mais que o atrito e o ar juntos.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma força resultante de 30 N age num corpo de 6 kg. Qual a aceleração, em m/s²?" resposta="5" dica="a = F ÷ m." resolucao="a = 30 ÷ 6 = 5 m/s²." />
+
+<Exercicio enunciado="Qual a força resultante, em newtons, necessária para dar a um corpo de 8 kg a aceleração de 4 m/s²?" resposta="32" dica="F = m · a." resolucao="F = 8 × 4 = 32 N." />
+
+<Exercicio enunciado="Uma força resultante de 100 N dá a um corpo a aceleração de 20 m/s². Qual a massa, em kg?" resposta="5" dica="m = F ÷ a." resolucao="m = 100 ÷ 20 = 5 kg." />
+
+<Exercicio enunciado="Se a força resultante sobre um corpo for dobrada e a massa continuar a mesma, por quanto fica multiplicada a aceleração?" resposta="2" dica="F e a são proporcionais." resolucao="Aceleração é proporcional à força: dobra, ou seja, fica multiplicada por 2." />
+
+<Aprofundar titulo="Newton escreveu F = m·a?">
+
+Na verdade, o enunciado original de Newton falava de **variação da quantidade de movimento** (massa vezes velocidade), e não da forma "F = m·a" que se aprende na escola. A versão com aceleração é a forma que ficou para o caso de massa constante. A ideia é a mesma: força é o que **muda o movimento**.
+
+</Aprofundar>
+
+## 3ª lei de Newton: ação e reação
+
+> **Quando um corpo A faz uma força sobre um corpo B, B faz sobre A uma força de mesmo tamanho e sentido oposto.**
+
+Exemplos do dia a dia:
+
+- Você **empurra a parede**; a parede **empurra você** de volta com a mesma força.
+- Ao andar, o pé **empurra o chão para trás**; o chão **empurra você para a frente**.
+- O foguete **empurra os gases para baixo**; os gases **empurram o foguete para cima**.
+- A bola é chutada: o pé faz força na bola, e a bola faz força igual no pé (por isso dói chutar uma pedra).
+
+### O erro mais comum
+
+"Se as forças são iguais e opostas, por que nada se cancela?" Porque **agem em corpos diferentes**. A força que o pé faz na bola está na bola; a que a bola faz no pé está no pé. Só se cancelam forças que agem **no mesmo corpo**.
+
+<ParDeAcaoEReacao />
+
+<Brincando titulo="Ação e reação: dois amigos de patins">
+
+Dois amigos de patins, parados. Um empurra o outro. Os dois saem para trás, cada um para um lado! As forças são iguais, mas o amigo mais leve ganha mais velocidade, porque, com a mesma força, a = F ÷ m é maior quando a massa é menor. Empurrar sem ser empurrado de volta não existe.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um adulto de 80 kg e uma criança de 20 kg, de patins, se empurram com 100 N. Qual a aceleração de cada um?">
+  <Passo>As duas forças valem **100 N** (ação e reação são iguais).</Passo>
+  <Passo>Adulto: a = 100 ÷ 80 = **1,25 m/s²**.</Passo>
+  <Passo>Criança: a = 100 ÷ 20 = **5 m/s²**. A criança acelera 4 vezes mais, por ter 4 vezes menos massa.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Você empurra uma parede com 200 N. Com quantos newtons a parede empurra você?" resposta="200" dica="Ação e reação são iguais." resolucao="A reação é igual: 200 N, em sentido oposto." />
+
+<Exercicio enunciado="Duas pessoas de patins se empurram com 60 N. Uma tem 30 kg. Qual a aceleração dela, em m/s²?" resposta="2" dica="a = F ÷ m." resolucao="a = 60 ÷ 30 = 2 m/s²." />
+
+## Massa e peso
+
+São duas coisas diferentes:
+
+- <Termo cor="azul">Massa</Termo> (kg): a quantidade de matéria e a medida da inércia. **Não muda** de lugar para lugar.
+- <Termo cor="coral">Peso</Termo> (N): a **força** com que o astro puxa o corpo. Muda de lugar para lugar.
+
+A fórmula é **P = m × g**. Na Terra, g ≈ 9,8 m/s² (nas contas rápidas, usamos 10). Esse g é o mesmo da queda livre: é a aceleração que o peso dá ao corpo.
+
+<PesoNosMundos />
+
+<Brincando titulo="Massa e peso: a mala de viagem">
+
+A sua mala tem a mesma quantidade de coisas na Terra e na Lua: massa igual. Mas na Lua ela fica bem leve para levantar, porque a gravidade lá é cerca de seis vezes menor. O que muda é a força da gravidade puxando a mala. Já a dificuldade de **jogar a mala para o lado** com rapidez é a mesma nos dois lugares, pois ela depende da massa, não do peso.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma pessoa de 70 kg está na Terra (g = 10 m/s²) e na Lua (g = 1,6 m/s²). Qual o peso dela em cada lugar?">
+  <Passo>Terra: P = 70 × 10 = **700 N**.</Passo>
+  <Passo>Lua: P = 70 × 1,6 = **112 N**.</Passo>
+  <Passo>A massa continua 70 kg nos dois lugares.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o peso, em newtons, de um corpo de 15 kg na Terra? (use g = 10 m/s²)" resposta="150" dica="P = m × g." resolucao="P = 15 × 10 = 150 N." />
+
+<Exercicio enunciado="Um astronauta tem peso de 160 N na Lua, onde g vale 1,6 m/s². Qual a massa dele, em kg?" resposta="100" dica="m = P ÷ g." resolucao="m = 160 ÷ 1,6 = 100 kg." />
+
+### A força normal
+
+Sobre uma mesa, o livro **não afunda**. Isso porque a superfície empurra o livro para cima, perpendicular a ela. Essa força se chama <Termo cor="verde">normal</Termo> (N). Numa superfície plana e sem outras forças verticais, a normal **equilibra o peso**: N = P. A normal e o peso **não** são ação e reação (agem no mesmo corpo); a reação do peso do livro é o puxão do livro sobre a Terra.
+
+<Exercicio enunciado="Um livro de 2 kg está parado sobre uma mesa (g = 10 m/s²). Qual a força normal, em newtons?" resposta="20" dica="Está em equilíbrio." resolucao="Em equilíbrio, N = P = 2 × 10 = 20 N." />
+
+## Juntando tudo: problema típico
+
+<ExemploResolvido titulo="Um bloco de 5 kg é empurrado por uma força de 30 N para a direita e sofre uma força de 10 N para a esquerda (que não é o peso). Qual a aceleração?">
+  <Passo>Resultante: 30 − 10 = **20 N** para a direita.</Passo>
+  <Passo>2ª lei: a = F ÷ m = 20 ÷ 5.</Passo>
+  <Passo>a = **4 m/s²**, para a direita.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um bloco de 10 kg recebe 70 N para a direita e 30 N para a esquerda. Qual a aceleração, em m/s²?" resposta="4" dica="Primeiro some as forças com sinal." resolucao="Resultante = 70 − 30 = 40 N. a = 40 ÷ 10 = 4 m/s²." />
+
+<Exercicio enunciado="Um corpo de 2 kg parte do repouso com aceleração de 3 m/s². Qual a velocidade, em m/s, depois de 4 s?" resposta="12" dica="v = a · t." resolucao="v = 3 × 4 = 12 m/s." />
+
+## Como resolver qualquer problema de força
+
+Um roteiro que funciona sempre:
+
+1. **Desenhe** o corpo e **todas** as forças que agem **nele** (peso, normal, empurrões, puxões).
+2. **Escolha um sentido positivo** e dê sinal às forças.
+3. **Some** as forças em cada direção para achar a **resultante**.
+4. Use **F = m · a** para achar a aceleração (ou a força, ou a massa).
+5. Se pedirem velocidade ou distância, volte às fórmulas do movimento variado.
+
+<ExemploResolvido titulo="Um elevador de 500 kg sobe acelerando a 2 m/s² (g = 10 m/s²). Qual a força que o cabo faz?">
+  <Passo>Forças: o cabo puxa para cima (T) e o peso puxa para baixo: P = 500 × 10 = 5.000 N.</Passo>
+  <Passo>Resultante para cima: T − 5.000. Pela 2ª lei, T − 5.000 = 500 × 2 = 1.000.</Passo>
+  <Passo>T = **6.000 N**. O cabo faz mais força que o peso, porque o elevador está acelerando para cima.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um elevador de 400 kg sobe com velocidade constante (g = 10 m/s²). Qual a força do cabo, em newtons?" resposta="4000" dica="Velocidade constante: equilíbrio." resolucao="Em equilíbrio, T = P = 400 × 10 = 4.000 N." />
+
+<Brincando titulo="Elevador: o chão aperta mais quando ele sobe">
+
+Quando o elevador começa a subir, você sente o chão apertando os pés mais forte: é o chão, que precisa empurrar você com mais força do que o seu peso para acelerar você para cima. Quando o elevador começa a descer, você se sente mais leve: o chão empurra menos. A balança de banheiro, dentro do elevador, mostraria justamente essa força do chão sobre você.
+
+</Brincando>
+
+## As leis no dia a dia
+
+- **Cinto de segurança e encosto de cabeça:** cuidam de problemas da inércia. O cinto segura o corpo na freada; o encosto evita que a cabeça fique para trás quando o carro é atingido por trás.
+- **Remar um barco:** o remo empurra a água para trás; a água empurra o barco para a frente (ação e reação).
+- **Nadar:** a mão empurra a água para trás e a água empurra você para a frente.
+- **Foguetes:** não precisam de ar para empurrar. Eles lançam gás em alta velocidade para trás e recebem a força de reação.
+- **Chutar uma bola leve e uma bola cheia de areia:** a mesma força dá acelerações muito diferentes, pois as massas são diferentes (2ª lei).
+
+<Exercicio enunciado="Um barco recebe da água uma força de 300 N para a frente. Qual a força que o remador faz sobre a água, em newtons?" resposta="300" dica="Ação e reação." resolucao="Pela 3ª lei, as duas forças são iguais: 300 N." />
+
+<Aprofundar titulo="Quando as leis de Newton deixam de valer">
+
+As leis de Newton funcionam muito bem no nosso tamanho e nas nossas velocidades. Para velocidades próximas à da luz, usa-se a **relatividade**; para coisas minúsculas, como átomos, a **física quântica**. Mesmo assim, as contas de Newton continuam sendo usadas para quase tudo na engenharia, inclusive para mandar sondas a outros planetas.
+
+</Aprofundar>
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Um corpo em movimento, sem nenhuma força resultante, vai...',
+    opcoes: ['parar aos poucos', 'continuar em linha reta e com a mesma velocidade', 'acelerar'],
+    correta: 1,
+    explicacao: 'É a primeira lei: sem força resultante, a velocidade não muda.',
+  },
+  {
+    enunciado: 'A inércia de um corpo depende de qual grandeza?',
+    opcoes: ['Da massa', 'Da cor', 'Do volume apenas'],
+    correta: 0,
+    explicacao: 'Quanto maior a massa, maior a inércia (mais difícil mudar o movimento).',
+  },
+  {
+    enunciado: 'Por que o passageiro vai para a frente quando o carro freia?',
+    opcoes: ['Uma força o puxa para a frente', 'Pela inércia, ele tende a manter a velocidade que tinha', 'Pelo peso'],
+    correta: 1,
+    explicacao: 'Nenhuma força o puxa para a frente. Ele só continua com a velocidade que já tinha.',
+  },
+  {
+    enunciado: 'Qual a fórmula da segunda lei de Newton?',
+    opcoes: ['F = m / a', 'F = m · a', 'F = m + a'],
+    correta: 1,
+    explicacao: 'Força resultante é massa vezes aceleração.',
+  },
+  {
+    enunciado: 'Uma força de 40 N age num corpo de 8 kg. Qual a aceleração?',
+    opcoes: ['5 m/s²', '32 m/s²', '320 m/s²'],
+    correta: 0,
+    explicacao: 'a = 40 ÷ 8 = 5 m/s².',
+  },
+  {
+    enunciado: 'Dobrando a massa e mantendo a força, a aceleração...',
+    opcoes: ['dobra', 'não muda', 'cai pela metade'],
+    correta: 2,
+    explicacao: 'a = F ÷ m: com o dobro da massa, a aceleração é metade.',
+  },
+  {
+    enunciado: 'Quando você empurra a parede com 100 N, a parede empurra você com...',
+    opcoes: ['0 N', '100 N, em sentido oposto', '200 N'],
+    correta: 1,
+    explicacao: 'Ação e reação têm o mesmo tamanho e sentidos opostos.',
+  },
+  {
+    enunciado: 'Por que ação e reação não se cancelam?',
+    opcoes: ['Porque são diferentes em tamanho', 'Porque agem em corpos diferentes', 'Porque uma é sempre maior'],
+    correta: 1,
+    explicacao: 'Só se cancelam forças no mesmo corpo. Ação e reação agem em corpos diferentes.',
+  },
+  {
+    enunciado: 'Qual o peso de um corpo de 20 kg na Terra? (g = 10 m/s²)',
+    opcoes: ['2 N', '20 N', '200 N'],
+    correta: 2,
+    explicacao: 'P = m · g = 20 × 10 = 200 N.',
+  },
+  {
+    enunciado: 'Na Lua, a massa de uma pessoa...',
+    opcoes: ['continua a mesma, mas o peso diminui', 'diminui', 'aumenta'],
+    correta: 0,
+    explicacao: 'A massa é a mesma. O peso é menor porque g é menor na Lua.',
+  },
+  {
+    enunciado: 'Um bloco recebe 50 N para a direita e 20 N para a esquerda. A resultante vale...',
+    opcoes: ['30 N para a direita', '70 N para a direita', '30 N para a esquerda'],
+    correta: 0,
+    explicacao: '50 − 20 = 30 N, para o lado da força maior (a direita).',
+  },
+  {
+    enunciado: 'Um livro parado sobre uma mesa (2 kg, g = 10 m/s²) tem força normal de...',
+    opcoes: ['0 N', '2 N', '20 N'],
+    correta: 2,
+    explicacao: 'Em equilíbrio, a normal iguala o peso: 2 × 10 = 20 N.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **1ª lei (inércia):** sem força resultante, o corpo continua parado ou em MRU. Equilíbrio quer dizer aceleração zero.
+- **2ª lei:** F = m · a. Mais força, mais aceleração; mais massa, menos aceleração. Unidade: newton (N = kg·m/s²).
+- **3ª lei:** ação e reação são iguais, opostas e agem em corpos diferentes.
+- **Força resultante:** soma das forças, com sinal.
+- **Massa e peso:** massa (kg) não muda; peso P = m·g (N) muda com o astro.
+- **Normal:** a força da superfície, perpendicular a ela; sobre um plano horizontal em equilíbrio, N = P.
+
+**Um pouco de história.** Aristóteles achava que movimento pedia força contínua. Galileu imaginou o corpo sem atrito. Em 1687, nos Principia, Newton escreveu as três leis que ligam força e movimento.
+
+</Resumo>
+
+O atrito é o vilão que enganou Aristóteles: veja como ele funciona na próxima cápsula. Para seguir:
+
+<Conexoes />
+
+</Etapa>

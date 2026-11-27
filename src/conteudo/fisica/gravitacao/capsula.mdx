@@ -1,0 +1,373 @@
+import ForcaEDistancia from '../../../components/simulacoes/ForcaEDistancia'
+import GravidadeNosAstros from '../../../components/simulacoes/GravidadeNosAstros'
+import CanhaoDeNewton from '../../../components/simulacoes/CanhaoDeNewton'
+import SateliteEmOrbita from '../../../components/simulacoes/SateliteEmOrbita'
+import AnoDosPlanetas from '../../../components/simulacoes/AnoDosPlanetas'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Newton's law of universal gravitation, Kepler's laws, Cavendish experiment, Geostationary orbit, International Space Station). Valores aproximados; as simulações desprezam o ar e usam órbitas simples. */}
+
+<Etapa id="gancho">
+
+Você solta uma caneta e ela cai. A **Lua**, enorme, também é puxada pela Terra... e **não cai**. Anda em volta da Terra há bilhões de anos, sem nunca bater nela. Será que a gravidade "não funciona" lá em cima?
+
+Funciona sim. Na verdade, a Lua **está caindo o tempo todo**. Só que ela anda tão depressa para o lado que, enquanto cai, a Terra "se curva" por baixo dela e a bola nunca encontra o chão. Essa ideia, que parece um truque, é a chave para entender **órbitas**, satélites e o sistema solar inteiro.
+
+<Palpite
+  chave="inicial"
+  pergunta="Os astronautas da Estação Espacial Internacional flutuam dentro dela, a cerca de 400 km de altura. Por quê?"
+  opcoes={['Lá em cima não existe gravidade', 'A gravidade existe, mas eles estão em queda livre junto com a estação', 'O ar da estação os sustenta']}
+/>
+
+Nesta cápsula você vai ver a **lei da gravitação universal**, por que a gravidade de cada astro é diferente, como **órbitas** funcionam (o canhão de Newton!), a velocidade dos satélites e as **leis de Kepler** para o "ano" de cada planeta.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Povos antigos olhavam as estrelas e os planetas e viam padrões. Mas **por que** os planetas se movem assim? Durante séculos a resposta foi "porque o céu é perfeito". A virada veio quando o **céu passou a obedecer as mesmas regras que a Terra**.
+
+<LinhaDoTempo marcos={[
+  { ano: '1543', texto: 'Copérnico propõe que os planetas giram em torno do Sol, e não da Terra.' },
+  { ano: '1609 e 1619', texto: 'Kepler descobre, nos dados de Tycho Brahe, que as órbitas são elipses e que o período e o tamanho da órbita estão ligados.' },
+  { ano: '1687', texto: 'Newton publica a lei da gravitação universal nos Principia: a mesma força que derruba a maçã mantém a Lua em órbita.' },
+  { ano: '1798', texto: 'Henry Cavendish mede em laboratório a força entre bolas de chumbo e, a partir dela, o valor de G e a massa da Terra.' },
+  { ano: '1957', texto: 'A União Soviética lança o Sputnik 1, o primeiro satélite artificial.' },
+]} />
+
+## Kepler e as elipses
+
+Johannes Kepler trabalhou com anos de medidas do astrônomo Tycho Brahe. Tentou círculos, mas as contas não fechavam, principalmente para Marte. Quando tentou **elipses** (círculos achatados), tudo se encaixou. Ele enunciou três leis para o movimento dos planetas, sem saber **por que** funcionavam.
+
+## Newton: a Terra e o céu, uma única física
+
+Newton se perguntou: e se a força que puxa a maçã for a mesma que puxa a Lua? Ele mostrou que uma força que **cai com o quadrado da distância** explica as três leis de Kepler. Pela primeira vez, uma única lei valia para a queda de uma fruta e para o giro dos planetas.
+
+## Cavendish e a "pesagem da Terra"
+
+Newton escreveu a lei com uma constante G, mas não sabia seu valor. Em 1798, Cavendish usou uma balança de torção com bolas de chumbo, medindo a minúscula atração entre elas. Com isso, foi possível calcular a massa da Terra. Por isso se diz que ele "pesou o mundo".
+
+## Da Lua aos satélites
+
+Hoje a mesma lei calcula a rota das sondas que vão a Marte, a órbita dos satélites de GPS e de comunicação e até o encontro de galáxias.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Tudo atrai tudo
+
+A gravidade não é privilégio da Terra: **todo corpo com massa atrai todo outro corpo com massa**. Você atrai o seu celular, a mesa e o seu amigo. Mas essas forças são tão pequenas que ninguém sente. Só ficam visíveis quando pelo menos um dos corpos tem uma massa **gigantesca**, como a Terra, o Sol ou a Lua.
+
+Os dois ingredientes da força:
+
+- **Mais massa, mais força.** A Terra atrai você muito mais do que um pedregulho atrai.
+- **Mais distância, bem menos força.** Se você se afasta, a força cai **bem depressa**: dobrar a distância divide a força por 4.
+
+## 2. Ação e reação, de novo
+
+Pela 3ª lei de Newton, se a Terra puxa a Lua, a Lua puxa a Terra **com a mesma força**. Só que a massa da Terra é imensa, então ela quase não se mexe. Na verdade, Terra e Lua giram em torno de um ponto comum, que fica **dentro** da Terra.
+
+<Brincando titulo="Gravidade e distância: a lanterna no escuro">
+
+Acenda uma lanterna perto de uma parede: o círculo de luz é pequeno e muito forte. Afaste a lanterna: o círculo cresce e a luz fica fraca, porque o mesmo "tanto de luz" se espalha por uma área maior. A gravidade, o som e a luz seguem o mesmo padrão: ao dobrar a distância, o efeito cai para um quarto. É a regra do **inverso do quadrado**.
+
+</Brincando>
+
+## 3. Órbita é cair sem encontrar o chão
+
+Se você joga uma bola para a frente, ela faz um arco e cai. Se jogar com mais força, o arco é maior. Imagine uma força tão grande que a bola vá tão longe que **a curva da Terra** comece a aparecer: o chão se afasta, enquanto a bola cai. Se a velocidade for suficiente, a bola cai **em volta** da Terra, sem nunca chegar. A isso chamamos **órbita**.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Você lança uma bola horizontalmente de uma montanha altíssima. Se aumentar bastante a velocidade, o que acontece?"
+  opcoes={['Ela cai cada vez mais longe, sempre batendo no chão', 'Ela pode passar a dar voltas em torno da Terra, sem cair', 'Ela sai reto para o espaço']}
+  correta={1}
+  explicacao="Com uma velocidade em torno de 7,8 km/s (sem ar), a bola cai exatamente na mesma medida em que a Terra se curva: ela entra em órbita. Acima de cerca de 11 km/s, ela escapa."
+>
+
+Mude a velocidade e veja o que acontece:
+
+<CanhaoDeNewton />
+
+Repare que, em 7,8 km/s, a trajetória fica quase circular. Agora o palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Lá em cima não existe gravidade', 'A gravidade existe, mas eles estão em queda livre junto com a estação', 'O ar da estação os sustenta']}
+  correta={1}
+  seAcertou="Certo: a gravidade a 400 km ainda é cerca de 90% da do chão. Eles flutuam porque estão caindo junto com a estação, sem encontrar o chão."
+  seErrou="O certo é: a gravidade existe, e é quase tão forte quanto na superfície. Astronautas e estação estão em queda livre juntos (a órbita), por isso eles flutuam em relação à estação."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## A lei da gravitação universal
+
+> **Dois corpos de massas m₁ e m₂, a uma distância d, se atraem com a força F = G · m₁ · m₂ ÷ d².**
+
+- G é a <Termo cor="amarelo">constante gravitacional</Termo>: G ≈ 6,67 × 10⁻¹¹ N·m²/kg². É minúscula, e por isso a gravidade só é notada com massas enormes.
+- O d é a distância entre os **centros** dos corpos.
+- As duas forças (A em B e B em A) são **iguais e opostas** (3ª lei de Newton).
+
+<ForcaEDistancia />
+
+<Brincando titulo="Inverso do quadrado: a regra do 4 e do 9">
+
+Se você dobra a distância, a força vira **1/4** (porque 2² = 4). Se triplica, vira **1/9** (3² = 9). Se você se afasta 10 vezes, a força cai 100 vezes. Já com a massa é diferente: dobrar a massa de um dos corpos só dobra a força. A distância pesa muito mais que a massa na fórmula.
+
+</Brincando>
+
+<ExemploResolvido titulo="A força entre dois corpos vale 12 N. Se a distância entre eles dobra, qual passa a ser a força?">
+  <Passo>A força é proporcional a 1 ÷ d².</Passo>
+  <Passo>Dobrar d multiplica d² por 4, então a força é dividida por 4.</Passo>
+  <Passo>F = 12 ÷ 4 = **3 N**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Duas massas se atraem com força F. Triplicamos uma massa e dobramos a distância. Qual a nova força, em função de F?">
+  <Passo>Triplicar uma massa: a força fica × 3.</Passo>
+  <Passo>Dobrar a distância: a força fica ÷ 4.</Passo>
+  <Passo>Nova força = F × 3 ÷ 4 = **0,75 F** (três quartos de F).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A distância entre dois corpos triplica. A força de atração fica dividida por quanto?" resposta="9" dica="3² = ?" resolucao="A força é inversamente proporcional a d²: 3² = 9, então fica dividida por 9." />
+
+<Exercicio enunciado="A força entre dois corpos vale 80 N. Se a distância cair pela metade, qual será a nova força, em newtons?" resposta="320" dica="Metade da distância: d² vira um quarto." resolucao="d² vira 1/4, então a força fica 4 vezes maior: 80 × 4 = 320 N." />
+
+<Exercicio enunciado="Dobrando as duas massas (e mantendo a distância), por quanto fica multiplicada a força?" resposta="4" dica="Cada massa dobra a força." resolucao="Duas massas dobrando: 2 × 2 = 4 vezes maior." />
+
+<Aprofundar titulo="Quanto vale a força entre a Terra e a Lua?">
+
+Com G = 6,67 × 10⁻¹¹, massa da Terra 5,97 × 10²⁴ kg, massa da Lua 7,35 × 10²² kg e distância de 3,84 × 10⁸ m, a conta dá F ≈ 2 × 10²⁰ N, algo como 200 bilhões de bilhões de newtons. É grande, mas a Lua também tem massa grande (7 × 10²² kg), então a aceleração que ela recebe é pequena, de cerca de 0,0027 m/s².
+
+</Aprofundar>
+
+## A gravidade na superfície de um astro
+
+Na superfície, o peso de um corpo de massa m é a força de gravidade entre ele e o astro (massa M, raio R):
+
+> **m · g = G · M · m ÷ R², então g = G · M ÷ R²**
+
+A massa m do corpo se cancela: por isso **todos os corpos caem com a mesma aceleração**. Já g depende de M e de R do astro: mais massa, mais g; mais raio, menos g.
+
+<GravidadeNosAstros />
+
+<Brincando titulo="g de cada planeta: peso na balança">
+
+Imagine uma balança de banheiro em cada planeta. Em planetas com muita massa e raio pequeno, a balança marcaria mais; nos de pouca massa, menos. Na Lua, a gravidade é cerca de 1/6 da da Terra: uma pessoa de 60 kg (peso 600 N na Terra) pesaria 96 N, e daria saltos enormes. A massa, 60 kg, é a mesma em qualquer lugar.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um planeta tem a mesma massa da Terra, mas o raio é o dobro. Qual a gravidade na superfície, comparada à da Terra?">
+  <Passo>g = G · M ÷ R²: M igual, R dobra, R² fica 4 vezes maior.</Passo>
+  <Passo>g fica dividida por 4.</Passo>
+  <Passo>g = 10 ÷ 4 = **2,5 m/s²** (usando 10 para a Terra).</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Qual o peso de uma pessoa de 50 kg na Lua, onde g = 1,6 m/s²?">
+  <Passo>P = m · g.</Passo>
+  <Passo>P = 50 × 1,6.</Passo>
+  <Passo>P = **80 N**. Na Terra, seria 500 N (com g = 10).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um planeta tem massa 4 vezes a da Terra e o mesmo raio. A gravidade dele é quantas vezes a da Terra?" resposta="4" dica="g é proporcional à massa." resolucao="g = GM/R²: M × 4 com R igual, então g fica 4 vezes maior." />
+
+<Exercicio enunciado="Um astro tem o dobro do raio da Terra e a mesma massa. A gravidade dele é uma fração da terrestre. Quanto vale o denominador dessa fração (1 ÷ ?)." resposta="4" dica="R dobra, R² fica quatro vezes maior." resolucao="g fica 1/4 da da Terra: denominador 4." />
+
+<Exercicio enunciado="Qual o peso, em newtons, de um objeto de 30 kg em Marte, onde g = 3,7 m/s²? (aproxime para o inteiro mais próximo)" resposta="111" dica="P = m · g." resolucao="P = 30 × 3,7 = 111 N." />
+
+### Quando a distância é do centro
+
+Se você subir numa montanha, g quase não muda, porque a distância ao centro da Terra (6.371 km) mal aumenta. Mas se subir a **6.371 km de altura** (o raio da Terra), a distância ao centro dobra e g cai para **1/4**.
+
+<ExemploResolvido titulo="Qual é o g a uma altura igual ao raio da Terra acima da superfície? (g na superfície = 10 m/s²)">
+  <Passo>Altura = R, então a distância ao centro é R + R = **2R**.</Passo>
+  <Passo>Distância dobrou: g fica dividido por 2² = 4.</Passo>
+  <Passo>g = 10 ÷ 4 = **2,5 m/s²**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o valor de g, em m/s², a uma distância de 3R do centro da Terra? (g na superfície = 9 m/s²)" resposta="1" dica="3² = 9." resolucao="Distância 3 vezes maior: g ÷ 9 = 9 ÷ 9 = 1 m/s²." />
+
+## O teste da Lua de Newton
+
+A Lua está a cerca de **60 raios da Terra** do centro. Se g na superfície é cerca de 9,8 m/s², pela lei do inverso do quadrado a gravidade na altura da Lua deve ser 9,8 ÷ 60² = 9,8 ÷ 3600 ≈ **0,0027 m/s²**. E a Lua, que dá uma volta em 27,3 dias numa órbita quase circular, tem justo essa aceleração para o centro da Terra. Foi uma das grandes provas de que a mesma gravidade vale na Terra e no céu.
+
+<Exercicio enunciado="Se a distância ao centro da Terra for 60 vezes o raio terrestre, o valor de g fica dividido por quanto?" resposta="3600" dica="60²." resolucao="60² = 3.600, então g fica 3.600 vezes menor." />
+
+## Órbitas e satélites
+
+Para um satélite em órbita **circular** de raio r (distância ao **centro** da Terra), a gravidade faz o papel da força que mantém o movimento circular. Disso sai:
+
+> **v = √(G · M ÷ r)**
+
+Dois fatos importantes:
+
+- A velocidade **não depende** da massa do satélite.
+- **Quanto mais alto, mais devagar** o satélite anda e **mais longa** é a volta.
+
+<SateliteEmOrbita />
+
+A 400 km de altura, a ISS anda a cerca de 7,7 km/s (mais de 27.000 km/h) e dá uma volta em cerca de 92 minutos: os astronautas veem mais de 15 nasceres do Sol por dia. A cerca de **35.800 km** de altura, o período vira **24 horas**: é a **órbita geoestacionária**, usada por satélites de TV e de comunicação, que parecem "parados" no céu.
+
+<Brincando titulo="Órbita: a pedra no barbante">
+
+Gire uma pedra amarrada num barbante. Se você solta o barbante, a pedra vai embora em linha reta (inércia). O barbante a puxa para o centro e a faz curvar. Na órbita, o "barbante" é a gravidade. Se a pedra girar mais devagar, o barbante a puxa para dentro; se girar muito rápido, ela se afasta. Só uma velocidade dá a órbita circular em cada altura.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um satélite está numa órbita de raio r = 1,6 × 10⁷ m em torno da Terra (G·M = 4 × 10¹⁴ m³/s²). Qual a velocidade dele?">
+  <Passo>v = √(G·M ÷ r).</Passo>
+  <Passo>v = √(4 × 10¹⁴ ÷ 1,6 × 10⁷) = √(2,5 × 10⁷).</Passo>
+  <Passo>v ≈ **5.000 m/s** (5 km/s).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um satélite tem órbita de raio 2,5 × 10⁷ m e G·M = 4 × 10¹⁴ m³/s². Qual sua velocidade, em m/s?" resposta="4000" dica="v = √(4 × 10¹⁴ ÷ 2,5 × 10⁷) = √(1,6 × 10⁷)." resolucao="v = √(1,6 × 10⁷) = 4.000 m/s." />
+
+<Aprofundar titulo="Por que os astronautas flutuam?">
+
+O peso de uma pessoa na ISS é cerca de 90% do que seria no chão. Mas tanto a pessoa quanto a estação estão **em queda livre**, com a mesma aceleração. Assim, o chão da estação não "empurra" a pessoa, e a sensação é de ausência de peso. É a mesma sensação que se tem por alguns segundos numa montanha-russa na queda, ou num elevador em queda livre.
+
+</Aprofundar>
+
+## As leis de Kepler
+
+Antes de Newton, Kepler resumiu o movimento dos planetas em três regras:
+
+1. **Lei das órbitas:** os planetas giram em **elipses**, com o Sol num dos focos.
+2. **Lei das áreas:** a linha que liga o planeta ao Sol varre **áreas iguais em tempos iguais**. Por isso o planeta anda **mais depressa** quando está perto do Sol.
+3. **Lei dos períodos:** **T² = a³**, com T em anos e a (raio médio da órbita) em UA (1 UA = distância Terra–Sol).
+
+<AnoDosPlanetas />
+
+<Brincando titulo="Kepler: a corrida dos planetas">
+
+Imagine uma corrida de planetas em volta do Sol. Quem está perto precisa dar voltas curtas e anda rápido; quem está longe tem um caminho muito maior para percorrer e ainda anda mais devagar. Por isso Mercúrio completa o ano em 88 dias, a Terra em 365 e Netuno leva mais de 160 anos terrestres. A terceira lei de Kepler diz exatamente quão comprido é o "ano" de cada um.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um planeta fictício está a 4 UA do Sol. Qual o período da órbita dele?">
+  <Passo>T² = a³ = 4³ = 64.</Passo>
+  <Passo>T = √64.</Passo>
+  <Passo>T = **8 anos**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um planeta está a 9 UA do Sol. Qual o período, em anos?" resposta="27" dica="T² = 9³ = 729." resolucao="T² = 729, então T = 27 anos." />
+
+<Exercicio enunciado="Um planeta leva 8 anos para dar uma volta. A que distância do Sol, em UA, ele está?" resposta="4" dica="T² = 64 = a³." resolucao="a³ = 64, então a = 4 UA." />
+
+<Exercicio enunciado="Pela 2ª lei de Kepler, o planeta anda mais depressa quando está perto (1) ou longe (2) do Sol?" resposta="1" dica="Áreas iguais em tempos iguais." resolucao="Perto do Sol, a linha é mais curta, e o planeta precisa percorrer mais arco para varrer a mesma área: ele anda mais depressa. Opção 1." />
+
+## Velocidade de escape
+
+Para fugir de vez da Terra, é preciso uma velocidade de cerca de **11,2 km/s**, a <Termo cor="coral">velocidade de escape</Termo>. Abaixo dela, o objeto sobe, para e volta; acima, ele nunca volta. Na Lua, a de escape é de uns 2,4 km/s; no Sol, mais de 600 km/s. A velocidade de escape não depende da massa do foguete, só do astro e da distância.
+
+<Exercicio enunciado="Em qual das duas situações a velocidade para ficar em órbita é maior: perto (1) ou longe (2) da Terra?" resposta="1" dica="v = √(GM ÷ r)." resolucao="Quanto menor o r, maior o v: perto da Terra a velocidade orbital é maior. Opção 1." />
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual a fórmula da lei da gravitação universal?',
+    opcoes: ['F = G·m₁·m₂ ÷ d²', 'F = G·m₁·m₂ × d', 'F = m·a'],
+    correta: 0,
+    explicacao: 'A força é proporcional às massas e inversamente proporcional ao quadrado da distância.',
+  },
+  {
+    enunciado: 'Se a distância entre dois corpos dobra, a força de atração...',
+    opcoes: ['dobra', 'fica 4 vezes menor', 'fica 2 vezes menor'],
+    correta: 1,
+    explicacao: 'Inverso do quadrado: 2² = 4, então a força cai para um quarto.',
+  },
+  {
+    enunciado: 'A Terra puxa a Lua com força...',
+    opcoes: ['maior que a Lua puxa a Terra', 'igual à força com que a Lua puxa a Terra', 'menor'],
+    correta: 1,
+    explicacao: 'Ação e reação: as forças são iguais e opostas.',
+  },
+  {
+    enunciado: 'Qual a fórmula da gravidade na superfície de um astro?',
+    opcoes: ['g = G·M ÷ R²', 'g = G·M × R', 'g = M ÷ G'],
+    correta: 0,
+    explicacao: 'g = G·M ÷ R², com M e R do astro.',
+  },
+  {
+    enunciado: 'Na Lua, onde g é menor, a massa de uma pessoa...',
+    opcoes: ['diminui', 'continua a mesma', 'aumenta'],
+    correta: 1,
+    explicacao: 'A massa não muda. O peso é que muda.',
+  },
+  {
+    enunciado: 'Por que a Lua não cai na Terra?',
+    opcoes: ['Porque não há gravidade lá', 'Porque cai o tempo todo, mas com velocidade para o lado suficiente para "errar" a Terra', 'Porque o Sol a segura'],
+    correta: 1,
+    explicacao: 'Órbita é uma queda sem fim: a velocidade para o lado faz a trajetória curvar em volta da Terra.',
+  },
+  {
+    enunciado: 'Quanto mais alto está um satélite em órbita circular, a velocidade dele é...',
+    opcoes: ['maior', 'menor', 'sempre igual'],
+    correta: 1,
+    explicacao: 'v = √(GM ÷ r): quanto maior o r, menor o v.',
+  },
+  {
+    enunciado: 'Qual a altitude aproximada da órbita geoestacionária?',
+    opcoes: ['400 km', '35.800 km', '384.000 km'],
+    correta: 1,
+    explicacao: 'A cerca de 35.800 km o período é de 24 h, igual à rotação da Terra.',
+  },
+  {
+    enunciado: 'Os astronautas flutuam na ISS porque...',
+    opcoes: ['não há gravidade lá', 'estão em queda livre junto com a estação', 'o ar os segura'],
+    correta: 1,
+    explicacao: 'A gravidade ali é cerca de 90% da da superfície, mas tudo cai junto.',
+  },
+  {
+    enunciado: 'Segundo Kepler, as órbitas dos planetas são...',
+    opcoes: ['círculos perfeitos', 'elipses, com o Sol num dos focos', 'retas'],
+    correta: 1,
+    explicacao: 'É a 1ª lei de Kepler.',
+  },
+  {
+    enunciado: 'Um planeta a 4 UA do Sol tem período de...',
+    opcoes: ['4 anos', '8 anos', '16 anos'],
+    correta: 1,
+    explicacao: 'T² = 4³ = 64, então T = 8 anos.',
+  },
+  {
+    enunciado: 'Quem mediu o valor de G em laboratório, em 1798?',
+    opcoes: ['Galileu', 'Cavendish', 'Copérnico'],
+    correta: 1,
+    explicacao: 'Henry Cavendish usou uma balança de torção com esferas de chumbo.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Gravitação universal:** F = G·m₁·m₂ ÷ d². Dobrar a distância divide a força por 4; dobrar uma massa dobra a força.
+- **Ação e reação:** a Terra puxa a Lua com a mesma força com que a Lua puxa a Terra.
+- **g de um astro:** g = G·M ÷ R². A massa do corpo que cai se cancela, e por isso todos caem igual.
+- **Órbita:** queda sem fim, em que o chão se curva por baixo do corpo. v = √(G·M ÷ r): mais alto, mais lento.
+- **Geoestacionária:** cerca de 35.800 km, volta em 24 h, sobre o equador.
+- **Kepler:** órbitas em elipse, áreas iguais em tempos iguais e T² = a³.
+- **Velocidade de escape da Terra:** cerca de 11,2 km/s.
+
+**Um pouco de história.** Kepler descreveu o céu com elipses, Newton explicou o porquê com uma única força, em 1687, e Cavendish mediu G em 1798.
+
+</Resumo>
+
+A gravidade também guarda energia. Na próxima cápsula você vê como o trabalho e a energia contam essa história de outro jeito. Para seguir:
+
+<Conexoes />
+
+</Etapa>

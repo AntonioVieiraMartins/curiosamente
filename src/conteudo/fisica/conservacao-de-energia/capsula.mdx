@@ -1,0 +1,379 @@
+import MontanhaRussaDeEnergia from '../../../components/simulacoes/MontanhaRussaDeEnergia'
+import PenduloDeEnergia from '../../../components/simulacoes/PenduloDeEnergia'
+import MolaLancaBola from '../../../components/simulacoes/MolaLancaBola'
+import RampaEPerdaDeEnergia from '../../../components/simulacoes/RampaEPerdaDeEnergia'
+import RebotesDaBola from '../../../components/simulacoes/RebotesDaBola'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Conservation of energy, Mechanical energy, Perpetual motion, Noether's theorem, Hermann von Helmholtz). Nos exemplos usamos g = 10 m/s²; nas simulações, 9,8. */}
+
+<Etapa id="gancho">
+
+Numa montanha-russa, o carrinho é puxado devagar até o topo da **primeira ladeira**, que é a mais alta de todas. Depois ele **solta**, e o resto do passeio é sem motor: sobe, desce, faz curvas, tudo "de graça". Por que a primeira ladeira precisa ser a maior? E de onde vem a velocidade lá embaixo?
+
+A resposta é uma das ideias mais poderosas de toda a ciência: a <Termo cor="azul">conservação da energia</Termo>. A energia **não aparece do nada** e **não desaparece**: só muda de forma. A altura vira velocidade, a velocidade vira altura, e, se houver atrito, uma parte vira calor.
+
+<Palpite
+  chave="inicial"
+  pergunta="Por que, numa montanha-russa sem motor depois da primeira subida, nenhuma ladeira seguinte pode ser mais alta que a primeira?"
+  opcoes={['Por segurança do projeto, só isso', 'Porque a energia vem toda da altura inicial, e o carrinho não tem como "ganhar" mais', 'Porque o carrinho vai ficando mais pesado']}
+/>
+
+Nesta cápsula você vai ver a **energia mecânica**, quando ela se conserva e quando não, como calcular a **velocidade** só pela altura, o que acontece com a energia no **atrito**, e por que o **moto-perpétuo** é impossível.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Durante séculos, inventores tentaram criar máquinas que **funcionassem para sempre sem combustível**: o "moto-perpétuo". Roda com pesos, ímãs, água que sobe sozinha... Nenhuma funcionou. A falha era sempre a mesma, e sua explicação veio no século 19.
+
+<LinhaDoTempo marcos={[
+  { ano: '1775', texto: 'A Academia de Ciências de Paris decide não examinar mais propostas de moto-perpétuo, por serem impossíveis.' },
+  { ano: '1840 a 1850', texto: 'Joule mede a relação entre trabalho mecânico e calor.' },
+  { ano: '1842 a 1847', texto: 'Julius Robert Mayer e Hermann von Helmholtz formulam a conservação da energia, como princípio geral.' },
+  { ano: '1918', texto: 'Emmy Noether mostra que a conservação da energia está ligada a uma simetria: as leis da Física são as mesmas em qualquer instante.' },
+]} />
+
+## Os inventores teimosos
+
+Foram séculos de desenhos de rodas que "giravam sozinhas". Cada vez que alguém construía uma, ela parava. Em 1775, a Academia de Ciências de Paris cansou de analisar projetos assim e passou a recusá-los: era um problema que, na prática, já estava resolvido.
+
+## Vários cientistas, uma ideia
+
+A conservação da energia não foi descoberta por uma pessoa só. Mayer, Joule, Helmholtz e outros chegaram, por caminhos diferentes, à mesma conclusão: calor, movimento, eletricidade, luz e química são formas de **uma única coisa**, que se conserva. Helmholtz, em 1847, escreveu o princípio de forma geral e matemática.
+
+## O que Noether mostrou
+
+Mais tarde, a matemática alemã Emmy Noether explicou **por que** a energia se conserva: porque as leis da Física **não mudam com o tempo**. Hoje a energia é uma das grandezas centrais da Física.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. A energia não some: muda de forma
+
+Quando você joga uma bola para cima, ela vai perdendo velocidade e ganhando altura. A energia de **movimento** (cinética) diminui, e a energia de **altura** (potencial) aumenta. No topo, a bola para por um instante: toda a energia é potencial. Na descida, o processo se inverte.
+
+A **soma** das duas, a <Termo cor="coral">energia mecânica</Termo>, fica **igual** durante todo o trajeto, se não houver atrito nem ar:
+
+> **Em = Ec + Ep = constante**
+
+## 2. Trocas de energia
+
+- **Subir:** Ec diminui, Ep aumenta.
+- **Descer:** Ep diminui, Ec aumenta.
+- **Ponto mais alto:** velocidade mínima. **Ponto mais baixo:** velocidade máxima.
+
+<Brincando titulo="Energia: a conta bancária que não some">
+
+Pense em dois cofrinhos: um de "energia de altura" e outro de "energia de movimento". Você tem R$ 100 no total. Ao descer a ladeira, você tira dinheiro do cofre da altura e põe no do movimento. Subindo, o contrário. Se você tiver R$ 30 de altura, terá R$ 70 de movimento: a soma é sempre 100. A natureza não cria nem destrói dinheiro, só transfere.
+
+</Brincando>
+
+## 3. E o atrito?
+
+Com atrito, um pouco da energia "vaza" para **calor**. O total (cinético + potencial + calor) continua igual, mas a parte **mecânica** diminui. É por isso que um balanço, sem alguém empurrando, vai parando aos poucos.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Um carrinho de montanha-russa é largado do repouso a 20 m de altura (sem atrito). No ponto da pista a 10 m de altura, o que ocorre com a energia dele?"
+  opcoes={['Tudo é energia potencial', 'Metade é potencial e metade é cinética', 'Tudo é energia cinética']}
+  correta={1}
+  explicacao="Metade da altura inicial já foi trocada: o carrinho perdeu metade da energia potencial, que virou cinética. A soma continua igual à do início."
+>
+
+Mude a altura da largada e arraste o carrinho pela pista:
+
+<MontanhaRussaDeEnergia />
+
+Repare que, em qualquer ponto, as duas barras **somam o mesmo valor**. E o carrinho **não passa** por trechos mais altos que a largada. Agora o palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Por segurança do projeto, só isso', 'Porque a energia vem toda da altura inicial, e o carrinho não tem como "ganhar" mais', 'Porque o carrinho vai ficando mais pesado']}
+  correta={1}
+  seAcertou="Certo: sem motor, toda a energia vem da altura da primeira subida. Nenhum outro morro pode ser mais alto que ela."
+  seErrou="O certo é: a energia total vem da altura da primeira subida. O carrinho não consegue chegar a uma altura maior que essa."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Energia mecânica
+
+A <Termo cor="azul">energia mecânica</Termo> é a soma da energia cinética com as potenciais:
+
+> **Em = Ec + Ep = ½·m·v² + m·g·h (+ ½·k·x² se houver mola)**
+
+Ela se **conserva** quando só agem forças como o **peso** e a **força da mola**. Elas são chamadas de forças <Termo cor="verde">conservativas</Termo>: o trabalho delas pode ser "guardado" e devolvido. O atrito e a resistência do ar **não** são conservativos: transformam energia mecânica em calor.
+
+<MontanhaRussaDeEnergia />
+
+<Brincando titulo="Forças conservativas: a escada de ida e volta">
+
+Subir uma escada e descer pela mesma escada: o peso "cobra" uma energia na subida e "devolve" a mesma energia na descida. Isso é uma força conservativa. Já arrastar uma caixa pelo chão e voltar: o atrito cobra energia nos dois sentidos, e nunca devolve nada (só esquenta o chão). Esse é o jeito de saber se uma força é conservativa: ela devolve o que tirou?
+
+</Brincando>
+
+## Velocidade só pela altura
+
+Se um corpo parte do repouso de uma altura h (sem atrito), toda a energia potencial vira cinética no ponto mais baixo:
+
+> **m·g·h = ½·m·v², então v = √(2·g·h)**
+
+Dois pontos curiosos: a **massa se cancela** (todos chegam com a mesma velocidade, assim como na queda livre), e o **caminho não importa**, só a diferença de altura. Descer por uma rampa suave ou por um escorregador em espiral, de mesma altura, dá a mesma velocidade final (sem atrito).
+
+<ExemploResolvido titulo="Um carrinho é largado do repouso a 20 m de altura (sem atrito, g = 10 m/s²). Qual a velocidade lá embaixo?">
+  <Passo>Energia potencial no alto vira cinética: m·g·h = ½·m·v².</Passo>
+  <Passo>v² = 2·g·h = 2 × 10 × 20 = 400.</Passo>
+  <Passo>v = **20 m/s** (72 km/h).</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Um carrinho passa por um ponto a 15 m de altura com velocidade de 10 m/s (g = 10 m/s²). Qual a velocidade ao chegar ao chão, sem atrito?">
+  <Passo>No ponto de 15 m, a energia por kg é: g·h + ½·v² = 150 + 50 = 200 J/kg.</Passo>
+  <Passo>No chão, h = 0, então toda ela é cinética: ½·v² = 200.</Passo>
+  <Passo>v² = 400, então **v = 20 m/s**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um corpo é solto do repouso de 45 m de altura (sem atrito, g = 10 m/s²). Qual a velocidade ao chegar ao chão, em m/s?" resposta="30" dica="v = √(2·g·h)." resolucao="v² = 2 × 10 × 45 = 900, então v = 30 m/s." />
+
+<Exercicio enunciado="Um skatista é largado do repouso de uma rampa de 5 m de altura (sem atrito, g = 10 m/s²). Qual a velocidade na parte de baixo, em m/s?" resposta="10" dica="v² = 2·g·h." resolucao="v² = 2 × 10 × 5 = 100, então v = 10 m/s." />
+
+<Exercicio enunciado="Uma bola sobe com velocidade inicial de 10 m/s (sem ar, g = 10 m/s²). Qual a altura máxima, em metros?" resposta="5" dica="½·v² = g·h." resolucao="½ × 100 = 10 × h, então h = 5 m." />
+
+<Exercicio enunciado="A velocidade de um corpo largado do alto de um morro depende da massa dele (sem atrito)? Responda 1 para sim e 0 para não." resposta="0" dica="A massa se cancela na fórmula." resolucao="v = √(2·g·h) não tem m: não depende da massa (0)." />
+
+<Aprofundar titulo="Por que o caminho não importa?">
+
+O trabalho do peso só depende da diferença de altura entre o ponto inicial e o final, não do caminho. Por isso, o peso é uma força conservativa, e a energia potencial gravitacional m·g·h é uma "função do ponto": para cada altura, existe um valor de energia guardada. É essa propriedade que permite resolver problemas de rampas, pistas e montanhas-russas olhando só o "antes" e o "depois".
+
+</Aprofundar>
+
+## Pêndulo
+
+Um pêndulo é um corpo preso a um fio que balança. Largado de um ângulo, ele sobe e desce **trocando** energia potencial e cinética, e volta (sem atrito) **exatamente à mesma altura** de onde saiu. Nas pontas, a velocidade é zero; embaixo, é máxima.
+
+<PenduloDeEnergia />
+
+<Brincando titulo="Pêndulo: o balanço do parquinho">
+
+No balanço, quando você chega ao ponto mais alto, para um instante e a barriga "faz cócegas": é a velocidade zero, com tudo guardado como altura. Ao descer, essa altura vira velocidade, e você sente o ar passando mais rápido no ponto mais baixo. Se ninguém empurrar, o atrito do ar e do eixo vão comendo energia, e cada ida é um pouquinho mais baixa que a anterior.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um pêndulo é solto do repouso quando a bolinha está 0,2 m acima do ponto mais baixo (sem atrito, g = 10 m/s²). Qual a velocidade ao passar pelo ponto mais baixo?">
+  <Passo>m·g·h = ½·m·v², então v² = 2·g·h.</Passo>
+  <Passo>v² = 2 × 10 × 0,2 = 4.</Passo>
+  <Passo>v = **2 m/s**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um pêndulo passa pelo ponto mais baixo com 4 m/s (sem atrito, g = 10 m/s²). Até que altura, em metros, acima desse ponto ele sobe do outro lado?" resposta="0,8" dica="½·v² = g·h." resolucao="½ × 16 = 10 × h, então h = 0,8 m." />
+
+## Energia da mola
+
+Uma mola comprimida guarda energia elástica ½·k·x². Ao soltar, essa energia pode virar velocidade ou altura.
+
+<MolaLancaBola />
+
+<ExemploResolvido titulo="Uma mola (k = 200 N/m) é comprimida 0,1 m e lança uma bolinha de 0,1 kg para cima (g = 10 m/s², sem atrito). Que altura a bolinha alcança?">
+  <Passo>Energia da mola: ½ · 200 · 0,1² = **1 J**.</Passo>
+  <Passo>Toda ela vira altura: m·g·h = 1.</Passo>
+  <Passo>0,1 × 10 × h = 1, então **h = 1 m**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma mola de k = 100 N/m é comprimida 0,2 m. Qual a energia guardada, em joules?" resposta="2" dica="½·k·x²." resolucao="½ × 100 × 0,04 = 2 J." />
+
+<Exercicio enunciado="A mola do exercício anterior (2 J) lança uma bolinha de 0,5 kg para cima (g = 10 m/s²). Que altura ela alcança, em metros?" resposta="0,4" dica="m·g·h = 2." resolucao="0,5 × 10 × h = 2, então h = 0,4 m." />
+
+<Brincando titulo="Mola: o estilingue de brinquedo">
+
+Puxe o elástico do estilingue: você "carrega" energia nele. Quanto mais puxa, mais energia guarda, e pelo "quadrado" do esticamento: puxar 2 vezes mais guarda 4 vezes mais energia. Ao soltar, o elástico devolve tudo, e a pedrinha sai com velocidade: a energia do elástico virou energia de movimento.
+
+</Brincando>
+
+## Quando há atrito
+
+Com atrito (ou resistência do ar), parte da energia mecânica vira **calor**. A conta fica:
+
+> **Energia inicial = Energia final + calor (trabalho do atrito)**
+
+<RampaEPerdaDeEnergia />
+
+<Brincando titulo="Atrito: as mãos que esquentam">
+
+Esfregue as mãos uma na outra: elas esquentam. A energia do movimento das suas mãos foi parar nas moléculas da pele, que passam a se agitar mais: é o calor. O mesmo ocorre quando um bloco escorrega numa rampa: a energia que "falta" no fim da descida não sumiu, apareceu como calor no bloco e na rampa.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um bloco de 2 kg é solto do repouso de uma rampa a 5 m de altura (g = 10 m/s²). Ao chegar embaixo, a velocidade é de 6 m/s. Quanta energia virou calor?">
+  <Passo>Energia inicial: m·g·h = 2 × 10 × 5 = **100 J**.</Passo>
+  <Passo>Energia cinética final: ½ · 2 · 6² = **36 J**.</Passo>
+  <Passo>Calor = 100 − 36 = **64 J**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma criança de 20 kg desce um escorregador de 3 m de altura (g = 10 m/s²). Se ela chega embaixo com energia cinética de 450 J, quanta energia, em joules, virou calor?" resposta="150" dica="Energia inicial = m·g·h = 20 × 10 × 3." resolucao="Energia inicial = 600 J. Calor = 600 − 450 = 150 J." />
+
+<Exercicio enunciado="A energia mecânica de um corpo é 100 J. Num certo ponto, a energia cinética é 30 J. Quanto vale a energia potencial, em joules?" resposta="70" dica="Em = Ec + Ep." resolucao="Ep = 100 − 30 = 70 J." />
+
+<Exercicio enunciado="Um carrinho tem energia total de 200 J (sem atrito). Num ponto, a potencial vale 80 J. Quanto vale a cinética, em joules?" resposta="120" dica="Ec = Em − Ep." resolucao="Ec = 200 − 80 = 120 J." />
+
+## Rebotes e progressão geométrica
+
+Quando uma bola quica, cada rebote perde um pouco de energia (calor, som, deformação da bola). Se ela mantém, por exemplo, 70% da energia, a altura do rebote seguinte é **70% da anterior**. As alturas formam uma **progressão geométrica**: 2 m, 1,4 m, 0,98 m, 0,69 m...
+
+<RebotesDaBola />
+
+<ExemploResolvido titulo="Uma bola é solta de 2 m e, a cada rebote, sobe 50% da altura anterior. Quais as alturas dos três primeiros rebotes?">
+  <Passo>1º rebote: 2 × 0,5 = **1 m**.</Passo>
+  <Passo>2º rebote: 1 × 0,5 = **0,5 m**.</Passo>
+  <Passo>3º rebote: 0,5 × 0,5 = **0,25 m**. A cada vez, a metade da altura anterior.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma bola solta de 5 m sobe, no 1º rebote, 80% da altura inicial. Qual a altura, em metros?" resposta="4" dica="5 × 0,8." resolucao="5 × 0,8 = 4 m." />
+
+<Exercicio enunciado="Na mesma bola (80% por rebote), qual a altura, em metros, do 2º rebote?" resposta="3,2" dica="4 × 0,8." resolucao="4 × 0,8 = 3,2 m." />
+
+<Exercicio enunciado="Um carrinho largado de 10 m consegue passar por um morro de 12 m (sem motor)? Responda 1 para sim e 0 para não." resposta="0" dica="Compare as alturas." resolucao="Ele só consegue chegar a, no máximo, 10 m. Não passa por 12 m: 0." />
+
+## Como resolver problemas de energia
+
+Um roteiro que serve para quase tudo:
+
+1. **Escolha dois momentos**: o "antes" (largada) e o "depois" (ponto de interesse).
+2. **Escolha o nível zero de altura**, em geral o ponto mais baixo.
+3. **Escreva a energia nos dois momentos**: Ec = ½·m·v² e Ep = m·g·h (e ½·k·x² se houver mola).
+4. **Há atrito?** Se não, as duas energias totais são iguais. Se sim, a final é menor, e a diferença é o calor.
+5. **Isole a incógnita** (velocidade, altura, calor) e calcule.
+
+A grande vantagem é que **não é preciso conhecer o caminho** entre os dois momentos: o formato da pista, as curvas e o tempo não entram na conta.
+
+<ExemploResolvido titulo="Uma bolinha de 0,5 kg desce de uma pista a 1,8 m de altura e passa por um ponto a 0,8 m de altura (sem atrito, g = 10 m/s²). Qual a velocidade nesse ponto?">
+  <Passo>Altura perdida: 1,8 − 0,8 = 1 m. Toda essa energia vira cinética.</Passo>
+  <Passo>½·v² = g·(altura perdida) = 10 × 1 = 10.</Passo>
+  <Passo>v² = 20, então **v ≈ 4,5 m/s**. A massa de 0,5 kg não precisou entrar na conta.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um corpo desce 3,2 m de altura sem atrito, partindo do repouso (g = 10 m/s²). Qual o quadrado da velocidade final, em m²/s²?" resposta="64" dica="v² = 2·g·h." resolucao="v² = 2 × 10 × 3,2 = 64 (então v = 8 m/s)." />
+
+## O moto-perpétuo é impossível
+
+Uma máquina que **trabalhasse para sempre sem receber energia** teria de criar energia do nada, o que a conservação da energia proíbe. E mesmo uma máquina que apenas **mantivesse** o movimento sem perdas esbarraria no atrito e no calor: sempre há perdas, e a energia mecânica vai virando energia térmica. Por isso, todo motor precisa de **combustível**, bateria ou alguma fonte.
+
+<Aprofundar titulo="Noether: por que a energia se conserva?">
+
+A matemática Emmy Noether mostrou, em 1918, que cada **simetria** das leis da Física gera uma grandeza que se conserva. Se as leis não mudam com o tempo (um experimento feito hoje dá o mesmo resultado que amanhã), então a **energia** se conserva. Se as leis não mudam com a posição, conserva-se o momento linear. Na Física moderna, a conservação da energia é vista como consequência de uma propriedade profunda do universo.
+
+</Aprofundar>
+
+## Energia em toda parte
+
+Até agora tratamos de energia mecânica. Mas o princípio vale para **todas as formas**: química (comida, combustível), térmica (calor), elétrica, luminosa, nuclear. Um fogão transforma energia química do gás em calor. A bateria do celular transforma energia química em elétrica e depois em luz e som. As plantas transformam luz em energia química. Em toda essa cadeia, a soma é constante.
+
+<Exercicio enunciado="Um aparelho recebe 100 J de energia elétrica e entrega 70 J de luz. Quantos joules viraram calor?" resposta="30" dica="Total = útil + calor." resolucao="100 − 70 = 30 J viraram calor." />
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que diz a conservação da energia?',
+    opcoes: ['A energia pode ser criada com motores', 'A energia total não é criada nem destruída: só muda de forma', 'A energia se acaba com o tempo'],
+    correta: 1,
+    explicacao: 'Em um sistema isolado, a energia total se mantém constante.',
+  },
+  {
+    enunciado: 'A energia mecânica é...',
+    opcoes: ['só a energia cinética', 'a soma das energias cinética e potencial', 'só a potencial'],
+    correta: 1,
+    explicacao: 'Em = Ec + Ep.',
+  },
+  {
+    enunciado: 'Quando a energia mecânica se conserva?',
+    opcoes: ['Sempre', 'Quando só agem forças conservativas, sem atrito', 'Nunca'],
+    correta: 1,
+    explicacao: 'Com atrito ou resistência do ar, parte vira calor.',
+  },
+  {
+    enunciado: 'Em qual ponto da pista a montanha-russa tem a maior velocidade?',
+    opcoes: ['No ponto mais alto', 'No ponto mais baixo', 'No meio, sempre'],
+    correta: 1,
+    explicacao: 'Embaixo a energia potencial é mínima e a cinética, máxima.',
+  },
+  {
+    enunciado: 'Solto de 20 m (sem atrito, g = 10 m/s²), um corpo chega ao chão com...',
+    opcoes: ['10 m/s', '20 m/s', '400 m/s'],
+    correta: 1,
+    explicacao: 'v = √(2·g·h) = √400 = 20 m/s.',
+  },
+  {
+    enunciado: 'A velocidade final de um corpo solto de uma altura (sem atrito) depende da massa dele?',
+    opcoes: ['Sim', 'Não', 'Só no vácuo'],
+    correta: 1,
+    explicacao: 'A massa se cancela na conta: m·g·h = ½·m·v².',
+  },
+  {
+    enunciado: 'No ponto mais alto de um pêndulo, a energia é...',
+    opcoes: ['toda cinética', 'toda potencial', 'zero'],
+    correta: 1,
+    explicacao: 'Ali a velocidade é zero: toda a energia está guardada como altura.',
+  },
+  {
+    enunciado: 'Uma mola guarda 4 J e lança uma bolinha de 0,2 kg (g = 10 m/s²). A altura é...',
+    opcoes: ['2 m', '20 m', '0,8 m'],
+    correta: 0,
+    explicacao: 'm·g·h = 4, então 0,2 × 10 × h = 4 e h = 2 m.',
+  },
+  {
+    enunciado: 'Num escorregador com atrito, a energia que "falta" no final...',
+    opcoes: ['desapareceu', 'virou calor', 'virou massa'],
+    correta: 1,
+    explicacao: 'O atrito transforma energia mecânica em calor (e um pouco de som).',
+  },
+  {
+    enunciado: 'Um bloco tem 100 J de energia inicial e, no final, 40 J de cinética. Quantos joules viraram calor?',
+    opcoes: ['40 J', '60 J', '140 J'],
+    correta: 1,
+    explicacao: '100 − 40 = 60 J.',
+  },
+  {
+    enunciado: 'Por que um moto-perpétuo não funciona?',
+    opcoes: ['Falta de criatividade', 'Há perdas (atrito, calor) e não se cria energia do nada', 'Por causa da gravidade apenas'],
+    correta: 1,
+    explicacao: 'A conservação da energia e as perdas sempre presentes tornam a máquina impossível.',
+  },
+  {
+    enunciado: 'Uma bola mantém 50% da altura a cada rebote. Solta de 4 m, no 2º rebote sobe...',
+    opcoes: ['2 m', '1 m', '0,5 m'],
+    correta: 1,
+    explicacao: '4 × 0,5 = 2 m (1º) e 2 × 0,5 = 1 m (2º).',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Conservação da energia:** a energia total de um sistema isolado não é criada nem destruída; só muda de forma.
+- **Energia mecânica:** Em = Ec + Ep (com mola: + ½·k·x²). Se só agem forças conservativas (peso, mola), Em fica constante.
+- **Velocidade pela altura:** solto do repouso, v = √(2·g·h). A massa não importa, nem o caminho.
+- **Pêndulo e montanha-russa:** nos pontos altos, energia potencial; nos baixos, cinética.
+- **Com atrito:** parte da energia mecânica vira calor, mas a soma total continua igual.
+- **Moto-perpétuo** é impossível. **Rebotes:** cada um devolve só uma fração, e as alturas formam uma progressão geométrica.
+
+**Um pouco de história.** Em 1775, a Academia de Paris parou de analisar projetos de moto-perpétuo. Nos anos 1840, Mayer, Joule e Helmholtz formularam a conservação da energia, e em 1918 Noether mostrou de onde ela vem.
+
+</Resumo>
+
+A energia que vira calor leva à **termodinâmica**. Antes disso, uma ponte com a matemática: a altura da bola que quica forma uma progressão geométrica, como as potências e o crescimento exponencial. Para seguir:
+
+<Conexoes />
+
+</Etapa>

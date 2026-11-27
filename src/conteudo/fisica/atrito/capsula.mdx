@@ -1,0 +1,385 @@
+import EmpurraOBloco from '../../../components/simulacoes/EmpurraOBloco'
+import SuperficiesEAtrito from '../../../components/simulacoes/SuperficiesEAtrito'
+import RampaQueEscorrega from '../../../components/simulacoes/RampaQueEscorrega'
+import DistanciaDeFrenagem from '../../../components/simulacoes/DistanciaDeFrenagem'
+import QuedaComParaquedas from '../../../components/simulacoes/QuedaComParaquedas'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Friction, Terminal velocity, Amontons, Coulomb). Coeficientes de atrito e de resistência do ar das simulações são valores aproximados e ilustrativos. */}
+
+<Etapa id="gancho">
+
+Imagine andar sobre **gelo muito liso**, de meia. Cada passo vira um escorregão, e para sair do lugar você precisa de um jeito esquisito. Agora pense num pneu careca na chuva: o carro não obedece ao freio. Nos dois casos falta a mesma coisa, que costuma passar despercebida: o <Termo cor="coral">atrito</Termo>.
+
+O atrito parece vilão (desgasta, esquenta, atrapalha), mas, sem ele, você **não conseguiria andar**, os carros não saíam do lugar, os parafusos se soltariam e um prego não ficaria na parede. Ele é uma das forças mais importantes do dia a dia.
+
+<Palpite
+  chave="inicial"
+  pergunta="Para empurrar uma caixa pesada no chão, qual esforço é maior?"
+  opcoes={['O esforço para começar a mover', 'O esforço para manter em movimento', 'Os dois são sempre iguais']}
+/>
+
+Nesta cápsula você vai ver **o que é o atrito**, a diferença entre o **atrito estático** (parado) e o **cinético** (escorregando), a fórmula f = μ·N, o que acontece numa **rampa**, por que a **distância de frenagem** cresce tão depressa e o que muda quando o atrito vem do **ar**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Qualquer pessoa que já puxou um trenó sabe que o piso importa. Mas **medir** o atrito foi trabalho de gente que gostava de experimentar com blocos e pesos.
+
+<LinhaDoTempo marcos={[
+  { ano: 'c. 1500', texto: 'Leonardo da Vinci estuda o atrito com blocos deslizando e anota que ele não depende da área de contato.' },
+  { ano: '1699', texto: 'O francês Guillaume Amontons redescobre e publica leis do atrito: ele é proporcional à força que aperta as superfícies e não depende da área.' },
+  { ano: '1785', texto: 'Charles-Augustin de Coulomb distingue o atrito de repouso do atrito de movimento e estuda sua dependência da velocidade.' },
+  { ano: 'Séc. 20', texto: 'A ciência dos materiais mostra por que o atrito acontece: montanhas minúsculas nas superfícies, que se agarram.' },
+]} />
+
+## Leonardo e os blocos
+
+Leonardo da Vinci fez experimentos simples: arrastava blocos de madeira, mudava a posição e media o que era preciso para movê-los. Suas anotações já traziam duas ideias de ouro: o atrito **cresce com o peso** e **não muda com a área de contato** (no modelo simples).
+
+## Amontons e Coulomb
+
+Amontons chegou às mesmas ideias de forma independente, e as leis passaram a levar seu nome. Um século depois, Coulomb (o mesmo das cargas elétricas) mostrou que, quando o bloco já está deslizando, o atrito costuma ser **menor** do que o necessário para começar o movimento.
+
+## O que fica
+
+As leis de Amontons e Coulomb são **aproximações**: funcionam muito bem em materiais comuns, mas há exceções (borrachas, materiais macios, velocidades altas). Para a escola e para a engenharia do dia a dia, o modelo f = μ·N é o ponto de partida.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. De onde vem o atrito
+
+Mesmo uma mesa que parece lisa é, em escala microscópica, uma **cordilheira**: montes e vales. Quando duas superfícies se tocam, os montes se encaixam e se agarram. Para deslizar, é preciso "quebrar" ou "pular" essas pontas. Esse agarra-agarra é o atrito.
+
+- Superfícies **mais rugosas** têm mais atrito.
+- Superfícies **mais apertadas** uma contra a outra têm mais atrito, porque mais pontas se encaixam.
+- **Lubrificantes** (óleo, água, gelo derretido) enchem os vales e diminuem o atrito.
+
+<Brincando titulo="Atrito: dois pentes encaixados">
+
+Pegue dois pentes e encaixe os dentes. Tente deslizar um sobre o outro: eles prendem. Agora aperte um contra o outro: prende ainda mais. Isso é o atrito: quanto mais as "pontas" se encaixam, mais difícil é deslizar. Passando óleo, os dentes escorregam, pois o óleo deixa a superfície mais lisa.
+
+</Brincando>
+
+## 2. O atrito luta contra o movimento
+
+O atrito age **na direção do movimento (ou da tendência de movimento) e no sentido contrário**. Se você empurra uma caixa para a direita, o atrito dela com o chão aponta para a esquerda. Se a caixa está parada e você empurra com pouca força, o atrito **ainda existe**: ele impede que ela se mova.
+
+## 3. Parado ou deslizando
+
+- **Atrito estático:** a caixa está parada. O atrito **cresce junto com o empurrão**, até um máximo. Passou do máximo, a caixa "solta" e começa a deslizar.
+- **Atrito cinético:** a caixa está deslizando. O atrito tem um valor mais ou menos fixo, em geral **um pouco menor** que o máximo estático.
+
+Por isso é mais difícil **começar** a mover um armário pesado do que **mantê-lo** em movimento.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Você empurra um bloco parado no chão com uma força que vai aumentando devagar. O que acontece com o atrito enquanto o bloco continua parado?"
+  opcoes={['Fica sempre igual', 'Cresce junto com a sua força', 'Diminui']}
+  correta={1}
+  explicacao="Enquanto o bloco está parado, a resultante é zero: o atrito estático tem o mesmo valor da força que você faz, só que para o outro lado. Ele cresce até o máximo; depois disso, o bloco escorrega."
+>
+
+Arraste a força e observe o ponto no gráfico:
+
+<EmpurraOBloco />
+
+Repare na **queda** do gráfico quando o bloco solta: o atrito cinético é menor que o máximo estático. Agora o palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['O esforço para começar a mover', 'O esforço para manter em movimento', 'Os dois são sempre iguais']}
+  correta={0}
+  seAcertou="Certo: o atrito estático máximo costuma ser maior que o cinético, então começar custa mais."
+  seErrou="O certo é: o esforço para começar. O atrito estático máximo costuma ser maior que o cinético, que age depois que a caixa já está deslizando."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## A fórmula do atrito
+
+O atrito depende de duas coisas: do **quanto as superfícies são "grudentas"** e do **quanto são apertadas uma contra a outra**.
+
+- O "grudento" é o <Termo cor="amarelo">coeficiente de atrito</Termo> μ (letra grega "mi"): um número sem unidade.
+- O aperto é a <Termo cor="azul">força normal</Termo> N, a força que a superfície faz sobre o corpo, perpendicular a ela.
+
+> **f = μ · N**
+
+Num chão plano, sem outras forças verticais, N = P = m · g.
+
+<SuperficiesEAtrito />
+
+<Brincando titulo="f = μ·N: arrastar um saco de areia">
+
+Arrastar um saco de areia sobre o piso liso é mais fácil do que sobre o asfalto grosso (μ menor). E dois sacos juntos ficam mais difíceis de arrastar que um só, pois apertam mais o chão (N maior). A fórmula f = μ × N diz só isso: o atrito cresce com a aspereza e com o peso apertando.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um bloco de 20 kg desliza sobre o chão, com coeficiente de atrito cinético μ = 0,3 (g = 10 m/s²). Qual o atrito?">
+  <Passo>No chão plano, N = P = 20 × 10 = **200 N**.</Passo>
+  <Passo>f = μ · N = 0,3 × 200.</Passo>
+  <Passo>f = **60 N**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um bloco de 10 kg está sobre um chão plano, com μ = 0,4 (g = 10 m/s²). Qual o atrito cinético, em newtons?" resposta="40" dica="N = m · g primeiro." resolucao="N = 10 × 10 = 100 N. f = 0,4 × 100 = 40 N." />
+
+<Exercicio enunciado="Dobrando a massa do bloco (mesma superfície), por quanto fica multiplicado o atrito?" resposta="2" dica="f = μ · N e N = m · g." resolucao="N dobra, então f dobra: fica multiplicado por 2." />
+
+<Exercicio enunciado="Um bloco de 50 kg, com μ = 0,2 e g = 10 m/s², é empurrado. Qual o atrito, em newtons?" resposta="100" dica="N = 50 × 10." resolucao="N = 500 N. f = 0,2 × 500 = 100 N." />
+
+### Atrito e aceleração
+
+O atrito entra na conta da força resultante. Se a força que você faz passa do atrito, o bloco acelera com **a = (F − f) ÷ m**.
+
+<ExemploResolvido titulo="Um bloco de 10 kg é puxado com 60 N sobre um chão com atrito cinético de 40 N. Qual a aceleração?">
+  <Passo>Resultante: F − f = 60 − 40 = **20 N**.</Passo>
+  <Passo>2ª lei: a = 20 ÷ 10.</Passo>
+  <Passo>a = **2 m/s²**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um bloco de 5 kg é empurrado com 30 N e o atrito é de 10 N. Qual a aceleração, em m/s²?" resposta="4" dica="Resultante = F − f." resolucao="(30 − 10) ÷ 5 = 4 m/s²." />
+
+<Exercicio enunciado="Uma força de 25 N empurra um bloco parado, e o atrito estático máximo vale 40 N. Qual o atrito que age no bloco, em newtons?" resposta="25" dica="O bloco não se move." resolucao="O bloco fica parado, então o atrito cancela a força: 25 N." />
+
+<Aprofundar titulo="Por que a área não importa (no modelo)?">
+
+Se você deita um tijolo, a área de contato aumenta, mas o peso se espalha por mais área: cada pedacinho de superfície é apertado com menos força. Os dois efeitos se cancelam, e o atrito total é o mesmo. Em pneus de corrida e em materiais macios essa regra falha: a borracha "gruda" e a área passa a contar.
+
+</Aprofundar>
+
+## Atrito numa rampa
+
+Num plano inclinado, o peso se divide em duas partes: uma **puxa o bloco rampa abaixo** (m·g·sen θ) e outra **aperta o bloco contra a rampa** (m·g·cos θ), que é a normal. O atrito segura o bloco se ele for grande o bastante.
+
+O bloco **começa a escorregar** quando o ângulo passa de um valor crítico, dado por **tan θ = μ**.
+
+<RampaQueEscorrega />
+
+<Brincando titulo="Rampa: a hora em que o tapete escorrega">
+
+Coloque uma caixa numa tábua e vá levantando uma ponta. No começo, nada acontece, pois o atrito segura. Mas, num certo ângulo, a caixa de repente "perde a briga" e começa a escorregar. Esse ângulo é um jeito simples de medir o atrito: quanto mais difícil escorregar, maior o ângulo. Uma caixa sobre gelo escorregaria com ângulo bem pequeno.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um bloco repousa numa rampa. Os testes mostram que ele começa a escorregar quando o ângulo chega a 30°. Quanto vale μ? (tan 30° ≈ 0,58)">
+  <Passo>No ângulo crítico, tan θ = μ.</Passo>
+  <Passo>μ = tan 30° ≈ **0,58**.</Passo>
+  <Passo>Ou seja: para ângulos menores que 30°, o atrito segura o bloco.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O coeficiente de atrito estático entre um bloco e uma rampa é 1. Em que ângulo, em graus, ele começa a escorregar? (tan 45° = 1)" resposta="45" dica="tan θ = μ." resolucao="tan θ = 1, então θ = 45°." />
+
+<Exercicio enunciado="Um bloco repousa numa rampa de 30° e não escorrega. Se μ vale 0,7, ele escorregaria numa rampa de 30°? Responda 1 para sim e 0 para não. (tan 30° ≈ 0,58)" resposta="0" dica="Compare tan θ com μ." resolucao="tan 30° ≈ 0,58 é menor que 0,7: o atrito segura o bloco. Resposta: não (0)." />
+
+## Frear: o atrito na estrada
+
+Quando um carro freia, **a força que o para é o atrito** entre os pneus e a pista. Com f = μ·m·g e a = f ÷ m, a desaceleração é **a = μ · g**, que não depende da massa do carro. A distância até parar vem de v² = 2·a·d:
+
+> **d = v² ÷ (2 · μ · g)**
+
+Duas consequências importantes: (1) **dobrar a velocidade quadruplica** a distância; (2) pista molhada ou com gelo (μ pequeno) aumenta muito essa distância.
+
+<DistanciaDeFrenagem />
+
+<Brincando titulo="Frenagem: o quadrado da velocidade">
+
+Quem anda a 40 km/h e vê um obstáculo para antes de quem anda a 80 km/h, mas não só duas vezes antes: **quatro vezes** antes, em distância. É que a distância de frenagem cresce com o quadrado da velocidade. Duplicar a velocidade é como pedir ao carro para ter quatro vezes mais pista para parar.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um carro a 20 m/s freia com as rodas travadas num asfalto com μ = 0,8 (g = 10 m/s²). Qual a distância até parar?">
+  <Passo>Desaceleração: a = μ · g = 0,8 × 10 = **8 m/s²**.</Passo>
+  <Passo>d = v² ÷ (2a) = 400 ÷ 16.</Passo>
+  <Passo>d = **25 m**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="O mesmo carro, a 40 m/s, no mesmo asfalto. Qual a distância?">
+  <Passo>Mesma desaceleração: 8 m/s².</Passo>
+  <Passo>d = 1.600 ÷ 16 = **100 m**.</Passo>
+  <Passo>Dobrou a velocidade, e a distância ficou **4 vezes** maior (25 → 100).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a desaceleração, em m/s², de um carro freando com μ = 0,5? (use g = 10 m/s²)" resposta="5" dica="a = μ · g." resolucao="a = 0,5 × 10 = 5 m/s²." />
+
+<Exercicio enunciado="Um carro a 10 m/s freia com desaceleração de 5 m/s². Qual a distância até parar, em metros?" resposta="10" dica="d = v² ÷ (2a)." resolucao="d = 100 ÷ 10 = 10 m." />
+
+<Exercicio enunciado="Se a velocidade de um carro triplica, por quanto fica multiplicada a distância de frenagem?" resposta="9" dica="d depende de v ao quadrado." resolucao="3² = 9: a distância fica 9 vezes maior." />
+
+<Aprofundar titulo="Freio ABS e rodas travadas">
+
+Rodas travadas escorregam no chão, e o atrito cinético costuma ser menor que o estático máximo. Com a roda rolando no limite do escorregão, o atrito é o estático, e é maior. O freio ABS "solta e aperta" o freio muitas vezes por segundo para manter as rodas no limite e, assim, frear melhor e ainda conseguir fazer a curva.
+
+</Aprofundar>
+
+## Andar, correr e o atrito que ajuda
+
+O atrito não só atrapalha. Ao andar, o seu pé **empurra o chão para trás** e o chão, por reação, **empurra você para a frente**: essa força é o atrito estático (o pé não escorrega). Se o chão for gelo, o pé escorrega, e a força some.
+
+- Carros aceleram do mesmo jeito: o pneu empurra a pista para trás, e o atrito empurra o carro para a frente.
+- O tênis de futebol tem travas e o de corrida tem borracha áspera: para aumentar μ.
+- Freios, cintos e parafusos funcionam por atrito.
+
+<Exercicio enunciado="Ao andar, o atrito do chão sobre o seu pé aponta para a frente (1) ou para trás (2)?" resposta="1" dica="Pense na reação: o pé empurra o chão para trás." resolucao="O pé empurra o chão para trás e, por reação, o chão (atrito) empurra você para a frente: opção 1." />
+
+## Atrito com o ar e com a água
+
+Corpos que se movem no ar ou na água sofrem uma **resistência** que cresce com a velocidade. Num paraquedista, ela começa pequena, mas aumenta conforme ele acelera. Quando iguala o peso, a força resultante zera e a velocidade para de crescer: é a <Termo cor="verde">velocidade terminal</Termo>.
+
+<QuedaComParaquedas />
+
+Para uma pessoa em queda livre de bruços, a velocidade terminal fica na casa dos 200 km/h; com o paraquedas aberto, cai para cerca de 20 a 25 km/h.
+
+<Brincando titulo="Velocidade terminal: a mão para fora do carro">
+
+Estique a mão para fora do carro andando devagar: quase não sente nada. Em velocidade alta, o vento empurra a mão com muita força. A resistência do ar cresce com a velocidade. Na queda do paraquedista é igual: quando o "vento" fica tão forte quanto o peso, o aumento de velocidade para.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um paraquedista de 80 kg cai em velocidade terminal constante (g = 10 m/s²). Qual a força da resistência do ar?">
+  <Passo>Velocidade constante: a resultante é zero.</Passo>
+  <Passo>Resistência = peso = 80 × 10.</Passo>
+  <Passo>R = **800 N**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um paraquedista de 70 kg está em velocidade terminal (g = 10 m/s²). Qual a resistência do ar, em newtons?" resposta="700" dica="Resultante nula." resolucao="R = P = 70 × 10 = 700 N." />
+
+<Exercicio enunciado="Um bloco de 4 kg escorrega com velocidade constante num chão com atrito. A força que o empurra é de 12 N. Qual o atrito, em newtons?" resposta="12" dica="Velocidade constante: equilíbrio." resolucao="Sem aceleração, a resultante é zero: f = F = 12 N." />
+
+## Aumentar ou diminuir o atrito
+
+Engenheiros passam a vida ajustando o atrito: ele precisa ser **alto** onde queremos aderência e **baixo** onde queremos deslizar.
+
+- **Para aumentar:** pneus com sulcos, solas de borracha, areia na pista, rugosidade nos pisos de banheiro, luvas de goleiro.
+- **Para diminuir:** óleo e graxa nas engrenagens, rolamentos (a bolinha rola em vez de deslizar), cera nos esquis, pó de giz nas mãos do ginasta (para secar, e não para escorregar).
+- **Rolar é melhor que deslizar:** por isso foi inventada a **roda**. Arrastar uma caixa dá muito mais trabalho que colocá-la sobre rodinhas.
+
+<Brincando titulo="Roda: por que rolar é mais fácil">
+
+Pense em arrastar uma geladeira pelo corredor. Dá muito trabalho porque a geladeira desliza e o atrito do fundo dela com o chão é grande. Coloque rodinhas debaixo dela: agora, a cada instante, o ponto que toca o chão está **parado** em relação ao chão, e não escorregando. O atrito que sobra é bem pequeno. É por isso que carrinhos e malas de rodinha existem.
+
+</Brincando>
+
+## Para onde vai a energia do atrito
+
+Esfregue as mãos uma na outra por alguns segundos: elas **esquentam**. O atrito transforma o movimento em **calor**. É assim que se acende fogo girando um graveto, e é por isso que freios e pneus esquentam. Esse calor é "perdido" para o ambiente, e por isso as máquinas reais nunca funcionam para sempre sem uma fonte de energia: o atrito vai tirando a energia delas. Esse assunto volta na cápsula de **Trabalho e energia**.
+
+<ExemploResolvido titulo="Um bloco de 2 kg desliza num chão com μ = 0,5 (g = 10 m/s²) a uma velocidade inicial de 6 m/s. Em quanto tempo ele para?">
+  <Passo>Atrito: f = 0,5 × 2 × 10 = 10 N.</Passo>
+  <Passo>Desaceleração: a = f ÷ m = 10 ÷ 2 = 5 m/s² (igual a μ · g).</Passo>
+  <Passo>Tempo: t = v ÷ a = 6 ÷ 5 = **1,2 s**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um disco desliza no gelo com μ = 0,1 (g = 10 m/s²). Qual a desaceleração dele, em m/s²?" resposta="1" dica="a = μ · g." resolucao="a = 0,1 × 10 = 1 m/s²." />
+
+<Exercicio enunciado="Um bloco a 8 m/s desacelera a 2 m/s² por causa do atrito. Em quantos segundos ele para?" resposta="4" dica="t = v ÷ a." resolucao="t = 8 ÷ 2 = 4 s." />
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O atrito age em que sentido em relação ao movimento?',
+    opcoes: ['No mesmo sentido', 'No sentido contrário ao movimento (ou à tendência dele)', 'Perpendicular'],
+    correta: 1,
+    explicacao: 'O atrito se opõe ao deslizamento.',
+  },
+  {
+    enunciado: 'Qual a fórmula do atrito cinético?',
+    opcoes: ['f = μ · N', 'f = m · g', 'f = N ÷ μ'],
+    correta: 0,
+    explicacao: 'Atrito = coeficiente de atrito vezes a normal.',
+  },
+  {
+    enunciado: 'Um bloco parado é empurrado com força menor que o atrito máximo. O atrito...',
+    opcoes: ['é zero', 'tem o mesmo valor da força aplicada', 'é maior que a força aplicada'],
+    correta: 1,
+    explicacao: 'O atrito estático cancela a força aplicada, até o máximo.',
+  },
+  {
+    enunciado: 'Em geral, o atrito estático máximo é...',
+    opcoes: ['menor que o cinético', 'igual ao cinético', 'maior ou igual ao cinético'],
+    correta: 2,
+    explicacao: 'Em geral é preciso mais força para começar a mover que para manter o movimento.',
+  },
+  {
+    enunciado: 'Um bloco de 10 kg, μ = 0,5 e g = 10 m/s². Qual o atrito cinético?',
+    opcoes: ['5 N', '50 N', '100 N'],
+    correta: 1,
+    explicacao: 'N = 100 N, f = 0,5 × 100 = 50 N.',
+  },
+  {
+    enunciado: 'No modelo da escola, o atrito depende da área de contato?',
+    opcoes: ['Sim, bastante', 'Não, só de μ e da normal', 'Só no gelo'],
+    correta: 1,
+    explicacao: 'O modelo f = μ · N não usa a área.',
+  },
+  {
+    enunciado: 'Numa rampa, o bloco começa a escorregar quando...',
+    opcoes: ['tan θ passa de μ', 'sen θ vale 1', 'o peso fica zero'],
+    correta: 0,
+    explicacao: 'O ângulo crítico é dado por tan θ = μ.',
+  },
+  {
+    enunciado: 'Dobrando a velocidade de um carro, a distância de frenagem...',
+    opcoes: ['dobra', 'quadruplica', 'não muda'],
+    correta: 1,
+    explicacao: 'd = v² ÷ (2μg): depende do quadrado da velocidade.',
+  },
+  {
+    enunciado: 'Na chuva, a distância de frenagem em geral...',
+    opcoes: ['diminui', 'não muda', 'aumenta, pois μ diminui'],
+    correta: 2,
+    explicacao: 'Com pista molhada, μ é menor e a distância fica maior.',
+  },
+  {
+    enunciado: 'Qual força nos empurra para a frente quando andamos?',
+    opcoes: ['O atrito do chão sobre o pé', 'O peso', 'A normal'],
+    correta: 0,
+    explicacao: 'O pé empurra o chão para trás; por reação, o atrito do chão nos empurra para a frente.',
+  },
+  {
+    enunciado: 'Um bloco de 5 kg é empurrado com 30 N e o atrito é 10 N. A aceleração é...',
+    opcoes: ['4 m/s²', '8 m/s²', '6 m/s²'],
+    correta: 0,
+    explicacao: '(30 − 10) ÷ 5 = 4 m/s².',
+  },
+  {
+    enunciado: 'Quando se atinge a velocidade terminal, a força resultante sobre o corpo é...',
+    opcoes: ['igual ao peso', 'zero', 'infinita'],
+    correta: 1,
+    explicacao: 'A resistência do ar iguala o peso, então a resultante é zero e a velocidade fica constante.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Atrito:** força de contato que se opõe ao deslizamento (ou à tendência dele), paralela às superfícies.
+- **Estático:** parado, cresce até um máximo (μₑ · N). **Cinético:** deslizando, f = μ · N, em geral um pouco menor.
+- **Coeficiente μ:** número sem unidade; depende das duas superfícies, e não da área de contato (no modelo simples).
+- **Rampa:** o bloco escorrega quando tan θ passa de μ.
+- **Frenagem:** a = μ·g e d = v² ÷ (2μg); dobrar a velocidade quadruplica a distância.
+- **Andar e acelerar** dependem do atrito do chão; no ar, a resistência cresce com a velocidade até a velocidade terminal.
+
+**Um pouco de história.** Leonardo da Vinci já media o atrito. Amontons, em 1699, formulou suas leis, e Coulomb, em 1785, distinguiu o atrito de repouso do de movimento.
+
+</Resumo>
+
+O atrito é só uma das forças da natureza. Uma outra puxa a Lua em volta da Terra: veja a gravitação a seguir.
+
+<Conexoes />
+
+</Etapa>
