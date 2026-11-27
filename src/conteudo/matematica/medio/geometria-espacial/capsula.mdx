@@ -1,0 +1,474 @@
+import LataIdeal from '../../../../components/simulacoes/LataIdeal'
+import PoliedrosEuler from '../../../../components/simulacoes/PoliedrosEuler'
+import UmTercoDoPrisma from '../../../../components/simulacoes/UmTercoDoPrisma'
+import ConeEsferaCilindro from '../../../../components/simulacoes/ConeEsferaCilindro'
+import CaixaDeFolha from '../../../../components/simulacoes/CaixaDeFolha'
+
+{/* Fatos históricos conferidos na Wikipedia (Platonic solid, Euler characteristic, On the Sphere and Cylinder, Cavalieri's principle), listadas no meta.ts. As medidas da pirâmide de Quéops são aproximadas. */}
+
+<Etapa id="gancho">
+
+Abra a geladeira e olhe: as latas de refrigerante são **cilindros**. Por que não cubos, que se empilhariam melhor? Por que não esferas, que guardam mais líquido para o mesmo material? E as caixas de leite são retangulares, mas as de sopa são redondas. Alguém **escolheu** essas formas, e a escolha tem a ver com matemática.
+
+A matemática dos objetos em **três dimensões** é a <Termo cor="azul">geometria espacial</Termo>. Ela mede o quanto cabe dentro de uma forma (o **volume**) e o quanto de material cobre por fora (a **área da superfície**), e responde a perguntas de embalagem, de construção e até de natureza.
+
+<Palpite
+  chave="inicial"
+  pergunta="Duas latas de 350 mL: uma baixinha e larga, outra alta e fina. Gastam a mesma quantidade de metal?"
+  opcoes={['Sim, o volume é o mesmo', 'Não: existe um formato que gasta menos metal', 'Quanto mais alta, menos metal']}
+/>
+
+Nesta cápsula você vai conhecer os poliedros e a relação de Euler, os cinco sólidos de Platão, os volumes de prismas, pirâmides, cilindros, cones e esferas, o que acontece quando um sólido cresce e como usar tudo isso para escolher a melhor forma de uma embalagem.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Os sólidos fascinaram pensadores desde que alguém reparou que o cubo, a pirâmide e a esfera aparecem na natureza e nas construções.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 2.500 a.C.', texto: 'No Egito, a Grande Pirâmide de Gizé é erguida, uma obra de geometria de sólidos em escala gigante.' },
+  { ano: 'Cerca de 360 a.C.', texto: 'Platão associa cinco sólidos regulares aos elementos da natureza, no Timeu.' },
+  { ano: 'Cerca de 300 a.C.', texto: 'Euclides, nos Elementos, constrói os cinco sólidos regulares e mostra que não há outros.' },
+  { ano: 'Cerca de 250 a.C.', texto: 'Arquimedes descobre as razões entre a esfera, o cone e o cilindro.' },
+  { ano: '1596', texto: 'Kepler propõe que as órbitas dos planetas encaixam os cinco sólidos de Platão uns nos outros (uma ideia bonita, mas errada).' },
+  { ano: '1635', texto: 'Cavalieri publica o método dos indivisíveis, que compara volumes por camadas.' },
+  { ano: '1750', texto: 'Euler escreve a relação entre vértices, arestas e faces dos poliedros.' },
+]} />
+
+## Platão e os cinco sólidos
+
+No **Timeu**, **Platão** descreve um mundo feito de cinco formas perfeitas: o tetraedro era o **fogo** (ponta afiada), o cubo era a **terra** (estável), o octaedro era o **ar**, o icosaedro era a **água** (quase rola) e o dodecaedro representava o **cosmos** inteiro. Hoje sabemos que a ideia de elementos estava errada, mas os cinco sólidos continuam sendo os únicos poliedros **regulares**, e por isso levam o nome dele.
+
+## Arquimedes e o túmulo
+
+**Arquimedes** (cerca de 287–212 a.C.) calculou o volume da esfera comparando-o ao do cilindro que a envolve: a esfera cabe exatamente **dois terços** do cilindro. Dizem que ele ficou tão orgulhoso que pediu para gravar uma esfera dentro de um cilindro no seu túmulo. Mais de um século depois, o orador romano Cícero, ao procurá-lo, encontrou-o encoberto pelo mato, reconhecido por essa figura.
+
+## Euler e a relação mágica
+
+Em 1750, o suíço **Leonhard Euler** percebeu algo curioso: em todo poliedro convexo, se você contar os vértices, as arestas e as faces, a conta V − A + F dá sempre **2**. Isso vale para um cubo, uma pirâmide, um diamante lapidado ou uma bola de futebol de gomos. Foi o início de um ramo novo, a topologia.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Do plano ao espaço
+
+Uma figura **plana** (quadrado, círculo) tem comprimento e largura, e mede-se por **área**. Um **sólido** tem também **altura** (profundidade), e mede-se de duas formas:
+
+- <Termo cor="azul">Volume:</Termo> quanto espaço o sólido ocupa por dentro (em cm³, m³, litros...).
+- <Termo cor="coral">Área da superfície:</Termo> quanto "papel de embrulho" cobre o sólido por fora (em cm², m²...).
+
+Os dois são **diferentes**: dá para ter muito volume com pouca superfície (uma bola) ou pouco volume com muita superfície (uma folha amassada).
+
+## 2. Poliedros e corpos redondos
+
+Os sólidos se dividem em dois grandes grupos:
+
+- <Termo cor="verde">Poliedros:</Termo> só têm faces **planas**. As faces são polígonos, as arestas são os lados que se encontram e os vértices são os cantos. Ex.: cubo, prisma, pirâmide.
+- <Termo cor="amarelo">Corpos redondos:</Termo> têm alguma parte curva. Ex.: cilindro, cone, esfera.
+
+<Brincando titulo="Volume: pilhas de cartas">
+
+Pegue um baralho. Cada carta é uma "folha" fininha de área igual à da carta. Empilhar 52 cartas faz um bloco com **a mesma base** da carta e uma **altura** de 52 espessuras. O volume do bloco é tudo isso junto: (área da carta) × (número de cartas × espessura).
+
+Qualquer sólido **empilhado** assim, com todas as camadas iguais, tem volume = **área da base × altura**. É a regra do prisma e do cilindro. Se você **entorta a pilha** (como uma torre inclinada), o volume continua o mesmo, porque o número de camadas e o tamanho de cada uma não mudou.
+
+</Brincando>
+
+## 3. Pirâmides: um terço do prisma
+
+Uma pirâmide e um prisma com a **mesma base** e a **mesma altura**: quem tem mais volume? O prisma, claro, porque a pirâmide vai afinando. Mas quanto? A resposta é surpreendente e exata: **a pirâmide tem um terço** do volume do prisma.
+
+<Brincando titulo="Pirâmide: três pirâmides montam um cubo">
+
+Se você cortar um cubo de modo certo, saem **três pirâmides iguais**, cada uma com a base de uma face do cubo e o topo no canto oposto. As três juntas formam o cubo inteiro.
+
+Então cada pirâmide é **1/3** do cubo. Como o cubo é "base × altura", a pirâmide é (base × altura) ÷ 3. A regra vale para qualquer pirâmide e para o cone, que é uma pirâmide com a base redonda.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Duas latas de 350 mL: uma baixinha e larga, outra alta e fina. Gastam a mesma quantidade de metal?"
+  opcoes={['Sim, o volume é o mesmo', 'Não: existe um formato que gasta menos metal', 'Quanto mais alta, menos metal']}
+  correta={1}
+  explicacao="O volume é o mesmo, mas a superfície muda. Uma lata muito baixa e larga tem tampas enormes; uma muito alta e fina tem lateral enorme. No meio existe um formato com a menor superfície: aquele em que a altura é igual ao diâmetro (2 raios)."
+>
+
+Mexa no raio da lata. O volume fica sempre em 350 mL; veja a quantidade de metal:
+
+<LataIdeal />
+
+O ponto verde é o mínimo de metal. Compare latas bem altas e bem baixas com ele.
+
+Agora o palpite do começo. Duas latas de 350 mL: uma baixa e larga, outra alta e fina. Gastam o mesmo metal?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Sim, o volume é o mesmo', 'Não: existe um formato que gasta menos metal', 'Quanto mais alta, menos metal']}
+  correta={1}
+  seAcertou="Isso: o volume é igual, mas a superfície muda. Existe um formato ideal, em que a altura é o dobro do raio."
+  seErrou="O certo é: não gastam o mesmo. Para o mesmo volume, muda a superfície, e há um formato (altura = diâmetro) que usa menos metal. Uma lata muito alta e uma muito baixa gastam mais."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Faces, arestas e vértices
+
+Em um poliedro:
+
+- **Faces (F):** as superfícies planas.
+- **Arestas (A):** os segmentos onde duas faces se encontram.
+- **Vértices (V):** os cantos, onde três ou mais arestas se encontram.
+
+<PoliedrosEuler />
+
+Em todos eles: **V − A + F = 2**. Essa é a <Termo cor="azul">relação de Euler</Termo>. Ela vale para poliedros **convexos** (sem buracos nem reentrâncias).
+
+<ExemploResolvido titulo="Achando o que falta com Euler">
+  <Passo>Um poliedro convexo tem 6 faces e 12 arestas. Quantos vértices?</Passo>
+  <Passo>V − A + F = 2 → V − 12 + 6 = 2.</Passo>
+  <Passo>V = 2 + 12 − 6 = **8**. (É o cubo: 8 vértices.)</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um poliedro convexo tem 10 faces e 16 arestas. Quantos vértices ele tem?" resposta="8" dica="V = 2 + A − F." resolucao="V = 2 + 16 − 10 = 8." />
+
+<Exercicio enunciado="O icosaedro tem 20 faces (triângulos) e 30 arestas. Quantos vértices?" resposta="12" dica="V = 2 + A − F." resolucao="V = 2 + 30 − 20 = 12." />
+
+### Contar arestas pelas faces
+
+Cada aresta é compartilhada por **duas faces**. Então, se você somar os lados de todas as faces, conta cada aresta **duas vezes**.
+
+<ExemploResolvido titulo="Arestas do dodecaedro">
+  <Passo>O dodecaedro tem 12 faces pentagonais (5 lados cada).</Passo>
+  <Passo>Soma dos lados das faces: 12 × 5 = 60.</Passo>
+  <Passo>Cada aresta foi contada 2 vezes: A = 60 ÷ 2 = **30**.</Passo>
+  <Passo>Pela relação de Euler: V = 2 + 30 − 12 = **20 vértices**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um poliedro tem 8 faces triangulares (como o octaedro). Quantas arestas?" resposta="12" dica="Cada face tem 3 lados e cada aresta é contada 2 vezes." resolucao="8 × 3 ÷ 2 = 12." />
+
+<Exercicio enunciado="Um poliedro tem 6 faces quadradas. Quantas arestas?" resposta="12" dica="6 × 4 ÷ 2." resolucao="24 ÷ 2 = 12." />
+
+## Por que só cinco sólidos de Platão?
+
+Um sólido de Platão (regular) tem todas as faces iguais e polígonos regulares, e em cada vértice se encontra o mesmo número de faces. Para o canto "fechar" (formar um vértice), a soma dos ângulos das faces que se encontram nele precisa ser **menor que 360°**. Com 360° exatos, o canto fica plano, e com mais, não fecha.
+
+<Formula>
+  <Linha>3 triângulos (3 × 60° = 180°): tetraedro</Linha>
+  <Linha>4 triângulos (240°): octaedro · 5 triângulos (300°): icosaedro</Linha>
+  <Linha>3 quadrados (270°): cubo · 3 pentágonos (324°): dodecaedro</Linha>
+</Formula>
+
+Com 6 triângulos (360°), 4 quadrados (360°) ou 3 hexágonos (360°), o canto fica plano: viram **pavimentações**, e não sólidos. E 3 heptágonos passariam de 360°. Resultado: **só cinco** sólidos regulares.
+
+<Brincando titulo="Sólidos de Platão: o canto que precisa 'fechar'">
+
+Imagine montar um sólido com pedaços de papel, colando as faces num canto. Com poucas faces no canto, o papel forma um "chapéu" pontudo: dá para fechar. Se você juntar faces demais, o chapéu vai **achatando**, até virar uma mesa plana. Passou disso, o papel não cabe, enrola e **amassa**.
+
+Os pontos onde o papel "fecha" bem são só cinco combinações: três, quatro ou cinco triângulos; três quadrados; três pentágonos. É por isso que só existem cinco sólidos regulares.
+
+</Brincando>
+
+<Aprofundar titulo="Como Euler explica os sólidos de Platão">
+
+Chame de p o número de lados de cada face e de q o número de faces em cada vértice. Contando as arestas pelas faces: p·F = 2A. Contando pelos vértices: q·V = 2A. Colocando V, A e F na relação de Euler (V − A + F = 2) e dividindo por 2A, sai: 1/q + 1/p = 1/2 + 1/A.
+
+Como 1/A é positivo, é preciso que 1/p + 1/q seja maior que 1/2. Só cinco pares (p, q) servem: (3,3), (3,4), (4,3), (3,5), (5,3), que são exatamente o tetraedro, o octaedro, o cubo, o icosaedro e o dodecaedro.
+
+</Aprofundar>
+
+## Prismas
+
+Um <Termo cor="verde">prisma</Termo> tem duas bases iguais e paralelas (polígonos) e faces laterais que são paralelogramos. O **volume** é a área da base vezes a altura, e a **área total** é duas bases mais as faces laterais.
+
+<Formula>
+  <Linha>V = área da base × altura</Linha>
+  <Linha>caixa (paralelepípedo): V = comprimento × largura × altura</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Quantos litros cabem numa piscina?">
+  <Passo>Uma piscina tem 8 m de comprimento, 4 m de largura e 1,5 m de profundidade.</Passo>
+  <Passo>V = 8 × 4 × 1,5 = **48 m³**.</Passo>
+  <Passo>Cada m³ tem 1.000 litros, então cabem **48.000 litros**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma caixa d'água tem 2 m de comprimento, 1,5 m de largura e 1 m de altura. Quantos litros cabem nela?" resposta="3000" dica="V = 2 × 1,5 × 1 em m³; 1 m³ = 1.000 L." resolucao="3 m³ = 3.000 litros." />
+
+<Exercicio enunciado="Quantos cm² de papelão tem a superfície de uma caixa de 3 cm × 4 cm × 5 cm?" resposta="94" dica="Área = 2·(3·4 + 3·5 + 4·5)." resolucao="2 × (12 + 15 + 20) = 94 cm²." />
+
+<Exercicio enunciado="Um cubo tem aresta 5 cm. Qual a área total da sua superfície, em cm²?" resposta="150" dica="6 faces quadradas de lado 5." resolucao="6 × 25 = 150 cm²." />
+
+<Aprofundar titulo="O princípio de Cavalieri">
+
+Em 1635, Bonaventura Cavalieri disse algo que parece óbvio e é muito poderoso: se dois sólidos têm a **mesma altura** e, em cada nível, as seções (fatias) têm a **mesma área**, os dois têm o **mesmo volume**.
+
+É por isso que a pilha de cartas inclinada tem o mesmo volume da reta: as fatias horizontais são as mesmas. O princípio justifica a regra "área da base × altura" para prismas inclinados e foi um passo importante rumo ao cálculo integral.
+
+</Aprofundar>
+
+## Pirâmides e cones
+
+A <Termo cor="amarelo">pirâmide</Termo> tem uma base poligonal e o topo num ponto só (o vértice). O <Termo cor="amarelo">cone</Termo> é parecido, com base circular. Os dois têm **um terço** do volume do prisma ou cilindro de mesma base e altura.
+
+<Formula>
+  <Linha>V = (área da base × altura) ÷ 3</Linha>
+  <Linha>cone: V = (π·r²·h) ÷ 3</Linha>
+</Formula>
+
+<UmTercoDoPrisma />
+
+<ExemploResolvido titulo="Volume de uma pirâmide">
+  <Passo>Uma pirâmide tem base quadrada de lado 6 cm e altura 8 cm.</Passo>
+  <Passo>Área da base: 6 × 6 = 36 cm².</Passo>
+  <Passo>V = 36 × 8 ÷ 3 = **96 cm³**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma pirâmide tem base de área 9 m² e altura 5 m. Qual o volume, em m³?" resposta="15" dica="V = (base × altura) ÷ 3." resolucao="9 × 5 ÷ 3 = 15." />
+
+<Aprofundar titulo="A Grande Pirâmide de Gizé">
+
+A Grande Pirâmide tem base quadrada de cerca de 230 m de lado e altura original estimada em 146,6 m. Pela fórmula, V ≈ (230² × 146,6) ÷ 3 ≈ 2,6 milhões de m³ de pedra. Hoje ela está um pouco mais baixa (cerca de 138 m), porque o topo e o revestimento se perderam ao longo dos séculos.
+
+</Aprofundar>
+
+## Cilindros
+
+O <Termo cor="azul">cilindro</Termo> é um "prisma redondo": duas bases circulares iguais e uma lateral curva. Se você **planificar** (abrir) a lateral, ela vira um **retângulo** de altura h e largura igual ao perímetro da base, 2πr.
+
+<Formula>
+  <Linha>V = π·r²·h</Linha>
+  <Linha>área lateral = 2·π·r·h</Linha>
+  <Linha>área total = 2·π·r·(r + h)</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Volume de um cilindro (com π ≈ 3)">
+  <Passo>Um cilindro tem raio 2 cm e altura 5 cm. Use π ≈ 3.</Passo>
+  <Passo>Área da base: 3 × 2² = 12 cm².</Passo>
+  <Passo>V = 12 × 5 = **60 cm³**.</Passo>
+  <Passo>Com a calculadora (π = 3,14159...), V ≈ 62,8 cm³.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um cilindro tem raio 2 cm e altura 5 cm. Qual o volume, em cm³, usando π = 3?" resposta="60" dica="V = π·r²·h." resolucao="3 × 4 × 5 = 60." />
+
+<Exercicio enunciado="Ao abrir a lateral de um cilindro de raio 10 cm, qual a largura do retângulo, em cm, usando π = 3?" resposta="60" dica="A largura é o perímetro da base: 2πr." resolucao="2 × 3 × 10 = 60 cm." />
+
+<Exercicio enunciado="Um cone tem raio 3 cm e altura 4 cm. Qual o volume, em cm³, usando π = 3?" resposta="36" dica="V = π·r²·h ÷ 3." resolucao="3 × 9 × 4 ÷ 3 = 36." />
+
+### Cone: a geratriz
+
+No cone, a lateral é inclinada, e o comprimento dessa "ladeira" é a <Termo cor="coral">geratriz</Termo> g, que sai do Pitágoras: g² = r² + h². A área lateral é **π·r·g**.
+
+<ExemploResolvido titulo="Área lateral de um cone">
+  <Passo>Cone com r = 3 cm e h = 4 cm.</Passo>
+  <Passo>g = √(3² + 4²) = √25 = 5 cm.</Passo>
+  <Passo>Área lateral = π·r·g = 3 × 3 × 5 = **45 cm²** (com π ≈ 3).</Passo>
+</ExemploResolvido>
+
+## Esferas
+
+A <Termo cor="verde">esfera</Termo> é o conjunto de pontos a uma mesma distância (o raio) do centro. As fórmulas:
+
+<Formula>
+  <Linha>V = 4/3 · π · r³</Linha>
+  <Linha>área da superfície = 4 · π · r²</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Uma bola de raio 6 cm (com π ≈ 3)">
+  <Passo>Volume: 4/3 × 3 × 6³ = 4 × 216 = **864 cm³**.</Passo>
+  <Passo>Superfície: 4 × 3 × 6² = 12 × 36 = **432 cm²**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a área da superfície de uma esfera de raio 6 cm, usando π = 3, em cm²?" resposta="432" dica="A = 4·π·r²." resolucao="4 × 3 × 36 = 432." />
+
+<Exercicio enunciado="Qual o volume de uma esfera de raio 3 cm, usando π = 3, em cm³?" resposta="108" dica="V = 4/3·π·r³." resolucao="4/3 × 3 × 27 = 108." />
+
+## A descoberta de Arquimedes
+
+Coloque uma **esfera** de raio r dentro de um **cilindro** de raio r e altura 2r (a esfera encosta nas bases e na lateral). Arquimedes descobriu que o volume da esfera é **2/3** do volume do cilindro. E um **cone** de mesmo raio e altura 2r tem **1/3** do cilindro. Em ordem: cone : esfera : cilindro = **1 : 2 : 3**.
+
+<ConeEsferaCilindro />
+
+<Brincando titulo="Cone, esfera e cilindro: a jarra e os três copos">
+
+Imagine que o cilindro é uma jarra cheia de água. Despejando a água em um cone de mesmo raio e mesma altura, você precisa **3 cones** para esvaziar a jarra. Esvaziando a jarra numa esfera (do tamanho que cabe dentro), a esfera pega **dois terços** e **sobra um terço** na jarra.
+
+Por isso a razão é 1 : 2 : 3: o cone leva 1 parte, a esfera leva 2, a jarra inteira tem 3.
+
+</Brincando>
+
+<Exercicio enunciado="Um cilindro circunscrito a uma esfera tem volume 300 cm³. Qual o volume da esfera, em cm³?" resposta="200" dica="A esfera é 2/3 do cilindro." resolucao="2/3 × 300 = 200." />
+
+## Quando o sólido cresce
+
+Se você multiplica **todas as medidas** de um sólido por um fator k (como ao ampliar uma maquete), as **áreas** viram k² vezes maiores e o **volume** vira k³ vezes maior.
+
+<Formula>
+  <Linha>medidas × k → áreas × k², volumes × k³</Linha>
+</Formula>
+
+<Brincando titulo="Escala: o gigante que não anda">
+
+Se um homem fosse ampliado 10 vezes em todas as direções, ele teria 10 vezes a altura, mas 100 vezes a área dos músculos (a **força** depende da área da seção) e **1.000 vezes** o volume e o **peso**. Os ossos das pernas, que suportam o peso, seriam proporcionalmente muito mais fracos.
+
+Por isso o gigante da ficção não andaria bem, e por isso formigas carregam muitas vezes o próprio peso, enquanto elefantes precisam de pernas grossas como colunas.
+
+</Brincando>
+
+<ExemploResolvido titulo="Cubo ampliado">
+  <Passo>Um cubo de aresta 2 cm vira um cubo de aresta 6 cm. O fator é k = 3.</Passo>
+  <Passo>A superfície fica 3² = **9 vezes** maior.</Passo>
+  <Passo>O volume fica 3³ = **27 vezes** maior (de 8 cm³ para 216 cm³).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um cubo de aresta 2 cm é ampliado para aresta 6 cm. Quantas vezes o volume aumenta?" resposta="27" dica="Fator k = 3; volume × k³." resolucao="3³ = 27." />
+
+<Exercicio enunciado="Se todas as medidas de um sólido dobram, quantas vezes a área da superfície aumenta?" resposta="4" dica="Área × k²." resolucao="2² = 4." />
+
+## Qual a melhor forma de uma embalagem?
+
+Dois problemas de "melhor formato" aparecem o tempo todo na indústria.
+
+### A lata ideal
+
+Para um volume fixo V, qual cilindro usa menos metal? Pela matemática (com a ajuda do cálculo), o mínimo ocorre quando a **altura é igual ao diâmetro**: h = 2r. Com 350 mL, isso dá raio de 3,8 cm e altura de 7,6 cm. As latas reais são um pouco mais altas e finas, porque também importam o jeito de segurar, o empilhamento e o custo da produção.
+
+### A caixa de uma folha
+
+Pegue uma folha quadrada de lado L, corte quadradinhos de lado x nos quatro cantos e dobre as abas. Sai uma caixa sem tampa de volume V = x·(L − 2x)². Cortes pequenos dão caixas baixas e largas; cortes grandes dão caixas altas e estreitas. O máximo está em **x = L ÷ 6**.
+
+<CaixaDeFolha />
+
+<ExemploResolvido titulo="Caixa de uma folha de 24 cm">
+  <Passo>Folha quadrada de 24 cm, cortes de 4 cm nos cantos.</Passo>
+  <Passo>A base fica (24 − 2·4) = 16 cm de lado, e a altura é 4 cm.</Passo>
+  <Passo>V = 16 × 16 × 4 = **1.024 cm³**. É o máximo, porque 4 = 24 ÷ 6.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="De uma folha quadrada de 12 cm, corte quadrados de 2 cm nos cantos. Qual o volume da caixa, em cm³?" resposta="128" dica="Base (12 − 4) = 8 cm; altura 2 cm." resolucao="8 × 8 × 2 = 128." />
+
+<Aprofundar titulo="Por que a lata ideal tem altura igual ao diâmetro">
+
+A área do metal é A(r) = 2πr² + 2V ÷ r, já trocando a altura por V ÷ (πr²). Para achar o raio que dá o menor A, calcula-se onde a taxa de variação (a derivada) é zero: 4πr − 2V ÷ r² = 0, ou seja, r³ = V ÷ (2π).
+
+Com V = π·r²·h, isso dá r³ = π·r²·h ÷ (2π) = r²·h ÷ 2, logo h = 2r. A altura é o diâmetro. Esse tipo de problema de "melhor forma" é uma das aplicações mais antigas do cálculo.
+
+</Aprofundar>
+
+## Erros comuns
+
+- **Confundir volume e área.** Volume é cm³ (espaço dentro); área é cm² (superfície).
+- **Esquecer o terço** na pirâmide e no cone.
+- **Usar o diâmetro no lugar do raio** nas fórmulas do cilindro, do cone e da esfera.
+- **Achar que dobrar tudo dobra o volume.** Dobrar as medidas multiplica o volume por 8.
+- **Misturar as unidades:** 1 m³ são 1.000 litros, e 1 cm³ é 1 mL.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Um poliedro convexo tem 12 arestas e 6 faces. Quantos vértices?',
+    opcoes: ['6', '8', '10'],
+    correta: 1,
+    explicacao: 'V − A + F = 2 → V = 2 + 12 − 6 = 8.',
+  },
+  {
+    enunciado: 'Quantos sólidos de Platão existem?',
+    opcoes: ['3', '5', '8'],
+    correta: 1,
+    explicacao: 'Só cinco: tetraedro, cubo, octaedro, dodecaedro e icosaedro.',
+  },
+  {
+    enunciado: 'Por que 4 quadrados em cada vértice não formam um sólido?',
+    opcoes: ['Porque quadrados não têm ângulo reto', 'Porque os ângulos somam 360° e o canto fica plano', 'Porque são muitas faces'],
+    correta: 1,
+    explicacao: '4 × 90° = 360°: o canto não "fecha", vira um plano (uma pavimentação).',
+  },
+  {
+    enunciado: 'Um paralelepípedo tem 4 cm × 5 cm × 10 cm. Qual o volume?',
+    opcoes: ['100 cm³', '200 cm³', '400 cm³'],
+    correta: 1,
+    explicacao: 'V = 4 × 5 × 10 = 200 cm³.',
+  },
+  {
+    enunciado: 'Uma pirâmide e um prisma têm a mesma base e a mesma altura. O volume da pirâmide é:',
+    opcoes: ['igual ao do prisma', 'metade do prisma', 'um terço do prisma'],
+    correta: 2,
+    explicacao: 'A pirâmide tem 1/3 do prisma de mesma base e altura (V = base × altura ÷ 3).',
+  },
+  {
+    enunciado: 'Um cone tem raio 3 e altura 4. Quanto vale a geratriz?',
+    opcoes: ['5', '7', '12'],
+    correta: 0,
+    explicacao: 'g² = r² + h² = 9 + 16 = 25, então g = 5.',
+  },
+  {
+    enunciado: 'Qual é a razão entre os volumes de um cone, uma esfera e um cilindro de mesmo raio e altura 2r?',
+    opcoes: ['1 : 2 : 3', '1 : 3 : 2', '2 : 3 : 4'],
+    correta: 0,
+    explicacao: 'Cone 2/3·π·r³, esfera 4/3·π·r³ e cilindro 2·π·r³: dividindo por 2/3·π·r³, dá 1 : 2 : 3.',
+  },
+  {
+    enunciado: 'O raio de uma esfera triplica. O volume fica:',
+    opcoes: ['3 vezes maior', '9 vezes maior', '27 vezes maior'],
+    correta: 2,
+    explicacao: 'O volume é proporcional a r³: 3³ = 27.',
+  },
+  {
+    enunciado: 'Dobrando todas as medidas de uma caixa, a área da superfície:',
+    opcoes: ['dobra', 'quadruplica', 'multiplica por 8'],
+    correta: 1,
+    explicacao: 'A área vai com o quadrado do fator: 2² = 4.',
+  },
+  {
+    enunciado: 'Qual cilindro de volume fixo gasta menos material?',
+    opcoes: ['O mais alto e fino', 'O de altura igual ao diâmetro', 'O mais baixo e largo'],
+    correta: 1,
+    explicacao: 'Com h = 2r a superfície é mínima. Muito alto ou muito baixo gasta mais.',
+  },
+  {
+    enunciado: 'Qual o volume de um cilindro de raio 1 m e altura 3 m, usando π = 3?',
+    opcoes: ['3 m³', '9 m³', '18 m³'],
+    correta: 1,
+    explicacao: 'V = π·r²·h = 3 × 1 × 3 = 9 m³.',
+  },
+  {
+    enunciado: 'O que Arquimedes quis gravar no túmulo?',
+    opcoes: ['Uma pirâmide', 'Uma esfera dentro de um cilindro', 'Um cubo'],
+    correta: 1,
+    explicacao: 'Ele se orgulhava de ter descoberto que a esfera ocupa 2/3 do cilindro que a envolve.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Poliedros:** faces planas; vértices − arestas + faces = 2 (Euler). Só há **cinco** sólidos regulares (Platão).
+- **Prisma e cilindro:** V = área da base × altura. Planificado, o cilindro é um retângulo de largura 2πr.
+- **Pirâmide e cone:** V = (base × altura) ÷ 3. A geratriz do cone vem de g² = r² + h².
+- **Esfera:** V = 4/3·π·r³ e área = 4·π·r². Cone : esfera : cilindro = 1 : 2 : 3.
+- **Escala k:** áreas × k², volumes × k³.
+- **Melhor formato:** a lata de volume fixo gasta menos metal com altura = 2 raios; a caixa da folha rende mais com corte de L ÷ 6.
+
+**Um pouco de história.** Platão deu aos cinco sólidos regulares um papel cósmico. Arquimedes descobriu a razão 1 : 2 : 3 e pediu a esfera no cilindro como epitáfio. Cavalieri comparou volumes por fatias em 1635, e Euler, em 1750, achou a relação que une vértices, arestas e faces.
+
+</Resumo>
+
+Agora, quando você pegar uma lata, uma caixa de pizza ou uma bola, vai saber por que ela tem esse formato. Daqui dá para seguir por estas estações:
+
+<Conexoes />
+
+</Etapa>

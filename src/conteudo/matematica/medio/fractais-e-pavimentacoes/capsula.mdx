@@ -1,0 +1,485 @@
+import FlocoDeKoch from '../../../../components/simulacoes/FlocoDeKoch'
+import SierpinskiPorNiveis from '../../../../components/simulacoes/SierpinskiPorNiveis'
+import JogoDoCaos from '../../../../components/simulacoes/JogoDoCaos'
+import DimensaoDoFractal from '../../../../components/simulacoes/DimensaoDoFractal'
+import ConjuntoDeMandelbrot from '../../../../components/simulacoes/ConjuntoDeMandelbrot'
+import PoligonosNoVertice from '../../../../components/simulacoes/PoligonosNoVertice'
+
+{/* Fatos históricos conferidos na Wikipedia (Fractal, Benoît Mandelbrot, Koch snowflake, Sierpiński triangle, Tessellation, Penrose tiling), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Quanto mede o **litoral** da Grã-Bretanha? Parece simples: pegue um mapa e uma régua. Mas se você medir com uma régua de 100 km, acompanhando só as grandes curvas, vai achar um número. Se medir com uma régua de 1 km, vai entrar em cada baía, cada enseada, cada ponta de pedra, e o resultado **cresce**. Com uma régua de 1 metro, cresce mais ainda. Existe um "tamanho certo" do litoral?
+
+Esse quebra-cabeça levou o matemático Benoît Mandelbrot a inventar uma geometria nova, a dos <Termo cor="azul">fractais</Termo>: figuras que, **por mais que você aumente a imagem**, continuam mostrando detalhes parecidos com o todo. Ao mesmo tempo, outra pergunta antiga vive nos pisos e nas paredes: **como cobrir uma superfície sem deixar falhas?** Essa é a das <Termo cor="verde">pavimentações</Termo>.
+
+<Palpite
+  chave="inicial"
+  pergunta="Medindo o litoral com uma régua cada vez menor, o comprimento medido:"
+  opcoes={['Fica igual', 'Aumenta cada vez mais', 'Diminui']}
+/>
+
+Nesta cápsula você vai construir alguns fractais famosos, contar o que acontece com a área e o perímetro, descobrir que existem **dimensões fracionárias**, ver o conjunto de Mandelbrot e depois descobrir por que só três polígonos regulares conseguem cobrir um piso sozinhos.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Durante mais de dois mil anos, a geometria tratou de retas, círculos e figuras "lisas". As formas rugosas da natureza (montanhas, nuvens, raios) pareciam sem regra. Os fractais mostraram que há regra, mas ela é de outro tipo: **repetição em todas as escalas**.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Séculos 13 e 14', texto: 'Os mosaicos do Alhambra, na Espanha, mostram padrões de ladrilhos de incrível variedade.' },
+  { ano: '1619', texto: 'Kepler estuda as pavimentações com polígonos regulares em seu livro Harmonices Mundi.' },
+  { ano: '1883', texto: 'Cantor descreve o conjunto que leva o seu nome, uma "poeira" de pontos obtida tirando o terço do meio, de novo e de novo.' },
+  { ano: '1904', texto: 'Helge von Koch apresenta a curva que leva o seu nome.' },
+  { ano: '1915', texto: 'Wacław Sierpiński descreve o triângulo que leva o seu nome.' },
+  { ano: '1936', texto: 'M. C. Escher visita o Alhambra e passa a criar pavimentações com figuras de animais.' },
+  { ano: '1967', texto: 'Mandelbrot publica "Qual o comprimento do litoral da Grã-Bretanha?".' },
+  { ano: '1974', texto: 'Roger Penrose descobre ladrilhos que cobrem o plano sem nunca se repetir.' },
+  { ano: '1975', texto: 'Mandelbrot cunha a palavra "fractal", do latim fractus, "quebrado".' },
+  { ano: '2023', texto: 'Um aficionado, David Smith, descobre o ladrilho "chapéu", um único formato que cobre o plano sem se repetir.' },
+]} />
+
+## Mandelbrot e o litoral
+
+**Benoît Mandelbrot** (1924–2010), matemático de origem polonesa e nacionalidade francesa e americana, trabalhou boa parte da vida na IBM. Ele percebeu que formas como o litoral, as nuvens e as montanhas são **tão irregulares em qualquer escala** que a geometria comum não descreve. Em 1967 escreveu o artigo sobre o litoral da Grã-Bretanha, e em 1975 deu nome ao novo tipo de figura: fractal. Seu livro *A geometria fractal da natureza* é de 1982.
+
+## Os "monstros" matemáticos
+
+Antes de Mandelbrot, curvas como a de Koch e o triângulo de Sierpinski eram chamadas de "monstros" porque contrariavam a intuição: curvas infinitamente longas dentro de uma região pequena, ou figuras sem área e sem serem apenas linhas. Hoje elas são o ponto de partida de qualquer curso de fractais.
+
+## Escher, Penrose e o chapéu
+
+**M. C. Escher** (1898–1972) ficou fascinado com os mosaicos do Alhambra, na Espanha, e passou a criar pavimentações com peixes, aves e lagartos que se encaixam. Já **Roger Penrose** descobriu em 1974 ladrilhos que cobrem o plano **sem nunca se repetir** (aperiódicos). Por décadas, perguntava-se se um **único** formato conseguiria isso; em 2023 apareceu a resposta, o "chapéu".
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Autossemelhança
+
+Olhe um brócolis-romanesco: cada "arvorezinha" tem o mesmo desenho do conjunto, e cada ponta dela, de novo. Isso se chama <Termo cor="azul">autossemelhança</Termo>: ao ampliar uma parte, ela parece o **todo**.
+
+Os fractais da natureza (samambaias, raios, rios com seus afluentes, a rede de brônquios do pulmão) têm essa característica, ao menos numa faixa de tamanhos. Os fractais **matemáticos**, construídos por regra, a têm em todas as escalas.
+
+<Brincando titulo="Fractal: o espelho diante do espelho">
+
+Fique entre dois espelhos de frente um para o outro. Você vê uma fileira de "você" cada vez menores, a perder de vista. Cada imagem é uma cópia **menor** da anterior, e dentro de cada uma há a mesma cena de novo.
+
+Um fractal é isso: uma figura que carrega **cópias menores de si mesma** dentro dela, uma regra que se repete sem parar. Como as bonecas russas, mas sem boneca final.
+
+</Brincando>
+
+## 2. A receita: uma regra repetida
+
+Para construir um fractal, você não precisa de matemática avançada. Só de uma **regra simples** e muita paciência:
+
+1. Comece com uma figura (um triângulo, um segmento).
+2. Aplique a regra (tire o meio, troque o terço do meio por uma ponta).
+3. Repita a regra nas figuras novas, de novo e de novo.
+
+Cada passo se chama **nível** (ou iteração). O fractal "de verdade" é o que sobra **depois de infinitos níveis**. No papel, você só chega até o nível 5 ou 6, mas dá para ver a ideia.
+
+## 3. Cobrir o chão sem falha
+
+Agora, a segunda metade da cápsula: um piso de cerâmica, uma colmeia, uma parede de azulejos. Todos eles **cobrem uma superfície sem deixar falhas nem sobrepor peças**. É a <Termo cor="verde">pavimentação</Termo> (ou ladrilhamento). Quais figuras conseguem isso? Por que as abelhas escolheram o hexágono?
+
+<Brincando titulo="Pavimentação: o piso da cozinha">
+
+Imagine que você vai ladrilhar o piso da cozinha, e só pode usar peças iguais. Peças **quadradas** encaixam perfeitamente, sem falhas. **Triângulos** também, e **hexágonos** (como numa colmeia). Mas se você tentar com **pentágonos**, vai ver que sobram buracos entre as peças, e não há jeito de fechar.
+
+A diferença está nos **cantos**: onde várias peças se encontram, os ângulos precisam somar exatamente 360° (uma volta completa). Veremos que isso decide quem pode pavimentar.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Medindo o litoral com uma régua cada vez menor, o comprimento medido:"
+  opcoes={['Fica igual', 'Aumenta cada vez mais', 'Diminui']}
+  correta={1}
+  explicacao="Quanto menor a régua, mais curvinhas ela acompanha, e o comprimento medido cresce sem parar. É o que acontece com figuras muito irregulares (fractais): o floco de Koch, por exemplo, ganha 4/3 de comprimento a cada nível."
+>
+
+O **floco de Koch** é um modelo simples dessa ideia: a cada nível, cada lado ganha uma ponta. Aumente o nível e veja o perímetro crescer:
+
+<FlocoDeKoch />
+
+Repare em dois fatos estranhos: o perímetro **não para de crescer**, mas a figura continua cabendo dentro de um círculo, e a **área** nunca passa de 1,6 vez a do triângulo inicial.
+
+Agora o palpite do começo. Medindo o litoral com uma régua cada vez menor, o comprimento:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Fica igual', 'Aumenta cada vez mais', 'Diminui']}
+  correta={1}
+  seAcertou="Isso: com régua menor, o comprimento medido só aumenta. É a marca de um fractal."
+  seErrou="O certo é: aumenta cada vez mais. Uma régua menor acompanha detalhes menores e o total cresce, como no floco de Koch, que ganha 4/3 de comprimento a cada nível."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O triângulo de Sierpinski
+
+A receita: desenhe um triângulo cheio. Ligue os pontos médios dos três lados: o triângulo do meio é **retirado**. Sobram **três** triângulos menores. Repita em cada um deles, e assim por diante.
+
+<SierpinskiPorNiveis />
+
+A cada nível:
+
+- O número de triângulos pintados **triplica**: 1, 3, 9, 27, 81... É uma progressão geométrica, 3ⁿ.
+- Cada triângulo tem **1/4 da área** do anterior, então a área pintada total fica multiplicada por **3/4**. No nível n, a fração da área original que sobra é **(3/4)ⁿ**.
+
+<Formula>
+  <Linha>triângulos no nível n: 3ⁿ</Linha>
+  <Linha>área que sobra: (3/4)ⁿ da original</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Sierpinski no nível 4">
+  <Passo>Triângulos: 3⁴ = 3 × 3 × 3 × 3 = **81**.</Passo>
+  <Passo>Área que sobra: (3/4)⁴ = 81/256.</Passo>
+  <Passo>81 ÷ 256 ≈ 0,316, ou seja, cerca de **31,6%** da área original.</Passo>
+  <Passo>Com mais níveis, a fração vai a 0: no limite, o triângulo de Sierpinski tem área zero, e ainda assim ele existe.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No triângulo de Sierpinski, quantos triângulos pintados existem no nível 3?" resposta="27" dica="Triplica a cada nível: 3ⁿ." resolucao="3³ = 27." />
+
+<Exercicio enunciado="Quantos triângulos pintados existem no nível 5?" resposta="243" dica="3⁵." resolucao="3 × 3 × 3 × 3 × 3 = 243." />
+
+<Exercicio enunciado="Qual a fração da área original que sobra no nível 2? (dê em decimal)" resposta="0,5625" dica="(3/4)² = 9/16." resolucao="9 ÷ 16 = 0,5625." />
+
+<Brincando titulo="Sierpinski: o queijo que vira renda">
+
+Imagine uma fatia triangular de queijo. No primeiro passo, você tira com uma faca um buraco triangular no meio. Sobram três pedaços. Em cada um, tira outro buraco triangular no meio. A fatia vai virando uma **renda**, cada vez mais furada.
+
+Se você continuar para sempre, o queijo vai sumindo (a área vai a zero), mas **sobra o esqueleto**, uma teia de fios que nunca acaba. É o triângulo de Sierpinski: mais que uma linha, menos que uma superfície.
+
+</Brincando>
+
+### O jogo do caos
+
+Há um jeito curioso de fazer o triângulo de Sierpinski **com acaso**. Marque três cantos de um triângulo. Escolha um ponto qualquer e repita: sorteie um dos três cantos e marque o **ponto do meio** entre onde você está e esse canto. Após alguns milhares de pontos, o triângulo de Sierpinski aparece sozinho.
+
+<JogoDoCaos />
+
+<Aprofundar titulo="Por que o acaso desenha uma figura certa">
+
+Cada passo do jogo é uma contração: o ponto se aproxima de um canto, na metade da distância. Existem três contrações, uma para cada canto. Depois de poucos passos, o ponto já está tão perto do triângulo de Sierpinski que ele não sai mais de lá, porque cada contração leva o triângulo inteiro **para dentro de uma das suas três partes**.
+
+Michael Barnsley usou essa ideia, em 1988, para desenhar a famosa samambaia fractal: com quatro contrações bem escolhidas, o acaso desenha uma folha realista. Essa é a base da compressão fractal de imagens: guardar a regra, em vez de pixels.
+
+</Aprofundar>
+
+## A curva e o floco de Koch
+
+A receita da <Termo cor="amarelo">curva de Koch</Termo>: pegue um segmento. Divida em **três partes iguais**. Troque a do meio por **duas partes do mesmo tamanho** formando uma ponta de triângulo equilátero. Cada segmento vira **4** segmentos, cada um com **1/3** do tamanho.
+
+Aplicando a mesma receita aos três lados de um triângulo, sai o **floco de neve de Koch**.
+
+Contas do floco, começando de um triângulo de lado L:
+
+- **Número de lados:** 3, 12, 48, 192... (multiplica por 4): 3·4ⁿ.
+- **Comprimento de cada lado:** L, L/3, L/9... (divide por 3).
+- **Perímetro:** cada nível multiplica por 4/3. No nível n: 3L·(4/3)ⁿ. Como 4/3 é maior que 1, **cresce sem limite**.
+- **Área:** cresce cada vez menos e **nunca passa de 8/5** (1,6 vez) da área do triângulo inicial.
+
+<Formula>
+  <Linha>lados: 3·4ⁿ · perímetro: 3L·(4/3)ⁿ</Linha>
+  <Linha>área final: 8/5 da área inicial</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Perímetro do floco de Koch">
+  <Passo>Triângulo inicial de lado 9, perímetro 3 × 9 = 27.</Passo>
+  <Passo>Nível 1: perímetro × 4/3 = 27 × 4/3 = **36**.</Passo>
+  <Passo>Nível 2: 36 × 4/3 = **48**.</Passo>
+  <Passo>Nível 3: 48 × 4/3 = **64**. Cada nível multiplica por 4/3: uma PG.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Começando de um triângulo, quantos lados tem o floco de Koch no nível 3?" resposta="192" dica="3·4ⁿ." resolucao="3 × 4³ = 3 × 64 = 192." />
+
+<Exercicio enunciado="Um floco de Koch começa com triângulo de lado 9 (perímetro 27). Qual o perímetro no nível 1?" resposta="36" dica="Multiplique por 4/3." resolucao="27 × 4/3 = 36." />
+
+<Exercicio enunciado="Mesmo floco (perímetro inicial 27). Qual o perímetro no nível 3?" resposta="64" dica="27 × (4/3)³." resolucao="27 × 64/27 = 64." />
+
+<Aprofundar titulo="Perímetro infinito, área finita">
+
+Cada nível acrescenta triângulos pequenos sobre os lados. No nível 1, entram 3 triângulos com 1/9 da área do inicial. No nível 2, entram 12 triângulos com 1/81 da área... A cada nível, o número de triângulos novos multiplica por 4 e a área de cada um divide por 9.
+
+A soma é uma PG infinita de razão 4/9, que converge: 1 + 3·(1/9) + 12·(1/81) + ... = 1 + (1/3)/(1 − 4/9) = 1 + 3/5 = 8/5. Por isso a área é finita (1,6), enquanto o perímetro, uma PG de razão 4/3 (maior que 1), vai ao infinito.
+
+</Aprofundar>
+
+## A dimensão fracionária
+
+Uma linha tem **dimensão 1**, um quadrado tem **dimensão 2**, um cubo tem **dimensão 3**. Dá para descobrir isso só olhando o que acontece ao **reduzir** a figura:
+
+- Reduza uma linha pela **metade** (fator s = 2): precisa de **2** cópias para refazer a linha. 2 = 2¹.
+- Reduza um quadrado pela metade: precisa de **4** cópias. 4 = 2².
+- Reduza um cubo pela metade: precisa de **8** cópias. 8 = 2³.
+
+O expoente é a dimensão! Em geral, se uma figura é **N cópias** dela mesma reduzidas pelo fator **s**, então N = sᴰ, e:
+
+<Formula>
+  <Linha>D = log N ÷ log s</Linha>
+</Formula>
+
+Para o triângulo de Sierpinski: reduzindo pela metade (s = 2), precisa de N = 3 cópias. D = log 3 ÷ log 2 ≈ **1,585**. É um número **fracionário**: o triângulo é "mais que uma linha, menos que uma superfície".
+
+<DimensaoDoFractal />
+
+<Brincando titulo="Dimensão: o quanto a figura preenche">
+
+A dimensão responde a uma pergunta: **o quanto essa figura ocupa o espaço**? Uma linha ocupa pouco: dimensão 1. Um quadrado ocupa o plano todo: dimensão 2. O triângulo de Sierpinski é como uma renda: tem furos de todos os tamanhos, então ocupa **mais que uma linha, mas menos que um quadrado inteiro**: 1,585.
+
+Quanto mais rugosa e preenchida a figura, mais perto de 2 a dimensão. O litoral da Grã-Bretanha, por exemplo, tem dimensão em torno de 1,25. Uma teia mais fechada (o tapete de Sierpinski) chega a 1,89.
+
+</Brincando>
+
+<ExemploResolvido titulo="Dimensão da curva de Koch">
+  <Passo>A curva de Koch é feita de N = 4 cópias de si mesma.</Passo>
+  <Passo>Cada cópia é s = 3 vezes menor.</Passo>
+  <Passo>D = log 4 ÷ log 3 = 0,602 ÷ 0,477 ≈ **1,262**.</Passo>
+  <Passo>Mais que uma linha (1), menos que um plano (2).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um quadrado de lado 3 é dividido em 9 quadradinhos de lado 1 (N = 9, fator s = 3). Qual a dimensão, dada por log N ÷ log s?" resposta="2" dica="9 = 3²." resolucao="N = s², então D = 2." />
+
+<Exercicio enunciado="Um cubo de aresta 3 é dividido em 27 cubinhos de aresta 1. Qual a dimensão?" resposta="3" dica="27 = 3³." resolucao="N = s³, então D = 3." />
+
+<Exercicio enunciado="Uma figura de dimensão 2 é composta de N cópias reduzidas pelo fator s = 5. Quantas cópias N?" resposta="25" dica="N = sᴰ." resolucao="N = 5² = 25." />
+
+## O conjunto de Mandelbrot
+
+O fractal mais famoso nasce de uma conta muito simples. Escolha um número c. Comece com z = 0 e repita:
+
+<Formula>
+  <Linha>z → z² + c</Linha>
+</Formula>
+
+Se, repetindo, z fica **pequeno** para sempre (nunca passa de 2 em tamanho), c **pertence** ao conjunto de Mandelbrot. Se z **dispara** para o infinito, c está fora.
+
+Para números reais, é fácil de ver. Com **c = −1**: z vai a 0, −1, 0, −1... e fica preso: está dentro. Com **c = 1**: z vai a 0, 1, 2, 5, 26... e dispara: está fora.
+
+<ExemploResolvido titulo="Dois valores de c">
+  <Passo>**c = −1:** z₁ = 0² + (−1) = −1; z₂ = (−1)² − 1 = 0; z₃ = 0² − 1 = −1; z₄ = 0... Fica oscilando entre 0 e −1: dentro do conjunto.</Passo>
+  <Passo>**c = 1:** z₁ = 0² + 1 = 1; z₂ = 1² + 1 = 2; z₃ = 2² + 1 = 5; z₄ = 26... Cresce sem parar: fora do conjunto.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com c = 1 e z₀ = 0, quanto vale z₃ na regra z → z² + c? (z₁ = 1, z₂ = 2)" resposta="5" dica="z₃ = z₂² + 1." resolucao="2² + 1 = 5." />
+
+<Exercicio enunciado="Com c = −1 e z₀ = 0, quanto vale z₄? (z₁ = −1, z₂ = 0, z₃ = −1)" resposta="0" dica="z₄ = z₃² − 1." resolucao="(−1)² − 1 = 0." />
+
+O pulo da fama vem de usar números <Termo cor="coral">complexos</Termo>, que têm duas partes (real e imaginária, esta multiplicada por i, com i² = −1). Cada ponto c do plano é um número complexo. Pintando de escuro os pontos dentro do conjunto e de cores claras os de fora, aparece a figura do conjunto de Mandelbrot, com uma fronteira infinitamente detalhada.
+
+<ConjuntoDeMandelbrot />
+
+<Aprofundar titulo="Por que o limite é 2">
+
+Dá para provar que, se em algum passo o tamanho de z passa de 2, então os passos seguintes só crescem, e o ponto está fora do conjunto. Por isso o computador testa: "o tamanho de z passou de 2?". Se passou, para e pinta o ponto com uma cor que depende de **quantos passos** levou para passar de 2.
+
+Pontos que passam de 2 logo no começo ficam longe do conjunto; os que demoram muito estão perto da fronteira. Essas "cores de demora" desenham as espirais e filamentos das imagens que você já viu.
+
+</Aprofundar>
+
+## Fractais úteis
+
+- **Antenas de celular:** antenas com forma fractal captam várias frequências em pouco espaço.
+- **Computação gráfica:** montanhas, nuvens e plantas dos filmes e jogos são geradas por regras fractais.
+- **Medicina:** o formato dos brônquios, dos vasos e dos neurônios tem estrutura fractal, e a análise de fractais ajuda a estudar tecidos.
+- **Natureza:** costas, rios, raios, brócolis-romanesco, samambaias.
+- **Compressão:** guardar a regra que gera a imagem, em vez de cada pixel.
+
+## Pavimentações
+
+Uma <Termo cor="verde">pavimentação</Termo> cobre o plano sem falhas e sem sobreposição. Quando todas as peças são o **mesmo polígono regular**, ela é uma pavimentação **regular**. Em cada **vértice** (canto) se encontram várias peças, e os ângulos delas precisam somar **exatamente 360°**.
+
+O ângulo interno de um polígono regular de n lados é:
+
+<Formula>
+  <Linha>ângulo interno = 180° − 360° ÷ n</Linha>
+  <Linha>cabem 360° ÷ (ângulo interno) peças em volta de um vértice</Linha>
+</Formula>
+
+<PoligonosNoVertice />
+
+Teste cada polígono:
+
+- **Triângulo** (60°): 360 ÷ 60 = 6, inteiro: funciona.
+- **Quadrado** (90°): 360 ÷ 90 = 4, inteiro: funciona.
+- **Pentágono** (108°): 360 ÷ 108 = 3,33, não é inteiro: **não funciona**.
+- **Hexágono** (120°): 360 ÷ 120 = 3, inteiro: funciona.
+- **Heptágono e acima** (mais de 128°): só cabem 2 em volta de um vértice (2 × 128,6 = 257°), e o que sobra é pequeno demais para outro polígono igual. Não funciona.
+
+Conclusão: **só o triângulo, o quadrado e o hexágono** regulares pavimentam o plano sozinhos.
+
+<Brincando titulo="Pavimentação: por que as abelhas escolheram o hexágono">
+
+As abelhas precisam de células de cera que **encaixem sem sobrar espaço** e que guardem o máximo de mel com o mínimo de cera. Entre os três polígonos que ladrilham o plano (triângulo, quadrado e hexágono), o hexágono é o que **mais área cobre para o mesmo perímetro**. Ou seja: ele guarda mais mel gastando menos cera.
+
+Esse resultado (a "conjectura do favo de mel") foi provado por Thomas Hales em 1999, mas as abelhas já aplicavam a ideia há milhões de anos.
+
+</Brincando>
+
+<ExemploResolvido titulo="Por que o pentágono não pavimenta">
+  <Passo>Ângulo interno do pentágono regular: 180° − 360° ÷ 5 = 180° − 72° = **108°**.</Passo>
+  <Passo>Em volta de um vértice: 360° ÷ 108° = 3,33 peças. Não é inteiro.</Passo>
+  <Passo>Três pentágonos ocupam 3 × 108° = 324°, e **sobram 36°** de falha, pequena demais para outro pentágono (108°).</Passo>
+  <Passo>Logo, o pentágono regular não ladrilha o plano.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o ângulo interno de um hexágono regular, em graus?" resposta="120" dica="180 − 360 ÷ n, com n = 6." resolucao="180 − 60 = 120°." />
+
+<Exercicio enunciado="Quantos triângulos equiláteros iguais cabem em volta de um vértice?" resposta="6" dica="360 ÷ 60." resolucao="360 ÷ 60 = 6." />
+
+<Exercicio enunciado="Qual o ângulo interno de um octógono regular, em graus?" resposta="135" dica="180 − 360 ÷ 8." resolucao="180 − 45 = 135°." />
+
+<Exercicio enunciado="Dois octógonos regulares se encontram num vértice. Quantos graus faltam para completar 360°?" resposta="90" dica="360 − 2 × 135." resolucao="360 − 270 = 90° (cabe um quadrado)." />
+
+### Misturando polígonos
+
+Se você aceita **mais de um** tipo de polígono regular, aparecem as <Termo cor="azul">pavimentações semirregulares</Termo>: o mesmo arranjo se repete em cada vértice. Um exemplo é o de **quadrado e octógonos**: em cada vértice se encontram um quadrado e dois octógonos (90° + 135° + 135° = 360°). Chama-se "4.8.8". Existem **8** pavimentações semirregulares. Somadas às 3 regulares, são 11 pavimentações "uniformes" com polígonos regulares.
+
+<ExemploResolvido titulo="Triângulo e dois dodecágonos">
+  <Passo>O triângulo e dois dodecágonos: 3.12.12.</Passo>
+  <Passo>Ângulo do dodecágono: 180° − 360° ÷ 12 = 180° − 30° = 150°.</Passo>
+  <Passo>Soma: 60° + 150° + 150° = **360°**. Fecha o vértice! É uma das semirregulares.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o ângulo interno de um dodecágono regular (12 lados), em graus?" resposta="150" dica="180 − 360 ÷ 12." resolucao="180 − 30 = 150°." />
+
+<Aprofundar titulo="Pavimentações com qualquer triângulo, qualquer quadrilátero">
+
+Se as peças **não** precisam ser regulares, o jogo muda. **Qualquer triângulo** ladrilha o plano: dois triângulos iguais, um virado de ponta-cabeça, formam um paralelogramo, e paralelogramos encaixam. **Qualquer quadrilátero** também (os quatro ângulos somam 360°, exatamente o que um vértice pede).
+
+Com pentágonos irregulares, existem 15 famílias conhecidas que ladrilham, e em 2017 o matemático Michaël Rao mostrou que a lista está completa para pentágonos convexos. Para hexágonos convexos, são 3 tipos. E nenhum polígono convexo com 7 ou mais lados ladrilha o plano.
+
+</Aprofundar>
+
+### Pavimentações que nunca se repetem
+
+Uma pavimentação comum é **periódica**: dá para deslocá-la numa direção e ela cai sobre si mesma (como os azulejos de um banheiro). Em 1974, Roger Penrose achou um conjunto de ladrilhos que cobre o plano **sem nunca se repetir**: aperiódica. Em 2023, descobriu-se que um **único** formato, o "chapéu", faz o mesmo.
+
+<Aprofundar titulo="Escher e as simetrias do papel de parede">
+
+M. C. Escher transformou os ladrilhos em peixes, aves e lagartos, deformando as bordas de um polígono de modo que o que um lado ganha o outro perde. Para encaixar, ele usava só **translações** (deslizar), **rotações** (girar) e **reflexões** (espelhar).
+
+Há exatamente **17** maneiras diferentes de combinar essas simetrias numa pavimentação periódica, os chamados "17 grupos do papel de parede", provados na virada do século 19 para o século 20. Os mosaicos do Alhambra, na Espanha, exibem, segundo se diz, todos os 17.
+
+</Aprofundar>
+
+## Erros comuns
+
+- **Achar que "infinito" quer dizer "grande".** O perímetro do floco de Koch é infinito, mas a área e a figura inteira são finitas.
+- **Confundir o nível com o resultado final.** O fractal "de verdade" só existe no limite; os desenhos são aproximações.
+- **Esquecer que a dimensão do fractal pode ser fracionária.** D = log N ÷ log s.
+- **Dizer que "só os três polígonos regulares ladrilham".** Só os três, quando se usa **um tipo** de polígono regular. Com mistura, há mais; com peças irregulares, muito mais.
+- **Somar o ângulo do vértice errado.** Num vértice de pavimentação, os ângulos somam sempre 360°.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que significa "autossemelhante"?',
+    opcoes: ['Que a figura é simétrica', 'Que ampliar uma parte mostra uma cópia parecida do todo', 'Que a figura tem lados iguais'],
+    correta: 1,
+    explicacao: 'Autossemelhança: ao ampliar uma parte, ela lembra o todo. É a marca dos fractais.',
+  },
+  {
+    enunciado: 'Quantos triângulos pintados tem o triângulo de Sierpinski no nível 4?',
+    opcoes: ['12', '64', '81'],
+    correta: 2,
+    explicacao: 'A cada nível, o número triplica: 3⁴ = 81.',
+  },
+  {
+    enunciado: 'No triângulo de Sierpinski, a área que sobra, ao longo dos níveis, tende a:',
+    opcoes: ['zero', '1/2 da original', 'um valor sempre crescente'],
+    correta: 0,
+    explicacao: 'A cada nível a área é multiplicada por 3/4, que é menor que 1: vai a zero.',
+  },
+  {
+    enunciado: 'A cada nível, o perímetro do floco de Koch é multiplicado por:',
+    opcoes: ['3/4', '4/3', '4'],
+    correta: 1,
+    explicacao: 'Cada lado vira 4 partes de 1/3 do tamanho: 4 × 1/3 = 4/3.',
+  },
+  {
+    enunciado: 'O que acontece com a área do floco de Koch depois de infinitos níveis?',
+    opcoes: ['Fica infinita', 'Tende a 8/5 da do triângulo inicial', 'Vai a zero'],
+    correta: 1,
+    explicacao: 'A soma das áreas acrescentadas é uma PG convergente de razão 4/9, totalizando 8/5.',
+  },
+  {
+    enunciado: 'Uma figura é formada por 3 cópias de si mesma, cada uma 2 vezes menor. Sua dimensão é:',
+    opcoes: ['log 3 ÷ log 2 ≈ 1,585', '2', '3/2'],
+    correta: 0,
+    explicacao: 'D = log N ÷ log s = log 3 ÷ log 2 ≈ 1,585: o triângulo de Sierpinski.',
+  },
+  {
+    enunciado: 'No jogo do caos, o triângulo aparece porque:',
+    opcoes: ['o acaso é sempre bonito', 'cada passo aproxima o ponto de um canto, e os pontos acabam presos na figura', 'o computador desenha o triângulo em segredo'],
+    correta: 1,
+    explicacao: 'Os passos são contrações em direção a um dos três cantos. Depois de poucos passos, os pontos já estão sobre o triângulo de Sierpinski.',
+  },
+  {
+    enunciado: 'Com c = 1 e z₀ = 0, a regra z → z² + c leva a que sequência?',
+    opcoes: ['0, 1, 2, 5, 26...', '0, 1, 0, 1...', '0, 1, 1, 1...'],
+    correta: 0,
+    explicacao: 'z₁ = 1, z₂ = 1² + 1 = 2, z₃ = 2² + 1 = 5, z₄ = 26... dispara: c = 1 está fora do conjunto.',
+  },
+  {
+    enunciado: 'Qual o ângulo interno de um pentágono regular?',
+    opcoes: ['90°', '108°', '120°'],
+    correta: 1,
+    explicacao: '180° − 360° ÷ 5 = 180° − 72° = 108°.',
+  },
+  {
+    enunciado: 'Por que o pentágono regular não pavimenta o plano sozinho?',
+    opcoes: ['Porque 360 ÷ 108 não é inteiro', 'Porque tem muitos lados', 'Porque é grande demais'],
+    correta: 0,
+    explicacao: '360 ÷ 108 = 3,33: três pentágonos deixam uma falha de 36° que não comporta outra peça igual.',
+  },
+  {
+    enunciado: 'Quais polígonos regulares ladrilham o plano sozinhos?',
+    opcoes: ['Triângulo, quadrado e hexágono', 'Quadrado, pentágono e hexágono', 'Triângulo, pentágono e octógono'],
+    correta: 0,
+    explicacao: 'Só esses três têm ângulo interno que divide 360° em número inteiro (60°, 90° e 120°).',
+  },
+  {
+    enunciado: 'Em volta de um vértice, um quadrado e dois octógonos regulares somam:',
+    opcoes: ['270°', '360°', '405°'],
+    correta: 1,
+    explicacao: '90° + 135° + 135° = 360°: fecha o vértice (pavimentação 4.8.8).',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Fractal:** figura autossemelhante, feita repetindo uma regra. O que se vê nos desenhos são só os primeiros níveis.
+- **Sierpinski:** 3ⁿ triângulos, área (3/4)ⁿ → 0.
+- **Floco de Koch:** lados 3·4ⁿ, perímetro × 4/3 a cada nível (sem limite), área até 8/5 do triângulo inicial (finita).
+- **Dimensão:** D = log N ÷ log s. Pode ser fracionária: Sierpinski ≈ 1,585, Koch ≈ 1,262.
+- **Mandelbrot:** c está no conjunto se z → z² + c, partindo de 0, nunca passa de 2.
+- **Pavimentações:** os ângulos em volta de um vértice somam 360°. Sozinhos, só triângulo, quadrado e hexágono regulares. Misturando, há 8 semirregulares (como 4.8.8).
+- **Mais além:** ladrilhos aperiódicos (Penrose, 1974; "chapéu", 2023).
+
+**Um pouco de história.** Em 1967 Mandelbrot perguntou quanto mede o litoral da Grã-Bretanha e, em 1975, batizou os fractais. Antes dele, Koch (1904) e Sierpinski (1915) já desenhavam as figuras que contrariavam a intuição. Escher tirou beleza dos mosaicos do Alhambra e, em 2023, um aficionado encontrou o ladrilho "chapéu".
+
+</Resumo>
+
+Agora, a próxima vez que você olhar uma samambaia, um litoral ou o piso da cozinha, vai enxergar a regra por trás. Daqui dá para seguir por estas estações:
+
+<Conexoes />
+
+</Etapa>

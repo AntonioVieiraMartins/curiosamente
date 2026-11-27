@@ -1,0 +1,476 @@
+import PredioEAngulo from '../../../../components/simulacoes/PredioEAngulo'
+import RazoesDoTriangulo from '../../../../components/simulacoes/RazoesDoTriangulo'
+import AngulosNotaveis from '../../../../components/simulacoes/AngulosNotaveis'
+import UmPeloQuadrado from '../../../../components/simulacoes/UmPeloQuadrado'
+import RampaDeAcessibilidade from '../../../../components/simulacoes/RampaDeAcessibilidade'
+import LeiDosCossenosInterativa from '../../../../components/simulacoes/LeiDosCossenosInterativa'
+
+{/* Fatos históricos conferidos na Wikipedia (Trigonometria, Hiparco, Eratóstenes), listadas no meta.ts. O limite de 8,33% das rampas é o valor usual da norma de acessibilidade (TODO: conferir o texto atual da ABNT NBR 9050). */}
+
+<Etapa id="gancho">
+
+Você está em frente a um prédio altíssimo. Ninguém vai escalar, ninguém tem uma trena de 100 metros, e mesmo assim você quer saber **quantos metros ele tem**. Parece impossível? Os gregos faziam isso há mais de dois mil anos, só com o chão, o olho e um ângulo.
+
+O segredo está numa ideia simples: se você sabe **quanto o seu olhar se inclina** para ver o topo e **a que distância está do prédio**, a altura sai de uma conta. A parte da matemática que faz essa ponte entre **ângulos** e **comprimentos** se chama <Termo cor="azul">trigonometria</Termo>.
+
+<Palpite
+  chave="inicial"
+  pergunta="Como dá para saber a altura de um prédio sem subir nele?"
+  opcoes={['Só com uma trena enorme', 'Com a distância até ele e o ângulo em que se vê o topo', 'Não dá, só medindo por dentro']}
+/>
+
+Hoje a trigonometria está em tudo: no GPS, nas rampas de acessibilidade, nos telhados, nos jogos de computador, no som digital. Nesta cápsula você vai ver de onde ela veio, o que são seno, cosseno e tangente, como usar os ângulos de 30°, 45° e 60° sem calculadora e como resolver até triângulos que não têm ângulo reto.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Tudo começou olhando para o céu. Quem quer prever eclipses e estações precisa ligar **ângulos** (onde está a Lua?) a **distâncias** (quão longe?). A trigonometria nasceu dessa necessidade.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 240 a.C.', texto: 'Eratóstenes usa o ângulo da sombra do Sol em duas cidades para estimar o tamanho da Terra.' },
+  { ano: 'Século 2 a.C.', texto: 'Hiparco de Niceia monta uma tabela de "cordas" para o astrônomo calcular posições. Por isso é chamado de pai da trigonometria.' },
+  { ano: 'Cerca de 150 d.C.', texto: 'Ptolomeu reúne e amplia essas tabelas no Almagesto, o grande livro de astronomia da Antiguidade.' },
+  { ano: 'Cerca de 500 d.C.', texto: 'Na Índia, Aryabhata usa tabelas de uma "meia corda", o antepassado do nosso seno.' },
+  { ano: 'Cerca de 1464', texto: 'Regiomontanus escreve um tratado só de triângulos, separando a trigonometria da astronomia.' },
+  { ano: 'Século 18', texto: 'Euler fixa as notações modernas (sen, cos, tan) e a trigonometria vira parte da álgebra.' },
+]} />
+
+## O sábio que mediu a Terra
+
+**Eratóstenes** (cerca de 276–194 a.C.) dirigia a Biblioteca de Alexandria. Ele soube que, em Siena (hoje Assuã), no dia do solstício de verão, o Sol iluminava o fundo de um poço: estava **a pino**. No mesmo dia, em Alexandria, uma vareta fincada no chão projetava uma sombra. Medindo o ângulo dessa sombra, ele achou cerca de **7,2°**, ou seja, um cinquenta avos de uma volta inteira.
+
+Se 7,2° eram 1/50 do círculo, então a distância entre as duas cidades (cerca de 5.000 estádios) era 1/50 da circunferência da Terra: **250.000 estádios**. Dependendo do valor do estádio, o resultado fica perto de 40 mil quilômetros, muito próximo dos 40.075 km reais. Só ângulo e distância, nenhuma viagem ao redor do mundo.
+
+## Hiparco e as cordas
+
+**Hiparco** (século 2 a.C.) fez algo prático: para cada ângulo, calculou quanto mede a **corda** (o segmento que liga dois pontos do círculo). Com a tabela na mão, o astrônomo resolvia triângulos sem refazer contas. Mais tarde, na Índia, passou-se a usar a **meia corda**, e é daí que vem o seno.
+
+## De onde vem o nome "seno"
+
+A palavra indiana para meia corda foi escrita em árabe como *jayb*, que também significa "dobra" ou "seio". Ao traduzir os livros árabes para o latim, no século 12, os tradutores trocaram por **sinus**, que quer dizer "curva" ou "bolso". Esse "sinus" virou "seno" em português.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Triângulos do mesmo formato
+
+Pegue um triângulo retângulo e **amplie ou reduza** numa fotocopiadora. Os lados mudam de tamanho, mas os **ângulos continuam iguais**, e as **razões entre os lados também**. Se o cateto menor era metade do maior, continua sendo metade, em qualquer tamanho.
+
+Essa é a ideia central: para um ângulo dado, as razões entre os lados de um triângulo retângulo são **sempre as mesmas**. Dar nome a essas razões foi o que criou a trigonometria.
+
+<Brincando titulo="Razões: a mesma ladeira em qualquer tamanho">
+
+Imagine uma ladeira que sobe 1 metro a cada 10 metros andados no chão. Se você andar 20 metros, sobe 2. Se andar 100, sobe 10. A **inclinação** é a mesma, porque a razão sobe ÷ andou é sempre 1/10.
+
+A trigonometria só dá um **nome** para essa razão e uma **tabela** com o valor dela para cada ângulo. Quem conhece a razão e uma medida acha a outra, sem sair do lugar.
+
+</Brincando>
+
+## 2. Os nomes dos lados
+
+No triângulo retângulo, olhe a partir de **um ângulo agudo** (menor que 90°). Os lados passam a ter nomes que dependem de onde você está:
+
+- <Termo cor="amarelo">Hipotenusa:</Termo> o lado maior, oposto ao ângulo reto. Não depende de onde você olha.
+- <Termo cor="verde">Cateto oposto:</Termo> o lado que fica "de frente" para o ângulo escolhido, sem tocar nele.
+- <Termo cor="azul">Cateto adjacente:</Termo> o lado que **encosta** no ângulo escolhido (além da hipotenusa).
+
+Mude o ângulo escolhido e os dois catetos **trocam de função**: o que era oposto vira adjacente.
+
+## 3. Três razões, três nomes
+
+- O <Termo cor="verde">seno</Termo> compara o cateto oposto com a hipotenusa.
+- O <Termo cor="azul">cosseno</Termo> compara o cateto adjacente com a hipotenusa.
+- A <Termo cor="coral">tangente</Termo> compara o cateto oposto com o adjacente.
+
+Um truque para lembrar: "seno é o oposto sobre a hipotenusa; cosseno é o vizinho sobre a hipotenusa; tangente é o oposto sobre o vizinho".
+
+<Brincando titulo="Seno, cosseno e tangente: a escada e a parede">
+
+Uma escada encostada na parede é a hipotenusa. A **altura** que ela alcança na parede é o cateto oposto ao ângulo do chão, e o **afastamento** do pé da escada é o cateto adjacente.
+
+Se a escada fica mais deitada (ângulo pequeno), ela alcança **pouca altura**: o seno é pequeno e o cosseno é grande. Se fica mais em pé (ângulo grande), alcança **muita altura**: o seno cresce e o cosseno diminui. A tangente diz o quanto se sobe para cada metro de afastamento.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Você está a 50 m de um prédio e vê o topo com a cabeça inclinada 45° para cima. A altura do prédio (acima dos seus olhos) é aproximadamente:"
+  opcoes={['25 m', '50 m', '100 m']}
+  correta={1}
+  explicacao="Com 45°, o triângulo retângulo tem os dois catetos iguais: a altura acima dos olhos é igual à distância. Em números, tan 45° = 1, e 50 × 1 = 50 m. Para ângulos maiores que 45°, a altura passa da distância."
+>
+
+Mexa na distância e no ângulo e acompanhe a altura:
+
+<PredioEAngulo />
+
+Deixe o ângulo em 45° e varie a distância: a altura (acima dos olhos) sempre igual à distância. Depois suba para 70° e veja o prédio ficar bem mais alto do que a distância.
+
+Agora o palpite do começo. Como se mede a altura de um prédio sem subir nele?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Só com uma trena enorme', 'Com a distância até ele e o ângulo em que se vê o topo', 'Não dá, só medindo por dentro']}
+  correta={1}
+  seAcertou="Isso: distância e ângulo bastam. A altura sai da conta distância × tangente do ângulo."
+  seErrou="O certo é: com a distância até o prédio e o ângulo em que se vê o topo. A altura acima dos olhos é a distância multiplicada pela tangente do ângulo."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## As razões trigonométricas
+
+Para um ângulo agudo θ (lê-se "teta") num triângulo retângulo:
+
+<Formula>
+  <Linha>sen θ = cateto oposto ÷ hipotenusa</Linha>
+  <Linha>cos θ = cateto adjacente ÷ hipotenusa</Linha>
+  <Linha>tan θ = cateto oposto ÷ cateto adjacente</Linha>
+</Formula>
+
+Arraste o ângulo e veja os três números se moverem:
+
+<RazoesDoTriangulo />
+
+Repare: o seno **cresce** de quase 0 até quase 1 quando o ângulo vai de 0° a 90°. O cosseno faz o contrário. A tangente cresce **sem limite** (cada vez mais depressa) quando o ângulo se aproxima de 90°. Como a hipotenusa é o maior lado, seno e cosseno de um ângulo agudo **nunca passam de 1**.
+
+<ExemploResolvido titulo="As razões do triângulo 3-4-5">
+  <Passo>Num triângulo retângulo de lados 3, 4 e 5, a hipotenusa é 5. Escolha o ângulo que fica **oposto ao lado 3**.</Passo>
+  <Passo>Cateto oposto = 3, cateto adjacente = 4, hipotenusa = 5.</Passo>
+  <Passo>sen θ = 3/5 = **0,6**. cos θ = 4/5 = **0,8**. tan θ = 3/4 = **0,75**.</Passo>
+  <Passo>Confira: sen ÷ cos = 0,6 ÷ 0,8 = 0,75 = tan θ ✓.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num triângulo retângulo, o cateto oposto a um ângulo mede 3 e a hipotenusa mede 5. Quanto vale o seno desse ângulo?" resposta="0,6" dica="Seno é oposto ÷ hipotenusa." resolucao="3 ÷ 5 = 0,6." />
+
+<Exercicio enunciado="O cateto adjacente a um ângulo mede 4 e a hipotenusa mede 5. Quanto vale o cosseno?" resposta="0,8" dica="Cosseno é adjacente ÷ hipotenusa." resolucao="4 ÷ 5 = 0,8." />
+
+<Exercicio enunciado="O cateto oposto mede 6 e o adjacente mede 8. Quanto vale a tangente?" resposta="0,75" dica="Tangente é oposto ÷ adjacente." resolucao="6 ÷ 8 = 0,75." />
+
+<Exercicio enunciado="Um ângulo tem tangente 1,5 e o cateto adjacente mede 6. Quanto mede o cateto oposto?" resposta="9" dica="oposto = tan × adjacente." resolucao="1,5 × 6 = 9." />
+
+## Por que só o ângulo importa
+
+Todos os triângulos retângulos com o **mesmo ângulo agudo** são **semelhantes** (têm os mesmos ângulos). Pela semelhança, as razões entre os lados correspondentes são iguais. Então sen, cos e tan **não dependem do tamanho** do triângulo, só do ângulo. É por isso que existem tabelas e calculadoras com teclas "sin", "cos" e "tan": elas guardam esses valores.
+
+<Aprofundar titulo="Por que a razão não depende do tamanho">
+
+Dois triângulos retângulos com o mesmo ângulo θ têm os mesmos três ângulos (θ, 90° e o que falta). Pelo critério AA, são semelhantes. Se o segundo é k vezes maior, **todos** os lados são multiplicados por k.
+
+Então o oposto, a hipotenusa e o adjacente viram k·oposto, k·hipotenusa e k·adjacente. Na razão, o k aparece em cima e embaixo e some: (k·oposto) ÷ (k·hipotenusa) = oposto ÷ hipotenusa. É por isso que o seno é uma propriedade do ângulo.
+
+</Aprofundar>
+
+## Medir sem alcançar: o ângulo de elevação
+
+O <Termo cor="azul">ângulo de elevação</Termo> é o ângulo entre a linha horizontal e a linha de visão até o topo. Se você está a uma distância **d** do prédio, o triângulo tem cateto adjacente d e cateto oposto igual à altura acima dos olhos, então:
+
+<Formula>
+  <Linha>altura acima dos olhos = d × tan θ</Linha>
+  <Linha>altura total = d × tan θ + altura dos olhos</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Altura de um prédio">
+  <Passo>Você está a 50 m do prédio e mede 38° até o topo. Seus olhos estão a 1,6 m do chão.</Passo>
+  <Passo>Na calculadora, tan 38° ≈ 0,78.</Passo>
+  <Passo>Altura acima dos olhos: 50 × 0,78 = 39 m.</Passo>
+  <Passo>Altura total: 39 + 1,6 = **40,6 m**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Você está a 20 m de uma torre e vê o topo a 45° (tan 45° = 1). Quantos metros a torre tem acima dos seus olhos?" resposta="20" dica="altura = distância × tangente." resolucao="20 × 1 = 20 m." />
+
+<Exercicio enunciado="O Sol está a 45° de altura e um poste de 7 m faz sombra. Quantos metros mede a sombra?" resposta="7" dica="Com 45°, os dois catetos são iguais." resolucao="tan 45° = 1, então sombra = altura = 7 m." />
+
+<Aprofundar titulo="Ângulo de depressão">
+
+O ângulo de **depressão** é o contrário: o ângulo, abaixo da horizontal, com que você olha para algo mais baixo (um barco visto do alto de um farol). Pelas retas paralelas, ele é **igual** ao ângulo de elevação visto do barco para o topo do farol. Na prática, é só desenhar o triângulo e resolver do mesmo jeito.
+
+</Aprofundar>
+
+## Os ângulos notáveis: 30°, 45° e 60°
+
+Três ângulos aparecem tanto que vale a pena **saber de cabeça**, sem calculadora. Os valores saem de duas figuras simples:
+
+- **30° e 60°:** um triângulo equilátero de lado 2, cortado ao meio pela altura. Ficam lados 1, √3 e 2.
+- **45°:** um quadrado de lado 1, cortado pela diagonal. Ficam lados 1, 1 e √2.
+
+<AngulosNotaveis />
+
+<Brincando titulo="Ângulos notáveis: o quadrado e o triângulo cortados">
+
+Pegue uma folha quadrada de lado 1 e corte na **diagonal**: sobram dois triângulos de 45°, com catetos 1 e 1 e hipotenusa √2 (pelo Pitágoras). Pronto: sen 45° = 1/√2 = √2/2, e a tangente é 1 porque os catetos são iguais.
+
+Agora pegue um triângulo equilátero de lado 2 e corte pela altura: a base vira 1 e 1, e a altura vale √3 (Pitágoras: 4 − 1 = 3). Cada metade tem ângulos de 30°, 60° e 90°, com lados 1, √3 e 2. Daí saem **todos** os valores da tabela, sem decorar nada.
+
+</Brincando>
+
+<Formula>
+  <Linha>30°: sen = 1/2 · cos = √3/2 · tan = √3/3</Linha>
+  <Linha>45°: sen = √2/2 · cos = √2/2 · tan = 1</Linha>
+  <Linha>60°: sen = √3/2 · cos = 1/2 · tan = √3</Linha>
+</Formula>
+
+Repare que sen 30° = cos 60° e sen 60° = cos 30°. Não é coincidência: veja a próxima seção.
+
+<ExemploResolvido titulo="Escada na parede">
+  <Passo>Uma escada de 6 m forma 30° com o chão. Quanto ela alcança na parede?</Passo>
+  <Passo>A altura é o cateto oposto ao ângulo do chão; a escada é a hipotenusa.</Passo>
+  <Passo>sen 30° = altura ÷ 6, e sen 30° = 1/2.</Passo>
+  <Passo>Altura = 6 × 1/2 = **3 m**. E o pé da escada fica a 6 × cos 30° ≈ 5,2 m da parede.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma escada de 6 m forma 30° com o chão (sen 30° = 0,5). Até que altura, em metros, ela alcança na parede?" resposta="3" dica="altura = hipotenusa × seno." resolucao="6 × 0,5 = 3 m." />
+
+<Exercicio enunciado="Um cabo de 12 m vai do topo de um poste ao chão, formando 60° com o chão (cos 60° = 0,5). A que distância, em metros, está o ponto do chão da base do poste?" resposta="6" dica="A distância no chão é o cateto adjacente: hipotenusa × cosseno." resolucao="12 × 0,5 = 6 m." />
+
+## As relações entre as razões
+
+Três relações valem sempre para ângulos agudos:
+
+<Formula>
+  <Linha>sen² θ + cos² θ = 1</Linha>
+  <Linha>tan θ = sen θ ÷ cos θ</Linha>
+  <Linha>sen θ = cos (90° − θ)</Linha>
+</Formula>
+
+A primeira é o **Pitágoras disfarçado**: se a hipotenusa vale 1, o oposto é sen θ, o adjacente é cos θ, e Pitágoras diz sen² + cos² = 1. Veja a barra sempre completar:
+
+<UmPeloQuadrado />
+
+<Brincando titulo="sen² + cos² = 1: a pizza que nunca sobra">
+
+Imagine uma pizza inteira (valendo 1) dividida em duas fatias: uma de calabresa e outra de queijo. Quando o ângulo muda, o tamanho das duas fatias muda, mas a **pizza continua inteira**: o que uma ganha, a outra perde.
+
+Quando o ângulo é pequeno, quase tudo é "cos²", e o "sen²" é uma lasquinha. Quando o ângulo cresce, o seno ganha espaço e o cosseno encolhe. A soma não se mexe: é sempre 1.
+
+</Brincando>
+
+A terceira relação diz que os ângulos <Termo cor="amarelo">complementares</Termo> (que somam 90°) trocam seno por cosseno. Por isso o "co" de cosseno: é o seno do **com**plemento.
+
+<ExemploResolvido titulo="Achando o cosseno a partir do seno">
+  <Passo>Num ângulo agudo, sen θ = 0,6. Quanto vale cos θ?</Passo>
+  <Passo>sen² + cos² = 1 → 0,36 + cos² = 1 → cos² = 0,64.</Passo>
+  <Passo>Como o ângulo é agudo, cos θ é positivo: cos θ = √0,64 = **0,8**.</Passo>
+  <Passo>É o triângulo 3-4-5 de novo ✓.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num ângulo agudo, sen θ = 0,6. Quanto vale o cosseno?" resposta="0,8" dica="sen² + cos² = 1." resolucao="cos² = 1 − 0,36 = 0,64; cos = 0,8." />
+
+<Exercicio enunciado="Se sen 20° = cos x, e x é um ângulo agudo, quantos graus tem x?" resposta="70" dica="Ângulos complementares trocam seno por cosseno." resolucao="x = 90° − 20° = 70°." />
+
+<Aprofundar titulo="Por que o seno de um ângulo é o cosseno do complemento">
+
+Num triângulo retângulo, os dois ângulos agudos somam 90°: se um é θ, o outro é 90° − θ. O cateto que é **oposto** a θ é o **adjacente** a 90° − θ, e vice-versa. A hipotenusa é a mesma.
+
+Então sen θ = oposto ÷ hipotenusa é igual a cos (90° − θ) = adjacente (àquele outro ângulo) ÷ hipotenusa. Os dois números são a mesma razão vista de lados diferentes.
+
+</Aprofundar>
+
+## Inclinação, rampas e telhados
+
+Quando alguém diz que uma ladeira tem "10% de inclinação", está falando da **tangente**: sobe 10 metros a cada 100 metros na horizontal (tan θ = 0,10). É diferente do comprimento da rampa, que é a hipotenusa.
+
+<RampaDeAcessibilidade />
+
+<ExemploResolvido titulo="Uma rampa que cabe na norma">
+  <Passo>Para vencer um degrau de 0,5 m, uma rampa ocupa 10 m de chão. Qual a inclinação?</Passo>
+  <Passo>Inclinação = altura ÷ distância no chão = 0,5 ÷ 10 = 0,05.</Passo>
+  <Passo>Em porcentagem: **5%**, abaixo do limite usual de 8,33% (1 para 12).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma rampa vence 0,5 m de altura em 10 m de distância no chão. Qual a inclinação, em %?" resposta="5" dica="altura ÷ distância, vezes 100." resolucao="0,5 ÷ 10 = 0,05 = 5%." />
+
+<Exercicio enunciado="Um ângulo agudo tem tangente 0,75 e o cateto adjacente mede 20 m. Quantos metros mede o cateto oposto?" resposta="15" dica="oposto = tan × adjacente." resolucao="0,75 × 20 = 15 m." />
+
+## Triângulos que não têm ângulo reto
+
+Nem todo triângulo é retângulo. Para os outros, existem duas ferramentas que valem para **qualquer** triângulo. Chame os lados de a, b, c e os ângulos opostos a eles de A, B, C.
+
+### Lei dos cossenos
+
+Se você conhece **dois lados e o ângulo entre eles**, o terceiro lado vem de:
+
+<Formula>
+  <Linha>c² = a² + b² − 2·a·b·cos γ</Linha>
+</Formula>
+
+Aqui γ é o ângulo entre os lados a e b (oposto a c). Se γ = 90°, cos γ = 0 e sobra o **teorema de Pitágoras**. Para outros ângulos, o termo extra corrige a conta: o lado c fica menor (γ agudo) ou maior (γ obtuso).
+
+<LeiDosCossenosInterativa />
+
+<Brincando titulo="Lei dos cossenos: a tesoura que abre e fecha">
+
+Uma tesoura tem duas lâminas de tamanhos fixos, a e b. A **ponta** das duas lâminas é o terceiro lado do triângulo (a abertura c). Fechada, a abertura é pequena; aberta em 90°, a abertura é a hipotenusa do Pitágoras; mais aberta ainda, a distância entre as pontas cresce além disso.
+
+O termo −2ab·cos γ é o "ajuste" para qualquer abertura: positivo quando a tesoura está mais fechada que 90° (subtrai) e negativo quando está mais aberta (soma, porque cos γ &lt; 0).
+
+</Brincando>
+
+<ExemploResolvido titulo="Lei dos cossenos com ângulo de 120°">
+  <Passo>Dois lados medem 3 e 5, com 120° entre eles. Qual o terceiro lado?</Passo>
+  <Passo>cos 120° = −1/2.</Passo>
+  <Passo>c² = 3² + 5² − 2·3·5·(−1/2) = 9 + 25 + 15 = 49.</Passo>
+  <Passo>c = **7**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Dois lados medem 3 e 5, com 120° entre eles (cos 120° = −0,5). Quanto mede o terceiro lado?" resposta="7" dica="c² = a² + b² − 2ab·cos γ." resolucao="9 + 25 + 15 = 49; c = 7." />
+
+<Exercicio enunciado="Dois lados medem 8 e 15, com 60° entre eles (cos 60° = 0,5). Quanto mede o terceiro lado?" resposta="13" dica="c² = 64 + 225 − 2·8·15·0,5." resolucao="64 + 225 − 120 = 169; c = 13." />
+
+### Lei dos senos
+
+Se você conhece **um lado e o ângulo oposto a ele**, as razões abaixo são todas iguais:
+
+<Formula>
+  <Linha>a ÷ sen A = b ÷ sen B = c ÷ sen C = 2R</Linha>
+</Formula>
+
+Aqui R é o raio da circunferência que passa pelos três vértices (circunscrita). A lei dos senos é ótima quando você tem um lado e seu ângulo oposto e quer achar outro lado a partir de mais um ângulo.
+
+<ExemploResolvido titulo="Lei dos senos">
+  <Passo>Num triângulo, o lado a = 8 é oposto ao ângulo A = 30°.</Passo>
+  <Passo>a ÷ sen A = 8 ÷ 0,5 = 16.</Passo>
+  <Passo>Esse número é 2R, então o raio da circunferência circunscrita é **R = 8**.</Passo>
+  <Passo>Se outro ângulo vale 90°, seu lado oposto mede 16 × sen 90° = 16.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num triângulo, um lado de 8 m é oposto a um ângulo de 30° (sen 30° = 0,5). Qual o raio da circunferência circunscrita, em metros?" resposta="8" dica="a ÷ sen A = 2R." resolucao="8 ÷ 0,5 = 16 = 2R, então R = 8." />
+
+<Aprofundar titulo="De onde vem a lei dos cossenos">
+
+Num triângulo, trace a altura h a partir do vértice entre a e b. O lado a se divide em dois pedaços: um deles é b·cos γ, e a altura é h = b·sen γ. O outro pedaço do lado a é a − b·cos γ.
+
+Pelo Pitágoras no triângulo retângulo de hipotenusa c: c² = h² + (a − b·cos γ)² = b²·sen² γ + a² − 2ab·cos γ + b²·cos² γ. Como sen² + cos² = 1, sobra c² = a² + b² − 2ab·cos γ.
+
+</Aprofundar>
+
+## A Terra vista de longe
+
+Eratóstenes usou a ideia de que o **arco** de círculo é proporcional ao **ângulo**. Se o ângulo é 7,2° e uma volta tem 360°, então a volta inteira é 360 ÷ 7,2 = 50 vezes maior que o arco medido.
+
+<ExemploResolvido titulo="Tamanho da Terra">
+  <Passo>A distância entre duas cidades, no mesmo meridiano, é 800 km, e o ângulo entre as direções do Sol é 7,2°.</Passo>
+  <Passo>Uma volta tem 360°, que é 360 ÷ 7,2 = 50 vezes o ângulo.</Passo>
+  <Passo>Circunferência = 800 × 50 = **40.000 km**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Duas cidades distam 800 km e o ângulo entre as direções do Sol nelas é 7,2°. Qual o tamanho da circunferência da Terra, em km?" resposta="40000" dica="Quantos arcos de 7,2° cabem em 360°?" resolucao="360 ÷ 7,2 = 50; 50 × 800 = 40.000 km." />
+
+## Erros comuns
+
+- **Trocar oposto e adjacente.** Eles dependem do ângulo escolhido. Sempre diga "oposto a qual ângulo?".
+- **Calculadora em modo errado.** Em graus (DEG) ou em radianos (RAD)? Para ângulos em graus, ela precisa estar em graus.
+- **Esquecer a altura dos olhos** (ou do instrumento) ao medir um prédio.
+- **Usar a lei dos senos quando faltam dados.** Ela precisa de um lado e do ângulo oposto conhecidos.
+- **Achar que o seno pode passar de 1.** Num triângulo, a hipotenusa é o maior lado, então seno e cosseno agudos ficam entre 0 e 1.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Num triângulo retângulo, o seno de um ângulo agudo é:',
+    opcoes: ['cateto oposto ÷ hipotenusa', 'cateto adjacente ÷ hipotenusa', 'cateto oposto ÷ cateto adjacente'],
+    correta: 0,
+    explicacao: 'Seno = oposto ÷ hipotenusa. O adjacente sobre a hipotenusa é o cosseno; oposto sobre adjacente é a tangente.',
+  },
+  {
+    enunciado: 'Por que as razões seno, cosseno e tangente só dependem do ângulo?',
+    opcoes: ['Porque a hipotenusa vale sempre 1', 'Porque triângulos retângulos com o mesmo ângulo são semelhantes', 'Porque a calculadora arredonda'],
+    correta: 1,
+    explicacao: 'Com o mesmo ângulo, os triângulos são semelhantes e todos os lados mudam pelo mesmo fator, que some na razão.',
+  },
+  {
+    enunciado: 'Num triângulo retângulo, os catetos medem 5 e 12 e a hipotenusa mede 13. Qual o cosseno do ângulo que fica ao lado do cateto 5?',
+    opcoes: ['5/13', '12/13', '5/12'],
+    correta: 0,
+    explicacao: 'Cosseno é adjacente ÷ hipotenusa: o cateto 5 encosta no ângulo, então cos = 5/13.',
+  },
+  {
+    enunciado: 'Qual o valor de sen 30°?',
+    opcoes: ['√3/2', '1/2', '√2/2'],
+    correta: 1,
+    explicacao: 'No triângulo de 30°, 60° e 90° com lados 1, √3 e 2, o cateto oposto a 30° é 1 e a hipotenusa é 2: sen 30° = 1/2.',
+  },
+  {
+    enunciado: 'Qual o valor de tan 45°?',
+    opcoes: ['0', '1', '√2'],
+    correta: 1,
+    explicacao: 'Com 45°, os dois catetos são iguais, então a razão oposto ÷ adjacente é 1.',
+  },
+  {
+    enunciado: 'Se sen θ = 1/2 num ângulo agudo, quanto vale sen² θ + cos² θ?',
+    opcoes: ['1/2', '1', '3/4'],
+    correta: 1,
+    explicacao: 'A soma é sempre 1, para qualquer ângulo. Aqui, cos θ = √3/2 e 1/4 + 3/4 = 1.',
+  },
+  {
+    enunciado: 'Se sen 40° vale 0,64 (aproximado), quanto vale cos 50°?',
+    opcoes: ['0,64', '0,36', '0,77'],
+    correta: 0,
+    explicacao: '40° e 50° são complementares (somam 90°), e o seno de um é o cosseno do outro.',
+  },
+  {
+    enunciado: 'A 30 m de um prédio, você vê o topo a 45°. Seus olhos estão a 1,5 m do chão. Qual a altura do prédio?',
+    opcoes: ['28,5 m', '31,5 m', '45 m'],
+    correta: 1,
+    explicacao: 'Com 45°, a altura acima dos olhos é igual à distância: 30 m. Somando os 1,5 m dos olhos, 31,5 m.',
+  },
+  {
+    enunciado: 'Uma rampa sobe 1 m em 20 m de chão. Qual a inclinação?',
+    opcoes: ['5%', '10%', '20%'],
+    correta: 0,
+    explicacao: 'Inclinação = altura ÷ distância no chão = 1 ÷ 20 = 0,05 = 5%.',
+  },
+  {
+    enunciado: 'Na lei dos cossenos, o que acontece quando o ângulo entre os lados a e b vale 90°?',
+    opcoes: ['Vira o teorema de Pitágoras', 'O triângulo deixa de existir', 'O lado c vale zero'],
+    correta: 0,
+    explicacao: 'cos 90° = 0, então c² = a² + b², que é Pitágoras. A lei dos cossenos é um Pitágoras que aceita qualquer ângulo.',
+  },
+  {
+    enunciado: 'A lei dos senos serve melhor quando se conhece:',
+    opcoes: ['os três lados', 'um lado e o ângulo oposto a ele', 'só os três ângulos'],
+    correta: 1,
+    explicacao: 'a ÷ sen A = b ÷ sen B pede um lado e seu ângulo oposto conhecidos. Com os três ângulos só, o tamanho fica indefinido (todos os triângulos semelhantes servem).',
+  },
+  {
+    enunciado: 'Eratóstenes achou 7,2° entre duas cidades a 800 km uma da outra. Qual o tamanho da circunferência da Terra por esse método?',
+    opcoes: ['4.000 km', '40.000 km', '400.000 km'],
+    correta: 1,
+    explicacao: 'Uma volta (360°) é 50 vezes 7,2°. Então a circunferência é 50 × 800 = 40.000 km, muito perto do valor real.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Trigonometria** liga ângulos a lados. Triângulos retângulos com o mesmo ângulo são semelhantes, então as razões só dependem do ângulo.
+- **sen** = oposto ÷ hipotenusa; **cos** = adjacente ÷ hipotenusa; **tan** = oposto ÷ adjacente.
+- **Ângulos notáveis:** 30° (1/2, √3/2, √3/3), 45° (√2/2, √2/2, 1) e 60° (√3/2, 1/2, √3).
+- **Relações:** sen² + cos² = 1; tan = sen ÷ cos; sen θ = cos (90° − θ).
+- **Medir alturas:** altura = distância × tan(ângulo de elevação), mais a altura dos olhos. Inclinação em % é a tangente vezes 100.
+- **Qualquer triângulo:** lei dos cossenos (c² = a² + b² − 2ab·cos γ) e lei dos senos (a ÷ sen A = 2R).
+
+**Um pouco de história.** Hiparco, no século 2 a.C., montou a primeira tabela de cordas, e por isso é chamado de pai da trigonometria. Na Índia, a meia corda virou o seno, cujo nome atravessou o árabe e chegou ao latim como "sinus". Muito antes, Eratóstenes já usava um ângulo de sombra para medir a Terra.
+
+</Resumo>
+
+Agora, quando alguém disser "esse prédio tem tantos metros" ou "essa rampa tem tantos por cento", você sabe de onde vêm os números. Daqui dá para seguir por estas estações:
+
+<Conexoes />
+
+</Etapa>

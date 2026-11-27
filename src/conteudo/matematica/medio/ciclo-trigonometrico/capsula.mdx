@@ -1,0 +1,476 @@
+import RodaGiganteESeno from '../../../../components/simulacoes/RodaGiganteESeno'
+import GrausERadianos from '../../../../components/simulacoes/GrausERadianos'
+import CicloPassoAPasso from '../../../../components/simulacoes/CicloPassoAPasso'
+import OndaSenoide from '../../../../components/simulacoes/OndaSenoide'
+import MareESenoide from '../../../../components/simulacoes/MareESenoide'
+import DoisSonsSomados from '../../../../components/simulacoes/DoisSonsSomados'
+
+{/* Fatos históricos conferidos na Wikipedia (Radian, Unit circle, Joseph Fourier, Sine wave), listadas no meta.ts. As frequências e o modelo da maré são exemplos simplificados. */}
+
+<Etapa id="gancho">
+
+Você está numa roda-gigante e alguém anota a **altura da sua cabine** a cada segundo. A cabine sobe, chega ao topo, desce, passa pelo ponto mais baixo e sobe de novo, sem parar. Se você desenhar esses pontos num gráfico de altura contra tempo, que curva aparece?
+
+Agora pense num violão. Quando a corda vibra, ela balança para cima e para baixo, muitas vezes por segundo. O som que você ouve é um movimento que **se repete**. Por baixo da roda-gigante, da corda do violão, da maré e do pêndulo do relógio está a mesma curva: a <Termo cor="azul">onda do seno</Termo>.
+
+<Palpite
+  chave="inicial"
+  pergunta="Altura da cabine de uma roda-gigante ao longo do tempo: qual a forma do gráfico?"
+  opcoes={['Uma reta subindo', 'Uma onda que sobe e desce sem parar', 'Uma parábola']}
+/>
+
+Nesta cápsula você vai ver como um ponto girando num círculo desenha a onda, como medir ângulos em radianos, como os sinais mudam em cada quadrante, como mexer em cada parte da fórmula da onda e como isso explica marés, sons e até por que dois instrumentos desafinados "pulsam".
+
+</Etapa>
+
+<Etapa id="historia">
+
+Muita coisa que se repete tem um **ciclo**: o dia, o ano, as fases da Lua, a respiração. Descrever o ciclo com números foi o passo que ligou a matemática dos triângulos aos fenômenos que se repetem.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Antiguidade', texto: 'Os babilônios, que contavam em base 60, dividem o círculo em 360 partes. É a origem dos graus.' },
+  { ano: '1714', texto: 'Roger Cotes descreve a medida de ângulos pelo comprimento do arco, a ideia do que seria o radiano.' },
+  { ano: '1748', texto: 'Euler trata seno e cosseno como funções de um número, e não só como razões de triângulos.' },
+  { ano: '1822', texto: 'Joseph Fourier publica o estudo do calor e mostra que sinais periódicos podem ser escritos como soma de senos e cossenos.' },
+  { ano: '1873', texto: 'A palavra "radiano" aparece impressa pela primeira vez, em questões de prova de James Thomson.' },
+  { ano: 'Hoje', texto: 'Áudio digital, música em streaming, imagens e ondas de rádio usam a ideia de Fourier todos os dias.' },
+]} />
+
+## Por que 360 graus?
+
+O número 360 vem da Antiguidade. Os babilônios usavam a base 60 e um ano de cerca de 360 dias, e 360 tem muitos divisores (2, 3, 4, 5, 6, 8, 9, 10, 12...), o que ajuda a dividir o círculo em partes inteiras. O grau é **conveniente**, mas **arbitrário**: nada na natureza do círculo pede 360.
+
+## O ângulo "natural"
+
+Os matemáticos queriam uma medida que saísse do próprio círculo. A resposta, atribuída a **Roger Cotes** (1714): medir o ângulo pelo **comprimento do arco** que ele abre, tomando o raio como régua. O nome "radiano" só apareceu impresso em 1873. Com ele, as fórmulas da trigonometria e do cálculo ficam mais simples.
+
+## Fourier e a ideia que mudou tudo
+
+**Joseph Fourier** (1768–1830) estudava como o calor se espalha numa barra. Em 1822 ele mostrou que formas complicadas, mas **repetitivas**, podem ser montadas somando ondas de seno e cosseno de várias frequências. É a ideia por trás do som digital: uma nota de piano ou uma voz é uma soma de senos.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Um círculo de raio 1
+
+Desenhe um círculo de **raio 1** com o centro na origem de um plano cartesiano. Escolha um ponto nele, marcando um ângulo a partir do eixo horizontal, girando no sentido **anti-horário** (contra o relógio). Esse é o <Termo cor="azul">ciclo trigonométrico</Termo>.
+
+As coordenadas do ponto têm nomes especiais:
+
+- A coordenada **horizontal** (x) é o <Termo cor="azul">cosseno</Termo> do ângulo.
+- A coordenada **vertical** (y) é o <Termo cor="coral">seno</Termo> do ângulo.
+
+Isso é a mesma ideia do triângulo retângulo da cápsula anterior: aqui a hipotenusa vale 1 (o raio), então o oposto é o seno e o adjacente é o cosseno, **sem dividir por nada**. A vantagem: o ciclo funciona para **qualquer** ângulo, e não só para os menores que 90°.
+
+<Brincando titulo="Seno e cosseno: as sombras do carrossel">
+
+Imagine um carrossel visto de cima, com uma criança montada num cavalinho na borda. Um sol bem alto projeta a **sombra** dela numa parede ao lado e outra no chão, em frente.
+
+Conforme o carrossel gira, a sombra na parede **sobe e desce** (é o seno) e a sombra no chão **vai e volta** (é o cosseno). Quando a criança está no ponto mais alto, a sombra da parede está no máximo e a do chão fica no meio. É o mesmo movimento, só visto de lados diferentes.
+
+</Brincando>
+
+## 2. Medir o giro em radianos
+
+Em vez de graus, podemos medir um ângulo pelo **arco** que ele abre no círculo de raio 1. Uma volta completa tem arco igual ao perímetro: 2π ≈ 6,28. Então uma volta inteira é **2π radianos**, e meia volta é **π radianos**.
+
+<Brincando titulo="Radiano: o barbante do tamanho do raio">
+
+Pegue um barbante com o **mesmo comprimento do raio** de uma pizza. Encoste uma ponta na borda e **deite** o barbante acompanhando a borda. O pedaço de borda que ele cobre tem uma abertura (do centro até as pontas do barbante): essa abertura é **1 radiano**.
+
+Quantos barbantes cobrem a borda inteira? Pouco mais de **6**, exatamente 2π ≈ 6,28. Por isso uma volta tem 2π radianos, e 1 radiano vale cerca de 57,3° (360 ÷ 6,28).
+
+</Brincando>
+
+## 3. A onda aparece sozinha
+
+Se você marcar a **altura** do ponto (o seno) conforme o ângulo aumenta, vai desenhando uma curva que sobe, desce, sobe de novo, e se repete a cada volta. Essa curva é a **senoide**. A roda-gigante, a maré e a corda do violão são ciclos que, vistos ao longo do tempo, ficam parecidos com ela.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Altura da cabine de uma roda-gigante ao longo do tempo: qual a forma do gráfico?"
+  opcoes={['Uma reta subindo', 'Uma onda que sobe e desce sem parar', 'Uma parábola']}
+  correta={1}
+  explicacao="Como a cabine gira em círculo, a altura sobe até o topo, desce até o ponto mais baixo e repete, uma volta após a outra. O gráfico altura × tempo é uma onda de seno (ou de cosseno, dependendo de onde começa). Nem a reta nem a parábola se repetem."
+>
+
+Mexa no tempo e veja a cabine e o ponto do gráfico se moverem juntos:
+
+<RodaGiganteESeno />
+
+Aumente o raio: a onda fica mais **alta**. Aumente o tempo de uma volta: a onda fica mais **esticada**.
+
+Agora o palpite do começo. Qual a forma do gráfico da altura de uma cabine?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Uma reta subindo', 'Uma onda que sobe e desce sem parar', 'Uma parábola']}
+  correta={1}
+  seAcertou="Isso: uma onda que se repete a cada volta. É a senoide."
+  seErrou="O certo é uma onda. A cabine volta ao mesmo lugar a cada volta, então a altura se repete: sobe, desce, sobe... A curva dessa repetição é a senoide."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Graus e radianos
+
+A ponte entre os dois jeitos de medir é uma só: **meia volta vale 180° e vale π radianos**.
+
+<Formula>
+  <Linha>π rad = 180°</Linha>
+  <Linha>graus = radianos × 180 ÷ π</Linha>
+  <Linha>radianos = graus × π ÷ 180</Linha>
+</Formula>
+
+<GrausERadianos />
+
+Alguns valores que aparecem o tempo todo:
+
+<Formula>
+  <Linha>30° = π/6 · 45° = π/4 · 60° = π/3 · 90° = π/2</Linha>
+  <Linha>180° = π · 270° = 3π/2 · 360° = 2π</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Converter graus e radianos">
+  <Passo>De graus para radianos: 120°. Multiplique por π e divida por 180: 120π ÷ 180 = **2π/3**.</Passo>
+  <Passo>De radianos para graus: 5π/6. Troque o π por 180°: 5 × 180° ÷ 6 = **150°**.</Passo>
+  <Passo>Dica: se o π está no numerador, é só trocar por 180 e simplificar.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos graus tem um ângulo de 2π/3 radianos?" resposta="120" dica="Troque π por 180°." resolucao="2 × 180° ÷ 3 = 120°." />
+
+<Exercicio enunciado="Quantos graus tem um ângulo de 5π/6 radianos?" resposta="150" dica="Troque π por 180° e simplifique." resolucao="5 × 180° ÷ 6 = 150°." />
+
+<Exercicio enunciado="Quantos graus tem um ângulo de 3π/2 radianos?" resposta="270" dica="Troque π por 180°." resolucao="3 × 180° ÷ 2 = 270°." />
+
+### O comprimento de um arco
+
+Com o radiano, calcular o **arco** fica simples: se o ângulo é θ (em radianos) num círculo de raio r, o arco mede **θ vezes o raio**. (É a mesma ideia do barbante: 1 radiano vale 1 raio de arco.)
+
+<Formula>
+  <Linha>arco = θ × r (θ em radianos)</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Arco de uma roda">
+  <Passo>Uma roda de raio 5 m gira 2 radianos. Quanto se andou na borda?</Passo>
+  <Passo>arco = θ × r = 2 × 5 = **10 m**.</Passo>
+  <Passo>Em graus: 2 radianos ≈ 114,6°, e o arco seria 114,6 ÷ 360 do perímetro, o mesmo 10 m. O radiano evita essa conta longa.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num círculo de raio 8 cm, um ângulo de 1,5 radiano abre um arco de quantos centímetros?" resposta="12" dica="arco = θ × r." resolucao="1,5 × 8 = 12 cm." />
+
+<Exercicio enunciado="Um ponto na borda de uma roda de raio 5 m percorre um arco de 10 m. Quantos radianos a roda girou?" resposta="2" dica="θ = arco ÷ r." resolucao="10 ÷ 5 = 2 radianos." />
+
+<Aprofundar titulo="Por que o radiano é o 'ângulo natural'">
+
+O comprimento do arco é proporcional ao ângulo. Se uma volta de 360° tem arco 2πr, então um ângulo de θ graus tem arco (θ ÷ 360) × 2πr. Com θ em radianos, a conta limpa: (θ ÷ 2π) × 2πr = θ × r.
+
+O radiano deixa sumir o "fator de conversão". Por isso, em cálculo, derivar o seno dá o cosseno só quando o ângulo está em radianos; em graus apareceria um número extra (π ÷ 180) que atrapalharia todas as fórmulas.
+
+</Aprofundar>
+
+## Os quadrantes e os sinais
+
+Os dois eixos dividem o plano em quatro regiões, numeradas no sentido anti-horário a partir de cima à direita. O sinal do **seno** (altura) e do **cosseno** (posição horizontal) depende da região:
+
+- **1º quadrante** (0° a 90°): seno e cosseno positivos.
+- **2º quadrante** (90° a 180°): seno positivo, cosseno negativo.
+- **3º quadrante** (180° a 270°): seno e cosseno negativos.
+- **4º quadrante** (270° a 360°): seno negativo, cosseno positivo.
+
+<CicloPassoAPasso />
+
+Nos ângulos sobre os eixos, os valores são fáceis de ler no ciclo:
+
+<Formula>
+  <Linha>0°: sen 0, cos 1 · 90°: sen 1, cos 0</Linha>
+  <Linha>180°: sen 0, cos −1 · 270°: sen −1, cos 0</Linha>
+</Formula>
+
+<Brincando titulo="Sinais: o mapa do tesouro">
+
+Imagine que o ciclo é um mapa e a origem é a sua casa. O cosseno diz se o ponto está a **leste** (positivo) ou a **oeste** (negativo) de casa. O seno diz se está ao **norte** (positivo) ou ao **sul** (negativo).
+
+Assim, quem está a nordeste (1º quadrante) tem os dois positivos; noroeste (2º), cosseno negativo; sudoeste (3º), os dois negativos; sudeste (4º), seno negativo. Se você sabe onde o ponto está no mapa, sabe os sinais, sem decorar tabela.
+
+</Brincando>
+
+### Reduzir ao primeiro quadrante
+
+Os valores dos outros quadrantes são **espelhos** dos valores do 1º, só com o sinal ajustado. O ângulo "de referência" é o quanto o ponto está longe do eixo horizontal mais próximo.
+
+<Formula>
+  <Linha>2º quadrante: sen θ = sen(180° − θ), cos θ = −cos(180° − θ)</Linha>
+  <Linha>3º quadrante: sen θ = −sen(θ − 180°), cos θ = −cos(θ − 180°)</Linha>
+  <Linha>4º quadrante: sen θ = −sen(360° − θ), cos θ = cos(360° − θ)</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Valores em outros quadrantes">
+  <Passo>sen 150°: o ângulo de referência é 180° − 150° = 30°. No 2º quadrante o seno é positivo: sen 150° = sen 30° = **1/2**.</Passo>
+  <Passo>cos 120°: referência 180° − 120° = 60°. No 2º quadrante o cosseno é negativo: cos 120° = −cos 60° = **−1/2**.</Passo>
+  <Passo>sen 210°: referência 210° − 180° = 30°. No 3º o seno é negativo: sen 210° = −sen 30° = **−1/2**.</Passo>
+  <Passo>cos 300°: referência 360° − 300° = 60°. No 4º o cosseno é positivo: cos 300° = cos 60° = **1/2**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto vale sen 150°?" resposta="0,5" dica="Ângulo de referência: 180° − 150°." resolucao="sen 150° = sen 30° = 0,5." />
+
+<Exercicio enunciado="Quanto vale cos 120°?" resposta="-0,5" dica="No 2º quadrante o cosseno é negativo." resolucao="cos 120° = −cos 60° = −0,5." />
+
+<Exercicio enunciado="Quanto vale sen 210°?" resposta="-0,5" dica="3º quadrante: seno negativo." resolucao="sen 210° = −sen 30° = −0,5." />
+
+<Exercicio enunciado="Quanto vale sen 270°?" resposta="-1" dica="270° é o ponto mais baixo do ciclo." resolucao="No ponto de baixo, a altura é −1." />
+
+<Exercicio enunciado="Um ângulo do 2º quadrante tem cosseno −0,8. Quanto vale o seno dele?" resposta="0,6" dica="sen² + cos² = 1; no 2º quadrante o seno é positivo." resolucao="sen² = 1 − 0,64 = 0,36; sen = 0,6." />
+
+<Aprofundar titulo="Ângulos maiores que 360° e negativos">
+
+O ciclo não acaba: depois de uma volta, o ponto volta ao mesmo lugar. Então sen(θ + 360°) = sen θ, e vale também para voltas extras (720°, 1080°...). Por isso 390° tem os mesmos valores que 30°.
+
+Ângulos **negativos** giram no sentido horário: −30° é o mesmo ponto que 330°. Nesse caso, cos(−θ) = cos θ (o cosseno é simétrico) e sen(−θ) = −sen θ.
+
+</Aprofundar>
+
+## O gráfico do seno e do cosseno
+
+Ao desenrolar o círculo numa reta (os ângulos no eixo horizontal, o seno no vertical), aparece a **senoide**. Ela tem quatro marcas importantes:
+
+- Vai de **−1 a 1** (amplitude 1).
+- Repete-se a cada **2π** (período 2π, ou 360°).
+- Passa por 0 em 0, π e 2π, e atinge o máximo (1) em π/2 e o mínimo (−1) em 3π/2.
+- O **cosseno** tem o mesmo desenho, só que começando no máximo: cos x = sen(x + π/2).
+
+## Controlando a onda: A, B, C e D
+
+Qualquer onda desse tipo pode ser escrita assim:
+
+<Formula>
+  <Linha>y = D + A · sen(B · (x − C))</Linha>
+</Formula>
+
+- **A** é a <Termo cor="coral">amplitude</Termo>: a altura da onda a partir do meio. O máximo é D + A e o mínimo é D − A.
+- **B** controla o aperto: o <Termo cor="azul">período</Termo> é 2π ÷ B. Quanto maior o B, mais ondas por trecho.
+- **C** é o <Termo cor="verde">deslocamento</Termo>: empurra a onda para a direita (se positivo).
+- **D** é o <Termo cor="amarelo">nível médio</Termo>: sobe ou desce a onda inteira.
+
+<OndaSenoide />
+
+<Brincando titulo="A, B, C e D: o volume, o ritmo, o atraso e o palco">
+
+Pense numa onda do mar. **A** é a altura da onda: quanto maior, mais ela sacode o barco. **B** é o ritmo: quantas ondas chegam por minuto (mais B = ondas mais apertadas). **C** é o **atraso**: a onda chega um pouco mais tarde. **D** é o **nível do mar**: se a maré enche, a onda toda sobe junto.
+
+Cada botão mexe numa coisa só, e a onda inteira é a mistura dos quatro.
+
+</Brincando>
+
+<ExemploResolvido titulo="Lendo uma onda">
+  <Passo>Considere y = 2 + 3·sen x.</Passo>
+  <Passo>A = 3, D = 2, B = 1 (período 2π).</Passo>
+  <Passo>Máximo: D + A = 2 + 3 = **5**. Mínimo: D − A = 2 − 3 = **−1**.</Passo>
+  <Passo>A onda oscila entre −1 e 5, em torno do nível 2.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o valor máximo de y = 2 + 3·sen x?" resposta="5" dica="Máximo = D + A." resolucao="2 + 3 = 5." />
+
+<Exercicio enunciado="Qual o valor mínimo de y = 2 + 3·sen x?" resposta="-1" dica="Mínimo = D − A." resolucao="2 − 3 = −1." />
+
+<Exercicio enunciado="Em graus, qual o período de y = sen(3x)? (quantos graus até a onda se repetir)" resposta="120" dica="Período = 360° ÷ B." resolucao="360° ÷ 3 = 120°." />
+
+## Ondas da vida real
+
+### A roda-gigante
+
+Uma roda de raio R com o ponto mais baixo a 2 m do chão e período T tem altura h(t) = 2 + R − R·cos(2πt ÷ T). A altura média é R + 2, a amplitude é R e a onda repete a cada T segundos.
+
+<ExemploResolvido titulo="Altura da roda-gigante">
+  <Passo>Roda de raio 15 m, período 80 s, ponto mais baixo a 2 m: h(t) = 17 − 15·cos(2πt ÷ 80).</Passo>
+  <Passo>Em t = 40 s (meia volta): cos(π) = −1, então h = 17 + 15 = **32 m** (o topo).</Passo>
+  <Passo>Em t = 20 s (um quarto de volta): cos(π/2) = 0, então h = **17 m** (a altura do centro).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na roda-gigante de raio 15 m e período 80 s, com ponto mais baixo a 2 m, qual a altura da cabine em t = 40 s, em metros?" resposta="32" dica="Em meia volta a cabine está no topo." resolucao="h = 17 − 15·cos(π) = 17 + 15 = 32 m." />
+
+<Exercicio enunciado="Na mesma roda, qual a altura da cabine em t = 20 s, em metros?" resposta="17" dica="Um quarto de volta: cos(π/2) = 0." resolucao="h = 17 − 0 = 17 m." />
+
+### As marés
+
+Em muitos lugares a maré sobe e desce duas vezes por dia, com um ciclo de cerca de 12 horas. Uma boa aproximação é uma **senoide**. Veja um modelo: o nível médio é 2 m, a variação é de 1,5 m para cima e para baixo, e o ciclo dura 12 horas.
+
+<MareESenoide />
+
+<ExemploResolvido titulo="Quando a maré fica mais alta?">
+  <Passo>Modelo: nível = 2 + 1,5·sen(2π(t − 3) ÷ 12), com t em horas.</Passo>
+  <Passo>O máximo ocorre quando o seno vale 1: 2π(t − 3) ÷ 12 = π/2, ou seja, (t − 3) ÷ 12 = 1/4, logo t − 3 = 3 e **t = 6 h**.</Passo>
+  <Passo>O nível máximo é 2 + 1,5 = **3,5 m**.</Passo>
+  <Passo>Às 9 h: sen(2π × 6 ÷ 12) = sen π = 0, então o nível volta ao médio, **2 m**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No modelo da maré (nível = 2 + 1,5·sen(2π(t − 3) ÷ 12)), a que horas, entre 0 e 12, a maré atinge o máximo?" resposta="6" dica="O seno vale 1 quando o ângulo é π/2." resolucao="2π(t − 3) ÷ 12 = π/2 → t − 3 = 3 → t = 6." />
+
+<Exercicio enunciado="No mesmo modelo, qual o nível da maré às 9 h, em metros?" resposta="2" dica="2π(9 − 3) ÷ 12 = π." resolucao="sen π = 0, então o nível é 2 m." />
+
+### O som
+
+O som é uma vibração do ar. Uma nota pura é uma **senoide**: a <Termo cor="azul">frequência</Termo> (em hertz, ciclos por segundo) dá o tom, grave ou agudo, e a amplitude dá o volume. O período é o inverso da frequência: período = 1 ÷ frequência. A nota Lá do meio do piano, por convenção, vibra a 440 Hz, então cada ciclo dura 1 ÷ 440 ≈ 0,00227 s (2,27 ms).
+
+<ExemploResolvido titulo="Período de um som">
+  <Passo>Um som de 500 Hz faz 500 ciclos por segundo.</Passo>
+  <Passo>Período = 1 ÷ 500 = 0,002 s = **2 milissegundos**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um som de 500 Hz tem um ciclo de quantos milissegundos?" resposta="2" dica="Período = 1 ÷ frequência, e 1 s = 1000 ms." resolucao="1 ÷ 500 = 0,002 s = 2 ms." />
+
+### Dois sons juntos: os batimentos
+
+Quando duas ondas se encontram, a onda resultante é a **soma** delas. Se elas têm a **mesma frequência**, se reforçam. Se têm frequências **muito próximas**, ora estão em fase (se reforçam), ora fora de fase (se anulam), e o volume **pulsa**. São os batimentos.
+
+<DoisSonsSomados />
+
+<Brincando titulo="Batimentos: dois pedestres no mesmo passo">
+
+Dois amigos caminham lado a lado. Um dá 8 passos por segundo e o outro, 9. No começo estão sincronizados, mas aos poucos um vai à frente do outro e os pés batem em momentos diferentes. Depois de um tempo, o amigo mais rápido ganha uma passada inteira e eles **voltam a bater juntos**.
+
+Essa "sincronização que vai e volta" é o batimento. Quantas vezes por segundo? Exatamente a **diferença** entre os dois ritmos: 9 − 8 = 1 vez por segundo.
+
+</Brincando>
+
+<Exercicio enunciado="Dois sons de 440 Hz e 444 Hz tocam juntos. Quantos batimentos por segundo se ouvem?" resposta="4" dica="Batimentos = diferença das frequências." resolucao="444 − 440 = 4 por segundo." />
+
+<Aprofundar titulo="Fourier: todo som é uma soma de senos">
+
+Uma nota de violino e uma de flauta podem ter a mesma frequência e soar diferentes. A diferença está nos **harmônicos**: além da onda principal, há ondas mais agudas, em múltiplos da frequência, somadas em quantidades diferentes. Esse "tempero" é o timbre.
+
+Fourier mostrou que qualquer onda que se repete pode ser montada assim, somando senos com frequências múltiplas. Hoje, um computador faz o caminho inverso (a transformada de Fourier) para descobrir quais senos compõem um áudio, o que serve para comprimir música e reconhecer voz.
+
+</Aprofundar>
+
+## Equações com seno e cosseno
+
+Resolver sen x = k significa achar os ângulos cujo seno vale k. No intervalo de 0° a 360°, em geral há **duas** soluções, uma de cada lado do eixo vertical (ou de cada lado do eixo horizontal, para o cosseno).
+
+<ExemploResolvido titulo="Resolver sen x = 1/2">
+  <Passo>No 1º quadrante, sen 30° = 1/2. Esse é o ângulo de referência.</Passo>
+  <Passo>O seno também é positivo no 2º quadrante: x = 180° − 30° = 150°.</Passo>
+  <Passo>Soluções entre 0° e 360°: **30° e 150°**. Fora dessa faixa, some voltas de 360°.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Entre 0° e 360°, sen x = 1/2 tem duas soluções. Qual a soma delas, em graus?" resposta="180" dica="São 30° e 150°." resolucao="30 + 150 = 180." />
+
+<Exercicio enunciado="Entre 0° e 360°, qual a menor solução de sen x = −1/2, em graus?" resposta="210" dica="O seno é negativo no 3º e no 4º quadrantes." resolucao="Referência 30°: no 3º quadrante, 180° + 30° = 210° (a outra é 330°)." />
+
+## Erros comuns
+
+- **Calculadora em modo errado.** Se o ângulo está em radianos e a máquina em graus (ou o contrário), o resultado sai errado.
+- **Esquecer o sinal por quadrante.** O ângulo de referência dá o valor; o quadrante dá o sinal.
+- **Confundir período com amplitude.** Amplitude é a altura da onda; período é o tamanho de um ciclo.
+- **Achar que B é o período.** O período é 2π ÷ B: B maior, período menor.
+- **Usar graus nas fórmulas de arco.** arco = θ × r exige θ em radianos.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'No ciclo trigonométrico (raio 1), o cosseno de um ângulo é:',
+    opcoes: ['a coordenada vertical do ponto', 'a coordenada horizontal do ponto', 'o raio do círculo'],
+    correta: 1,
+    explicacao: 'O ponto no ciclo é (cos θ, sen θ): cosseno é a coordenada horizontal (x) e seno é a vertical (y).',
+  },
+  {
+    enunciado: 'Quantos radianos tem meia volta?',
+    opcoes: ['π', '2π', 'π/2'],
+    correta: 0,
+    explicacao: 'Meia volta tem arco igual a metade do perímetro de 2π, ou seja, π radianos (180°).',
+  },
+  {
+    enunciado: 'Qual o valor de π/3 radianos em graus?',
+    opcoes: ['30°', '45°', '60°'],
+    correta: 2,
+    explicacao: 'Trocando π por 180°: 180° ÷ 3 = 60°.',
+  },
+  {
+    enunciado: 'Um ângulo de 2 radianos num círculo de raio 7 cm abre um arco de:',
+    opcoes: ['3,5 cm', '9 cm', '14 cm'],
+    correta: 2,
+    explicacao: 'arco = θ × r = 2 × 7 = 14 cm.',
+  },
+  {
+    enunciado: 'Em qual quadrante o seno é positivo e o cosseno é negativo?',
+    opcoes: ['1º', '2º', '4º'],
+    correta: 1,
+    explicacao: 'No 2º quadrante (90° a 180°) o ponto está acima do eixo horizontal (seno +) e à esquerda do eixo vertical (cosseno −).',
+  },
+  {
+    enunciado: 'Quanto vale cos 180°?',
+    opcoes: ['−1', '0', '1'],
+    correta: 0,
+    explicacao: 'Em 180° o ponto está em (−1, 0). O cosseno é a coordenada horizontal: −1.',
+  },
+  {
+    enunciado: 'Quanto vale sen 330°?',
+    opcoes: ['−1/2', '1/2', '−√3/2'],
+    correta: 0,
+    explicacao: 'Referência: 360° − 330° = 30°. No 4º quadrante o seno é negativo: −sen 30° = −1/2.',
+  },
+  {
+    enunciado: 'Qual o período de y = sen x, em graus?',
+    opcoes: ['180°', '360°', '90°'],
+    correta: 1,
+    explicacao: 'A senoide se repete a cada volta completa, 360° (2π radianos).',
+  },
+  {
+    enunciado: 'Qual a amplitude e o valor máximo de y = 4 + 2·sen x?',
+    opcoes: ['amplitude 2, máximo 6', 'amplitude 4, máximo 6', 'amplitude 2, máximo 4'],
+    correta: 0,
+    explicacao: 'A amplitude é |A| = 2. O máximo é D + A = 4 + 2 = 6 e o mínimo é 2.',
+  },
+  {
+    enunciado: 'Para y = sen(2x), o período é:',
+    opcoes: ['2π', 'π', 'π/2'],
+    correta: 1,
+    explicacao: 'Período = 2π ÷ B = 2π ÷ 2 = π. A onda fica "apertada" pela metade.',
+  },
+  {
+    enunciado: 'Dois sons de 300 Hz e 303 Hz tocam juntos. O que se ouve?',
+    opcoes: ['Nada, eles se anulam', '3 batimentos por segundo', '603 batimentos por segundo'],
+    correta: 1,
+    explicacao: 'Os batimentos por segundo são a diferença das frequências: 303 − 300 = 3.',
+  },
+  {
+    enunciado: 'Qual a ideia principal de Fourier?',
+    opcoes: ['Que o som viaja mais rápido que a luz', 'Que ondas que se repetem são somas de senos e cossenos', 'Que o grau vale 1/360 de uma volta'],
+    correta: 1,
+    explicacao: 'Em 1822, Fourier mostrou que sinais periódicos podem ser montados somando senos e cossenos de frequências diferentes.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Ciclo trigonométrico:** círculo de raio 1; o ponto no ângulo θ tem coordenadas (cos θ, sen θ).
+- **Radianos:** π rad = 180°; arco = θ × r. Uma volta é 2π.
+- **Sinais:** 1º (+, +); 2º (seno +, cosseno −); 3º (−, −); 4º (seno −, cosseno +). Reduza ao 1º quadrante com o ângulo de referência.
+- **Onda:** y = D + A·sen(B·(x − C)). Amplitude A, período 2π ÷ B, deslocamento C, nível D.
+- **Mundo real:** roda-gigante, marés e sons são ondas. Período = 1 ÷ frequência.
+- **Sons juntos:** soma de ondas; frequências próximas geram batimentos (diferença por segundo).
+
+**Um pouco de história.** O grau de 360 partes vem da Babilônia. A medida natural, o radiano, é ideia de Roger Cotes (1714), com o nome só em 1873. Em 1822, Fourier mostrou que ondas que se repetem são somas de senos e cossenos, base do áudio digital de hoje.
+
+</Resumo>
+
+Agora, sempre que você ouvir um som, olhar a maré ou subir numa roda-gigante, sabe que há uma senoide por baixo. Daqui dá para seguir por estas estações:
+
+<Conexoes />
+
+</Etapa>

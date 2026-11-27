@@ -1,0 +1,438 @@
+import CorteDoCone from '../../../../components/simulacoes/CorteDoCone'
+import ElipseDoBarbante from '../../../../components/simulacoes/ElipseDoBarbante'
+import ParabolaFocoDiretriz from '../../../../components/simulacoes/ParabolaFocoDiretriz'
+import HiperboleDiferenca from '../../../../components/simulacoes/HiperboleDiferenca'
+import ExcentricidadeEForma from '../../../../components/simulacoes/ExcentricidadeEForma'
+import AntenaParabolica from '../../../../components/simulacoes/AntenaParabolica'
+
+{/* Fatos históricos conferidos na Wikipedia (Conic section, Apollonius, Menaechmus, Kepler), listadas no meta.ts. Excentricidades dos astros são valores aproximados. */}
+
+<Etapa id="gancho">
+
+Uma bola chutada para o alto desenha uma curva no ar. A Terra dá voltas em torno do Sol numa trajetória fechada. A antena parabólica da sua vizinha concentra o sinal de um satélite num ponto só. Um cometa passa uma vez pelo Sol e nunca mais volta. O que essas curvas têm em comum?
+
+Todas elas são <Termo cor="azul">seções cônicas</Termo>: as curvas que aparecem quando você **corta um cone** com uma faca, em ângulos diferentes. Os gregos antigos já as estudavam, e elas continuam essenciais na astronomia, na engenharia e na tecnologia.
+
+<Palpite
+  chave="inicial"
+  pergunta="Se você cortar um cone com uma faca, em inclinações diferentes, que curvas podem sair?"
+  opcoes={['Só círculos', 'Círculo, elipse, parábola e hipérbole', 'Só retas e triângulos']}
+/>
+
+Nesta cápsula você vai ver como um cone gera as quatro curvas, como cada uma se define por uma **regra de distâncias**, quais são as equações, como a excentricidade mede o quanto uma curva "foge" do círculo e por que antenas, faróis e planetas dependem delas.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Cortar cones parece um passatempo, mas começou como a solução de um problema famoso.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Século 4 a.C.', texto: 'Menecmo estuda as curvas de um cone tentando resolver o problema de dobrar o volume de um cubo.' },
+  { ano: 'Cerca de 200 a.C.', texto: 'Apolônio de Perga escreve o tratado Cônicas e dá nomes às curvas: elipse, parábola e hipérbole.' },
+  { ano: '1609', texto: 'Kepler publica que os planetas giram em elipses, com o Sol num dos focos.' },
+  { ano: '1637', texto: 'Descartes e Fermat unem geometria e álgebra: as curvas ganham equações.' },
+  { ano: '1638', texto: 'Galileu mostra que o caminho de um projétil é uma parábola (sem resistência do ar).' },
+  { ano: '1687', texto: 'Newton prova que a gravidade gera órbitas em forma de cônicas.' },
+  { ano: '1822', texto: 'Germinal Dandelin mostra, com duas esferas dentro do cone, por que a soma das distâncias da elipse é constante.' },
+]} />
+
+## O problema do cubo
+
+Segundo a tradição, os gregos queriam **dobrar o volume de um cubo** (o "problema de Delos"). Menecmo, ligado à Academia de Platão, percebeu que a solução aparecia onde duas curvas se cruzavam, e essas curvas eram cortes de um cone. Foi a primeira vez que a humanidade estudou as cônicas.
+
+## Apolônio e os nomes
+
+**Apolônio de Perga** (cerca de 262–190 a.C.) escreveu oito livros sobre cônicas, e a maior parte chegou até nós. Foi ele quem mostrou que as quatro curvas saem de **um só cone** (duplo, com duas folhas) mudando só a inclinação do corte. E ele quem escolheu os nomes: **elipse** (do grego "falta"), **parábola** ("comparação") e **hipérbole** ("excesso").
+
+## Kepler e o céu
+
+Durante séculos, todo mundo achou que os planetas giravam em **círculos**, pois o círculo parecia a forma "perfeita". Kepler, trabalhando com os dados do astrônomo Tycho Brahe, descobriu que a órbita de Marte era uma **elipse**. A primeira lei: os planetas giram em elipses, e o Sol fica num dos focos.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O cone duplo e o corte
+
+Imagine duas casquinhas de sorvete, uma de cabeça para baixo sobre a outra, encostadas pelas pontas (um **cone duplo**). Agora corte com uma faca, em linha reta e plana. Dependendo da **inclinação** da faca, aparece uma curva diferente:
+
+- <Termo cor="azul">Círculo:</Termo> faca **reta**, perpendicular ao eixo do cone (horizontal).
+- <Termo cor="verde">Elipse:</Termo> faca **um pouco inclinada**, cortando só uma folha, de lado a lado.
+- <Termo cor="amarelo">Parábola:</Termo> faca **paralela à lateral** do cone: a curva "escapa" e fica aberta.
+- <Termo cor="coral">Hipérbole:</Termo> faca **muito inclinada** (quase vertical), cortando as **duas folhas** do cone.
+
+O círculo é, no fundo, uma elipse "redonda". E a parábola é o ponto exato de transição entre as curvas fechadas e as de dois ramos.
+
+<Brincando titulo="Cônicas: a lanterna na parede">
+
+Acenda uma lanterna que projeta um **cone de luz**. Aponte para uma parede: se a lanterna está **bem de frente** (reta), o círculo de luz é redondo. Incline-a um pouco e o círculo **estica** numa elipse. Incline mais: a elipse vai esticando até **escapar** para o infinito, e vira uma parábola. Incline ainda mais, e a luz aparece como uma curva **de dois lados** (a hipérbole, se o cone fosse duplo).
+
+A faca no cone e a lanterna na parede fazem a mesma coisa: cortam um cone com um plano em ângulos diferentes.
+
+</Brincando>
+
+## 2. Cada curva é uma regra de distâncias
+
+As curvas também podem ser definidas **sem o cone**, por uma regra simples sobre as distâncias de um ponto a dois pontos especiais, chamados <Termo cor="coral">focos</Termo>:
+
+- **Círculo:** todos os pontos estão à **mesma distância** de um centro.
+- **Elipse:** a **soma** das distâncias aos dois focos é constante.
+- **Hipérbole:** a **diferença** das distâncias aos dois focos é constante (em módulo).
+- **Parábola:** a distância a **um foco** é igual à distância a uma **reta** (a diretriz).
+
+<Brincando titulo="Elipse: o jardineiro e o barbante">
+
+Para desenhar um canteiro oval, o jardineiro crava **dois pregos** no chão, amarra um barbante frouxo entre eles, estica o barbante com uma estaca e **dá a volta** mantendo o barbante esticado. O desenho é uma elipse.
+
+Por quê? Porque o barbante tem comprimento fixo: a distância da estaca a um prego **mais** a distância ao outro prego é sempre o comprimento do barbante. Os dois pregos são os focos. Quanto mais **perto** um do outro, mais redonda a elipse; juntos, ela vira um círculo.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Se você cortar um cone com uma faca, em inclinações diferentes, que curvas podem sair?"
+  opcoes={['Só círculos', 'Círculo, elipse, parábola e hipérbole', 'Só retas e triângulos']}
+  correta={1}
+  explicacao="Com um cone duplo, dá para tirar quatro curvas, só mudando a inclinação da faca: círculo (faca reta), elipse (um pouco inclinada), parábola (paralela à lateral) e hipérbole (muito inclinada, cortando as duas folhas)."
+>
+
+A reta vermelha é o plano de corte visto de lado. Mude a inclinação e veja a curva que ele desenha:
+
+<CorteDoCone />
+
+Observe: em 90° a curva é um círculo. Reduzindo o ângulo, ela vira elipse (cada vez mais esticada). Em 30° (igual à lateral do cone) aparece a parábola. Abaixo de 30°, a hipérbole.
+
+Agora o palpite do começo. Que curvas saem de um cone cortado?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Só círculos', 'Círculo, elipse, parábola e hipérbole', 'Só retas e triângulos']}
+  correta={1}
+  seAcertou="Isso: quatro curvas diferentes, só mudando a inclinação do corte."
+  seErrou="O certo é: círculo, elipse, parábola e hipérbole. A inclinação da faca decide qual delas aparece."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O círculo
+
+O círculo é o caso mais simples. Todos os pontos estão à mesma distância r do centro (a, b). Pela fórmula da distância (Pitágoras no plano), isso vira:
+
+<Formula>
+  <Linha>(x − a)² + (y − b)² = r²</Linha>
+  <Linha>centro na origem: x² + y² = r²</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Lendo uma equação de círculo">
+  <Passo>Considere (x − 2)² + (y + 3)² = 25.</Passo>
+  <Passo>Compare com (x − a)² + (y − b)² = r²: a = 2 e, como y + 3 = y − (−3), b = −3.</Passo>
+  <Passo>r² = 25, então r = **5**. Centro: **(2, −3)**.</Passo>
+  <Passo>Teste: o ponto (5, 1) está nele? (5 − 2)² + (1 + 3)² = 9 + 16 = 25 ✓.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o raio do círculo x² + y² = 49?" resposta="7" dica="r² = 49." resolucao="r = √49 = 7." />
+
+<Exercicio enunciado="No círculo (x − 1)² + (y + 2)² = 16, qual o raio?" resposta="4" dica="r² é o número do lado direito." resolucao="r = √16 = 4." />
+
+<Exercicio enunciado="Qual a abscissa (valor de x) do centro do círculo (x − 5)² + (y + 1)² = 9?" resposta="5" dica="O centro é o valor que zera o parêntese." resolucao="x − 5 = 0 dá x = 5." />
+
+## A elipse
+
+A <Termo cor="verde">elipse</Termo> é o conjunto dos pontos em que a **soma** das distâncias a dois focos F₁ e F₂ é constante. Vamos chamar essa soma de 2a. Com os focos em (−c, 0) e (c, 0) e o centro na origem:
+
+<Formula>
+  <Linha>x²/a² + y²/b² = 1</Linha>
+  <Linha>a² = b² + c²</Linha>
+</Formula>
+
+Aqui **a** é o semieixo maior (metade do comprimento da elipse), **b** é o semieixo menor (metade da largura) e **c** é a distância do centro a cada foco. A relação a² = b² + c² é o Pitágoras de um triângulo com lados b, c e hipotenusa a.
+
+<ElipseDoBarbante />
+
+<ExemploResolvido titulo="Os focos de uma elipse">
+  <Passo>A elipse x²/25 + y²/9 = 1 tem a² = 25 e b² = 9, então a = 5 e b = 3.</Passo>
+  <Passo>c² = a² − b² = 25 − 9 = 16, logo **c = 4**.</Passo>
+  <Passo>Focos: (−4, 0) e (4, 0). Soma das distâncias de qualquer ponto aos focos: 2a = **10**.</Passo>
+  <Passo>Excentricidade: e = c ÷ a = 4/5 = **0,8**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma elipse tem a = 13 e c = 5. Quanto vale b?" resposta="12" dica="b² = a² − c²." resolucao="169 − 25 = 144; b = 12." />
+
+<Exercicio enunciado="Na elipse x²/25 + y²/9 = 1, quanto vale c (distância do centro ao foco)?" resposta="4" dica="c² = a² − b²." resolucao="25 − 9 = 16; c = 4." />
+
+<Exercicio enunciado="Numa elipse com semieixo maior a = 7, quanto vale a soma das distâncias de um ponto qualquer aos dois focos?" resposta="14" dica="A soma vale 2a." resolucao="2 × 7 = 14." />
+
+### A excentricidade
+
+A <Termo cor="azul">excentricidade</Termo> mede o quanto a curva "foge" do círculo: e = c ÷ a. Na elipse, vai de 0 (círculo, focos juntos) até quase 1 (muito comprida e achatada).
+
+<Formula>
+  <Linha>e = c ÷ a</Linha>
+  <Linha>círculo: e = 0 · elipse: 0 &lt; e &lt; 1 · parábola: e = 1 · hipérbole: e &gt; 1</Linha>
+</Formula>
+
+<ExcentricidadeEForma />
+
+<Brincando titulo="Excentricidade: o elástico que estica">
+
+Imagine uma elipse feita de elástico, presa por um foco. Com e = 0, ela é uma roda redonda. Vá puxando: a roda **alonga** e vira um ovo. Puxe mais, e o ovo vira uma salsicha comprida. Quando e chega a **1**, a ponta de trás **arrebenta** e vai para o infinito: é a parábola, uma curva aberta.
+
+Puxe ainda mais (e maior que 1) e a curva abre cada vez mais, ficando com um "pescoço" mais fino. É a hipérbole.
+
+</Brincando>
+
+<ExemploResolvido titulo="Órbita de um cometa">
+  <Passo>Numa elipse com a = 10 e c = 8, e = 8 ÷ 10 = **0,8**.</Passo>
+  <Passo>A menor distância ao foco (o Sol) é a − c = 10 − 8 = **2**, o periélio.</Passo>
+  <Passo>A maior distância é a + c = 10 + 8 = **18**, o afélio.</Passo>
+  <Passo>O cometa é nove vezes mais distante lá no fundo (18 ÷ 2 = 9).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma elipse tem a = 10 e c = 6. Qual a excentricidade?" resposta="0,6" dica="e = c ÷ a." resolucao="6 ÷ 10 = 0,6." />
+
+<Exercicio enunciado="Num sistema de órbita elíptica com a = 10 e c = 8, qual a menor distância ao foco (a − c)?" resposta="2" dica="É a distância do vértice mais próximo ao foco." resolucao="10 − 8 = 2." />
+
+<Aprofundar titulo="Os planetas giram quase em círculos">
+
+A maioria das órbitas do Sistema Solar tem excentricidade bem pequena: a da Terra é cerca de 0,017, a de Mercúrio, cerca de 0,21. Por isso, desenhadas em escala, parecem círculos, e a 1ª lei de Kepler demorou a ser percebida.
+
+O cometa Halley tem excentricidade cerca de 0,97: é uma elipse muito comprida, e por isso ele passa perto do Sol e depois vai muito longe. Já objetos como o ʻOumuamua, com excentricidade em torno de 1,2, têm órbita hiperbólica: passam uma vez e não voltam.
+
+</Aprofundar>
+
+<Aprofundar titulo="Por que a soma das distâncias é constante (esferas de Dandelin)">
+
+Em 1822, Dandelin colocou duas esferas dentro do cone, cada uma encostando no plano de corte (uma de cada lado) e na parede do cone. Os pontos onde as esferas tocam o plano são os **focos** da elipse.
+
+Para qualquer ponto P da curva, as distâncias de P aos focos são iguais a dois pedaços da "ladeira" do cone entre os círculos onde as esferas tocam. A soma desses pedaços é sempre a distância entre os dois círculos, um número que não depende de P. É a constante 2a.
+
+</Aprofundar>
+
+## A parábola
+
+A <Termo cor="amarelo">parábola</Termo> reúne os pontos à mesma distância de um **foco** F e de uma reta, a **diretriz**. Com o foco em (0, p) e a diretriz y = −p, a distância do vértice ao foco é p, e a equação é:
+
+<Formula>
+  <Linha>x² = 4·p·y, ou seja, y = x² ÷ (4p)</Linha>
+</Formula>
+
+<ParabolaFocoDiretriz />
+
+<Brincando titulo="Parábola: o ponto que não pode escolher lado">
+
+Imagine uma lâmpada (o foco) e uma parede (a diretriz). Você quer ficar sempre à **mesma distância** da lâmpada e da parede. Perto da lâmpada, o ponto precisa estar perto da parede também: ele fica "no meio do caminho" entre as duas.
+
+Se você andar para os lados, a lâmpada e a parede ficam a distâncias que mudam, mas você ajusta a altura para manter a igualdade. O caminho que você faz é uma **parábola**. É a mesma curva de uma bola jogada para o alto.
+
+</Brincando>
+
+A parábola já é velha conhecida: é o gráfico da **função quadrática**. A função y = a·x² é uma parábola com 4p = 1/a, isto é, p = 1/(4a).
+
+<ExemploResolvido titulo="Foco de uma parábola">
+  <Passo>A parábola y = x² ÷ 8 tem 4p = 8, então p = **2**.</Passo>
+  <Passo>O foco está em (0, 2) e a diretriz é a reta y = −2.</Passo>
+  <Passo>Teste o ponto (4, 2): distância ao foco = 4; distância à diretriz = 2 − (−2) = 4 ✓.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na parábola y = x² ÷ 12, quanto vale p (distância do vértice ao foco)?" resposta="3" dica="4p = 12." resolucao="p = 12 ÷ 4 = 3." />
+
+<Exercicio enunciado="Uma parábola tem foco em (0, 5). Em x² = k·y, quanto vale k?" resposta="20" dica="k = 4p." resolucao="k = 4 × 5 = 20." />
+
+<Exercicio enunciado="A função y = 0,25·x² desenha uma parábola. Quanto vale p?" resposta="1" dica="p = 1 ÷ (4a)." resolucao="p = 1 ÷ (4 × 0,25) = 1 ÷ 1 = 1." />
+
+### A antena parabólica
+
+Uma propriedade especial da parábola: **todo raio que chega paralelo ao eixo reflete e passa pelo foco**. Por isso uma antena de TV, um telescópio de espelho e um forno solar têm o formato de parábola, com o receptor no foco. Ao contrário: uma lâmpada no foco de um farol manda todos os raios em feixe paralelo.
+
+<AntenaParabolica />
+
+<Exercicio enunciado="Uma antena parabólica é y = x² ÷ 16 (medidas em decímetros). A que altura do fundo, em decímetros, deve ficar o receptor?" resposta="4" dica="O receptor fica no foco: 4p = 16." resolucao="p = 16 ÷ 4 = 4." />
+
+<Aprofundar titulo="Por que a parábola concentra os raios">
+
+Num ponto P da parábola, o raio que chega paralelo ao eixo reflete com o mesmo ângulo com que chegou, medido em relação à reta tangente. Dá para provar que, por causa da regra "distância ao foco = distância à diretriz", o raio refletido passa sempre pelo foco.
+
+Vale também o contrário: raios que saem do foco refletem todos paralelos. É assim que um farol de carro projeta um feixe de luz paralelo. A elipse também tem uma propriedade assim: um raio que sai de um foco reflete e passa pelo outro foco. Máquinas de litotripsia, que quebram pedras nos rins, usam esse princípio para concentrar ondas de choque num ponto só.
+
+</Aprofundar>
+
+## A hipérbole
+
+A <Termo cor="coral">hipérbole</Termo> é o conjunto dos pontos em que a **diferença** das distâncias a dois focos é constante em módulo, igual a 2a. Tem **dois ramos** (um para cada lado), e a curva se aproxima de duas retas, as **assíntotas**. A equação, com os focos em (±c, 0), é:
+
+<Formula>
+  <Linha>x²/a² − y²/b² = 1</Linha>
+  <Linha>c² = a² + b² · assíntotas: y = ±(b ÷ a)·x</Linha>
+</Formula>
+
+Repare na diferença: na elipse, a² = b² + c² (a é o maior). Na hipérbole, c² = a² + b² (c é o maior).
+
+<HiperboleDiferenca />
+
+<Brincando titulo="Hipérbole: dois faróis e a vantagem">
+
+Dois faróis, A e B, emitem um sinal ao mesmo tempo. Um navio que recebe o sinal de A **dois segundos antes** do de B sabe que está **mais perto de A**, com uma diferença de distância fixa (a que o sinal percorre em dois segundos). Todos os pontos do mar com essa mesma diferença de distância formam uma **hipérbole**.
+
+Com um segundo par de faróis, o navio cruza duas hipérboles, e a interseção dá a posição. Foi assim que funcionaram sistemas antigos de navegação, como o LORAN.
+
+</Brincando>
+
+<ExemploResolvido titulo="Focos e assíntotas de uma hipérbole">
+  <Passo>Seja x²/9 − y²/16 = 1. Aqui a² = 9 e b² = 16, então a = 3 e b = 4.</Passo>
+  <Passo>c² = a² + b² = 9 + 16 = 25, logo **c = 5**. Focos: (±5, 0).</Passo>
+  <Passo>Assíntotas: y = ±(4/3)·x.</Passo>
+  <Passo>Excentricidade: e = c ÷ a = 5/3 ≈ 1,67 (maior que 1 ✓).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa hipérbole com a = 6 e b = 8, quanto vale c?" resposta="10" dica="c² = a² + b²." resolucao="36 + 64 = 100; c = 10." />
+
+<Exercicio enunciado="Em uma hipérbole com a = 4, a diferença das distâncias de um ponto aos focos (em módulo) vale quanto?" resposta="8" dica="A diferença vale 2a." resolucao="2 × 4 = 8." />
+
+<Exercicio enunciado="Uma hipérbole tem a = 4 e c = 5. Qual a excentricidade?" resposta="1,25" dica="e = c ÷ a." resolucao="5 ÷ 4 = 1,25." />
+
+<Aprofundar titulo="Reconhecendo a cônica pela equação geral">
+
+Toda cônica no plano tem uma equação do tipo A·x² + B·xy + C·y² + D·x + E·y + F = 0. O sinal de B² − 4AC diz qual é a curva (se a equação for não degenerada):
+
+- B² − 4AC &lt; 0: **elipse** (ou círculo, se A = C e B = 0).
+- B² − 4AC = 0: **parábola**.
+- B² − 4AC &gt; 0: **hipérbole**.
+
+O termo xy (B ≠ 0) indica que a curva está **girada**. Quando o centro não está na origem, usa-se (x − h) e (y − k) no lugar de x e y: por exemplo, (x − h)²/a² + (y − k)²/b² = 1 é a elipse com centro em (h, k).
+
+</Aprofundar>
+
+## Onde as cônicas aparecem
+
+- **Planetas e cometas:** órbitas elípticas, parabólicas ou hiperbólicas, conforme a energia do corpo. Todas as órbitas sob gravidade são cônicas.
+- **Pontes e cabos:** o cabo de uma ponte pênsil carregando o tabuleiro desenha uma parábola.
+- **Antenas, telescópios e faróis:** espelhos parabólicos.
+- **Salas de sussurros:** em salas de teto elíptico, quem sussurra num foco é ouvido no outro.
+- **Navegação:** diferença de tempo entre dois sinais gera hipérboles.
+- **Projétil:** sem a resistência do ar, a bola descreve uma parábola.
+
+<ExemploResolvido titulo="Reconhecendo a curva">
+  <Passo>x² + y² = 36: círculo de raio 6.</Passo>
+  <Passo>x²/36 + y²/16 = 1: elipse (os dois termos somam), com a = 6 e b = 4.</Passo>
+  <Passo>x²/36 − y²/16 = 1: hipérbole (há um sinal de menos).</Passo>
+  <Passo>y = x² ÷ 36: parábola (só um termo ao quadrado).</Passo>
+</ExemploResolvido>
+
+## Erros comuns
+
+- **Confundir as relações de c.** Elipse: a² = b² + c². Hipérbole: c² = a² + b².
+- **Esquecer que a soma (elipse) é 2a**, e não a.
+- **Achar que a parábola é uma "elipse aberta" de duas pontas.** Ela é uma única curva, com e = 1.
+- **Trocar x e y** na parábola: x² = 4py abre para cima; y² = 4px abre para o lado.
+- **Esquecer o sinal do centro**: (y + 3) significa centro em y = −3.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual curva sai de um corte reto (perpendicular ao eixo) de um cone?',
+    opcoes: ['Parábola', 'Círculo', 'Hipérbole'],
+    correta: 1,
+    explicacao: 'Com o plano perpendicular ao eixo, todos os pontos do corte ficam à mesma distância do eixo: um círculo.',
+  },
+  {
+    enunciado: 'Qual cônica sai quando o plano de corte é paralelo à lateral do cone?',
+    opcoes: ['Elipse', 'Parábola', 'Hipérbole'],
+    correta: 1,
+    explicacao: 'O corte paralelo à lateral é o caso limite entre a elipse e a hipérbole: a parábola.',
+  },
+  {
+    enunciado: 'O que define uma elipse?',
+    opcoes: ['A diferença das distâncias aos focos é constante', 'A soma das distâncias aos focos é constante', 'A distância ao foco é igual à distância à diretriz'],
+    correta: 1,
+    explicacao: 'Elipse: soma constante (2a). Hipérbole: diferença constante. Parábola: foco e diretriz.',
+  },
+  {
+    enunciado: 'A elipse x²/169 + y²/144 = 1 tem a = 13 e b = 12. Quanto vale c?',
+    opcoes: ['5', '1', '25'],
+    correta: 0,
+    explicacao: 'c² = a² − b² = 169 − 144 = 25, então c = 5.',
+  },
+  {
+    enunciado: 'Qual a excentricidade de um círculo?',
+    opcoes: ['0', '1', 'Não tem'],
+    correta: 0,
+    explicacao: 'No círculo os dois focos coincidem com o centro, c = 0 e e = c ÷ a = 0.',
+  },
+  {
+    enunciado: 'Uma cônica tem excentricidade 1,4. Qual é ela?',
+    opcoes: ['Elipse', 'Parábola', 'Hipérbole'],
+    correta: 2,
+    explicacao: 'Excentricidade maior que 1 indica hipérbole. Entre 0 e 1 é elipse e igual a 1 é parábola.',
+  },
+  {
+    enunciado: 'Na parábola y = x² ÷ 20, onde fica o foco?',
+    opcoes: ['(0, 5)', '(0, 10)', '(0, 20)'],
+    correta: 0,
+    explicacao: '4p = 20, então p = 5 e o foco é (0, 5).',
+  },
+  {
+    enunciado: 'Por que o receptor de uma antena parabólica fica no foco?',
+    opcoes: ['Porque ali os raios refletidos se encontram', 'Porque ali o ar é mais frio', 'Porque a antena é mais forte ali'],
+    correta: 0,
+    explicacao: 'Raios paralelos ao eixo refletem na parábola e passam todos pelo foco: o sinal chega concentrado.',
+  },
+  {
+    enunciado: 'Na hipérbole x²/9 − y²/16 = 1, quanto vale c?',
+    opcoes: ['√7', '5', '25'],
+    correta: 1,
+    explicacao: 'c² = a² + b² = 9 + 16 = 25, então c = 5.',
+  },
+  {
+    enunciado: 'Qual a forma das órbitas dos planetas, segundo Kepler?',
+    opcoes: ['Círculos perfeitos', 'Elipses com o Sol num dos focos', 'Parábolas'],
+    correta: 1,
+    explicacao: 'A 1ª lei de Kepler: os planetas giram em elipses com o Sol num dos focos. Algumas são quase círculos.',
+  },
+  {
+    enunciado: 'Qual dos nomes das cônicas foi dado por Apolônio?',
+    opcoes: ['Só a elipse', 'Elipse, parábola e hipérbole', 'Só a hipérbole'],
+    correta: 1,
+    explicacao: 'Apolônio de Perga, no livro Cônicas (cerca de 200 a.C.), batizou as três curvas.',
+  },
+  {
+    enunciado: 'A equação x² + y² = 36 representa:',
+    opcoes: ['uma elipse com a = 36', 'um círculo de raio 6', 'uma hipérbole'],
+    correta: 1,
+    explicacao: 'x² + y² = r² é o círculo com centro na origem. Aqui r² = 36, então r = 6.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Cônicas** saem de cortar um cone duplo: círculo (corte reto), elipse, parábola (corte paralelo à lateral) e hipérbole (corta as duas folhas).
+- **Círculo:** (x − a)² + (y − b)² = r².
+- **Elipse:** soma das distâncias aos focos = 2a. x²/a² + y²/b² = 1, com a² = b² + c².
+- **Parábola:** distância ao foco = distância à diretriz. x² = 4py.
+- **Hipérbole:** diferença das distâncias = 2a. x²/a² − y²/b² = 1, com c² = a² + b².
+- **Excentricidade** e = c ÷ a: 0 círculo, entre 0 e 1 elipse, 1 parábola, maior que 1 hipérbole.
+- **Aplicações:** órbitas, antenas, faróis, navegação.
+
+**Um pouco de história.** Menecmo as descobriu ao estudar o problema de dobrar o cubo, e Apolônio de Perga as batizou por volta de 200 a.C. Kepler, em 1609, mostrou que os planetas giram em elipses e, depois, Newton provou que a gravidade só gera órbitas que são cônicas.
+
+</Resumo>
+
+Agora, quando você olhar uma antena de TV, uma bola no ar ou a órbita da Terra, vai ver o cone por trás. Daqui dá para seguir por estas estações:
+
+<Conexoes />
+
+</Etapa>
