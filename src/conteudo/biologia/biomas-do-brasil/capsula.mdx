@@ -1,0 +1,369 @@
+import MapaDosBiomas from '../../../components/simulacoes/MapaDosBiomas'
+import ChuvaEBioma from '../../../components/simulacoes/ChuvaEBioma'
+import QuemMoraAqui from '../../../components/simulacoes/QuemMoraAqui'
+import FragmentacaoDaFloresta from '../../../components/simulacoes/FragmentacaoDaFloresta'
+import PulsoDoPantanal from '../../../components/simulacoes/PulsoDoPantanal'
+
+{/* Fatos conferidos no IBGE Educa e na Wikipedia em inglês (Biome, Amazon rainforest, Cerrado, Atlantic Forest, Caatinga, Pampas, Pantanal, Chico Mendes), listadas no meta.ts. Porcentagens do território arredondadas. O ritmo de cheia do Pantanal na simulação é simplificado. */}
+
+<Etapa id="gancho">
+
+O Brasil é enorme, e dentro dele há **paisagens que não se parecem em nada**: uma floresta onde chove quase todo dia, uma terra seca de cactos onde às vezes passa um ano sem chuva forte, campos abertos com geada no inverno, uma planície que **vira mar** por meses e depois seca.
+
+Cada uma dessas paisagens é um **bioma**. O nosso país tem **seis**, e cada um tem o seu jeito de **se defender do calor, da seca, do fogo e do frio**, e os seus bichos e plantas que não vivem em nenhum outro lugar do mundo.
+
+<Palpite
+  chave="inicial"
+  pergunta="Qual bioma brasileiro ocupa a maior parte do território do país?"
+  opcoes={['Cerrado', 'Amazônia', 'Mata Atlântica']}
+/>
+
+Nesta cápsula você vai conhecer os **seis biomas**, ver **por que o clima decide** que tipo de vegetação cresce, ligar tudo ao que já aprendeu sobre **cadeias e ciclos** e entender o que ameaça cada um.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A natureza do Brasil foi descrita primeiro por **quem chegou de fora** e, aos poucos, por quem vive aqui.
+
+<LinhaDoTempo marcos={[
+  { ano: '1500', texto: 'Pero Vaz de Caminha escreve ao rei de Portugal descrevendo a terra recém-encontrada. O pau-brasil, da Mata Atlântica, vira o primeiro produto explorado.' },
+  { ano: '1817', texto: 'Os naturalistas alemães Spix e Martius começam uma longa viagem pelo Brasil, e coletam milhares de plantas e animais.' },
+  { ano: '1832', texto: 'Charles Darwin visita Salvador e o Rio de Janeiro, e se encanta com a floresta tropical.' },
+  { ano: '1848', texto: 'Alfred Russel Wallace e Henry Bates chegam à Amazônia para estudar sua vida.' },
+  { ano: '1988', texto: 'A Constituição brasileira reconhece partes do patrimônio natural. Neste ano, o seringueiro Chico Mendes é assassinado no Acre.' },
+  { ano: '1992', texto: 'A Eco-92, no Rio de Janeiro, reúne líderes do mundo para falar de meio ambiente.' },
+]} />
+
+## A árvore que deu nome ao país
+
+Quando os portugueses chegaram, em 1500, encontraram na costa uma árvore da Mata Atlântica cuja madeira dava uma **tinta vermelha**, a cor de brasa. Chamaram-na **pau-brasil**, e a terra acabou ganhando o nome dela. O corte foi tão intenso que a árvore **quase desapareceu** da natureza. Foi a primeira grande exploração de um bioma brasileiro, e o começo de uma longa história de desmatamento.
+
+## Os naturalistas viajantes
+
+Entre 1817 e 1820, os alemães **Johann Baptist von Spix** e **Carl Friedrich von Martius** viajaram pelo Brasil por milhares de quilômetros e coletaram plantas, bichos e histórias. Martius organizou depois a **Flora Brasiliensis**, uma obra gigante que descreve a flora do país, e que levou décadas para ser concluída por muitos botânicos. Anos depois, **Darwin** (1832) anotou, maravilhado, a diversidade da floresta do Rio de Janeiro, e os ingleses **Wallace** e **Bates** passaram anos na Amazônia, coletando milhares de espécies de insetos e aves. A viagem de Wallace e a de Darwin ajudaram a ideia da evolução.
+
+## A voz da floresta
+
+Na década de 1980, na Amazônia, o seringueiro **Chico Mendes** liderou um movimento pacífico: os "**empates**", em que seringueiros se colocavam diante das motosserras para **impedir** o desmatamento. Ele defendia a ideia de que a floresta valia mais em pé, dando **borracha, castanha e renda** a quem vivia nela. Foi assassinado em dezembro de 1988. Sua morte chamou a atenção do mundo e ajudou a criar as **reservas extrativistas**, áreas protegidas em que as pessoas vivem e usam a floresta sem destruí-la.
+
+## O reconhecimento na lei
+
+A Constituição de 1988 trata de meio ambiente em um artigo inteiro, o 225, e cita a **Floresta Amazônica**, a **Mata Atlântica**, a **Serra do Mar**, o **Pantanal** e a **Zona Costeira** como patrimônio nacional. O **Cerrado**, a **Caatinga** e o **Pampa** não foram citados, e muita gente defende que deveriam ser, pelo risco que correm.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O que é um bioma?
+
+Um **ecossistema** é um conjunto de seres vivos e do ambiente onde vivem (uma lagoa, um trecho de mata). Um **bioma** é um **grande conjunto de ecossistemas parecidos**, que ocupa uma região extensa e tem **clima, vegetação e animais** característicos.
+
+Pense num **mapa por tipo de roupa**: se alguém lhe mostra uma foto de uma pessoa de **casaco e gorro**, você adivinha que o lugar é frio. Se a foto mostra **chapéu de palha e roupa leve**, é quente. A **roupa da paisagem** é a vegetação. Cada bioma se veste de um jeito.
+
+## 2. Quem decide o bioma?
+
+O principal é o **clima**:
+
+- **Chuva:** quanta cai e **como se distribui** pelo ano (chuva o ano todo, ou só uma época).
+- **Temperatura:** média e variação (geada, calor constante).
+
+Mas também contam o **solo** (rico ou pobre em nutrientes), o **relevo** (planície, serra) e a **altitude**. Os limites entre biomas **não são linhas**: entre um e outro há faixas de **transição**, chamadas **ecótonos**, onde as características se misturam.
+
+## 3. A vegetação se adapta
+
+As plantas **não podem fugir**. Por isso, cada bioma tem plantas **moldadas pelo clima**:
+
+- Onde **chove demais e sempre**, as folhas são grandes e as árvores, altas, brigando por luz.
+- Onde há **seca longa**, as plantas guardam água, têm folhas pequenas ou **perdem as folhas** na estiagem, ou têm raízes profundas.
+- Onde há **fogo natural**, muitas plantas têm casca grossa e **rebrotam** depois da queimada.
+
+<Brincando titulo="Bioma: o guarda-roupa da natureza">
+
+Cada lugar do planeta tem um "guarda-roupa" escolhido pelo **tempo**: no frio, casaco; no calor úmido, roupa leve; no deserto, chapéu e muita água. A vegetação faz o mesmo. A Caatinga "tira o casaco de folhas" na seca para **gastar menos água**. O Cerrado "usa botas de raiz funda" para **alcançar a água** lá embaixo. A Amazônia "usa tudo ao mesmo tempo", porque tem água, calor e luz de sobra. A roupa da paisagem conta qual é o clima.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Em um lugar chove só 700 mm por ano, e o ano tem 7 meses secos. Que tipo de vegetação você espera?"
+  opcoes={['Floresta densa e alta', 'Arbustos e cactos, com plantas que perdem as folhas', 'Campos molhados com muitas lagoas']}
+  correta={1}
+  explicacao="Com pouca chuva e seca longa, a vegetação é do tipo Caatinga: arbustos, cactos e árvores que perdem as folhas para poupar água."
+>
+
+Conheça os seis biomas. Toque em cada um para ver o clima, a vegetação e os bichos:
+
+<MapaDosBiomas />
+
+Agora mude a chuva e os meses secos e veja que bioma combina com o clima:
+
+<ChuvaEBioma />
+
+Volte ao palpite do começo: qual bioma ocupa a maior parte do território?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Cerrado', 'Amazônia', 'Mata Atlântica']}
+  correta={1}
+  seAcertou="Certo: a Amazônia ocupa cerca de 49% do território, quase metade do país."
+  seErrou="O certo é a Amazônia: ela cobre cerca de 49% do território brasileiro, quase metade do país. O Cerrado vem em segundo, com cerca de 24%."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Os seis biomas e seus tamanhos
+
+O território do Brasil tem cerca de **8,5 milhões de km²**. Cada bioma ocupa uma fatia:
+
+- **Amazônia:** cerca de 49%
+- **Cerrado:** cerca de 24%
+- **Mata Atlântica:** cerca de 13%
+- **Caatinga:** cerca de 10%
+- **Pampa:** cerca de 2%
+- **Pantanal:** cerca de 2%
+
+<ExemploResolvido titulo="Quantos km² tem a Amazônia brasileira">
+  <Passo>O Brasil tem cerca de **8.500.000 km²**.</Passo>
+  <Passo>A Amazônia ocupa cerca de **49%**: 8.500.000 · 0,49.</Passo>
+  <Passo>8.500.000 · 0,49 = **4.165.000 km²**.</Passo>
+  <Passo>Mais de **4 milhões de km²**, uma área maior que a de muitos países juntos. Os valores são aproximados e arredondados.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O Brasil tem cerca de 8.500.000 km². Se a Amazônia ocupa 49%, quantos km² são?" resposta="4165000" dica="8.500.000 vezes 0,49." resolucao="8.500.000 · 0,49 = 4.165.000 km²." />
+
+<Exercicio enunciado="Que porcentagem do território ocupam, juntos, o Cerrado (24%) e a Mata Atlântica (13%)?" resposta="37" dica="Some as duas." resolucao="24 + 13 = 37%." />
+
+<Exercicio enunciado="Se a Caatinga ocupa 10% de 8.500.000 km², quantos km² são?" resposta="850000" dica="10% é a décima parte." resolucao="8.500.000 ÷ 10 = 850.000 km²." />
+
+<Exercicio enunciado="Pampa e Pantanal ocupam cerca de 2% cada. Quanto ocupam juntos, em porcentagem?" resposta="4" dica="Some." resolucao="2 + 2 = 4%." />
+
+## Amazônia
+
+É a **maior floresta tropical do planeta**, e no Brasil cobre cerca de metade do território. Tem **calor o ano todo** e chuva em abundância, então a floresta é **densa** e organizada em camadas: o **dossel** (as copas altas), o **sub-bosque** (sombra) e o **chão**, escuro e coberto de folhas. A **bacia do rio Amazonas** é a maior do mundo em volume de água.
+
+Um fato curioso: o **solo da Amazônia é, em geral, pobre**. A floresta vive de **reciclagem rápida**: as folhas caem, e fungos e bactérias as decompõem em dias, devolvendo os nutrientes às raízes. Se a floresta é derrubada, o solo perde a proteção e se desgasta rápido. Os **rios voadores**, massas de vapor que a floresta lança ao ar, levam chuva a outras regiões do país.
+
+## Cerrado
+
+É a **savana mais rica do mundo em espécies**, e o segundo maior bioma do Brasil. Tem uma estação **chuvosa** (verão) e uma **seca** (inverno). A paisagem mistura **campos de capim** com **árvores de troncos tortos e casca grossa**. Muita gente o chama de **"floresta de cabeça para baixo"**, porque grande parte da planta está **debaixo da terra**: as raízes chegam a muitos metros de profundidade para buscar água na seca.
+
+O fogo é um velho conhecido do Cerrado, e muitas plantas **rebrotam** depois dele. O Cerrado é chamado **berço das águas**, pois nele nascem rios que alimentam bacias importantes do país, como a do São Francisco, a do Tocantins e a do Paraná. Hoje, boa parte dele foi trocada por **plantações e pastos**.
+
+## Mata Atlântica
+
+É a **floresta que cobria a costa** do país, do Nordeste ao Sul, e subia as serras. Era enorme, mas foi **a mais devastada**: as cidades, os cafezais, os canaviais e as estradas ocuparam sua terra. Hoje restam **cerca de 12%** da mata original, em pedaços. E, mesmo assim, ela **guarda uma enorme quantidade de espécies**, muitas só de lá, como o **mico-leão-dourado** e o **pau-brasil**.
+
+Há uma ironia: **mais de 70% dos brasileiros vivem na área da Mata Atlântica**, e a água que bebem vem, em grande parte, de nascentes protegidas por ela. Por isso, protegê-la é proteger a vida das grandes cidades.
+
+<ExemploResolvido titulo="O que sobrou da Mata Atlântica">
+  <Passo>A Mata Atlântica ocupava originalmente cerca de **13%** de 8.500.000 km² (cerca de **1.100.000 km²**).</Passo>
+  <Passo>Hoje restam cerca de **12%** dessa vegetação original.</Passo>
+  <Passo>1.100.000 · 0,12 = **132.000 km²**.</Passo>
+  <Passo>Perdeu-se cerca de **88%**: de cada 100 pedaços da mata, só 12 ficaram. É o que chamamos de uma Mata Atlântica "em pedaços".</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A Mata Atlântica original cobria cerca de 1.100.000 km², e restam cerca de 12%. Quantos km² restam?" resposta="132000" dica="1.100.000 vezes 0,12." resolucao="1.100.000 · 0,12 = 132.000 km²." />
+
+<Exercicio enunciado="Um bioma de 2.000.000 km² perdeu metade da vegetação original. Quantos km² de vegetação restam?" resposta="1000000" dica="Metade de 2.000.000." resolucao="2.000.000 ÷ 2 = 1.000.000 km²." />
+
+<Brincando titulo="Cerrado: a árvore de cabeça para baixo">
+
+Imagine uma árvore **desenhada ao contrário**: o que a gente vê no alto é só uma parte, e o resto, **muito maior**, está debaixo da terra. No Cerrado, a seca de inverno é longa, e a água está **fundo**. Por isso as plantas gastam energia **crescendo para baixo**, com raízes que são verdadeiros canudos até a água, e deixam a copa tortuosa e baixa. E, quando o fogo passa e queima o que está em cima, **a parte de baixo guarda a vida** e brota de novo.
+
+</Brincando>
+
+## Caatinga
+
+É o **único bioma exclusivamente brasileiro**, e fica no sertão do Nordeste. O nome vem do tupi e quer dizer **"mata branca"**, pois na seca as folhas caem e a paisagem fica acinzentada. É **semiárida**: a chuva é pouca e irregular, e pode faltar por anos seguidos. As plantas se adaptam: têm **espinhos** em vez de folhas largas, **guardam água** no tronco (como o **mandacaru**, o **xique-xique** e o **umbuzeiro**) e **perdem as folhas** para poupar água. Quando chove, a paisagem **fica verde em poucos dias**.
+
+Os bichos também se adaptam: o **tatu-bola**, a **asa-branca** e a **ararinha-azul** (hoje extinta na natureza e criada em cativeiro, com projetos para soltura) vivem aqui. Muita gente vive na Caatinga e a usa para a **agricultura, a criação e a lenha**, o que exige cuidado para não degradar a terra.
+
+## Pampa
+
+É o bioma dos **campos do sul**, no Rio Grande do Sul, e continua pelo Uruguai e pela Argentina. O terreno é de **coxilhas** (colinas suaves) cobertas de **capim**. O clima é **subtropical**, com verões quentes e invernos **frios e com geada**. A vegetação é de gramíneas e **poucas árvores**, e, como a paisagem é aberta, há muitas aves, como o **quero-quero** e a **ema**. Muito do Pampa foi trocado por **lavouras e florestas plantadas**, e pouca área está protegida.
+
+## Pantanal
+
+É a **maior planície alagável do planeta**, no Mato Grosso e Mato Grosso do Sul. O segredo dele é o **pulso de água**: na época das chuvas, os rios **transbordam** e a planície **alaga** (a **cheia**). Depois, a água baixa (a **vazante**) e a terra **seca**. Esse vai e vem dá a vida a **peixes, aves, jacarés, capivaras e onças-pintadas**.
+
+<PulsoDoPantanal />
+
+<Exercicio enunciado="Se a cheia dura 3 meses dos 12 do ano, que porcentagem do ano o Pantanal passa em cheia?" resposta="25" dica="3 dividido por 12." resolucao="3 ÷ 12 = 0,25, ou 25%." />
+
+<Brincando titulo="Pantanal: a esponja que respira">
+
+O Pantanal funciona como uma **esponja gigante**: na cheia, **enche** e guarda água, e na seca **vai soltando**. Esse "respirar" leva **nutrientes** pela planície e dá **comida** aos peixes e às aves. Se a esponja for aterrada ou secar demais, o ritmo se quebra, e os bichos, que dependem da hora certa de cada fase, sofrem.
+
+</Brincando>
+
+## Quem mora onde
+
+Cada bioma tem seus moradores. Teste o que você aprendeu:
+
+<QuemMoraAqui />
+
+## Os biomas em perigo: fragmentação
+
+Quando se derruba uma parte de uma mata, o que sobra costuma ficar **dividido em pedaços**, chamados **fragmentos**. Isso é um problema, mesmo se a área total que sobrar for grande:
+
+- Bichos grandes, como a onça e o muriqui, **precisam de muita terra** para caçar e se reproduzir.
+- Os pedaços pequenos ficam isolados, com **poucos indivíduos**, e isso os deixa frágeis.
+- Nas **bordas** da mata, o sol e o vento entram, e o ambiente muda.
+- Estradas e plantações funcionam como **muros**.
+
+Por isso se fazem **corredores ecológicos**: faixas de vegetação que ligam os pedaços.
+
+<FragmentacaoDaFloresta />
+
+<ExemploResolvido titulo="Contando o que sobrou">
+  <Passo>Numa grade de **100 quadrados** de floresta, você derrubou **20**.</Passo>
+  <Passo>Sobraram 100 − 20 = **80 quadrados** (80% da mata).</Passo>
+  <Passo>Mas, se esses 20 formam uma **linha reta no meio**, a mata fica em **dois pedaços** separados.</Passo>
+  <Passo>Então, perder só **20%** da área pode dividir a floresta em dois. Um fragmento pequeno e isolado sustenta bem menos bichos do que uma mata inteira.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa grade de 100 quadrados de floresta, derrubaram 20. Quantos quadrados de floresta restam?" resposta="80" dica="Subtraia." resolucao="100 − 20 = 80 quadrados." />
+
+<Exercicio enunciado="A caatinga recebe 800 mm de chuva por ano e uma parte da Amazônia recebe 2.400 mm. Quantas vezes a Amazônia recebe mais chuva?" resposta="3" dica="Divida 2.400 por 800." resolucao="2.400 ÷ 800 = 3 vezes." />
+
+<Exercicio enunciado="No Cerrado, chovem cerca de 1.500 mm por ano. Em média, quantos mm por mês?" resposta="125" dica="Divida por 12." resolucao="1.500 ÷ 12 = 125 mm por mês (a chuva real se concentra no verão)." />
+
+<Exercicio enunciado="Chico Mendes foi assassinado em 1988. Quantos anos se passaram até 2025?" resposta="37" dica="Subtraia os anos." resolucao="2025 − 1988 = 37 anos." />
+
+## Comparando a chuva dos biomas
+
+A chuva e a seca explicam boa parte das diferenças entre os biomas. Os números abaixo são **médias aproximadas**, e variam bastante de lugar para lugar: a Caatinga recebe de cerca de 500 a 800 mm por ano, o Cerrado, de cerca de 1.200 a 1.800 mm, e a Amazônia, mais de 2.000 mm. Na Caatinga, a chuva é pouca e **cai em poucos meses**, e por isso o resto do ano é de seca dura.
+
+<ExemploResolvido titulo="Comparando duas médias de chuva">
+  <Passo>Suponha que uma região da Caatinga receba **600 mm** por ano e uma da Amazônia, **2.400 mm**.</Passo>
+  <Passo>Quantas vezes mais chove na Amazônia? 2.400 ÷ 600 = **4 vezes**.</Passo>
+  <Passo>Por mês, em média: 600 ÷ 12 = **50 mm** na Caatinga, e 2.400 ÷ 12 = **200 mm** na Amazônia.</Passo>
+  <Passo>Mas a média **esconde** a distribuição: na Caatinga, quase toda a chuva cai em 3 ou 4 meses. Nos outros, não cai quase nada. Por isso as plantas precisam de tantas adaptações.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma região da Caatinga recebe 600 mm de chuva por ano. Quantos mm por mês, em média?" resposta="50" dica="Divida 600 por 12." resolucao="600 ÷ 12 = 50 mm por mês (mas a chuva se concentra em poucos meses)." />
+
+<Aprofundar titulo="Hotspots de biodiversidade">
+
+Os cientistas chamam de **hotspots** (pontos quentes) as regiões do planeta que têm **muitas espécies exclusivas e estão muito ameaçadas**. O Brasil tem dois deles: o **Cerrado** e a **Mata Atlântica**. Isso quer dizer que são lugares onde **proteger um pedaço** salva muitas espécies que não existem em nenhum outro lugar. A ideia ajuda a decidir onde investir primeiro em proteção, já que não dá para proteger tudo ao mesmo tempo.
+
+</Aprofundar>
+
+<Aprofundar titulo="Unidades de conservação">
+
+Parte do território é protegida por lei em **unidades de conservação**. Umas, como os **parques nacionais**, são de **proteção integral**: só se permite visitar e pesquisar. Outras, como as **reservas extrativistas** e as **áreas de proteção ambiental**, são de **uso sustentável**: as pessoas podem viver e trabalhar nelas de forma controlada. Os dois modelos se complementam, e as terras indígenas também têm papel importante na proteção de florestas, como mostram imagens de satélite.
+
+</Aprofundar>
+
+## O que fazer?
+
+A proteção dos biomas passa por várias ações: **fiscalizar** o desmatamento, **recuperar** áreas degradadas, **criar corredores**, **incentivar** o uso sustentável (como o extrativismo de castanha, babaçu e açaí) e **consumir** com atenção à origem. A cápsula **Impactos ambientais e sustentabilidade** olha para isso de perto.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é um bioma?',
+    opcoes: ['Grande conjunto de ecossistemas com clima, vegetação e fauna parecidos', 'Só uma floresta', 'Uma espécie de animal'],
+    correta: 0,
+    explicacao: 'Um bioma ocupa uma região extensa e tem características próprias.',
+  },
+  {
+    enunciado: 'Quantos biomas tem o Brasil?',
+    opcoes: ['Seis', 'Três', 'Dez'],
+    correta: 0,
+    explicacao: 'Amazônia, Cerrado, Mata Atlântica, Caatinga, Pampa e Pantanal.',
+  },
+  {
+    enunciado: 'Qual bioma ocupa a maior parte do território?',
+    opcoes: ['Amazônia, com cerca de 49%', 'Cerrado, com cerca de 49%', 'Caatinga, com cerca de 49%'],
+    correta: 0,
+    explicacao: 'A Amazônia cobre quase metade do país.',
+  },
+  {
+    enunciado: 'Qual o principal fator que decide o bioma de um lugar?',
+    opcoes: ['O clima, em especial a chuva e a temperatura', 'A cor do solo', 'O nome do estado'],
+    correta: 0,
+    explicacao: 'O solo, o relevo e a altitude também contam, mas o clima pesa mais.',
+  },
+  {
+    enunciado: 'Por que o Cerrado é chamado de "floresta de cabeça para baixo"?',
+    opcoes: ['Porque grande parte da planta é raiz profunda, debaixo da terra', 'Porque as árvores crescem para baixo', 'Porque fica na região mais baixa do país'],
+    correta: 0,
+    explicacao: 'As raízes profundas alcançam a água na seca e guardam a vida depois do fogo.',
+  },
+  {
+    enunciado: 'O que é único na Caatinga?',
+    opcoes: ['É o único bioma exclusivamente brasileiro', 'É o maior bioma', 'Nunca tem seca'],
+    correta: 0,
+    explicacao: 'A Caatinga só existe no Brasil. É semiárida, e as plantas perdem as folhas na seca.',
+  },
+  {
+    enunciado: 'Qual bioma foi o mais devastado, restando cerca de 12% da vegetação original?',
+    opcoes: ['Mata Atlântica', 'Amazônia', 'Pantanal'],
+    correta: 0,
+    explicacao: 'Cidades, plantações e estradas ocuparam a maior parte da Mata Atlântica.',
+  },
+  {
+    enunciado: 'O que é o pulso de água do Pantanal?',
+    opcoes: ['A alternância entre cheia e seca que dá o ritmo da vida na planície', 'Uma máquina de bombear água', 'Um tipo de peixe'],
+    correta: 0,
+    explicacao: 'A planície alaga na cheia e seca na estiagem, e os bichos dependem desse ritmo.',
+  },
+  {
+    enunciado: 'Por que o solo da Amazônia é pobre, mas a floresta é exuberante?',
+    opcoes: ['Porque os nutrientes são reciclados muito rápido das folhas caídas para as raízes', 'Porque a floresta é regada com adubo', 'Porque o solo é feito de ouro'],
+    correta: 0,
+    explicacao: 'Fungos e bactérias decompõem as folhas depressa, e as raízes reabsorvem os nutrientes.',
+  },
+  {
+    enunciado: 'O que é a fragmentação de uma floresta?',
+    opcoes: ['A divisão da mata em pedaços pequenos e isolados', 'O crescimento da mata', 'A queda de folhas no outono'],
+    correta: 0,
+    explicacao: 'Os fragmentos isolados sustentam poucos bichos grandes, e por isso os corredores ecológicos ajudam.',
+  },
+  {
+    enunciado: 'De onde vem o nome do Brasil?',
+    opcoes: ['Do pau-brasil, árvore de tinta vermelha da Mata Atlântica', 'De um rei português', 'De um rio da Amazônia'],
+    correta: 0,
+    explicacao: 'A árvore foi o primeiro produto explorado pelos portugueses.',
+  },
+  {
+    enunciado: 'Quem foi Chico Mendes?',
+    opcoes: ['Seringueiro que defendeu a floresta e foi assassinado em 1988', 'Um naturalista alemão', 'Um presidente do Brasil'],
+    correta: 0,
+    explicacao: 'Sua luta ajudou a criar as reservas extrativistas.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Bioma:** grande conjunto de ecossistemas parecidos. O clima (chuva e temperatura) é o principal fator, com solo, relevo e altitude.
+- **Seis biomas:** Amazônia (cerca de 49%), Cerrado (24%), Mata Atlântica (13%), Caatinga (10%), Pampa (2%) e Pantanal (2%).
+- **Cada um com seu jeito:** floresta úmida, savana de raízes fundas, floresta do litoral, semiárido, campos do sul e planície que alaga.
+- **Ameaças:** desmatamento, fogo e fragmentação. Pedaços pequenos e isolados sustentam poucos bichos.
+- **Proteção:** unidades de conservação, corredores ecológicos, recuperação de áreas e uso sustentável.
+
+**Um pouco de história.** O pau-brasil deu nome ao país em 1500. Spix e Martius viajaram pelo Brasil em 1817, Darwin visitou a Mata Atlântica em 1832 e Wallace e Bates chegaram à Amazônia em 1848. Chico Mendes foi assassinado em 1988, e a Eco-92 colocou o meio ambiente na pauta mundial.
+
+</Resumo>
+
+Para ver como o clima e o carbono ligam os biomas ao planeta todo, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,367 @@
+import PegadaDoDia from '../../../components/simulacoes/PegadaDoDia'
+import LixoDaCidade from '../../../components/simulacoes/LixoDaCidade'
+import QualR from '../../../components/simulacoes/QualR'
+import MisturaDeEnergia from '../../../components/simulacoes/MisturaDeEnergia'
+import LagoComEsgoto from '../../../components/simulacoes/LagoComEsgoto'
+
+{/* Fatos conferidos na Wikipedia em inglês (Sustainable development, Our Common Future, Montreal Protocol, Ozone depletion, Sustainable Development Goals, Waste hierarchy, Eutrophication, Ecological footprint, Life-cycle greenhouse gas emissions of energy sources) e no texto da Lei 12.305/2010, listadas no meta.ts. Os números das simulações são aproximações ou foram inventados, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Em muitas cidades do Brasil, **cada pessoa joga fora cerca de 1 quilo de lixo por dia**. Numa cidade de 100 mil habitantes, isso soma **36 mil toneladas por ano**: um monte de lixo tão alto quanto um prédio. Esse lixo vai, em geral, para **aterros**, que um dia **enchem**.
+
+Agora imagine que **a cidade inteira passa a separar e reciclar uma parte**. O aterro dura mais, o ar e a água sofrem menos, e a indústria usa menos matéria-prima nova. **Cada pessoa**, repetida por milhares, vira um número enorme.
+
+<Palpite
+  chave="inicial"
+  pergunta="Qual destas atitudes ajuda MAIS o meio ambiente?"
+  opcoes={['Reciclar tudo o que você joga fora', 'Evitar gerar o lixo em primeiro lugar', 'Queimar o lixo no quintal']}
+/>
+
+Nesta cápsula você vai ver **como as atividades humanas mudam o ambiente**, que problemas já foram **resolvidos** (e como), o que significa **sustentabilidade** e como **medir** o seu efeito com números.
+
+</Etapa>
+
+<Etapa id="historia">
+
+O cuidado com o ambiente é uma ideia relativamente **recente** na história humana.
+
+<LinhaDoTempo marcos={[
+  { ano: '1956', texto: 'No Japão, é reconhecida a doença de Minamata, causada por mercúrio despejado por uma fábrica na baía.' },
+  { ano: '1962', texto: 'Rachel Carson publica Primavera Silenciosa e denuncia o efeito dos pesticidas.' },
+  { ano: '1970', texto: 'Acontece o primeiro Dia da Terra, com milhões de pessoas nas ruas dos Estados Unidos.' },
+  { ano: '1985', texto: 'Cientistas descrevem o buraco na camada de ozônio sobre a Antártida.' },
+  { ano: '1987', texto: 'O Relatório Brundtland define "desenvolvimento sustentável". O Protocolo de Montreal começa a banir os CFCs.' },
+  { ano: '1992', texto: 'A Eco-92, no Rio de Janeiro, reúne líderes do mundo para falar de meio ambiente e desenvolvimento.' },
+  { ano: '2010', texto: 'O Brasil aprova a Política Nacional de Resíduos Sólidos (Lei 12.305).' },
+  { ano: '2015', texto: 'A ONU adota os 17 Objetivos de Desenvolvimento Sustentável, da Agenda 2030.' },
+]} />
+
+## A baía de Minamata
+
+Entre as décadas de 1930 e 1960, uma fábrica da cidade de **Minamata**, no Japão, despejou **mercúrio** na baía. O metal se acumulou nos peixes, e as famílias de pescadores, que **comiam peixe todo dia**, adoeceram. Os sintomas atingiram o sistema nervoso, e muitos bebês nasceram com graves problemas. A doença foi reconhecida em **1956**. É um exemplo trágico de como um poluente **sobe pela cadeia alimentar**, como você viu em **Cadeias e teias alimentares**.
+
+## O livro e o dia
+
+Em 1962, **Rachel Carson** publicou *Primavera Silenciosa*, mostrando que pesticidas como o DDT matavam aves e passavam pela cadeia. Em **1970**, nos Estados Unidos, o primeiro **Dia da Terra** (22 de abril) levou cerca de 20 milhões de pessoas às ruas, segundo registros da época. Depois disso, vários países criaram **leis e agências** de meio ambiente.
+
+## O buraco que fechou
+
+Nos anos 1970 e 1980, cientistas descobriram que os **CFCs**, gases usados em geladeiras e aerossóis, **destruíam a camada de ozônio**, que nos protege da radiação ultravioleta. Em **1985**, um buraco sobre a Antártida foi descrito. Em **1987**, os países assinaram o **Protocolo de Montreal** para eliminar esses gases. Hoje, o consumo dos CFCs praticamente acabou e a camada **vem se recuperando** lentamente. É um dos grandes **sucessos** da cooperação mundial.
+
+## A ideia de sustentabilidade
+
+Em **1987**, uma comissão da ONU, chefiada pela norueguesa **Gro Harlem Brundtland**, publicou o relatório *Nosso Futuro Comum*. Nele, o **desenvolvimento sustentável** foi definido como o que **atende às necessidades do presente sem comprometer a capacidade das futuras gerações** de atenderem às suas. A ideia circulou no mundo todo e chegou à **Eco-92**.
+
+## No Brasil
+
+A **Política Nacional de Resíduos Sólidos**, de **2010**, mudou as regras do lixo: obriga a **coleta seletiva** e a **logística reversa** (fabricantes têm de receber de volta pilhas, pneus, eletrônicos e embalagens de agrotóxicos), e prevê o fim dos **lixões**, onde o lixo fica a céu aberto. Em 2015, tragédias como o rompimento da barragem de Mariana (MG) mostraram o custo de falhas ambientais, e em 2019 a de Brumadinho confirmou a urgência de controlar riscos. Ainda há muito a fazer.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O que é um impacto ambiental?
+
+**Impacto ambiental** é qualquer **mudança** no ambiente causada por uma atividade humana. Os mais comuns:
+
+- **No ar:** fumaça de carros, fábricas e queimadas; **chuva ácida** (gases de enxofre e nitrogênio que se dissolvem na água da chuva); e o aumento do CO₂, que reforça o **efeito estufa**.
+- **Na água:** **esgoto sem tratar**, lixo, óleo, metais e **excesso de adubo**.
+- **No solo e na vegetação:** **lixões**, **desmatamento**, queimadas, **erosão** e uso de agrotóxicos.
+- **Na vida:** perda de espécies, **fragmentação** de habitats e espécies invasoras.
+
+## 2. Os ciclos e as cadeias
+
+Como a natureza **recicla** matéria em ciclos, os problemas aparecem quando **soltamos mais do que o ciclo dá conta**: carbono demais no ar, nitrogênio demais na água, plástico que os decompositores não degradam. E o que sobe pela **cadeia alimentar** (como o mercúrio) se **concentra** no topo, onde estamos.
+
+<Brincando titulo="Impacto: a pia que transborda">
+
+Uma pia com torneira aberta e ralo pequeno **transborda** se a água entra mais depressa do que sai. A natureza tem "ralos" para o lixo (decompositores), para o CO₂ (plantas e oceanos) e para os nutrientes (rios e bactérias). Quando **soltamos mais do que esses ralos aguentam**, a pia enche, e a água suja. Dá para **fechar um pouco a torneira** (gerar menos) e **alargar o ralo** (tratar, reciclar, replantar). Quase todas as soluções são uma dessas duas coisas.
+
+</Brincando>
+
+## 3. Sustentabilidade em três pilares
+
+O desenvolvimento **sustentável** equilibra três coisas:
+
+- **Ambiental:** cuidar dos recursos naturais e dos ecossistemas.
+- **Social:** garantir saúde, educação, moradia e justiça.
+- **Econômico:** gerar trabalho e renda de forma duradoura.
+
+Uma ação que só cuida de **um** pilar costuma falhar: uma usina que cria empregos mas envenena o rio, ou uma proteção da mata que ignora quem vive nela.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Uma cidade de 100.000 habitantes gera 1 kg de lixo por pessoa por dia. Quantas toneladas por ano? (1 tonelada = 1.000 kg)"
+  opcoes={['Cerca de 3.650 toneladas', 'Cerca de 36.500 toneladas', 'Cerca de 365.000 toneladas']}
+  correta={1}
+  explicacao="100.000 pessoas · 1 kg · 365 dias = 36.500.000 kg, ou 36.500 toneladas."
+>
+
+Veja a pegada de carbono de um dia, com transporte e alimentação:
+
+<PegadaDoDia />
+
+Agora, a cidade. Mude quanto ela recicla e composta e veja o aterro:
+
+<LixoDaCidade />
+
+Volte ao palpite do começo: qual atitude ajuda mais?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Reciclar tudo o que você joga fora', 'Evitar gerar o lixo em primeiro lugar', 'Queimar o lixo no quintal']}
+  correta={1}
+  seAcertou="Certo: o que não é produzido não precisa ser tratado. Reciclar é bom, mas gasta energia e nem tudo se recicla."
+  seErrou="O certo é evitar gerar o lixo. Reciclar ajuda, mas gasta energia e nem tudo é reciclável. Queimar no quintal solta fumaça tóxica e é prejudicial."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Lixo: o tamanho do problema
+
+Quase tudo o que se consome vira lixo uma hora. Seguindo a Lei 12.305, o lixo pode ter três destinos principais:
+
+- **Reciclagem:** vira matéria-prima de novo (papel, metal, vidro, alguns plásticos).
+- **Compostagem:** os **orgânicos** (cascas, restos de comida, folhas) viram adubo.
+- **Aterro sanitário:** o resto é enterrado em local preparado, com manta e controle do chorume. Já o **lixão**, a céu aberto, é um problema sanitário e ambiental.
+
+<ExemploResolvido titulo="O lixo de uma cidade">
+  <Passo>Uma cidade tem **100.000 habitantes**, e cada um gera **1 kg** de lixo por dia.</Passo>
+  <Passo>Por dia: 100.000 · 1 = **100.000 kg**, ou 100 toneladas.</Passo>
+  <Passo>Por ano: 100 · 365 = **36.500 toneladas**.</Passo>
+  <Passo>Se **30%** for reciclado ou compostado, vão para o aterro 70%: 36.500 · 0,7 = **25.550 toneladas**. Foram **evitadas 10.950 toneladas** por ano. Os números são de uma cidade inventada, mas perto da ordem de grandeza real.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma cidade de 100.000 habitantes gera 1 kg de lixo por pessoa por dia. Quantas toneladas por ano?" resposta="36500" dica="100.000 vezes 365, dividido por 1.000." resolucao="100.000 · 365 = 36.500.000 kg, e ÷ 1.000 = 36.500 toneladas." />
+
+<Exercicio enunciado="Se 30% das 36.500 toneladas anuais forem reciclados ou compostados, quantas toneladas vão para o aterro?" resposta="25550" dica="70% de 36.500." resolucao="36.500 · 0,7 = 25.550 toneladas." />
+
+<Exercicio enunciado="Uma cidade gera 200 toneladas de lixo por dia, e 45% é orgânico. Quantas toneladas orgânicas por dia?" resposta="90" dica="45% de 200." resolucao="200 · 0,45 = 90 toneladas." />
+
+<Exercicio enunciado="Reciclar alumínio gasta cerca de 5% da energia de fazer alumínio novo. Quantos por cento de energia se economizam?" resposta="95" dica="100 menos 5." resolucao="100 − 5 = 95%." />
+
+## Reciclar vale a pena?
+
+Sim, e algumas reciclagens valem **muito**. O **alumínio** é o campeão: fabricar uma lata a partir do minério (a bauxita) exige muita eletricidade, e reciclar uma lata gasta só cerca de **5% dessa energia**. Já o **papel**, o **vidro** e alguns **plásticos** também podem voltar para a produção, embora cada material tenha seus limites: o papel perde qualidade a cada volta, e plásticos misturados são difíceis de separar. Por isso a reciclagem é **boa, mas não resolve sozinha**.
+
+<ExemploResolvido titulo="A energia da lata reciclada">
+  <Passo>Fazer uma lata **do zero** gasta, digamos, **100 unidades** de energia.</Passo>
+  <Passo>Reciclar uma lata gasta cerca de **5%** disso: 100 · 0,05 = **5 unidades**.</Passo>
+  <Passo>A economia é 100 − 5 = **95 unidades**, ou **95%**.</Passo>
+  <Passo>Numa cidade que recicla 1 milhão de latas por mês, a economia soma uma energia enorme, e ainda sobra bauxita sem precisar ser minerada. Os valores são aproximados.</Passo>
+</ExemploResolvido>
+
+## Os 5 Rs
+
+A ordem de prioridade do lixo é a de **evitar primeiro**:
+
+1. **Repensar:** preciso mesmo disso? Há um jeito melhor?
+2. **Recusar:** dizer não ao que é desnecessário (sacola extra, canudo, brinde).
+3. **Reduzir:** consumir menos e comprar só o que vai usar.
+4. **Reutilizar:** dar outro uso (potes, roupas, garrafas).
+5. **Reciclar:** transformar o que sobrou em matéria-prima.
+
+<QualR />
+
+<Exercicio enunciado="Quantos Rs tem a lista de prioridades do lixo (repensar, recusar, reduzir, reutilizar e reciclar)?" resposta="5" dica="Conte os verbos." resolucao="São 5 Rs." />
+
+<Brincando titulo="Os Rs: a torneira, a pia e o balde">
+
+Para um banheiro transbordando, o melhor é **fechar a torneira** (repensar, recusar, reduzir). Depois, **usar a água de novo** (reutilizar). Só por último se pega um **balde** e se joga a água para fora (reciclar). O balde ajuda, mas é **muito mais trabalho** que fechar a torneira. É por isso que a reciclagem aparece **em último lugar**: ela é importante, mas é melhor que o lixo nem chegue a existir.
+
+</Brincando>
+
+## Água e esgoto
+
+Em muitas cidades, parte do esgoto é despejada **sem tratamento** em rios e no mar. Isso causa doenças (diarreia, hepatite, leptospirose) e polui a água. O esgoto também leva **nutrientes** (nitrogênio e fósforo). Em lagos e baías, isso provoca a **eutrofização**: as algas explodem em número e, quando morrem, os decompositores **gastam o oxigênio** da água. Os peixes morrem asfixiados.
+
+<LagoComEsgoto />
+
+O **saneamento básico**, que inclui água tratada, coleta e tratamento de esgoto e coleta de lixo, é uma das medidas que **mais salvam vidas** e protegem os rios. É a base da saúde pública.
+
+## Energia e emissões
+
+A eletricidade pode vir de fontes muito diferentes, com **emissões muito diferentes** por quilowatt-hora (kWh), considerando a vida inteira da usina:
+
+- **Carvão:** cerca de 820 g de CO₂ por kWh.
+- **Gás natural:** cerca de 490 g.
+- **Hidrelétrica:** cerca de 24 g.
+- **Solar e eólica:** de 10 a 50 g (cerca de 30, em média).
+
+O Brasil tem uma eletricidade **bem limpa** para os padrões do mundo, porque usa muita água e, cada vez mais, vento e Sol. Mas as hidrelétricas também têm impactos (represas alagam áreas e mudam o rio).
+
+<MisturaDeEnergia />
+
+<ExemploResolvido titulo="Emissões de uma mistura de energia">
+  <Passo>Uma região obtém **50% da luz do carvão** (820 g de CO₂/kWh) e **50% de hidrelétrica** (24 g).</Passo>
+  <Passo>A média é 0,5 · 820 + 0,5 · 24 = 410 + 12 = **422 g** de CO₂ por kWh.</Passo>
+  <Passo>Se trocarem todo o carvão por hidrelétrica, a média cai para **24 g**.</Passo>
+  <Passo>A redução é de (422 − 24) ÷ 422, cerca de **94%**. Trocar a fonte de energia pesa muito.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma mistura tem 50% carvão (820 g de CO₂ por kWh) e 50% hidrelétrica (24 g). Qual a média, em g por kWh?" resposta="422" dica="0,5 vezes 820 mais 0,5 vezes 24." resolucao="410 + 12 = 422 g/kWh." />
+
+<Exercicio enunciado="Uma casa gasta 200 kWh por mês numa rede que emite 24 g de CO₂ por kWh. Quantos gramas de CO₂ por mês?" resposta="4800" dica="200 vezes 24." resolucao="200 · 24 = 4.800 g, ou 4,8 kg." />
+
+## A pegada de cada um
+
+A **pegada de carbono** é a quantidade de gases estufa associada ao que você faz: **transporte, comida, energia e consumo**. Os maiores cortes costumam vir de poucas escolhas grandes: **andar menos de carro**, **comer menos carne bovina**, **usar energia limpa** e **evitar viagens longas de avião**. A **pegada ecológica**, ideia criada nos anos 1990, expande o conceito: calcula **quanta terra e mar** são necessários para sustentar o seu estilo de vida.
+
+<ExemploResolvido titulo="Carro, ônibus e carne">
+  <Passo>Um carro emite cerca de **0,17 kg de CO₂** por quilômetro. Em **20 km**: 20 · 0,17 = **3,4 kg**.</Passo>
+  <Passo>Um ônibus emite cerca de **0,07 kg por passageiro** e km. Em 20 km: 20 · 0,07 = **1,4 kg**.</Passo>
+  <Passo>A diferença é de 3,4 − 1,4 = **2 kg de CO₂ por dia**, ou cerca de 730 kg por ano.</Passo>
+  <Passo>Uma refeição com carne bovina soma, em média, algo em torno de **7 kg de CO₂ equivalente** (ordem de grandeza): duas por semana dão 14 kg por semana. Todos os valores são aproximados.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um carro emite 0,17 kg de CO₂ por km. Quantos kg em 20 km?" resposta="3,4" dica="20 vezes 0,17." resolucao="20 · 0,17 = 3,4 kg." />
+
+<Exercicio enunciado="Num trajeto de 10 km, o carro emite 1,7 kg de CO₂ e o ônibus, por passageiro, 0,7 kg. Quantos kg o ônibus poupa?" resposta="1" dica="Subtraia." resolucao="1,7 − 0,7 = 1 kg." />
+
+<Exercicio enunciado="Se cada refeição com carne bovina soma cerca de 7 kg de CO₂ equivalente, quantos kg somam 2 refeições por semana?" resposta="14" dica="2 vezes 7." resolucao="2 · 7 = 14 kg." />
+
+<Aprofundar titulo="Economia circular">
+
+Hoje a maior parte da economia é **linear**: extrai, produz, usa e joga fora. A **economia circular** propõe fechar o círculo, como a natureza faz: produtos **duráveis e consertáveis**, **materiais reaproveitados**, **compartilhamento** (alugar em vez de comprar) e **resíduos de um processo como matéria-prima de outro**. É uma forma de **gerar emprego e reduzir impacto** ao mesmo tempo.
+
+</Aprofundar>
+
+<Aprofundar titulo="Os 17 Objetivos de Desenvolvimento Sustentável">
+
+Em 2015, os países da ONU adotaram a **Agenda 2030**, com **17 objetivos**, entre eles: **erradicar a pobreza**, **fome zero**, **saúde e bem-estar**, **educação de qualidade**, **água potável e saneamento**, **energia limpa e acessível**, **cidades e comunidades sustentáveis**, **consumo e produção responsáveis**, **ação contra a mudança global do clima**, **vida na água** e **vida terrestre**. A meta é alcançá-los até **2030**, e eles mostram que o ambiente, a economia e a sociedade são **um só problema**, com muitas frentes.
+
+</Aprofundar>
+
+## O que já deu certo
+
+Nem tudo é más notícia. Alguns problemas **foram controlados** quando houve **ciência, lei e cooperação**:
+
+- **Camada de ozônio:** o Protocolo de Montreal baniu os CFCs, e a camada se recupera.
+- **Chuva ácida:** limitar enxofre em combustíveis e fábricas reduziu o problema em várias regiões.
+- **Rios limpos:** o tratamento de esgoto recuperou rios em cidades de vários países.
+- **Chumbo na gasolina:** foi proibido, e a taxa de chumbo no sangue das pessoas caiu.
+
+<Exercicio enunciado="O Protocolo de Montreal foi assinado em 1987. Quantos anos se passaram até 2025?" resposta="38" dica="Subtraia os anos." resolucao="2025 − 1987 = 38 anos." />
+
+<Exercicio enunciado="Os 17 Objetivos de Desenvolvimento Sustentável foram adotados em 2015, com meta para 2030. Quantos anos de prazo?" resposta="15" dica="Subtraia os anos." resolucao="2030 − 2015 = 15 anos." />
+
+## O que cada um pode fazer
+
+Cada escolha é pequena, mas **somada** vira muito. Se 100 mil pessoas evitarem, cada uma, 1 kg de lixo por semana, a cidade deixa de enterrar **mais de 5 mil toneladas por ano**. Foi a conta que você fez com a cidade da simulação, só que ao contrário: o que parece pouco para uma pessoa pesa muito para todas juntas. Algumas ideias:
+
+- **Evitar o desperdício** de comida, que gasta terra, água e energia à toa.
+- **Separar o lixo**, e compostar os orgânicos, se possível.
+- **Preferir** transporte coletivo, bicicleta e caminhada.
+- **Economizar** água e energia.
+- **Consertar** e reaproveitar antes de comprar de novo.
+- **Cobrar** das empresas e dos governos as mudanças maiores. As escolhas individuais importam, mas as **grandes mudanças** dependem de leis, de infraestrutura e de decisões coletivas.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é desenvolvimento sustentável?',
+    opcoes: ['Atender às necessidades de hoje sem comprometer as das gerações futuras', 'Crescer sem se importar com o ambiente', 'Parar todas as atividades econômicas'],
+    correta: 0,
+    explicacao: 'Foi a definição do Relatório Brundtland, de 1987.',
+  },
+  {
+    enunciado: 'Quais são os três pilares da sustentabilidade?',
+    opcoes: ['Ambiental, social e econômico', 'Solar, eólico e hídrico', 'Terra, água e ar'],
+    correta: 0,
+    explicacao: 'Os três precisam andar juntos, ou a solução falha.',
+  },
+  {
+    enunciado: 'Qual é a melhor atitude para o lixo?',
+    opcoes: ['Evitar gerá-lo (repensar, recusar, reduzir)', 'Queimá-lo no quintal', 'Reciclar só no fim e continuar consumindo igual'],
+    correta: 0,
+    explicacao: 'O que não é produzido não gasta energia nem vira resíduo.',
+  },
+  {
+    enunciado: 'Uma cidade de 100.000 pessoas gera 1 kg por dia cada uma. Quantas toneladas por ano?',
+    opcoes: ['36.500', '3.650', '365.000'],
+    correta: 0,
+    explicacao: '100.000 · 365 = 36.500.000 kg = 36.500 t.',
+  },
+  {
+    enunciado: 'O que é compostagem?',
+    opcoes: ['Transformar restos orgânicos em adubo, com ajuda de microrganismos', 'Queimar plástico', 'Jogar lixo no rio'],
+    correta: 0,
+    explicacao: 'Evita que os orgânicos virem metano no aterro e produz adubo.',
+  },
+  {
+    enunciado: 'O que é logística reversa?',
+    opcoes: ['Fabricantes e vendedores receberem de volta produtos usados, como pilhas e pneus', 'Transportar o lixo de caminhão ao contrário', 'Trocar o lixo por dinheiro'],
+    correta: 0,
+    explicacao: 'É uma obrigação da Política Nacional de Resíduos Sólidos, de 2010.',
+  },
+  {
+    enunciado: 'Por que o esgoto sem tratamento causa a morte de peixes?',
+    opcoes: ['Os nutrientes fazem as algas crescerem demais, e ao morrerem elas consomem o oxigênio da água', 'Porque os peixes ficam sujos', 'Porque a água esquenta'],
+    correta: 0,
+    explicacao: 'É a eutrofização: algas demais, oxigênio de menos.',
+  },
+  {
+    enunciado: 'Qual fonte de eletricidade emite mais CO₂ por kWh?',
+    opcoes: ['Carvão', 'Hidrelétrica', 'Eólica'],
+    correta: 0,
+    explicacao: 'O carvão emite cerca de 820 g por kWh, contra 24 g da hidrelétrica.',
+  },
+  {
+    enunciado: 'Uma mistura de 50% carvão (820 g) e 50% hidrelétrica (24 g) emite, em média:',
+    opcoes: ['422 g por kWh', '844 g por kWh', '24 g por kWh'],
+    correta: 0,
+    explicacao: '0,5 · 820 + 0,5 · 24 = 422.',
+  },
+  {
+    enunciado: 'O que mostrou o Protocolo de Montreal?',
+    opcoes: ['Que a cooperação mundial pode resolver um problema ambiental global, como o dos CFCs', 'Que não adianta fazer acordos', 'Que a camada de ozônio nunca foi atacada'],
+    correta: 0,
+    explicacao: 'Os países baniram os CFCs, e a camada de ozônio se recupera.',
+  },
+  {
+    enunciado: 'O que é a pegada de carbono?',
+    opcoes: ['Os gases estufa associados ao que uma pessoa ou atividade faz e consome', 'A marca do pé na terra', 'O peso do lixo de uma casa'],
+    correta: 0,
+    explicacao: 'Inclui transporte, alimentação, energia e consumo.',
+  },
+  {
+    enunciado: 'Por que reciclar alumínio é tão vantajoso?',
+    opcoes: ['Gasta cerca de 5% da energia de fazê-lo do zero, economizando cerca de 95%', 'Porque o alumínio é mais barato que o ar', 'Porque não gasta nenhuma energia'],
+    correta: 0,
+    explicacao: 'É um dos materiais cuja reciclagem mais poupa energia.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Impactos:** poluição do ar (fumaça, chuva ácida, gases estufa), da água (esgoto, lixo, excesso de adubo) e do solo (lixões, desmatamento).
+- **Sustentabilidade:** atender ao presente sem prejudicar o futuro, equilibrando os pilares ambiental, social e econômico.
+- **Lixo:** primeiro evitar (repensar, recusar, reduzir), depois reutilizar e só então reciclar. Orgânicos podem virar adubo na compostagem.
+- **Água:** o saneamento básico protege a saúde e os rios. O esgoto sem tratar causa eutrofização.
+- **Energia:** carvão e gás emitem muito mais CO₂ por kWh do que a água, o vento e o Sol.
+- **Ação:** escolhas pessoais somam, e as grandes mudanças dependem de leis, infraestrutura e cooperação, como mostrou o Protocolo de Montreal.
+
+**Um pouco de história.** Minamata foi reconhecida em 1956, Carson publicou *Primavera Silenciosa* em 1962 e o Dia da Terra surgiu em 1970. O Relatório Brundtland e o Protocolo de Montreal são de 1987, e a Eco-92 veio em seguida. A Lei do lixo é de 2010, e os ODS, de 2015.
+
+</Resumo>
+
+Você terminou o bloco de **Ecologia**: da energia nas cadeias, passando pelas populações, os ciclos, os biomas e o clima, até as escolhas que moldam o futuro. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,352 @@
+import EquilibrioDeEnergia from '../../../components/simulacoes/EquilibrioDeEnergia'
+import CobertorDaTerra from '../../../components/simulacoes/CobertorDaTerra'
+import GasesEstufa from '../../../components/simulacoes/GasesEstufa'
+import AquecimentoPorEmissao from '../../../components/simulacoes/AquecimentoPorEmissao'
+import ConsequenciasDoCalor from '../../../components/simulacoes/ConsequenciasDoCalor'
+
+{/* Fatos conferidos na Wikipedia em inglês (Greenhouse effect, Global warming, Greenhouse gas, Global warming potential, Svante Arrhenius, Eunice Newton Foote, John Tyndall, Paris Agreement, IPCC Sixth Assessment Report), listadas no meta.ts. Valores aproximados. Os dados de aquecimento mudam a cada ano e valem conferência. */}
+
+<Etapa id="gancho">
+
+Se a Terra não tivesse atmosfera, a conta da energia do Sol daria uma temperatura média de cerca de **−18 °C**. Mas a média real é de cerca de **15 °C**. A diferença, de uns 33 graus, tem um nome: **efeito estufa**.
+
+Sem ele, os oceanos virariam gelo e a vida como conhecemos não existiria. Com ele, a Terra é **habitável**. O problema é que, nos últimos dois séculos, a humanidade **engrossou** esse "cobertor" de gases, e o planeta está esquentando.
+
+<Palpite
+  chave="inicial"
+  pergunta="O efeito estufa, por si só, é bom ou ruim para a vida na Terra?"
+  opcoes={['Ruim: seria melhor sem ele', 'Essencial: sem ele a Terra seria gelada demais', 'Neutro: não muda nada']}
+/>
+
+Nesta cápsula você vai ver **como funciona** o efeito estufa, que gases o provocam, **o que está mudando**, quais as consequências e o que se pode fazer. Tudo com **números** que você consegue conferir.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A ideia de que o ar segura calor levou mais de um século para ser provada e aceita.
+
+<LinhaDoTempo marcos={[
+  { ano: '1824', texto: 'Joseph Fourier calcula que a Terra deveria ser mais fria sem atmosfera, e que o ar deve segurar calor.' },
+  { ano: '1856', texto: 'Eunice Foote mostra, em experimentos, que o gás carbônico esquenta mais que o ar comum quando exposto ao Sol.' },
+  { ano: '1859', texto: 'John Tyndall mede com precisão que o CO₂ e o vapor de água absorvem calor (infravermelho).' },
+  { ano: '1896', texto: 'Svante Arrhenius calcula que dobrar o CO₂ do ar esquentaria o planeta vários graus.' },
+  { ano: '1958', texto: 'Charles Keeling começa a medir o CO₂ no Havaí e mostra que ele sobe ano a ano.' },
+  { ano: '1988', texto: 'É criado o IPCC, painel de cientistas da ONU que resume o conhecimento sobre o clima.' },
+  { ano: '2015', texto: 'O Acordo de Paris: quase todos os países se comprometem a limitar o aquecimento.' },
+]} />
+
+## A estufa que não é estufa
+
+Em 1824, o francês **Joseph Fourier** fez uma conta simples: com a distância que a Terra está do Sol, a temperatura deveria ser bem mais baixa. Ele propôs que a **atmosfera** funciona como uma cobertura que **segura o calor**, como o vidro de uma estufa de plantas. A analogia pegou, e o nome também, embora (como você verá) a física seja um pouco diferente.
+
+## A mulher que apareceu primeiro
+
+A americana **Eunice Foote** pôs dois cilindros de vidro ao Sol: um com ar comum e outro com **gás carbônico**. O de CO₂ esquentou mais e demorou mais a esfriar. Ela apresentou o resultado em 1856, mas, como mulher, **não foi ela quem leu o trabalho** na reunião científica: ele foi lido por um homem. Por muito tempo, seu nome ficou esquecido. Redescobriram o trabalho dela no século XXI.
+
+## O físico das medidas
+
+O irlandês **John Tyndall**, em 1859, construiu um instrumento que media **quanto calor** cada gás absorvia. Mostrou que o **vapor de água** e o **CO₂** seguravam muito calor, enquanto o **nitrogênio** e o **oxigênio**, que formam quase todo o ar, **quase não seguravam nada**. Isso foi uma chave para entender o clima.
+
+## A previsão de 1896
+
+O sueco **Svante Arrhenius** fez, **sem computador**, uma conta enorme à mão, durante meses. Concluiu que, se o CO₂ do ar **dobrasse**, a Terra esquentaria **vários graus**. Na época, ele achava que isso levaria **séculos** e, até, seria bom para o frio do norte. Hoje sabemos que a queima de combustíveis acelerou muito o processo.
+
+## A curva e o painel
+
+Em 1958, **Charles Keeling** começou a medir o CO₂ no alto do vulcão Mauna Loa e mostrou que ele **só aumentava**. Em 1988, a ONU e a Organização Meteorológica Mundial criaram o **IPCC**, um painel de milhares de cientistas que lê e resume todos os estudos sobre clima, publicando relatórios periódicos. Em 1992, a **Eco-92** (no Rio de Janeiro) criou a convenção do clima. Em **2015**, o **Acordo de Paris** definiu a meta de manter o aquecimento **bem abaixo de 2 °C**, tentando chegar a **1,5 °C**. Em 2025, a **COP30**, conferência do clima da ONU, aconteceu em **Belém**, no Pará.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Luz que entra, calor que sai
+
+O Sol manda **luz**, e boa parte dela passa pela atmosfera **sem dificuldade**. Essa luz **esquenta o chão e o mar**. A Terra, ao esquentar, **devolve o calor** para o espaço, só que na forma de **infravermelho**, um tipo de luz invisível.
+
+Aqui entram os **gases de efeito estufa** (como o gás carbônico, o metano e o vapor de água). Eles **absorvem** parte desse infravermelho e o **soltam de novo em todas as direções**, inclusive **de volta para baixo**. É isso que mantém a superfície **mais quente** do que estaria sem eles.
+
+## 2. Quem faz, quem não faz
+
+Quase todo o ar é feito de **nitrogênio** (78%) e **oxigênio** (21%). Esses dois gases **não seguram calor**. Quem segura são os que existem em **pequena quantidade**: o **vapor de água**, o **CO₂** (pouco mais de 0,04% do ar!), o **metano**, o **óxido nitroso** e o **ozônio**. Uma pequena quantidade de gás, portanto, faz uma enorme diferença.
+
+<Brincando titulo="Efeito estufa: o cobertor e a noite fria">
+
+Numa noite fria, seu corpo **solta calor**. Se você ficar sem nada, esfria. Com **um cobertor**, o calor que você solta fica **preso entre o corpo e o pano**, e você se aquece. O cobertor **não produz calor**, só atrasa a saída. Os gases estufa fazem o mesmo com a Terra: não criam calor, **atrasam a saída** dele. Um cobertor fino aquece pouco. Um **cobertor mais grosso** aquece mais. E, se alguém **dobra o cobertor**, a Terra esquenta ainda mais.
+
+</Brincando>
+
+## 3. O natural é necessário
+
+Sem esse efeito natural, a Terra teria cerca de **−18 °C**. Com ele, tem cerca de **15 °C**: são uns **33 graus a mais**. Vênus é o outro extremo: uma atmosfera enorme de CO₂ faz a superfície passar de **400 °C**. Marte tem pouca atmosfera e é frio demais. A Terra fica **no meio**.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Sem nenhum gás de efeito estufa, qual seria, aproximadamente, a temperatura média da Terra?"
+  opcoes={['Cerca de −18 °C', 'Cerca de 0 °C', 'Cerca de 15 °C, igual a hoje']}
+  correta={0}
+  explicacao="O planeta reflete cerca de 30% da luz e, sem efeito estufa, o equilíbrio de energia daria cerca de −18 °C. Os gases elevam a média para cerca de 15 °C."
+>
+
+Veja a conta de energia de um planeta sem atmosfera. Mude a refletividade e veja a temperatura:
+
+<EquilibrioDeEnergia />
+
+Agora volte o cobertor de gases. Mude a força do efeito estufa:
+
+<CobertorDaTerra />
+
+Volte ao palpite do começo: o efeito estufa é bom ou ruim?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Ruim: seria melhor sem ele', 'Essencial: sem ele a Terra seria gelada demais', 'Neutro: não muda nada']}
+  correta={1}
+  seAcertou="Certo: o efeito estufa natural é essencial, ele garante cerca de 33 °C a mais. O problema é o excesso."
+  seErrou="O certo é a segunda: sem o efeito estufa natural a Terra teria cerca de −18 °C. O problema não é o efeito, e sim o excesso de gases emitidos por nós."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O balanço de energia
+
+A Terra recebe energia do Sol e devolve energia ao espaço. Quando **entra o mesmo tanto que sai**, a temperatura fica **estável**. Se algo **atrapalha a saída**, ela sobe até um novo equilíbrio.
+
+Nem toda luz que chega é absorvida. A fração que uma superfície **reflete** é o **albedo**. Gelo e nuvens refletem muito. Mar e florestas, pouco.
+
+<ExemploResolvido titulo="Luz que fica e luz que volta">
+  <Passo>Chegam **100 unidades** de luz do Sol à Terra.</Passo>
+  <Passo>O albedo médio é cerca de **30%**: **30** unidades são refletidas para o espaço.</Passo>
+  <Passo>O resto é absorvido: 100 − 30 = **70** unidades aquecem a superfície e a atmosfera.</Passo>
+  <Passo>Sem efeito estufa, a Terra teria cerca de −18 °C. Com ele, cerca de 15 °C: uma diferença de 15 − (−18) = **33 °C**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Sem efeito estufa a Terra teria cerca de −18 °C, e com ele tem cerca de 15 °C. Quantos graus ele soma?" resposta="33" dica="15 menos (−18)." resolucao="15 − (−18) = 15 + 18 = 33 °C." />
+
+<Exercicio enunciado="De 100 unidades de luz do Sol, 30 são refletidas. Quantas são absorvidas?" resposta="70" dica="Subtraia." resolucao="100 − 30 = 70 unidades." />
+
+<Exercicio enunciado="A temperatura média da Terra é de cerca de 15 °C. Em kelvin, somando 273, quanto é?" resposta="288" dica="15 + 273." resolucao="15 + 273 = 288 K." />
+
+<Aprofundar titulo="A conta de −18 °C">
+
+A conta usa a lei de **Stefan e Boltzmann**: um corpo quente solta energia proporcional à **quarta potência** da temperatura. A energia que chega do Sol por metro quadrado é a **constante solar**, cerca de **1.361 watts**. Como a Terra é uma esfera (e só metade está iluminada de cada vez), a média por metro quadrado é a **quarta parte** disso. Se 30% é refletido, a energia absorvida é 1.361 · 0,7 ÷ 4, cerca de 238 W/m². Igualando com a energia emitida, a temperatura de equilíbrio sai perto de **255 K**, que são cerca de **−18 °C**. A simulação usa exatamente essa conta.
+
+</Aprofundar>
+
+## Os gases do efeito estufa
+
+Os principais são:
+
+- **Vapor de água:** o que mais segura calor, mas ele **responde à temperatura** (ar quente guarda mais vapor). Por isso é mais uma **amplificação** do que uma causa.
+- **Gás carbônico (CO₂):** vem da queima de combustíveis, de queimadas e do desmatamento. Fica no ar por **séculos**.
+- **Metano (CH₄):** vem do **gado**, dos arrozais, dos lixões e do gás natural. Segura **muito mais calor** por molécula, mas some em **cerca de 12 anos**.
+- **Óxido nitroso (N₂O):** vem principalmente de **adubos nitrogenados** (veja o ciclo do nitrogênio) e do esgoto.
+- **Gases fluorados** (como os CFCs e HFCs): feitos pelo ser humano em geladeiras e aerossóis. São raros, mas **muito potentes**.
+
+Para comparar gases, os cientistas usam o **CO₂ equivalente**: quanto cada gás "vale" em CO₂, em 100 anos. O metano vale cerca de **28**, e o óxido nitroso, cerca de **265**.
+
+<GasesEstufa />
+
+<ExemploResolvido titulo="Calculando CO₂ equivalente">
+  <Passo>Uma fazenda emite **100 toneladas de CO₂**, **5 toneladas de metano** e **1 tonelada de N₂O**.</Passo>
+  <Passo>CO₂: 100 · 1 = **100**. Metano: 5 · 28 = **140**. N₂O: 1 · 265 = **265**.</Passo>
+  <Passo>Soma: 100 + 140 + 265 = **505 t de CO₂ equivalente**.</Passo>
+  <Passo>Repare que o N₂O e o metano, mesmo em pequenas quantidades, **pesam mais** que o CO₂ da mesma fazenda.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantas toneladas de CO₂ equivalente são 10 toneladas de metano (fator 28)?" resposta="280" dica="10 vezes 28." resolucao="10 · 28 = 280 t." />
+
+<Exercicio enunciado="Quantas toneladas de CO₂ equivalente são 2 toneladas de óxido nitroso (fator 265)?" resposta="530" dica="2 vezes 265." resolucao="2 · 265 = 530 t." />
+
+<Exercicio enunciado="Uma fábrica emite 100 toneladas de CO₂ e 5 de metano. Quanto dá em CO₂ equivalente?" resposta="240" dica="100 + 5 · 28." resolucao="5 · 28 = 140, e 100 + 140 = 240 t." />
+
+<Brincando titulo="Metano e CO₂: o cobertor fino e o cobertor que dura">
+
+Pense em dois cobertores. O **metano** é um cobertor **muito quentinho**, mas **fino**: aquece forte, só que some em mais ou menos uma década. O **CO₂** é um cobertor **menos quente por peso**, mas que **dura séculos**. Para o clima de hoje, cortar o metano alivia **rápido**. Para o clima do fim do século, o que mais pesa é cortar o CO₂, porque o que você solta agora **continua lá** por muito tempo.
+
+</Brincando>
+
+## O que mudou
+
+Desde cerca de 1850, a humanidade queimou carvão, petróleo e gás, e derrubou florestas, e o **CO₂** passou de cerca de **280 ppm** para mais de **420 ppm**. Os cientistas medem quanto esquentou: cerca de **1,1 a 1,2 °C** acima do período de 1850 a 1900, e há anos de recorde de calor. Muita gente pergunta: **e se for natural?** As causas naturais (mudanças no Sol, vulcões, a órbita da Terra) existem, mas **não explicam** o ritmo atual: o Sol, por exemplo, não esquentou nas últimas décadas, e o carbono que subiu no ar **tem a assinatura** dos combustíveis fósseis.
+
+## Emissões e aquecimento
+
+Uma descoberta importante da ciência do clima: o **aquecimento é quase proporcional ao total de CO₂ emitido** ao longo da história. Como regra aproximada, cada **1.000 bilhões de toneladas** de CO₂ acumuladas somam cerca de **0,45 °C**. Hoje emitimos cerca de **40 bilhões de toneladas por ano**.
+
+<AquecimentoPorEmissao />
+
+<ExemploResolvido titulo="Aquecimento a partir do CO₂ emitido">
+  <Passo>Até hoje, a humanidade emitiu cerca de **2.500 bilhões de toneladas** de CO₂.</Passo>
+  <Passo>Cada 1.000 bilhões somam cerca de **0,45 °C**. Então 2.500 ÷ 1.000 = **2,5**.</Passo>
+  <Passo>2,5 · 0,45 = **1,125 °C**, perto dos 1,1 °C observados.</Passo>
+  <Passo>Para chegar a **1,5 °C**, faltam cerca de 0,375 °C, ou cerca de **830 bilhões de toneladas**, que, a 40 bilhões por ano, se esgotariam em **uns 20 anos** (valores aproximados, e o orçamento exato varia entre estudos).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com a regra de 0,45 °C a cada 1.000 bilhões de toneladas, quantos graus esquentam 2.000 bilhões de toneladas?" resposta="0,9" dica="2 vezes 0,45." resolucao="2.000 ÷ 1.000 = 2, e 2 · 0,45 = 0,9 °C." />
+
+<Exercicio enunciado="Se cada 1.000 bilhões de toneladas de CO₂ esquentam 0,5 °C, quantos bilhões de toneladas esquentam 1,5 °C?" resposta="3000" dica="1,5 dividido por 0,5, vezes 1.000." resolucao="1,5 ÷ 0,5 = 3, e 3 · 1.000 = 3.000 bilhões de toneladas." />
+
+<Exercicio enunciado="Se o mundo emite 40 bilhões de toneladas de CO₂ por ano, quantas toneladas (em bilhões) emite em 25 anos?" resposta="1000" dica="40 vezes 25." resolucao="40 · 25 = 1.000 bilhões de toneladas." />
+
+<Exercicio enunciado="Arrhenius calculou o efeito do CO₂ em 1896, e Tyndall mediu a absorção de calor em 1859. Quantos anos separam os dois?" resposta="37" dica="Subtraia." resolucao="1896 − 1859 = 37 anos." />
+
+<Exercicio enunciado="Arrhenius imaginou o CO₂ dobrando. Se o valor de antes da indústria era 280 ppm, quanto seria o dobro?" resposta="560" dica="2 vezes 280." resolucao="280 · 2 = 560 ppm." />
+
+<Exercicio enunciado="Hoje o CO₂ está em cerca de 420 ppm. Quantos ppm faltam para chegar ao dobro de 280?" resposta="140" dica="560 menos 420." resolucao="560 − 420 = 140 ppm." />
+
+## Realimentações
+
+Um sistema **realimenta** quando o resultado de uma mudança **reforça** a própria mudança. No clima há exemplos importantes:
+
+- **Gelo e albedo:** o gelo derrete, a superfície (mar ou chão escuro) **absorve mais luz**, esquenta mais, e mais gelo derrete.
+- **Vapor de água:** o ar mais quente guarda mais vapor, que é um gás estufa, e esquenta ainda mais.
+- **Florestas:** o calor e a seca aumentam o risco de **incêndios**, que soltam CO₂ e reduzem a floresta que o absorvia.
+
+<ExemploResolvido titulo="O gelo que reflete">
+  <Passo>Gelo reflete cerca de **80%** da luz. De 100 unidades, só **20** são absorvidas.</Passo>
+  <Passo>O mar escuro reflete só cerca de **6%**. De 100, **94** são absorvidas.</Passo>
+  <Passo>Quando o gelo vira mar, a luz absorvida passa de 20 para 94, ou seja, **4,7 vezes mais** (94 ÷ 20).</Passo>
+  <Passo>Por isso, a perda de gelo no Ártico **acelera** o aquecimento da região.</Passo>
+</ExemploResolvido>
+
+## Consequências
+
+Um mundo mais quente muda o **clima**, que é o **padrão médio** ao longo de décadas, e não o **tempo** de um dia. Um dia frio não derruba a tendência, assim como um dia de chuva não derruba a estatística de uma cidade seca. Veja algumas consequências:
+
+<ConsequenciasDoCalor />
+
+<Exercicio enunciado="O nível do mar subiu cerca de 20 cm em 100 anos. Em média, quantos milímetros por ano?" resposta="2" dica="20 cm são 200 mm. Divida por 100." resolucao="200 mm ÷ 100 anos = 2 mm por ano." />
+
+<Brincando titulo="Aquecimento: o termômetro e a febre">
+
+Quando você tem **1 grau de febre**, pode parecer pouco, mas o corpo **sente muito**. A temperatura média do planeta funciona do mesmo jeito: **1 grau a mais na média** esconde ondas de calor, chuvas mais fortes, gelo derretendo e mar subindo. A média **parece pequena**, mas é como a febre: um **sinal** de que o sistema todo está mudando.
+
+</Brincando>
+
+<Aprofundar titulo="Por que a estufa de plantas não é bem assim?">
+
+Uma estufa de jardim esquenta principalmente porque o vidro **impede o ar quente de subir e sair** (a convecção). Na atmosfera, o efeito é diferente: o ar pode subir, mas **os gases absorvem o infravermelho** e o reemitem. O nome "efeito estufa" pegou por analogia, mesmo com mecanismos distintos. O importante é a ideia: algo **segura o calor** perto da superfície.
+
+</Aprofundar>
+
+## O que fazer
+
+Os caminhos para frear o aquecimento são conhecidos:
+
+- **Energia limpa:** trocar carvão, petróleo e gás por energia solar, eólica, hidrelétrica e outras. O Brasil tem uma eletricidade bem limpa, com muita água e vento.
+- **Eficiência:** gastar menos energia para fazer a mesma coisa (carros, prédios, aparelhos).
+- **Florestas:** parar o **desmatamento**, que no Brasil é uma das maiores fontes de emissão, e **recuperar** áreas.
+- **Agropecuária:** melhores práticas reduzem o metano e o óxido nitroso.
+- **Adaptação:** preparar cidades para calor, chuva forte, seca e mar mais alto.
+
+Tudo isso é visto, de forma mais prática, na cápsula **Impactos ambientais e sustentabilidade**.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é o efeito estufa?',
+    opcoes: ['Gases que seguram parte do calor da Terra e mantêm o planeta mais quente', 'Uma estufa de vidro para plantas', 'O calor que vem direto do centro da Terra'],
+    correta: 0,
+    explicacao: 'Os gases absorvem o infravermelho e o emitem também para baixo, o que aquece a superfície.',
+  },
+  {
+    enunciado: 'Quanto o efeito estufa natural soma à temperatura da Terra?',
+    opcoes: ['Cerca de 33 °C', 'Cerca de 3 °C', 'Cerca de 100 °C'],
+    correta: 0,
+    explicacao: 'Sem ele seria cerca de −18 °C. Com ele, cerca de 15 °C.',
+  },
+  {
+    enunciado: 'Qual dos gases NÃO segura calor?',
+    opcoes: ['Nitrogênio (N₂)', 'Gás carbônico (CO₂)', 'Metano (CH₄)'],
+    correta: 0,
+    explicacao: 'N₂ e O₂, que formam quase todo o ar, são "transparentes" ao calor.',
+  },
+  {
+    enunciado: 'O que é albedo?',
+    opcoes: ['A fração da luz do Sol que uma superfície reflete', 'A temperatura do ar', 'A velocidade do vento'],
+    correta: 0,
+    explicacao: 'Gelo e nuvens têm albedo alto, e o mar e a floresta, baixo.',
+  },
+  {
+    enunciado: 'De 100 unidades de luz, 30 são refletidas. Quantas são absorvidas?',
+    opcoes: ['70', '30', '130'],
+    correta: 0,
+    explicacao: '100 − 30 = 70.',
+  },
+  {
+    enunciado: 'Qual a diferença entre tempo e clima?',
+    opcoes: ['Tempo é o que acontece agora, e clima é o padrão médio de muitos anos', 'São iguais', 'Clima é a previsão do dia seguinte'],
+    correta: 0,
+    explicacao: 'Um dia frio não desmente o aquecimento, que é uma tendência de décadas.',
+  },
+  {
+    enunciado: 'Quantas toneladas de CO₂ equivalente são 10 toneladas de metano (fator 28)?',
+    opcoes: ['280', '38', '10'],
+    correta: 0,
+    explicacao: '10 · 28 = 280.',
+  },
+  {
+    enunciado: 'Por que o aumento recente do CO₂ é atribuído aos humanos?',
+    opcoes: ['Porque vem em boa parte de combustíveis fósseis e o ritmo é muito maior que os ciclos naturais', 'Porque os vulcões pararam', 'Porque o Sol ficou muito mais forte'],
+    correta: 0,
+    explicacao: 'O Sol não esquentou nas últimas décadas, e o carbono extra tem a assinatura dos combustíveis fósseis.',
+  },
+  {
+    enunciado: 'Com 0,45 °C a cada 1.000 bilhões de toneladas de CO₂, quanto esquentam 2.000 bilhões?',
+    opcoes: ['Cerca de 0,9 °C', 'Cerca de 4,5 °C', 'Cerca de 0,09 °C'],
+    correta: 0,
+    explicacao: '2 · 0,45 = 0,9 °C.',
+  },
+  {
+    enunciado: 'O que é uma realimentação, como a do gelo e do albedo?',
+    opcoes: ['Um efeito que reforça a própria causa: menos gelo, menos reflexão, mais calor', 'Um aparelho de ar condicionado', 'Uma chuva forte'],
+    correta: 0,
+    explicacao: 'O gelo derrete, o mar escuro absorve mais luz, e o aquecimento aumenta.',
+  },
+  {
+    enunciado: 'Qual a meta do Acordo de Paris, de 2015?',
+    opcoes: ['Manter o aquecimento bem abaixo de 2 °C, tentando 1,5 °C', 'Acabar com todas as chuvas', 'Aumentar a temperatura em 5 °C'],
+    correta: 0,
+    explicacao: 'Cada país tem suas metas para chegar lá.',
+  },
+  {
+    enunciado: 'Qual dessas ações ajuda a reduzir as emissões?',
+    opcoes: ['Trocar combustíveis fósseis por energia limpa e parar o desmatamento', 'Queimar mais carvão', 'Derrubar mais florestas'],
+    correta: 0,
+    explicacao: 'Energia limpa, eficiência, florestas em pé e melhores práticas agrícolas atacam as principais fontes.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Efeito estufa:** gases seguram parte do calor que a Terra devolve. O natural soma cerca de 33 °C e torna a vida possível.
+- **Gases:** vapor de água, CO₂, metano, óxido nitroso e fluorados. N₂ e O₂ não seguram calor. O metano vale cerca de 28 vezes o CO₂, e o N₂O, cerca de 265 vezes.
+- **O excesso:** o CO₂ passou de 280 para mais de 420 ppm, e a Terra esquentou cerca de 1,1 a 1,2 °C desde 1850.
+- **Regra de bolso:** cada 1.000 bilhões de toneladas de CO₂ somam cerca de 0,45 °C.
+- **Realimentações:** gelo e albedo, vapor de água e incêndios podem reforçar o aquecimento.
+- **Consequências e saídas:** mar mais alto, calor e chuvas extremas. Energia limpa, florestas em pé, eficiência e adaptação.
+
+**Um pouco de história.** Fourier propôs a ideia em 1824, Foote e Tyndall mediram a absorção de calor em 1856 e 1859, e Arrhenius calculou o efeito em 1896. Keeling mostrou a subida do CO₂ em 1958, o IPCC foi criado em 1988 e o Acordo de Paris veio em 2015.
+
+</Resumo>
+
+Para ver o que as pessoas e as cidades podem fazer, e como fechar o ciclo de tudo isso, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>
