@@ -1,0 +1,396 @@
+import QuadradoPerfeito from '../../../../components/simulacoes/QuadradoPerfeito'
+import ChuteDaRaiz from '../../../../components/simulacoes/ChuteDaRaiz'
+import MetodoBabilonico from '../../../../components/simulacoes/MetodoBabilonico'
+import SimplificaRaiz from '../../../../components/simulacoes/SimplificaRaiz'
+import RaizCubica from '../../../../components/simulacoes/RaizCubica'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Square root, YBC 7289, Methods of computing square roots, Square root of 2, Cube root, Nth root), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Um marceneiro quer fazer uma mesa **quadrada** com exatamente **2 metros quadrados** de tampo. Qual deve ser o comprimento de cada lado?
+
+Se o lado for 1 metro, a área é 1. Se for 2 metros, a área é 4. Então o lado está **entre 1 e 2**. Mas quanto? 1,5 m dá 2,25 m², um pouco demais. 1,4 m dá 1,96 m², quase. A resposta exata é um número que **ninguém consegue escrever por completo**.
+
+<Palpite
+  chave="inicial"
+  pergunta="Existe uma fração (um número de cima sobre um número de baixo) que, multiplicada por ela mesma, dê exatamente 2?"
+  opcoes={['Sim, uma fração bem grande acaba dando 2 exato', 'Não: nenhuma fração faz isso, apesar de chegarem muito perto', 'Só se o numerador for par']}
+/>
+
+Esta cápsula é sobre **raízes**: o caminho de volta das potências. Você vai ver o que é raiz quadrada e raiz cúbica, como **estimar** uma raiz sem calculadora, como **simplificar** raízes e por que o lado daquela mesa é um número tão estranho.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Descobrir o lado de um quadrado a partir da área é um problema que a humanidade enfrenta há **milhares de anos**.
+
+<LinhaDoTempo marcos={[
+  { ano: 'cerca de 1800 a 1600 a.C.', texto: 'Escribas da Babilônia gravam numa tábula (YBC 7289) uma aproximação de √2 certa até a 6ª casa decimal.' },
+  { ano: 'Séc. V a.C.', texto: 'Na Grécia, os pitagóricos descobrem que a diagonal de um quadrado não pode ser medida por uma fração.' },
+  { ano: 'Séc. III a.C.', texto: 'Euclides, nos Elementos, organiza a teoria das grandezas que não têm medida comum.' },
+  { ano: 'Séc. I', texto: 'Heron de Alexandria descreve um método de aproximar raízes por médias, parecido com o dos babilônios.' },
+  { ano: '1525', texto: 'Christoph Rudolff imprime o símbolo √ num livro de álgebra.' },
+  { ano: 'Séc. XVII', texto: 'Descartes junta uma barra sobre o número, escrevendo √ de tudo o que vem embaixo da barra.' },
+]} />
+
+## A tábula dos babilônios
+
+Na Universidade de Yale, há uma pequena tábula de argila, catalogada como **YBC 7289**, com mais de 3.600 anos. Nela, um escriba desenhou um **quadrado com as duas diagonais** e escreveu números em cuneiforme. O número ao longo do lado é 30. O que está sobre a diagonal é uma aproximação de **√2**, que, convertida do sistema de base 60 dos babilônios para decimais, vale cerca de **1,41421296**. O valor correto de √2 é 1,41421356..., ou seja, eles acertaram **seis casas decimais**, sem calculadora. Como a diagonal de um quadrado de lado 30 é 30 · √2, a tábula também mostra o resultado: cerca de 42,43.
+
+## O número que fez os gregos se espantarem
+
+Os gregos pitagóricos acreditavam que **tudo** podia ser medido por números inteiros e frações. Mas, ao medir a diagonal de um quadrado de lado 1, encontraram **√2**, e perceberam que **nenhuma fração** servia. Esse número é **irracional**. Uma lenda, que os historiadores não conseguem confirmar, diz que um pitagórico chamado Hipaso foi lançado ao mar por revelar o segredo. A prova de que √2 é irracional é uma das mais bonitas da matemática, e você a verá na linha de Matemática avançada.
+
+## Um método de médias
+
+Os babilônios e, mais tarde, **Heron de Alexandria** usavam um truque de médias para chegar perto de qualquer raiz quadrada. Começa-se com um chute, e depois se faz **a média entre o chute e o número dividido pelo chute**. A cada passo, o resultado fica muito mais preciso. É o método que a **calculadora** usa, de um jeito mais refinado. Você vai testá-lo numa simulação.
+
+## O símbolo √
+
+O símbolo da raiz apareceu impresso em **1525**, no livro de álgebra do alemão **Christoph Rudolff**. Há quem diga que ele vem de uma letra **r** deformada, da palavra latina *radix* ("raiz"). Mais tarde, **Descartes** acrescentou a barra horizontal por cima dos números, para mostrar até onde a raiz vai. É por isso que √ é desenhado com um "teto".
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Raiz quadrada: o lado do quadrado
+
+Você já viu que **elevar ao quadrado** é multiplicar o número por ele mesmo: 7² = 7 · 7 = 49. Também é a área de um quadrado de lado 7.
+
+A **raiz quadrada** faz o **caminho de volta**. A pergunta é: "qual número, multiplicado por ele mesmo, dá 49?". A resposta é **7**, e escrevemos √49 = 7. Em linguagem de desenho, é: "qual é o **lado** de um quadrado de área 49?".
+
+Repare nas palavras: o símbolo √ se chama <Termo cor="azul">radical</Termo>, o número que fica dentro é o <Termo cor="coral">radicando</Termo>, e o resultado é a <Termo cor="verde">raiz</Termo>.
+
+<QuadradoPerfeito />
+
+## 2. Quadrados perfeitos
+
+Alguns números têm raiz quadrada **inteira**. São os **quadrados perfeitos**:
+
+1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144...
+
+Eles são os resultados de 1², 2², 3², 4², 5², e assim por diante. Vale a pena decorar até 144, porque eles aparecem o tempo todo. Já números como 2, 3, 5, 7 e 10 **não** são quadrados perfeitos, e as suas raízes não são inteiras.
+
+<Brincando titulo="Raiz quadrada: desfazer o quadrado">
+
+Imagine uma máquina que **pega um número e o eleva ao quadrado**: entra 5, sai 25. A **raiz quadrada** é a máquina **de marcha ré**: entra 25, sai 5. É como **vestir e tirar uma camiseta**: um gesto desfaz o outro. Se você veste a camiseta (eleva ao quadrado) e logo depois a tira (tira a raiz), volta ao ponto de partida. Por isso √(7²) = 7 e (√7)² = 7.
+
+</Brincando>
+
+## 3. Duas respostas?
+
+Você pode estranhar: 5 · 5 = 25, mas (−5) · (−5) também dá 25. Então a raiz de 25 é 5 ou −5? Por convenção, o símbolo **√25 vale só o 5**, o valor positivo. Quando um problema pede **todos** os números cujo quadrado é 25, aí sim a resposta tem dois: 5 e −5. Por isso, **√** sempre devolve um número **maior ou igual a zero**.
+
+E de **números negativos**, não há raiz quadrada real: nenhum número real, multiplicado por ele mesmo, dá um resultado negativo. Esse é um beco sem saída que os **números complexos** resolvem, bem mais adiante.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="O número 20 não é quadrado perfeito. Qual é um bom palpite para √20?"
+  opcoes={['Cerca de 4,5', 'Cerca de 10', 'Cerca de 2']}
+  correta={0}
+  explicacao="16 é 4 · 4 e 25 é 5 · 5. Como 20 fica entre 16 e 25, a raiz fica entre 4 e 5. Está um pouco mais perto de 4,5: o valor é cerca de 4,47."
+>
+
+Chute você mesmo: escolha um número e mexa no chute até o quadrado dele chegar perto.
+
+<ChuteDaRaiz />
+
+Agora veja o método dos babilônios fazer o trabalho:
+
+<MetodoBabilonico />
+
+Volte ao palpite do começo: dá para escrever √2 como fração?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Sim, uma fração bem grande acaba dando 2 exato', 'Não: nenhuma fração faz isso, apesar de chegarem muito perto', 'Só se o numerador for par']}
+  correta={1}
+  seAcertou="Certo: √2 é irracional. Frações chegam muito perto (como 99/70), mas nenhuma é exata."
+  seErrou="O certo é a segunda: √2 é irracional, e nenhuma fração é exatamente igual a ele. Frações como 99/70 chegam muito perto, mas nunca batem."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Estimando raízes
+
+Sem calculadora, dá para estimar a raiz de um número **entre dois quadrados perfeitos**.
+
+<ExemploResolvido titulo="Estimando √20">
+  <Passo>Procure os quadrados perfeitos vizinhos: 16 = 4² e 25 = 5².</Passo>
+  <Passo>20 fica entre 16 e 25, então √20 fica **entre 4 e 5**.</Passo>
+  <Passo>20 está a 4 de distância de 16 e a 5 de 25: um pouco mais perto do 16. Então √20 é um pouco **menos que 4,5**.</Passo>
+  <Passo>Testando 4,5: 4,5 · 4,5 = 20,25. Quase! Então √20 ≈ **4,47** (4,47 · 4,47 = 19,98).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é √81?" resposta="9" dica="Qual número vezes ele mesmo dá 81?" resolucao="9 · 9 = 81, então √81 = 9." />
+
+<Exercicio enunciado="Quanto é √144?" resposta="12" dica="12 · 12." resolucao="12 · 12 = 144, então √144 = 12." />
+
+<Exercicio enunciado="Um terreno quadrado tem área de 169 m². Quanto mede cada lado, em metros?" resposta="13" dica="Procure o número que vezes ele mesmo dá 169." resolucao="13 · 13 = 169, então o lado é 13 m." />
+
+<Exercicio enunciado="√30 está entre dois inteiros seguidos. Qual é o menor deles?" resposta="5" dica="25 = 5² e 36 = 6²." resolucao="25 é menor que 30, que é menor que 36. Então √30 fica entre 5 e 6, e o menor é 5." />
+
+<Brincando titulo="Estimar: a escada de quadrados">
+
+Imagine uma escada em que o **degrau n** fica na altura n². Os degraus são: 1, 4, 9, 16, 25, 36... Se você precisa achar a raiz de 20, olhe **entre quais degraus** o 20 está: entre o 4º (16) e o 5º (25). A raiz é a **posição do degrau**, e, como 20 está entre o 4º e o 5º, a raiz está entre 4 e 5. Quanto mais perto de um degrau, mais perto do número inteiro daquele degrau. Os degraus **se afastam** cada vez mais, então a conta de estimar fica mais "folgada" para números grandes.
+
+</Brincando>
+
+## Raízes de decimais e frações
+
+A raiz também funciona com decimais e frações:
+
+- √0,25 = **0,5**, porque 0,5 · 0,5 = 0,25.
+- √(9/16) = **3/4**, porque (3/4) · (3/4) = 9/16.
+- √0,04 = 0,2, porque 0,2 · 0,2 = 0,04.
+
+<Exercicio enunciado="Quanto é √0,25?" resposta="0,5" dica="0,5 · 0,5." resolucao="0,5 · 0,5 = 0,25, então √0,25 = 0,5." />
+
+<Exercicio enunciado="Quanto é √(9/16)? (Pode escrever 3/4 ou 0,75.)" resposta="3/4" dica="A raiz do numerador sobre a do denominador." resolucao="√9 = 3 e √16 = 4. Então √(9/16) = 3/4 = 0,75." />
+
+## Raiz de um produto e de um quociente
+
+Duas regras úteis, para números positivos:
+
+<Formula>
+  <Linha>√(a · b) = √a · √b</Linha>
+</Formula>
+
+<Formula>
+  <Linha>√(a ÷ b) = √a ÷ √b</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Usando a regra do produto">
+  <Passo>Quanto é √36? Já sabemos: **6**.</Passo>
+  <Passo>Agora, quebrando 36 em 4 · 9: √(4 · 9) = √4 · √9.</Passo>
+  <Passo>√4 = 2 e √9 = 3, e 2 · 3 = **6**. A regra bate.</Passo>
+  <Passo>A regra serve para **simplificar**: números grandes são quebrados em fatores com raiz fácil.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é √(16 · 9)?" resposta="12" dica="√16 · √9." resolucao="√16 = 4 e √9 = 3, então 4 · 3 = 12. Conferindo: √144 = 12." />
+
+## A pegadinha: soma e raiz
+
+Cuidado! A regra do produto **não vale para a soma**. √(a + b) **não** é √a + √b.
+
+Veja: √(9 + 16) = √25 = **5**. Mas √9 + √16 = 3 + 4 = **7**. Os valores são diferentes. O mesmo vale para a subtração. A raiz **não se distribui** sobre a soma, assim como o quadrado: (a + b)² também não é a² + b².
+
+<Exercicio enunciado="Quanto vale √(9 + 16)?" resposta="5" dica="Some primeiro, depois tire a raiz." resolucao="9 + 16 = 25, e √25 = 5. (E não 3 + 4 = 7.)" />
+
+<Brincando titulo="Raiz e soma: o desenho que não encaixa">
+
+Imagine dois quadrados, um de área 9 (lado 3) e outro de área 16 (lado 4). Se você juntar os **dois quadrados num só**, a área soma 25, e o lado do novo quadrado é 5. Mas, se alinhar os **lados** dos dois quadrados, o comprimento seria 3 + 4 = 7. Cinco **não é** sete. A raiz fala de **lados**, a soma dentro dela fala de **áreas**, e áreas e lados **não se somam do mesmo jeito**. É o teorema de Pitágoras escondido: 3² + 4² = 5².
+
+</Brincando>
+
+## Simplificando raízes
+
+Uma raiz como √72 não é um quadrado perfeito, mas dá para **tirar parte dela** para fora. A ideia: encontrar o **maior quadrado perfeito que divide** o número, e usar a regra do produto.
+
+<ExemploResolvido titulo="Simplificando √72">
+  <Passo>Procure quadrados perfeitos que dividam 72: 4 divide (72 = 4 · 18), 9 divide (72 = 9 · 8), 36 divide (72 = 36 · 2). O **maior é 36**.</Passo>
+  <Passo>Escreva 72 = 36 · 2.</Passo>
+  <Passo>√72 = √36 · √2 = **6√2**.</Passo>
+  <Passo>Conferindo: 6 · 1,414 = 8,485, e √72 ≈ 8,485. Bate.</Passo>
+</ExemploResolvido>
+
+<SimplificaRaiz />
+
+<Exercicio enunciado="Simplificando, √50 = a√2. Qual é o valor de a?" resposta="5" dica="50 = 25 · 2." resolucao="√50 = √25 · √2 = 5√2, então a = 5." />
+
+<Exercicio enunciado="Simplificando, √72 = a√2. Qual é o valor de a?" resposta="6" dica="72 = 36 · 2." resolucao="√72 = √36 · √2 = 6√2, então a = 6." />
+
+<Exercicio enunciado="Simplificando, √12 = a√3. Qual é o valor de a?" resposta="2" dica="12 = 4 · 3." resolucao="√12 = √4 · √3 = 2√3, então a = 2." />
+
+<Brincando titulo="Simplificar: tirar do saco">
+
+Pense na raiz como um **saco** de onde só sai quem **forma um par**. Dentro do saco de 72, estão os fatores 2 · 2 · 2 · 3 · 3. Cada **par igual** (2 e 2; 3 e 3) pode **sair do saco** como um único número (um 2 e um 3). Os que ficam **sem par** (um 2) permanecem dentro. Saem 2 e 3 (e 2 · 3 = 6), e fica √2 dentro. Resultado: 6√2. Dois iguais dentro viram um fora.
+
+</Brincando>
+
+## Raiz cúbica e outras raízes
+
+Se a raiz quadrada é o **lado de um quadrado**, a **raiz cúbica** é o **lado de um cubo**. A pergunta é: "qual número, multiplicado por ele mesmo **três vezes**, dá este valor?". Escreve-se com um 3 pequeno no radical: ∛27 = 3, porque 3 · 3 · 3 = 27.
+
+A raiz cúbica aceita **números negativos**: ∛(−8) = −2, porque (−2) · (−2) · (−2) = −8. Também existem a raiz quarta, a quinta etc.: ⁴√81 = 3, porque 3⁴ = 81.
+
+<RaizCubica />
+
+<ExemploResolvido titulo="O lado de uma caixa cúbica">
+  <Passo>Uma caixa-d'água com **formato de cubo** guarda **125 litros**. Como 1 litro é 1 dm³, o volume é 125 dm³.</Passo>
+  <Passo>O lado é ∛125: qual número vezes ele mesmo três vezes dá 125?</Passo>
+  <Passo>5 · 5 · 5 = **125**. O lado é **5 dm** (50 cm).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é ∛27?" resposta="3" dica="3 · 3 · 3." resolucao="3 · 3 · 3 = 27, então ∛27 = 3." />
+
+<Exercicio enunciado="Quanto é ∛125?" resposta="5" dica="5 · 5 · 5." resolucao="5 · 5 · 5 = 125, então ∛125 = 5." />
+
+<Exercicio enunciado="Quanto é ∛(−8)?" resposta="-2" dica="Um número negativo, multiplicado por ele mesmo três vezes, dá negativo." resolucao="(−2) · (−2) · (−2) = −8, então ∛(−8) = −2." />
+
+## √2 e o método dos babilônios
+
+O número √2 vale cerca de **1,41421356...**, com casas decimais que **nunca terminam e nunca se repetem**. É um número **irracional**. Mas dá para chegar muito perto dele com o **método dos babilônios**, que a simulação já mostrou:
+
+<Formula>
+  <Linha>nova estimativa = (x + n ÷ x) ÷ 2</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Aproximando √2 em dois passos">
+  <Passo>Comece com o chute **x = 1,5** (porque 1,5² = 2,25, um pouco acima de 2).</Passo>
+  <Passo>Calcule 2 ÷ 1,5 = **1,3333...**. O chute está alto e esse número, baixo.</Passo>
+  <Passo>A média: (1,5 + 1,3333) ÷ 2 = **1,41667**. Já ficou muito perto de 1,41421!</Passo>
+  <Passo>Repetindo mais uma vez, chega-se a 1,414215..., certo até 5 casas decimais. Dois passos bastam.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Pelo método dos babilônios para √2, com o chute x = 2, quanto dá a nova estimativa (x + 2 ÷ x) ÷ 2?" resposta="1,5" dica="2 ÷ 2 = 1, depois (2 + 1) ÷ 2." resolucao="2 ÷ 2 = 1, e (2 + 1) ÷ 2 = 1,5." />
+
+<Exercicio enunciado="Arredondando √2 para duas casas decimais, quanto dá?" resposta="1,41" dica="√2 vale cerca de 1,41421." resolucao="1,41421... arredondado para duas casas é 1,41." />
+
+<Aprofundar titulo="Raiz como potência de expoente fracionário">
+
+As regras de potência dão um jeito novo de escrever raízes. Como (a^(1/2))² = a^(1/2 · 2) = a¹ = a, o número a elevado a **1/2** é a raiz quadrada de a. Do mesmo modo, a elevado a **1/3** é a raiz cúbica, e a elevado a **1/n** é a raiz de índice n. Assim, 9 elevado a 1/2 = 3 e 8 elevado a 1/3 = 2. A ideia permite estender as regras das potências às raízes, e é a base das funções exponenciais com expoente real, que você verá no Ensino Médio.
+
+</Aprofundar>
+
+<Aprofundar titulo="Por que √2 não é fração">
+
+Suponha que √2 = p/q, uma fração **já simplificada** (p e q sem fatores em comum). Elevando ao quadrado: 2 = p²/q², ou seja, p² = 2q². Então p² é par, e isso obriga p a ser **par** (um quadrado ímpar só vem de um ímpar). Escreva p = 2k. Então 4k² = 2q², ou q² = 2k², e q também é par. Mas p e q **não podem ser os dois pares**, porque a fração já estava simplificada. Contradição! Logo, não existe essa fração. É uma **demonstração por absurdo**, atribuída aos gregos antigos.
+
+</Aprofundar>
+
+## A diagonal do quadrado
+
+Por que √2 apareceu primeiro na história? Porque ele está **escondido em todo quadrado**. Pegue um quadrado de **lado 1**. Corte-o ao longo da diagonal, e sobra um **triângulo retângulo** com catetos 1 e 1. Pelo teorema de Pitágoras, a hipotenusa h cumpre h² = 1² + 1² = 2, ou seja, **h = √2**. A diagonal de um quadrado de lado 1 mede √2, e nenhuma régua com divisões finas consegue medi-la **exatamente**.
+
+Com um lado qualquer l, a diagonal é l · √2. É o que a tábula dos babilônios mostrava: um quadrado de lado 30 tem diagonal 30 · √2, cerca de 42,43.
+
+<ExemploResolvido titulo="A diagonal de uma tela quadrada">
+  <Passo>Uma tela quadrada tem **lado 40 cm**.</Passo>
+  <Passo>A diagonal é h = √(40² + 40²) = √(1.600 + 1.600) = √3.200.</Passo>
+  <Passo>Simplificando: 3.200 = 1.600 · 2, então √3.200 = √1.600 · √2 = **40√2**.</Passo>
+  <Passo>Com √2 ≈ 1,414: 40 · 1,414 ≈ **56,6 cm**. A diagonal é sempre cerca de 1,41 vez o lado.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um quadrado tem lado 10. A diagonal é 10√2, aproximadamente quantos? Use √2 = 1,4." resposta="14" dica="10 vezes 1,4." resolucao="10 · 1,4 = 14. (Com mais casas, 14,14.)" />
+
+## Raízes no dia a dia
+
+- **Pitágoras:** a hipotenusa de um triângulo retângulo de catetos 5 e 12 é √(5² + 12²) = √169 = 13.
+- **Áreas:** o lado de um terreno quadrado vem da raiz da área.
+- **Física:** o tempo de queda de um objeto envolve raiz quadrada, e a velocidade de uma onda também.
+- **Estatística:** o **desvio padrão**, que mede o quanto os dados se espalham, é uma raiz quadrada.
+
+<Exercicio enunciado="Um triângulo retângulo tem catetos 5 e 12. Quanto mede a hipotenusa?" resposta="13" dica="√(25 + 144)." resolucao="5² + 12² = 25 + 144 = 169, e √169 = 13." />
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é √49?',
+    opcoes: ['7', '24,5', '49'],
+    correta: 0,
+    explicacao: '7 · 7 = 49. √49 é o lado de um quadrado de área 49.',
+  },
+  {
+    enunciado: 'Qual destes números é um quadrado perfeito?',
+    opcoes: ['64', '50', '70'],
+    correta: 0,
+    explicacao: '64 = 8 · 8. Os outros não têm raiz inteira.',
+  },
+  {
+    enunciado: 'Entre quais inteiros está √20?',
+    opcoes: ['4 e 5', '3 e 4', '9 e 10'],
+    correta: 0,
+    explicacao: '16 = 4² e 25 = 5², e 20 está entre eles.',
+  },
+  {
+    enunciado: 'Quanto é √(9 + 16)?',
+    opcoes: ['5', '7', '25'],
+    correta: 0,
+    explicacao: '9 + 16 = 25, e √25 = 5. A raiz não se distribui sobre a soma.',
+  },
+  {
+    enunciado: 'Qual a forma simplificada de √72?',
+    opcoes: ['6√2', '8√9', '36√2'],
+    correta: 0,
+    explicacao: '72 = 36 · 2, então √72 = 6√2.',
+  },
+  {
+    enunciado: 'Quanto é √(16 · 25)?',
+    opcoes: ['20', '9', '41'],
+    correta: 0,
+    explicacao: '√16 · √25 = 4 · 5 = 20.',
+  },
+  {
+    enunciado: 'Quanto é ∛64?',
+    opcoes: ['4', '8', '21'],
+    correta: 0,
+    explicacao: '4 · 4 · 4 = 64.',
+  },
+  {
+    enunciado: 'Qual raiz existe para números negativos nos reais?',
+    opcoes: ['A cúbica: ∛(−8) = −2', 'A quadrada: √(−4) = −2', 'Nenhuma'],
+    correta: 0,
+    explicacao: 'Um negativo vezes si mesmo três vezes dá negativo. Já na quadrada, o resultado sempre é positivo.',
+  },
+  {
+    enunciado: 'Por que √2 é chamado de irracional?',
+    opcoes: ['Porque não é igual a nenhuma fração: suas casas nunca terminam nem se repetem', 'Porque é um número negativo', 'Porque ninguém sabe seu valor'],
+    correta: 0,
+    explicacao: 'Dá para chegar muito perto (1,41421...), mas nunca exato.',
+  },
+  {
+    enunciado: 'O que faz o método dos babilônios?',
+    opcoes: ['Melhora uma estimativa de raiz fazendo a média entre x e n dividido por x', 'Soma os dígitos do número', 'Divide o número por 2 várias vezes'],
+    correta: 0,
+    explicacao: 'Cada passo aproxima muito mais o valor, como mostrou a simulação.',
+  },
+  {
+    enunciado: 'Um terreno quadrado tem 225 m². Qual o lado?',
+    opcoes: ['15 m', '25 m', '112,5 m'],
+    correta: 0,
+    explicacao: '15 · 15 = 225.',
+  },
+  {
+    enunciado: 'Qual o valor de (√7)²?',
+    opcoes: ['7', '49', '3,5'],
+    correta: 0,
+    explicacao: 'Quadrado e raiz quadrada se desfazem: (√7)² = 7.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Raiz quadrada:** √n é o número positivo que, vezes ele mesmo, dá n. É o lado de um quadrado de área n. O símbolo é o radical, o número dentro é o radicando.
+- **Quadrados perfeitos:** 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144... têm raiz inteira.
+- **Estimar:** encontre os dois quadrados perfeitos vizinhos. √20 está entre 4 e 5.
+- **Regras:** √(a · b) = √a · √b e √(a ÷ b) = √a ÷ √b. Mas √(a + b) não é √a + √b.
+- **Simplificar:** tire o maior quadrado perfeito. √72 = 6√2.
+- **Raiz cúbica:** o lado de um cubo. Existe também para negativos: ∛(−8) = −2.
+- **Irracionais:** √2 ≈ 1,41421... não é fração, e o método dos babilônios chega perto em poucos passos.
+
+**Um pouco de história.** Os babilônios, há mais de 3.600 anos, calculavam √2 com seis casas certas. Os gregos descobriram que ele não é fração, e Heron descreveu um método de médias. O símbolo √ aparece impresso em 1525, com Rudolff, e Descartes acrescentou a barra.
+
+</Resumo>
+
+Para ver as raízes em ação, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,405 @@
+import EscalaDoUniverso from '../../../../components/simulacoes/EscalaDoUniverso'
+import ConversorCientifico from '../../../../components/simulacoes/ConversorCientifico'
+import MultiplicandoEmNotacao from '../../../../components/simulacoes/MultiplicandoEmNotacao'
+import OrdemDeGrandeza from '../../../../components/simulacoes/OrdemDeGrandeza'
+import TempoDeLuz from '../../../../components/simulacoes/TempoDeLuz'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Scientific notation, Order of magnitude, Metric prefix, The Sand Reckoner, Powers of Ten, Speed of light, Light-year), listadas no meta.ts. Os tamanhos são valores aproximados. */}
+
+<Etapa id="gancho">
+
+A luz do Sol leva **cerca de 8 minutos** para chegar até você. Já a luz da estrela mais próxima, depois do Sol, leva **mais de 4 anos**. E a luz de uma galáxia distante pode ter viajado **bilhões de anos** antes de chegar aos nossos telescópios.
+
+Para falar de distâncias assim, escrever os números por extenso seria um pesadelo. A distância da Terra ao Sol é de **150.000.000.000 metros**. Um vírus mede **0,0000001 metro**. Tanto zero ao mesmo tempo cansa os olhos e dá errado: é fácil esquecer um zero, e esquecer um zero muda o resultado **dez vezes**.
+
+<Palpite
+  chave="inicial"
+  pergunta="Quantos zeros tem o número 1 trilhão (um milhão de milhões)?"
+  opcoes={['9 zeros', '12 zeros', '15 zeros']}
+/>
+
+Esta cápsula ensina a **notação científica**: um jeito curto, preciso e sem zeros de escrever números enormes e minúsculos. Ela é usada por cientistas, engenheiros e pela sua calculadora.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Escrever números grandes sempre foi um problema, e cada época achou um jeito.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Séc. III a.C.', texto: 'Arquimedes, em O Contador de Areia, cria um sistema para nomear números gigantes e estima os grãos de areia que encheriam o universo.' },
+  { ano: '1637', texto: 'Descartes populariza a escrita do expoente com um número pequeno no alto, como em x².' },
+  { ano: '1957', texto: 'Kees Boeke publica o livro Cosmic View, que "afasta a câmera" de 10 em 10 vezes, mostrando o universo em escalas.' },
+  { ano: '1977', texto: 'Os designers Charles e Ray Eames lançam o filme Powers of Ten, uma viagem do tamanho de um piquenique até as galáxias e de volta até o interior de um átomo.' },
+  { ano: 'Séc. XX', texto: 'Calculadoras e computadores adotam o "E" (como 3E8) para mostrar números em notação científica.' },
+]} />
+
+## A areia do universo
+
+Arquimedes de Siracusa, no século III a.C., escreveu uma carta ao rei Gelão chamada **O Contador de Areia**. Ele queria provar que dá para **contar** os grãos de areia que cabem no universo, algo que, para os gregos, parecia impossível porque não existiam nomes para números tão grandes. Ele inventou **ordens de números** que cresciam em saltos enormes, e estimou, no seu modelo do cosmos, algo da ordem de **10⁶³** grãos. Foi um dos primeiros usos de potências de 10 para domar o infinitamente grande.
+
+## O livro e o filme
+
+Em 1957, o educador holandês **Kees Boeke** escreveu *Cosmic View* ("visão cósmica"), um livro em que cada página é **10 vezes mais distante** da anterior: de uma menina num pátio até o espaço profundo. Em 1977, o casal **Charles e Ray Eames** fez o curta **Powers of Ten** ("Potências de Dez"), no qual a imagem começa num piquenique em Chicago e se afasta 10 vezes a cada dez segundos, até chegar a **10²⁴ metros**. Depois, mergulha no interior da mão do homem, até **10⁻¹⁶ metros**. Os dois trabalhos mostram, de forma visual, o poder da notação em potências de dez.
+
+## Do papel para a calculadora
+
+Quando as calculadoras de bolso chegaram, nos anos 1970, havia um problema: a tela é pequena. Para mostrar **6,02 × 10²³**, elas escrevem **6.02E23**, em que o **E** quer dizer "vezes dez elevado a". É a mesma notação científica, com outro disfarce. Ela é usada em planilhas e em linguagens de programação até hoje.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O problema dos zeros
+
+Compare:
+
+- A distância da Terra ao Sol: 150.000.000.000 metros.
+- O tamanho de um vírus: 0,0000001 metro.
+
+Para quem lê, é difícil dizer, de relance, **quantos zeros** há em cada um. E, para quem escreve, é fácil errar. A solução é **separar** o número em duas partes: uma parte que diz **os dígitos importantes** e outra que diz **o tamanho**, em potência de 10.
+
+## 2. A forma m × 10ⁿ
+
+Um número está em **notação científica** quando é escrito assim:
+
+<Formula>
+  <Linha>m × 10ⁿ</Linha>
+</Formula>
+
+em que **m** (a <Termo cor="azul">mantissa</Termo>) fica **entre 1 e 10** (pode ser 1, mas nunca 10), e **n** (o <Termo cor="coral">expoente</Termo>) é um número inteiro.
+
+Por exemplo, 150.000.000.000 = **1,5 × 10¹¹**. O 1,5 traz os dígitos, e o 10¹¹ diz que o número tem **11 casas depois do primeiro dígito**. Um vírus de 0,0000001 m é **1 × 10⁻⁷** m.
+
+## 3. A vírgula anda
+
+Passar de um para o outro é **andar com a vírgula**:
+
+- **Número grande:** a vírgula anda para a **esquerda** e o expoente é **positivo**. 4.500.000 vira 4,5 (6 casas), e fica 4,5 × 10⁶.
+- **Número pequeno:** a vírgula anda para a **direita** e o expoente é **negativo**. 0,0003 vira 3 (4 casas), e fica 3 × 10⁻⁴.
+
+O **expoente é o número de casas** que a vírgula andou.
+
+<ConversorCientifico />
+
+<Brincando titulo="Notação científica: o zoom do mapa">
+
+Num mapa digital, você pode dar **zoom**: mais perto, para ver uma rua, ou mais longe, para ver um país. Cada clique em "mais" ou "menos" multiplica a escala **por um fator fixo**. A notação científica é igual: o **m** é **o que você vê** na tela, e o **expoente n** é **quantos cliques de zoom** você deu. Expoente positivo é "zoom para fora" (números enormes). Expoente negativo é "zoom para dentro" (números minúsculos). O número que você enxerga parece ter o mesmo tamanho, entre 1 e 10, mas o zoom dá a escala real.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Se a Terra mede cerca de 1,3 × 10⁷ metros e o Sol mede cerca de 1,4 × 10⁹ metros, quantas vezes o Sol é maior?"
+  opcoes={['Cerca de 10 vezes', 'Cerca de 100 vezes', 'Cerca de 1.000 vezes']}
+  correta={1}
+  explicacao="Dividindo as potências de 10: 10⁹ ÷ 10⁷ = 10² = 100. Como as mantissas (1,4 e 1,3) são parecidas, o Sol é cerca de 100 vezes maior em diâmetro (o valor real é cerca de 109)."
+>
+
+Passeie por tamanhos do mundo, do menor ao maior:
+
+<EscalaDoUniverso />
+
+E compare dois tamanhos para ver quantas ordens de grandeza os separam:
+
+<OrdemDeGrandeza />
+
+Volte ao palpite do começo: quantos zeros tem 1 trilhão?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['9 zeros', '12 zeros', '15 zeros']}
+  correta={1}
+  seAcertou="Certo: 1 trilhão é um milhão de milhões, 10⁶ · 10⁶ = 10¹², com 12 zeros."
+  seErrou="O certo são 12 zeros: um trilhão é um milhão de milhões, 10⁶ · 10⁶ = 10¹². Com notação científica, basta escrever o expoente 12."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Convertendo para notação científica
+
+O método é sempre o mesmo: **ande com a vírgula** até sobrar **um só dígito não nulo** antes dela. Conte quantas casas andou. Esse é o expoente. Se andou para a esquerda, é positivo. Se andou para a direita, é negativo.
+
+<ExemploResolvido titulo="4.500.000 em notação científica">
+  <Passo>Escreva o número com a vírgula: 4.500.000,0.</Passo>
+  <Passo>Mova a vírgula para a esquerda até ficar **um dígito antes dela**: 4,500000. Foram **6 casas**.</Passo>
+  <Passo>Apague os zeros inúteis: m = **4,5**.</Passo>
+  <Passo>Como andou para a esquerda, o expoente é positivo: 4.500.000 = **4,5 × 10⁶**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="0,00032 em notação científica">
+  <Passo>A vírgula precisa ficar depois do primeiro dígito diferente de zero (o 3): 3,2.</Passo>
+  <Passo>Partindo de 0,00032, a vírgula andou **4 casas para a direita**.</Passo>
+  <Passo>Para a direita, o expoente é negativo: n = −4.</Passo>
+  <Passo>Então 0,00032 = **3,2 × 10⁻⁴**. Para conferir, 3,2 ÷ 10.000 = 0,00032.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="45.000 = 4,5 × 10ⁿ. Qual é o valor de n?" resposta="4" dica="A vírgula anda quantas casas para a esquerda?" resolucao="45.000 vira 4,5 depois de 4 casas, então n = 4." />
+
+<Exercicio enunciado="0,0003 = 3 × 10ⁿ. Qual é o valor de n?" resposta="-4" dica="A vírgula anda para a direita, então o expoente é negativo." resolucao="Para chegar em 3, a vírgula anda 4 casas para a direita: n = −4." />
+
+<Exercicio enunciado="A velocidade da luz é 300.000.000 m/s = 3 × 10ⁿ m/s. Qual é o valor de n?" resposta="8" dica="Conte os zeros depois do 3." resolucao="São 8 zeros depois do 3, então n = 8." />
+
+## Do científico para o decimal
+
+O caminho de volta é igual, ao contrário. Um expoente **positivo** faz a vírgula andar para a **direita**, e um **negativo**, para a **esquerda**.
+
+- 6,2 × 10³ = 6.200 (3 casas para a direita).
+- 3 × 10⁻² = 0,03 (2 casas para a esquerda).
+
+<Exercicio enunciado="Escreva 6,2 × 10³ como número decimal." resposta="6200" dica="A vírgula anda 3 casas para a direita." resolucao="6,2 → 62 → 620 → 6200." />
+
+<Exercicio enunciado="Escreva 3 × 10⁻² como número decimal (use vírgula)." resposta="0,03" dica="A vírgula anda 2 casas para a esquerda." resolucao="3 → 0,3 → 0,03." />
+
+<Brincando titulo="Expoente negativo: o elevador para o porão">
+
+Imagine um prédio com **andares acima** e **andares abaixo** do térreo. O térreo é o **expoente 0**, o número como ele é (1). Subir andares é **multiplicar por 10** a cada degrau. Descer andares é **dividir por 10**. Então 10³ é "3 andares acima" (1.000), e 10⁻³ é "3 andares abaixo" (0,001). O **sinal** do expoente só diz **para que lado** do térreo você está. O número negativo no expoente **não faz o número ficar negativo**, só **pequeno**.
+
+</Brincando>
+
+## Multiplicando e dividindo
+
+Operar com notação científica é fácil, porque as potências de 10 **seguem as regras de potências**: multiplicar soma os expoentes, e dividir subtrai.
+
+<MultiplicandoEmNotacao />
+
+<ExemploResolvido titulo="Multiplicando (4 × 10⁵) · (5 × 10²)">
+  <Passo>Multiplique as partes: 4 · 5 = **20**.</Passo>
+  <Passo>Some os expoentes: 5 + 2 = **7**. Fica 20 × 10⁷.</Passo>
+  <Passo>20 é maior que 10, então ajuste: 20 = 2 × 10. Então 20 × 10⁷ = 2 × 10 × 10⁷ = **2 × 10⁸**.</Passo>
+  <Passo>Em decimal, são 200.000.000. Conferindo: 400.000 · 500 = 200.000.000. Bate.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Dividindo (8 × 10⁶) por (2 × 10²)">
+  <Passo>Divida as partes: 8 ÷ 2 = **4**.</Passo>
+  <Passo>Subtraia os expoentes: 6 − 2 = **4**.</Passo>
+  <Passo>Resultado: **4 × 10⁴**, ou seja, 40.000.</Passo>
+  <Passo>Conferindo: 8.000.000 ÷ 200 = 40.000. Bate.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em (2 × 10³) · (3 × 10⁴) = 6 × 10ⁿ, qual é n?" resposta="7" dica="Some os expoentes: 3 + 4." resolucao="3 + 4 = 7, então o resultado é 6 × 10⁷." />
+
+<Exercicio enunciado="Em (4 × 10⁵) · (5 × 10²) = 2 × 10ⁿ, qual é n?" resposta="8" dica="4 · 5 = 20, e 20 = 2 × 10." resolucao="20 × 10⁷ = 2 × 10 × 10⁷ = 2 × 10⁸, então n = 8." />
+
+<Exercicio enunciado="Em (8 × 10⁶) ÷ (2 × 10²) = 4 × 10ⁿ, qual é n?" resposta="4" dica="Subtraia os expoentes: 6 − 2." resolucao="6 − 2 = 4, então o resultado é 4 × 10⁴." />
+
+## Somando e subtraindo
+
+Para somar, a regra é diferente: os números só se somam diretamente quando têm **o mesmo expoente**. Antes de somar, **iguale os expoentes**.
+
+<ExemploResolvido titulo="3 × 10⁴ + 5 × 10³">
+  <Passo>Os expoentes são diferentes (4 e 3). Vamos escrever os dois com 10³.</Passo>
+  <Passo>3 × 10⁴ = 30 × 10³ (a vírgula andou uma casa).</Passo>
+  <Passo>Agora some as partes: 30 × 10³ + 5 × 10³ = 35 × 10³.</Passo>
+  <Passo>Ajuste: 35 × 10³ = **3,5 × 10⁴**. Em decimal: 30.000 + 5.000 = 35.000. Bate.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é 3 × 10⁴ + 5 × 10³, em número decimal?" resposta="35000" dica="3 × 10⁴ = 30.000 e 5 × 10³ = 5.000." resolucao="30.000 + 5.000 = 35.000." />
+
+## Ordem de grandeza
+
+Quando queremos só uma ideia do **tamanho** de um número, olhamos a **potência de 10** mais próxima. É a **ordem de grandeza**. Duas quantidades que diferem em **uma ordem de grandeza** diferem por um fator de **10**. Duas ordens, 100 vezes. Três, 1.000 vezes.
+
+Por exemplo, um átomo tem cerca de 10⁻¹⁰ m, e um próton, cerca de 10⁻¹⁵ m. A diferença é de **5 ordens de grandeza**: o átomo é cerca de **100.000 vezes** maior que o próton.
+
+<ExemploResolvido titulo="Quantas ordens de grandeza separam um átomo e um próton?">
+  <Passo>O átomo de hidrogênio mede cerca de **10⁻¹⁰ m**.</Passo>
+  <Passo>O próton mede cerca de **10⁻¹⁵ m**.</Passo>
+  <Passo>Ao dividir, subtraem-se os expoentes: −10 − (−15) = −10 + 15 = 5. O resultado é 10⁵: cinco ordens de grandeza.</Passo>
+  <Passo>O átomo é cerca de **100.000 vezes** maior que o próton.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um átomo mede 10⁻¹⁰ m e um próton 10⁻¹⁵ m. Quantas ordens de grandeza os separam?" resposta="5" dica="Subtraia os expoentes: −10 − (−15)." resolucao="−10 − (−15) = 5 ordens de grandeza." />
+
+<Exercicio enunciado="Quantos zeros tem o número 10⁹ (1 bilhão)?" resposta="9" dica="O expoente diz quantos zeros." resolucao="10⁹ = 1.000.000.000, com 9 zeros." />
+
+<Exercicio enunciado="2 × 10⁻³ dividido por 5 × 10⁻⁴: quantas vezes o primeiro é maior que o segundo?" resposta="4" dica="2 ÷ 5 = 0,4 e 10⁻³ ÷ 10⁻⁴ = 10; então 0,4 · 10." resolucao="2 ÷ 5 = 0,4, e 10⁻³ ÷ 10⁻⁴ = 10¹. Então 0,4 · 10 = 4." />
+
+## Os prefixos do sistema métrico
+
+Os **prefixos** que você vê no dia a dia são potências de 10 disfarçadas:
+
+- **quilo** (k) = 10³ (1.000). 1 km = 10³ m.
+- **mega** (M) = 10⁶. Um megabyte são cerca de 10⁶ bytes.
+- **giga** (G) = 10⁹. Um gigabyte, cerca de 10⁹ bytes.
+- **tera** (T) = 10¹².
+- **mili** (m) = 10⁻³. 1 mm = 10⁻³ m.
+- **micro** (µ) = 10⁻⁶. Uma bactéria mede alguns micrômetros.
+- **nano** (n) = 10⁻⁹. Um vírus mede dezenas a centenas de nanômetros.
+
+Assim, "um processador de 3 GHz" significa **3 × 10⁹ ciclos por segundo**.
+
+Os prefixos também ajudam a **converter unidades**. Para passar de metros para quilômetros, divida por 10³. Para passar de metros para milímetros, multiplique por 10³. Quando você troca de prefixo, está só **mudando o expoente**: 2,5 km = 2,5 × 10³ m = 2.500 m, e 4 mm = 4 × 10⁻³ m = 0,004 m. Uma foto de 12 megapixels tem cerca de 12 × 10⁶ pontos, ou 12 milhões.
+
+<Exercicio enunciado="Um processador de 3 GHz faz 3 × 10⁹ ciclos por segundo. Quantos ciclos em 2 segundos, em número de bilhões (10⁹)?" resposta="6" dica="Multiplique por 2." resolucao="2 · 3 × 10⁹ = 6 × 10⁹ = 6 bilhões de ciclos." />
+
+## A luz e as distâncias do espaço
+
+A luz anda a cerca de **3 × 10⁸ metros por segundo**. Dividindo distância pela velocidade, descobre-se **quanto tempo** ela leva:
+
+<Formula>
+  <Linha>tempo = distância ÷ velocidade</Linha>
+</Formula>
+
+<TempoDeLuz />
+
+<ExemploResolvido titulo="Quanto tempo a luz leva do Sol à Terra">
+  <Passo>A distância média é de **1,5 × 10¹¹ m**. A velocidade da luz é **3 × 10⁸ m/s**.</Passo>
+  <Passo>Divida as partes: 1,5 ÷ 3 = **0,5**. Subtraia os expoentes: 11 − 8 = **3**.</Passo>
+  <Passo>O resultado é 0,5 × 10³ = **500 segundos**.</Passo>
+  <Passo>500 s = 8 minutos e 20 segundos. Por isso o Sol que você vê **já é o Sol de 8 minutos atrás**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A Terra está a 1,5 × 10¹¹ m do Sol. A luz anda 3 × 10⁸ m/s. Em quantos segundos a luz chega?" resposta="500" dica="1,5 ÷ 3 = 0,5, e 10¹¹ ÷ 10⁸ = 10³." resolucao="0,5 × 10³ = 500 segundos." />
+
+<Brincando titulo="Ano-luz: a régua da luz">
+
+Um **ano-luz** não é um tempo, é uma **distância**: a que a luz percorre em **um ano**. Em um ano há cerca de 3,15 × 10⁷ segundos, e a luz anda 3 × 10⁸ m em cada um: em 1 ano, ela percorre cerca de **9,5 × 10¹⁵ m**. É como dizer que uma cidade fica "a 2 horas de carro": você mede a distância pelo **tempo** que se gasta. A estrela mais próxima, depois do Sol, fica a cerca de **4,2 anos-luz**. A luz que chega dela hoje saiu **há mais de 4 anos**.
+
+</Brincando>
+
+<Exercicio enunciado="Em 1 ano há cerca de 3,15 × 10⁷ segundos. Em 10 anos, o resultado é 3,15 × 10ⁿ. Qual é n?" resposta="8" dica="Multiplicar por 10 soma 1 ao expoente." resolucao="10 · 3,15 × 10⁷ = 3,15 × 10⁸, então n = 8." />
+
+## Na calculadora e no computador
+
+Quando uma conta dá um resultado grande demais para a tela, a calculadora muda para **notação científica**. Você vê algo como **1.2E9**, e agora sabe ler: é 1,2 × 10⁹, ou 1.200.000.000. E **5E-3** é 5 × 10⁻³, ou 0,005. Planilhas e linguagens de programação fazem o mesmo. Ao escrever **3e8** num programa, você está dizendo 3 × 10⁸.
+
+Há um cuidado: o "E" **não** é o número de Euler (cerca de 2,718). Na notação científica, o E é só a abreviatura de "vezes dez elevado a".
+
+<ExemploResolvido titulo="Lendo o que a calculadora mostra">
+  <Passo>A tela mostra **2.5E6**. O E diz "vezes dez elevado a".</Passo>
+  <Passo>Então é 2,5 × 10⁶. O expoente é 6, e a vírgula anda 6 casas para a direita.</Passo>
+  <Passo>2,5 → 25 → 250 → 2.500 → 25.000 → 250.000 → **2.500.000**.</Passo>
+  <Passo>Se a tela mostrasse **2.5E-6**, seria 2,5 × 10⁻⁶ = **0,0000025**, um número bem pequeno.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A calculadora mostra 1.2E4. Quanto é esse número, em decimal?" resposta="12000" dica="1,2 vezes 10⁴." resolucao="1,2 × 10⁴ = 12.000." />
+
+## Armadilhas comuns
+
+- **Mantissa fora do intervalo:** 12 × 10³ não está em notação científica. O certo é 1,2 × 10⁴.
+- **Sinal do expoente:** 3 × 10⁻² é 0,03, e **não** −300.
+- **Somar sem igualar:** 3 × 10⁴ + 5 × 10³ **não** é 8 × 10⁷, nem 8 × 10⁴: é preciso igualar os expoentes antes.
+- **Confundir zeros:** 10⁶ tem **6 zeros** depois do 1, e não 6 dígitos.
+
+<Aprofundar titulo="Números que ninguém consegue imaginar">
+
+O **número de Avogadro**, usado em Química, é cerca de **6,02 × 10²³**: o número de átomos num **mol**. O **universo observável** tem diâmetro de cerca de 8,8 × 10²⁶ metros. O número de **estrelas** do universo observável é estimado, de forma bem grosseira, entre 10²² e 10²⁴. Esses números são **tão grandes** que nossa intuição falha, e a única forma de lidar com eles é pelo **expoente**.
+
+</Aprofundar>
+
+<Aprofundar titulo="Algarismos significativos">
+
+Quando medimos algo, só os primeiros dígitos têm sentido. Se a distância da Terra ao Sol é medida como 1,5 × 10¹¹ m, **dois** algarismos são significativos (1 e 5). Escrever 1,4960 × 10¹¹ m diz que se mediu com precisão **muito maior**. A notação científica mostra, pela mantissa, **quanta precisão** o número tem, o que não dá para ver em 150.000.000.000.
+
+</Aprofundar>
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual é a forma da notação científica?',
+    opcoes: ['m × 10ⁿ, com m entre 1 e 10', 'm + 10ⁿ, com m qualquer', 'm ÷ 10ⁿ, com m entre 0 e 1'],
+    correta: 0,
+    explicacao: 'A mantissa m fica maior ou igual a 1 e menor que 10, e n é inteiro.',
+  },
+  {
+    enunciado: 'Como escrever 4.500.000 em notação científica?',
+    opcoes: ['4,5 × 10⁶', '45 × 10⁵', '0,45 × 10⁷'],
+    correta: 0,
+    explicacao: 'A vírgula anda 6 casas para a esquerda. As outras formas têm m fora do intervalo de 1 a 10.',
+  },
+  {
+    enunciado: 'Como escrever 0,0003 em notação científica?',
+    opcoes: ['3 × 10⁻⁴', '3 × 10⁴', '0,3 × 10⁻³'],
+    correta: 0,
+    explicacao: 'A vírgula anda 4 casas para a direita: o expoente é −4.',
+  },
+  {
+    enunciado: 'O que indica um expoente negativo?',
+    opcoes: ['Um número pequeno, entre 0 e 1', 'Um número negativo', 'Um número muito grande'],
+    correta: 0,
+    explicacao: 'O expoente negativo só diz que o número é pequeno. O número em si continua positivo.',
+  },
+  {
+    enunciado: 'Qual dos números está em notação científica correta?',
+    opcoes: ['1,2 × 10⁴', '12 × 10³', '0,12 × 10⁵'],
+    correta: 0,
+    explicacao: 'Só a primeira tem mantissa entre 1 e 10.',
+  },
+  {
+    enunciado: 'Quanto é (2 × 10³) · (3 × 10⁴)?',
+    opcoes: ['6 × 10⁷', '6 × 10¹²', '5 × 10⁷'],
+    correta: 0,
+    explicacao: '2 · 3 = 6, e os expoentes se somam: 3 + 4 = 7.',
+  },
+  {
+    enunciado: 'Quanto é (8 × 10⁶) ÷ (2 × 10²)?',
+    opcoes: ['4 × 10⁴', '4 × 10⁸', '6 × 10⁴'],
+    correta: 0,
+    explicacao: '8 ÷ 2 = 4, e os expoentes se subtraem: 6 − 2 = 4.',
+  },
+  {
+    enunciado: 'Em (4 × 10⁵) · (5 × 10²), o resultado em notação científica correta é:',
+    opcoes: ['2 × 10⁸', '20 × 10⁷', '9 × 10⁷'],
+    correta: 0,
+    explicacao: '4 · 5 = 20, que é 2 × 10. Então 20 × 10⁷ = 2 × 10⁸.',
+  },
+  {
+    enunciado: 'Quantas ordens de grandeza separam 10⁻¹⁰ e 10⁻¹⁵?',
+    opcoes: ['5', '25', '1,5'],
+    correta: 0,
+    explicacao: '−10 − (−15) = 5. O primeiro é 100.000 vezes maior.',
+  },
+  {
+    enunciado: 'A luz anda 3 × 10⁸ m/s. A Terra está a 1,5 × 10¹¹ m do Sol. Quanto tempo a luz leva?',
+    opcoes: ['500 segundos', '5 segundos', '5.000 segundos'],
+    correta: 0,
+    explicacao: '1,5 ÷ 3 = 0,5 e 10¹¹ ÷ 10⁸ = 10³: 0,5 × 10³ = 500 s.',
+  },
+  {
+    enunciado: 'O que é um ano-luz?',
+    opcoes: ['A distância que a luz percorre em um ano', 'O tempo que a luz leva para ir ao Sol', 'Um ano muito claro'],
+    correta: 0,
+    explicacao: 'É uma unidade de distância, cerca de 9,5 × 10¹⁵ metros.',
+  },
+  {
+    enunciado: 'O que significa o prefixo giga (G)?',
+    opcoes: ['10⁹ (um bilhão)', '10³ (mil)', '10⁻⁹ (um bilionésimo)'],
+    correta: 0,
+    explicacao: 'Giga é 10⁹. O prefixo nano é 10⁻⁹.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Forma:** m × 10ⁿ, com 1 ≤ m menor que 10 e n inteiro. A mantissa traz os dígitos e o expoente traz o tamanho.
+- **A vírgula anda n casas:** para a esquerda em números grandes (expoente positivo), para a direita em números pequenos (expoente negativo).
+- **Multiplicar:** multiplica as partes e soma os expoentes. **Dividir:** divide as partes e subtrai os expoentes. Ajuste se m sair do intervalo.
+- **Somar:** primeiro iguale os expoentes.
+- **Ordem de grandeza:** cada ordem é um fator 10. Diferença de n ordens é 10ⁿ vezes.
+- **Prefixos:** quilo 10³, mega 10⁶, giga 10⁹, mili 10⁻³, micro 10⁻⁶, nano 10⁻⁹.
+- **Luz:** 3 × 10⁸ m/s. Do Sol à Terra, 500 segundos. Ano-luz é uma distância.
+
+**Um pouco de história.** Arquimedes usou ordens de números para contar a areia do universo. Descartes popularizou a notação de expoentes, Boeke e os Eames mostraram o universo em potências de 10, e as calculadoras adotaram o "E".
+
+</Resumo>
+
+Para ver a notação científica ligada a outros assuntos, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,438 @@
+import QuadradoDaSoma from '../../../../components/simulacoes/QuadradoDaSoma'
+import DiferencaDeQuadrados from '../../../../components/simulacoes/DiferencaDeQuadrados'
+import AtalhosDeCalculo from '../../../../components/simulacoes/AtalhosDeCalculo'
+import FatoracaoDeTrinomio from '../../../../components/simulacoes/FatoracaoDeTrinomio'
+import EvidenciaDeFator from '../../../../components/simulacoes/EvidenciaDeFator'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Binomial theorem, Difference of two squares, Factorization, Fermat's factorization method, Euclid's Elements, Pascal's triangle, Completing the square), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Quanto é **99 vezes 99**? Sem calculadora, muita gente empaca. Mas existe um jeito de fazer **de cabeça**, em poucos segundos: 99 é 100 menos 1. Então 99² é quase 100², que dá 10.000, só que **um pouquinho menos**.
+
+E, se a conta fosse **52 vezes 48**? Aqui os números se afastam de 50 em lados opostos, 2 para cima e 2 para baixo. Existe uma regra que transforma essa multiplicação em **uma subtração fácil**.
+
+<Palpite
+  chave="inicial"
+  pergunta="Quanto é (3 + 4)², isto é, 7 ao quadrado, comparado com 3² + 4²?"
+  opcoes={['São iguais: 49 nos dois casos', 'O primeiro é 49 e o segundo é 25: são diferentes', 'O primeiro é 25 e o segundo é 49']}
+/>
+
+Os **produtos notáveis** são multiplicações de binômios (expressões com dois termos) que aparecem tanto que viraram **atalhos**. A **fatoração** é o caminho de volta: pegar uma expressão e **desmontar** num produto. Juntos, eles aceleram contas e preparam o terreno para as **equações do 2º grau**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Antes de existirem as letras na álgebra, as pessoas já usavam **desenhos** para provar essas regras.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 1800 a.C.', texto: 'Escribas babilônios resolvem problemas de áreas que, hoje, escrevemos como (a + b)² e completando quadrados.' },
+  { ano: 'Séc. III a.C.', texto: 'Euclides, no Livro II dos Elementos, mostra por desenho que o quadrado de uma soma é a soma de quadrados e retângulos.' },
+  { ano: 'Séc. IX', texto: 'Al-Khwarizmi resolve equações do 2º grau cortando e juntando quadrados.' },
+  { ano: '1261', texto: 'O matemático chinês Yang Hui descreve o triângulo de coeficientes que, depois, leva o nome de Pascal.' },
+  { ano: '1643', texto: 'Fermat usa a diferença de quadrados para fatorar números.' },
+  { ano: '1654', texto: 'Blaise Pascal escreve sobre o triângulo aritmético e as potências de a + b.' },
+]} />
+
+## Os quadrados da Babilônia
+
+Há quase 4.000 anos, escribas da Babilônia resolviam problemas como "um quadrado mais o lado dá tanto, qual é o lado?". Eles usavam **cortes e colagens** de quadrados e retângulos para achar o resultado, sem ter símbolos como x ou a. É o início da ideia de **completar quadrados**, que está por trás dos produtos notáveis.
+
+## Euclides desenha a soma
+
+No Livro II dos *Elementos*, Euclides faz uma **prova geométrica** de que, se você divide uma reta em duas partes, o **quadrado da reta inteira** é igual à soma dos quadrados das duas partes mais **duas vezes o retângulo** entre elas. Hoje escrevemos isso como (a + b)² = a² + 2ab + b². Os gregos não tinham essa fórmula escrita com letras: tinham **o desenho**, e ele bastava como prova.
+
+## Al-Khwarizmi e a álgebra
+
+No século IX, o matemático **Al-Khwarizmi**, de Bagdá, escreveu um tratado de resolução de equações, o *Al-jabr*, de onde vem a palavra **álgebra**. Ele mostrava como resolver equações do 2º grau com quadrados e retângulos de papel. O truque de "completar o quadrado" é o produto notável (a + b)² usado ao contrário.
+
+## O triângulo dos coeficientes
+
+Os coeficientes de (a + b), (a + b)², (a + b)³... formam um triângulo de números. Ele já aparecia na **China** (Yang Hui, 1261, e antes dele em obras mais antigas) e na **Pérsia**, e no século XVII foi estudado por **Blaise Pascal**, que lhe deu o nome atual: **triângulo de Pascal**. Os números da linha de (a + b)² são 1, 2, 1, e os da linha de (a + b)³ são 1, 3, 3, 1.
+
+## Fermat e os números
+
+O francês **Pierre de Fermat** notou, em 1643, que um número ímpar pode ser fatorado se for escrito como **diferença de dois quadrados**. Como a² − b² = (a + b)(a − b), basta achar a e b. Por exemplo, 91 = 100 − 9 = 10² − 3² = (10 − 3)(10 + 3) = 7 · 13. A ideia continua viva na criptografia, que depende da **dificuldade de fatorar** números muito grandes.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O que é um produto notável
+
+Quando você multiplica (a + b) por (a + b), precisa distribuir **cada termo** do primeiro por **cada termo** do segundo. Fazendo isso, aparecem quatro multiplicações:
+
+(a + b)(a + b) = a · a + a · b + b · a + b · b = a² + 2ab + b²
+
+O resultado tem **três termos**, e o do meio, **2ab**, é o que muita gente esquece. Como esse padrão aparece o tempo todo, ele ganhou um nome: **produto notável**. Dá para pular a distribuição e escrever direto o resultado.
+
+## 2. Um desenho vale mais
+
+Imagine um **quadrado de lado a + b**. Se você cortar o lado em duas partes, a e b, o quadrado grande fica dividido em **quatro pedaços**:
+
+- um quadrado de lado a, com área **a²**;
+- um quadrado de lado b, com área **b²**;
+- dois retângulos a por b, cada um com área **ab**.
+
+A área total é (a + b)², e é também a soma dos quatro pedaços: **a² + 2ab + b²**.
+
+<QuadradoDaSoma />
+
+Repare que o erro mais comum, escrever (a + b)² = a² + b², **esquece os dois retângulos verdes**.
+
+<Brincando titulo="Quadrado da soma: a pizza quadrada em quatro pedaços">
+
+Imagine uma pizza quadrada de lado a + b. Você a corta em quatro: um pedaço grande e quadrado (a²), um pedaço pequeno e quadrado (b²) e **dois pedaços compridos** (ab cada um) nas bordas. Se alguém lhe oferece **só os dois quadrados** e diz que é a pizza inteira, **está faltando comida**: faltam os dois pedaços compridos. A fórmula (a + b)² = a² + 2ab + b² simplesmente **conta a pizza toda**.
+
+</Brincando>
+
+## 3. Os outros dois
+
+Trocando b por −b, o quadrado da diferença sai como:
+
+(a − b)² = a² − 2ab + b²
+
+E, multiplicando (a + b) por (a − b), os termos do meio **se cancelam**:
+
+(a + b)(a − b) = a² − ab + ab − b² = **a² − b²**
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Para calcular 52 · 48 de cabeça, qual é o melhor atalho?"
+  opcoes={['(50 + 2)(50 − 2) = 50² − 2² = 2.496', '50 · 50 = 2.500, e pronto', '52 + 48 = 100']}
+  correta={0}
+  explicacao="52 = 50 + 2 e 48 = 50 − 2. O produto da soma pela diferença é a² − b²: 2.500 − 4 = 2.496."
+>
+
+Veja a diferença de quadrados virar um retângulo:
+
+<DiferencaDeQuadrados />
+
+E teste alguns atalhos de cálculo mental:
+
+<AtalhosDeCalculo />
+
+Volte ao palpite do começo: (3 + 4)² e 3² + 4².
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['São iguais: 49 nos dois casos', 'O primeiro é 49 e o segundo é 25: são diferentes', 'O primeiro é 25 e o segundo é 49']}
+  correta={1}
+  seAcertou="Certo: (3 + 4)² = 49, mas 3² + 4² = 25. A diferença, 24, é o 2ab: 2 · 3 · 4."
+  seErrou="O certo é a segunda: (3 + 4)² = 49, mas 3² + 4² = 25. A diferença de 24 é exatamente o termo do meio, 2ab = 2 · 3 · 4."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O quadrado da soma
+
+<Formula>
+  <Linha>(a + b)² = a² + 2ab + b²</Linha>
+</Formula>
+
+Lê-se: **o quadrado do primeiro, mais duas vezes o primeiro vezes o segundo, mais o quadrado do segundo**.
+
+<ExemploResolvido titulo="Calculando 13² com (10 + 3)²">
+  <Passo>Escreva 13 como **10 + 3**.</Passo>
+  <Passo>O quadrado do primeiro: 10² = **100**.</Passo>
+  <Passo>Duas vezes o primeiro vezes o segundo: 2 · 10 · 3 = **60**.</Passo>
+  <Passo>O quadrado do segundo: 3² = **9**. Somando: 100 + 60 + 9 = **169**. Conferindo: 13 · 13 = 169.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Desenvolvendo (x + 5)²">
+  <Passo>Aqui, a = x e b = 5.</Passo>
+  <Passo>O quadrado do primeiro: x².</Passo>
+  <Passo>Duas vezes o primeiro vezes o segundo: 2 · x · 5 = **10x**.</Passo>
+  <Passo>O quadrado do segundo: 25. Então (x + 5)² = **x² + 10x + 25**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto vale (x + 3)² quando x = 2?" resposta="25" dica="Faça (2 + 3)² = 5²." resolucao="(2 + 3)² = 5² = 25. Pela fórmula: 4 + 12 + 9 = 25." />
+
+<Exercicio enunciado="No desenvolvimento de (x + 5)², qual é o coeficiente do termo do meio (o número que multiplica x)?" resposta="10" dica="2 vezes o primeiro vezes o segundo." resolucao="2 · x · 5 = 10x. O coeficiente é 10." />
+
+<Exercicio enunciado="Quanto é (5 + 2)², isto é, a = 5 e b = 2?" resposta="49" dica="Some primeiro: 7²." resolucao="(5 + 2)² = 7² = 49. Pela fórmula: 25 + 20 + 4 = 49." />
+
+<Exercicio enunciado="Quanto vale (3 + 4)² − (3² + 4²)? Esse é o valor do termo 2ab." resposta="24" dica="49 − 25." resolucao="(3 + 4)² = 49 e 3² + 4² = 25. A diferença é 24, igual a 2 · 3 · 4." />
+
+<Exercicio enunciado="Quanto é 102², usando (100 + 2)²?" resposta="10404" dica="100² + 2 · 100 · 2 + 2²." resolucao="10.000 + 400 + 4 = 10.404." />
+
+## O quadrado da diferença
+
+<Formula>
+  <Linha>(a − b)² = a² − 2ab + b²</Linha>
+</Formula>
+
+Preste atenção: o termo do meio é **negativo**, mas o último, b², é **sempre positivo**, porque um número negativo ao quadrado dá positivo.
+
+<ExemploResolvido titulo="Calculando 99² com (100 − 1)²">
+  <Passo>Escreva 99 como **100 − 1**.</Passo>
+  <Passo>O quadrado do primeiro: 100² = **10.000**.</Passo>
+  <Passo>Menos duas vezes o primeiro vezes o segundo: 2 · 100 · 1 = 200. Então **− 200**.</Passo>
+  <Passo>Mais o quadrado do segundo: **+ 1**. Total: 10.000 − 200 + 1 = **9.801**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é 99²?" resposta="9801" dica="(100 − 1)² = 10.000 − 200 + 1." resolucao="10.000 − 200 + 1 = 9.801." />
+
+<Exercicio enunciado="No desenvolvimento de (x − 4)², qual é o coeficiente do termo do meio?" resposta="-8" dica="Menos 2 vezes x vezes 4." resolucao="−2 · x · 4 = −8x. O coeficiente é −8. O resultado é x² − 8x + 16." />
+
+<Exercicio enunciado="Quanto é 31², usando (30 + 1)²?" resposta="961" dica="900 + 60 + 1." resolucao="30² + 2 · 30 · 1 + 1² = 900 + 60 + 1 = 961." />
+
+<Brincando titulo="Quadrado da diferença: o cobertor curto">
+
+Pense num quadrado de lado a e tire uma **faixa de largura b** em dois lados vizinhos. Você tira duas faixas (cada uma de área ab), mas, no canto, **as duas faixas se sobrepõem** (um quadradinho b²) e você tiraria esse canto **duas vezes**. Para corrigir, você **devolve** o canto uma vez: **+ b²**. É por isso que (a − b)² = a² − 2ab + **b²**: o último termo é positivo por causa da devolução do canto.
+
+</Brincando>
+
+## O produto da soma pela diferença
+
+<Formula>
+  <Linha>(a + b)(a − b) = a² − b²</Linha>
+</Formula>
+
+O termo do meio some, porque + ab e − ab se **cancelam**. É o mais prático de todos para contas de cabeça, quando os dois números ficam **à mesma distância** de um número redondo.
+
+<ExemploResolvido titulo="Calculando 52 · 48">
+  <Passo>Os dois números estão à mesma distância de 50: 52 = 50 + 2 e 48 = 50 − 2.</Passo>
+  <Passo>Então 52 · 48 = (50 + 2)(50 − 2).</Passo>
+  <Passo>Pela regra: 50² − 2² = 2.500 − 4.</Passo>
+  <Passo>Resultado: **2.496**. Conferindo: 52 · 48 = 52 · 50 − 52 · 2 = 2.600 − 104 = 2.496.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é 51 · 49? (Dica: 50 + 1 e 50 − 1.)" resposta="2499" dica="50² − 1²." resolucao="2.500 − 1 = 2.499." />
+
+<Exercicio enunciado="Quanto é 71 · 69? (Dica: 70 + 1 e 70 − 1.)" resposta="4899" dica="70² − 1." resolucao="4.900 − 1 = 4.899." />
+
+<Exercicio enunciado="No desenvolvimento de (x + 6)(x − 6) = x² − c, qual é o valor de c?" resposta="36" dica="O quadrado de 6." resolucao="(x + 6)(x − 6) = x² − 6² = x² − 36. Então c = 36." />
+
+<DiferencaDeQuadrados />
+
+## Fatoração: o caminho de volta
+
+**Fatorar** uma expressão é escrevê-la como um **produto**. É o contrário de distribuir (desenvolver). Os produtos notáveis ajudam **dos dois lados**: ao ler a fórmula da direita para a esquerda, você fatora.
+
+<Formula>
+  <Linha>a² − b² = (a + b)(a − b)</Linha>
+</Formula>
+
+Há **quatro casos** mais comuns:
+
+1. **Fator comum em evidência:** o que se repete em todos os termos.
+2. **Diferença de quadrados:** a² − b².
+3. **Trinômio quadrado perfeito:** a² ± 2ab + b².
+4. **Trinômio de soma e produto:** x² + bx + c, com dois números que somam b e multiplicam c.
+
+## Fator comum em evidência
+
+Se todos os termos têm algo em comum (um número, uma letra), você pode **pôr esse fator para fora de um parêntese**. É a propriedade distributiva ao contrário.
+
+<ExemploResolvido titulo="Fatorando 6x² + 9x">
+  <Passo>Procure o maior número que divide 6 e 9: é o **3**.</Passo>
+  <Passo>E a letra: os dois termos têm x. O fator comum é **3x**.</Passo>
+  <Passo>Divida cada termo por 3x: 6x² ÷ 3x = **2x**, e 9x ÷ 3x = **3**.</Passo>
+  <Passo>Então 6x² + 9x = **3x(2x + 3)**. Conferindo: 3x · 2x = 6x², e 3x · 3 = 9x.</Passo>
+</ExemploResolvido>
+
+<EvidenciaDeFator />
+
+<Exercicio enunciado="Ao fatorar 6x² + 9x, o fator comum numérico é: qual número?" resposta="3" dica="O maior número que divide 6 e 9." resolucao="O mdc de 6 e 9 é 3. Então 6x² + 9x = 3x(2x + 3)." />
+
+<Exercicio enunciado="Fatorando 10x + 15 = 5(2x + n), qual é o valor de n?" resposta="3" dica="15 ÷ 5." resolucao="10x ÷ 5 = 2x e 15 ÷ 5 = 3. Então 10x + 15 = 5(2x + 3), e n = 3." />
+
+## Diferença de quadrados
+
+Quando a expressão tem **dois quadrados subtraídos**, ela se fatora em (soma) vezes (diferença).
+
+<ExemploResolvido titulo="Fatorando x² − 49">
+  <Passo>x² é o quadrado de x, e 49 é o quadrado de 7.</Passo>
+  <Passo>Então x² − 49 = x² − 7², uma **diferença de quadrados**.</Passo>
+  <Passo>Fatore: **(x + 7)(x − 7)**.</Passo>
+  <Passo>Conferindo: (x + 7)(x − 7) = x² − 7x + 7x − 49 = x² − 49. Bate.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Fatorando x² − 49 = (x + a)(x − a), qual é o valor de a?" resposta="7" dica="Qual número ao quadrado dá 49?" resolucao="7² = 49, então x² − 49 = (x + 7)(x − 7) e a = 7." />
+
+<Exercicio enunciado="Fatore mentalmente 100² − 99² usando a² − b² = (a + b)(a − b). Qual é o resultado?" resposta="199" dica="(100 + 99)(100 − 99)." resolucao="(100 + 99)(100 − 99) = 199 · 1 = 199." />
+
+## Trinômio quadrado perfeito
+
+Um trinômio como x² + 10x + 25 tem **cara de quadrado da soma**: o primeiro termo é um quadrado (x²), o último também (25 = 5²) e o termo do meio é **duas vezes o produto** das raízes (2 · x · 5 = 10x).
+
+Quando isso acontece, ele se fatora como **(x + 5)²**.
+
+<Exercicio enunciado="Fatorando x² + 10x + 25 = (x + n)², qual é o valor de n?" resposta="5" dica="25 é o quadrado de qual número?" resolucao="25 = 5², e 2 · x · 5 = 10x. Então x² + 10x + 25 = (x + 5)², e n = 5." />
+
+<Brincando titulo="Quadrado perfeito: montando o quadrado de azulejo">
+
+Você tem **x² + 10x + 25** peças: um quadrado grande de lado x, 10 retângulos de tamanho x por 1 e 25 quadradinhos 1 por 1. Dá para **montar um quadrado maior** com todas essas peças? Sim: o quadrado de lado **x + 5**. O quadrado grande fica no canto, os 10 retângulos se dividem em dois grupos de 5, um em cada lado, e os 25 quadradinhos fecham o canto (5 por 5). Se alguma peça **sobrasse ou faltasse**, o quadrado não fechava, e o trinômio não seria perfeito.
+
+</Brincando>
+
+## Trinômio de soma e produto
+
+Quando o trinômio x² + bx + c **não** é quadrado perfeito, às vezes ele ainda fatora, como **(x + p)(x + q)**. Ao desenvolver: x² + (p + q)x + pq. Então basta achar dois números **p e q** tais que:
+
+- p + q = b (a soma é o coeficiente de x);
+- p · q = c (o produto é o termo independente).
+
+<FatoracaoDeTrinomio />
+
+<ExemploResolvido titulo="Fatorando x² + 7x + 12">
+  <Passo>Procure dois números que **multiplicam 12** e **somam 7**.</Passo>
+  <Passo>Pares com produto 12: 1 e 12 (soma 13), 2 e 6 (soma 8), **3 e 4 (soma 7)**.</Passo>
+  <Passo>Servem o 3 e o 4. Então x² + 7x + 12 = **(x + 3)(x + 4)**.</Passo>
+  <Passo>Conferindo: x · x + 4x + 3x + 12 = x² + 7x + 12. Bate.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Fatorando x² − 5x + 6">
+  <Passo>Procure dois números que **multiplicam 6** e **somam −5**.</Passo>
+  <Passo>Como o produto é positivo e a soma é negativa, os dois são **negativos**.</Passo>
+  <Passo>Os números −2 e −3 têm produto 6 e soma −5.</Passo>
+  <Passo>Então x² − 5x + 6 = **(x − 2)(x − 3)**. A expressão vale zero quando x = 2 ou x = 3.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Fatorando x² + 7x + 12 = (x + p)(x + q), com p menor que q, qual é o valor de p?" resposta="3" dica="Dois números que somam 7 e multiplicam 12." resolucao="3 + 4 = 7 e 3 · 4 = 12. Então p = 3 e q = 4." />
+
+<Exercicio enunciado="Em x² − 5x + 6 = (x − 2)(x − 3), para que valor MENOR de x a expressão é igual a zero?" resposta="2" dica="Cada fator zera quando x vale o número que se subtrai." resolucao="Os fatores (x − 2) e (x − 3) zeram em x = 2 e x = 3. O menor é 2." />
+
+<Aprofundar titulo="O triângulo de Pascal e os coeficientes">
+
+Os números que aparecem nos produtos notáveis seguem um **padrão**: (a + b)² tem coeficientes **1, 2, 1** e (a + b)³ = a³ + 3a²b + 3ab² + b³ tem **1, 3, 3, 1**. Essas linhas formam o **triângulo de Pascal**, em que cada número é a **soma dos dois de cima**: 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1. Assim, (a + b)⁴ tem coeficientes 1, 4, 6, 4, 1. A fórmula geral, o **binômio de Newton**, usa esses números para desenvolver (a + b) elevado a qualquer expoente.
+
+</Aprofundar>
+
+<Aprofundar titulo="O truque de Fermat para fatorar números">
+
+Qualquer número ímpar que não seja primo pode ser escrito como **diferença de dois quadrados**, e isso o fatora. Veja 91: procure um quadrado perfeito maior que 91, como 100. Então 100 − 91 = 9, que também é quadrado (3²). Logo 91 = 10² − 3² = (10 + 3)(10 − 3) = 13 · 7. O método de Fermat funciona bem quando os fatores são **próximos um do outro**, e foi um dos primeiros truques para quebrar números grandes. Hoje a **criptografia** que protege as compras na internet depende de que fatorar números **gigantes** seja muito difícil.
+
+</Aprofundar>
+
+## Fatoração e equações
+
+A fatoração tem uma consequência prática enorme: se um produto é **zero**, **um dos fatores** é zero. Por isso, fatorar ajuda a **resolver equações**.
+
+<ExemploResolvido titulo="Resolvendo x² − 9 = 0">
+  <Passo>Fatore o lado esquerdo: x² − 9 = (x + 3)(x − 3).</Passo>
+  <Passo>A equação fica (x + 3)(x − 3) = 0.</Passo>
+  <Passo>Um produto só é zero se um dos fatores for zero: x + 3 = 0 ou x − 3 = 0.</Passo>
+  <Passo>Então x = **−3** ou x = **3**. Conferindo: (−3)² − 9 = 0 e 3² − 9 = 0.</Passo>
+</ExemploResolvido>
+
+Esse caminho é a porta de entrada para a **equação do 2º grau**, que você verá no 9º ano.
+
+## Erros comuns
+
+- Esquecer o termo do meio: (a + b)² **não** é a² + b².
+- Errar o sinal: (a − b)² tem **+ b²** no fim.
+- Fatorar a soma de quadrados: a² + b² **não** se fatora com números reais.
+- Esquecer de conferir: **sempre distribua** de volta para ver se a fatoração está certa.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual é o desenvolvimento de (a + b)²?',
+    opcoes: ['a² + 2ab + b²', 'a² + b²', 'a² + ab + b²'],
+    correta: 0,
+    explicacao: 'O termo do meio é o dobro do produto, 2ab.',
+  },
+  {
+    enunciado: 'Qual é o desenvolvimento de (a − b)²?',
+    opcoes: ['a² − 2ab + b²', 'a² − b²', 'a² − 2ab − b²'],
+    correta: 0,
+    explicacao: 'O meio é negativo, mas o último termo, b², é positivo.',
+  },
+  {
+    enunciado: 'Quanto é (a + b)(a − b)?',
+    opcoes: ['a² − b²', 'a² + b²', '2a'],
+    correta: 0,
+    explicacao: 'Os termos do meio se cancelam: −ab + ab = 0.',
+  },
+  {
+    enunciado: 'Quanto é 99²?',
+    opcoes: ['9.801', '9.999', '9.899'],
+    correta: 0,
+    explicacao: '(100 − 1)² = 10.000 − 200 + 1 = 9.801.',
+  },
+  {
+    enunciado: 'Quanto é 52 · 48?',
+    opcoes: ['2.496', '2.500', '2.404'],
+    correta: 0,
+    explicacao: '(50 + 2)(50 − 2) = 2.500 − 4 = 2.496.',
+  },
+  {
+    enunciado: 'Qual é o coeficiente do termo do meio em (x + 5)²?',
+    opcoes: ['10', '5', '25'],
+    correta: 0,
+    explicacao: '2 · x · 5 = 10x.',
+  },
+  {
+    enunciado: 'O que é fatorar uma expressão?',
+    opcoes: ['Escrevê-la como um produto de fatores', 'Calcular o valor dela', 'Somar todos os termos'],
+    correta: 0,
+    explicacao: 'É o caminho de volta de distribuir. Dá para conferir distribuindo de novo.',
+  },
+  {
+    enunciado: 'Como se fatora 6x² + 9x?',
+    opcoes: ['3x(2x + 3)', '3(2x + 3x)', '6x(x + 9)'],
+    correta: 0,
+    explicacao: 'O fator comum é 3x. Conferindo: 3x · 2x = 6x² e 3x · 3 = 9x.',
+  },
+  {
+    enunciado: 'Como se fatora x² − 49?',
+    opcoes: ['(x + 7)(x − 7)', '(x − 7)²', '(x + 49)(x − 1)'],
+    correta: 0,
+    explicacao: 'É uma diferença de quadrados: x² − 7².',
+  },
+  {
+    enunciado: 'Como se fatora x² + 10x + 25?',
+    opcoes: ['(x + 5)²', '(x + 25)(x + 1)', '(x + 10)(x + 15)'],
+    correta: 0,
+    explicacao: '25 = 5² e 2 · 5 = 10: é um quadrado perfeito.',
+  },
+  {
+    enunciado: 'Como se fatora x² + 7x + 12?',
+    opcoes: ['(x + 3)(x + 4)', '(x + 2)(x + 6)', '(x + 1)(x + 12)'],
+    correta: 0,
+    explicacao: '3 + 4 = 7 e 3 · 4 = 12.',
+  },
+  {
+    enunciado: 'Se (x + 3)(x − 3) = 0, quais são os valores possíveis de x?',
+    opcoes: ['3 e −3', 'só 3', '0 e 9'],
+    correta: 0,
+    explicacao: 'Um produto é zero se um dos fatores é zero: x + 3 = 0 ou x − 3 = 0.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Quadrado da soma:** (a + b)² = a² + 2ab + b². É um quadrado de lado a + b cortado em a², b² e dois retângulos ab.
+- **Quadrado da diferença:** (a − b)² = a² − 2ab + b².
+- **Soma vezes diferença:** (a + b)(a − b) = a² − b².
+- **Pegadinha:** (a + b)² não é a² + b². Falta o termo do meio, 2ab.
+- **Fatorar:** escrever como produto. Casos: fator comum, diferença de quadrados, trinômio quadrado perfeito e trinômio de soma e produto.
+- **Conferir:** distribua de volta e veja se volta à expressão original.
+- **Aplicação:** contas de cabeça (99² = 9.801, 52 · 48 = 2.496) e resolver equações.
+
+**Um pouco de história.** Os babilônios, há quase 4.000 anos, e Euclides, no século III a.C., provaram essas identidades com desenhos. Al-Khwarizmi usou-as para resolver equações no século IX, e Fermat, em 1643, as aplicou para fatorar números.
+
+</Resumo>
+
+Para ver onde tudo isso vai dar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

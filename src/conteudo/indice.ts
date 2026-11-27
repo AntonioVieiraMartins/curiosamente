@@ -108,9 +108,9 @@ export const capsulas: ResumoCapsula[] = [
   m('fundamental', 'probabilidade-simples', 'Probabilidade simples', 'Jogue uma moeda mil vezes. O que acontece?', { grupo: '7º ano', estado: 'pronta', duracaoMin: 40, conexoes: ['monty-hall'] }),
   m('fundamental', 'estatistica-basica', 'Média, mediana e moda', 'Quando a média engana.', { grupo: '7º ano', estado: 'pronta', duracaoMin: 40 }),
 
-  m('fundamental', 'raizes', 'Raízes', 'Qual número vezes ele mesmo dá 2?', { grupo: '8º ano' }),
-  m('fundamental', 'notacao-cientifica', 'Notação científica', 'Do átomo à galáxia em potências de 10.', { grupo: '8º ano' }),
-  m('fundamental', 'produtos-notaveis', 'Produtos notáveis e fatoração', '(a + b)² montado com quadrados recortados.', { grupo: '8º ano' }),
+  m('fundamental', 'raizes', 'Raízes', 'Qual número vezes ele mesmo dá 2?', { grupo: '8º ano', estado: 'pronta', duracaoMin: 45, conexoes: ['pitagoras', 'numeros-reais'] }),
+  m('fundamental', 'notacao-cientifica', 'Notação científica', 'Do átomo à galáxia em potências de 10.', { grupo: '8º ano', estado: 'pronta', duracaoMin: 45, conexoes: ['potencias', 'logaritmo'] }),
+  m('fundamental', 'produtos-notaveis', 'Produtos notáveis e fatoração', '(a + b)² montado com quadrados recortados.', { grupo: '8º ano', estado: 'pronta', duracaoMin: 50, conexoes: ['equacao-2-grau'] }),
   m('fundamental', 'padroes-e-sequencias', 'Padrões e sequências', 'Qual é o próximo número? E o centésimo?', { grupo: '8º ano', conexoes: ['progressoes'] }),
   m('fundamental', 'congruencia', 'Congruência de triângulos', 'Quando dois triângulos são exatamente iguais?', { grupo: '8º ano' }),
   m('fundamental', 'construcoes-geometricas', 'Construções com régua e compasso', 'Desenhar um hexágono perfeito só com um compasso.', { grupo: '8º ano', conexoes: ['poligonos'] }),
