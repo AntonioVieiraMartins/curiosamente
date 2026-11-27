@@ -1,0 +1,423 @@
+import GraficoDoPolinomio from '../../../../components/simulacoes/GraficoDoPolinomio'
+import MultiplicaPolinomios from '../../../../components/simulacoes/MultiplicaPolinomios'
+import DivisaoDeBriot from '../../../../components/simulacoes/DivisaoDeBriot'
+import RaizesEFatores from '../../../../components/simulacoes/RaizesEFatores'
+import TaylorDoSeno from '../../../../components/simulacoes/TaylorDoSeno'
+
+{/* Fatos históricos conferidos na Wikipedia (Polynomial, Fundamental theorem of algebra, Abel–Ruffini theorem, Ruffini's rule, Taylor series), listados no meta.ts. */}
+
+<Etapa id="gancho">
+
+Quando você lê esta tela, as letras do texto são **curvas suaves**, e não quadradinhos. Como um computador guarda a curva de um "S" sem guardar milhares de pontos? Guardando **poucos números** e uma regra: um **polinômio**. As curvas das fontes, dos desenhos vetoriais e das trajetórias de jogos são feitas assim.
+
+Um <Termo cor="azul">polinômio</Termo> é uma expressão como 2x³ − 5x + 1: uma soma de potências de x, cada uma multiplicada por um número. Você já conhece dois casos: a função afim (grau 1) e a quadrática (grau 2). Nesta cápsula você vai conhecer a família inteira, aprender a **somar, multiplicar e dividir** polinômios, achar suas **raízes** e entender por que o computador consegue imitar até o **seno** com eles.
+
+<Palpite
+  chave="inicial"
+  pergunta="Quantas vezes, no máximo, o gráfico de um polinômio de grau 3 pode cruzar o eixo horizontal?"
+  opcoes={['No máximo 2', 'No máximo 3', 'Quantas vezes quiser']}
+/>
+
+</Etapa>
+
+<Etapa id="historia">
+
+Polinômios são o mundo da **álgebra**: a arte de achar o número desconhecido. Há quase quatro mil anos os babilônios já resolviam problemas que equivalem a equações do 2º grau, e a busca por fórmulas de graus maiores atravessou séculos.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 2000 a.C.', texto: 'Tábuas babilônicas resolvem problemas que correspondem a equações do 2º grau.' },
+  { ano: '1545', texto: 'Girolamo Cardano publica, em "Ars Magna", a solução das equações do 3º grau, descoberta por Scipione del Ferro e Niccolò Tartaglia.' },
+  { ano: '1637', texto: 'Descartes publica "A geometria", com a notação de potências (x², x³) e o uso das últimas letras do alfabeto para as incógnitas.' },
+  { ano: '1799', texto: 'Gauss apresenta uma demonstração do teorema fundamental da álgebra.' },
+  { ano: '1799 a 1824', texto: 'Ruffini e depois Abel mostram que não há fórmula geral com radicais para o grau 5.' },
+  { ano: '1832', texto: 'Évariste Galois, morto aos 20 anos num duelo, deixa a teoria que explica quando uma equação tem solução por radicais.' },
+]} />
+
+## O duelo das fórmulas
+
+Na Itália do século 16, resolver equações do 3º grau era um tesouro: quem tinha o segredo ganhava duelos públicos de matemática, com prêmios em dinheiro. Del Ferro descobriu o método e o guardou, Tartaglia o redescobriu, e Cardano o convenceu a revelá-lo, prometendo segredo. Cardano o publicou mesmo assim, e a briga ficou famosa. O curioso é que, para equações de grau 3 com três raízes reais, a fórmula **exige** passar por raízes quadradas de números negativos: foi o primeiro sinal de que os **números complexos** eram inevitáveis.
+
+## O grau 5 e o jovem Galois
+
+Depois do 3º e do 4º graus, todos esperavam uma fórmula para o 5º. Por mais de 250 anos, ninguém a achou. No início do século 19, Ruffini e Abel provaram que **ela não existe** (usando só as operações básicas e raízes). Galois foi mais fundo e descobriu **por quê**, criando ideias que viraram um ramo inteiro da matemática. Ele morreu num duelo aos 20 anos, depois de passar a noite anterior escrevendo suas descobertas.
+
+## Gauss e o teorema fundamental
+
+Em 1799, em sua tese de doutorado, o jovem Gauss provou que **todo polinômio de grau n tem exatamente n raízes** se aceitarmos números complexos (contando as repetidas). É o chamado teorema fundamental da álgebra. Ele garante que o esforço de procurar raízes **nunca é em vão**: elas existem, mesmo quando não são reais.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Potências com "pesos"
+
+Pense numa receita que combina **potências de x**: um tanto de x³, um tanto de x², um tanto de x e um tanto fixo. Cada "tanto" é um número chamado <Termo cor="azul">coeficiente</Termo>. Em 2x³ − 5x + 1, os coeficientes são 2 (de x³), 0 (de x², que "falta"), −5 (de x) e 1 (o termo independente).
+
+O maior expoente que aparece com coeficiente diferente de zero é o <Termo cor="verde">grau</Termo>. Aqui, grau 3.
+
+<Brincando titulo="Polinômio: o prédio de andares">
+
+Imagine um prédio em que cada andar guarda um número: o térreo guarda o termo sem x; o primeiro andar guarda o coeficiente de x; o segundo, o de x²; e assim por diante. O **grau** é o último andar ocupado. Um andar vazio é um coeficiente zero.
+
+Dar um valor a x é como colocar um **elevador** que sobe: cada andar multiplica o seu número por x elevado ao número do andar, e no fim soma-se tudo. Assim, 2x³ − 5x + 1 em x = 2 vale 2·8 − 10 + 1 = 7.
+
+</Brincando>
+
+## 2. Raízes: onde a curva toca o chão
+
+Um polinômio desenha uma curva. Os pontos em que ela cruza o eixo horizontal são os valores de x que **zeram** o polinômio: as <Termo cor="coral">raízes</Termo>. Uma curva de grau 3 pode serpentear, mas só tem curvas suficientes para cruzar o eixo **no máximo 3 vezes**. Em geral, grau n permite **no máximo n** cruzamentos.
+
+<Brincando titulo="Raízes: a montanha-russa">
+
+Imagine uma montanha-russa que passa por baixo e por cima do nível do chão. Cada vez que o trilho **atravessa** o chão, há uma raiz. Uma montanha-russa de grau 3 tem, no máximo, uma subida, uma descida e outra subida: três atravessadas.
+
+Cada "curva" do trilho gasta um grau. Por isso, quanto maior o grau, mais voltas o trilho pode dar, e mais raízes pode ter.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Quantas vezes, no máximo, o gráfico de um polinômio de grau 3 pode cruzar o eixo horizontal?"
+  opcoes={['No máximo 2', 'No máximo 3', 'Quantas vezes quiser']}
+  correta={1}
+  explicacao="Um polinômio de grau n tem no máximo n raízes reais. O de grau 3 pode cruzar o eixo 1, 2 ou 3 vezes (nunca zero vezes, pois um grau ímpar sempre troca de sinal)."
+>
+
+Mexa nos coeficientes e veja o gráfico mudar. Procure um polinômio com 3 raízes, depois com 1:
+
+<GraficoDoPolinomio />
+
+Agora o palpite do começo. Quantas vezes, no máximo, um polinômio de grau 3 cruza o eixo horizontal?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['No máximo 2', 'No máximo 3', 'Quantas vezes quiser']}
+  correta={1}
+  seAcertou="Isso: grau 3 dá no máximo 3 raízes reais."
+  seErrou="O certo é no máximo 3. Um polinômio de grau n tem, no máximo, n raízes reais."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Definição, grau e valor numérico
+
+Um <Termo cor="azul">polinômio</Termo> na variável x é uma expressão da forma
+
+<Formula>
+  <Linha>p(x) = aₙxⁿ + aₙ₋₁xⁿ⁻¹ + … + a₁x + a₀</Linha>
+</Formula>
+
+em que os aₖ são números (os coeficientes) e os expoentes são **naturais** (0, 1, 2, ...). O grau é n, se aₙ ≠ 0. Expressões como x⁻¹ (expoente negativo) ou √x (expoente 1/2) **não** são polinômios.
+
+O <Termo cor="verde">valor numérico</Termo> de p em a, escrito p(a), é o resultado de trocar x por a e calcular.
+
+<ExemploResolvido titulo="Grau e valor numérico">
+  <Passo>p(x) = 3x⁴ − 2x + 7. O maior expoente é 4, logo o grau é **4**.</Passo>
+  <Passo>p(2) = 3·2⁴ − 2·2 + 7 = 3·16 − 4 + 7 = 48 − 4 + 7 = **51**.</Passo>
+  <Passo>p(0) = 7: o valor em x = 0 é sempre o termo independente.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o grau do polinômio 3x⁴ − 2x + 7?" resposta="4" dica="O maior expoente." resolucao="4." />
+
+<Exercicio enunciado="Se p(x) = x² − 3x + 2, quanto vale p(3)?" resposta="2" dica="Troque x por 3." resolucao="9 − 9 + 2 = 2." />
+
+<Exercicio enunciado="Se p(x) = 2x³ − x + 4, quanto vale p(−1)?" resposta="3" dica="(−1)³ = −1." resolucao="−2 + 1 + 4 = 3." />
+
+## Soma e subtração
+
+Somam-se (ou subtraem-se) os termos de **mesmo grau**, isto é, os coeficientes de cada potência. É o que se chama "juntar termos semelhantes".
+
+<ExemploResolvido titulo="Soma e diferença">
+  <Passo>(3x² + 2x + 1) + (x² − 5x + 4): os x² dão 3 + 1 = 4; os x dão 2 − 5 = −3; os termos livres dão 1 + 4 = 5.</Passo>
+  <Passo>Soma: **4x² − 3x + 5**.</Passo>
+  <Passo>(5x² − 3) − (2x² + 1): cuidado com o sinal, que troca em todo o segundo polinômio: 5x² − 3 − 2x² − 1 = **3x² − 4**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em (3x² + 2x + 1) + (x² − 5x + 4), qual o coeficiente do termo em x?" resposta="-3" dica="2 + (−5)." resolucao="−3." />
+
+<Exercicio enunciado="Em (5x² − 3) − (2x² + 1), qual o coeficiente de x²?" resposta="3" dica="5 − 2." resolucao="3." />
+
+## Multiplicação
+
+Multiplica-se cada termo de um polinômio por cada termo do outro (propriedade distributiva) e juntam-se os termos semelhantes. O **grau do produto** é a **soma** dos graus.
+
+<MultiplicaPolinomios />
+
+<Brincando titulo="Multiplicar polinômios: o piso de azulejos">
+
+Para saber a área de um piso de (x + 2) metros por (x + 3) metros, divida o piso em quatro partes: um quadrado grande de x por x (área x²), duas faixas (x por 3, e 2 por x) e um cantinho de 2 por 3. A área total é a soma das partes: x² + 3x + 2x + 6.
+
+O "quadro de áreas" da simulação faz isso: cada casinha é o produto de dois termos, e a resposta é a soma de todas. Juntando as faixas, x² + 5x + 6.
+
+</Brincando>
+
+<ExemploResolvido titulo="Produto de dois binômios">
+  <Passo>(x + 2)(x + 3) = x·x + x·3 + 2·x + 2·3.</Passo>
+  <Passo>= x² + 3x + 2x + 6.</Passo>
+  <Passo>Juntando: **x² + 5x + 6**. O grau é 2 = 1 + 1.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No produto (x + 2)(x + 3), qual o coeficiente de x?" resposta="5" dica="3 + 2." resolucao="5." />
+
+<Exercicio enunciado="No produto (x + 4)(x − 4), qual o termo independente (sem x)?" resposta="-16" dica="4 · (−4)." resolucao="−16 (o resultado é x² − 16)." />
+
+<Exercicio enunciado="Multiplica-se um polinômio de grau 3 por outro de grau 4. Qual o grau do produto?" resposta="7" dica="Some os graus." resolucao="3 + 4 = 7." />
+
+## Divisão de polinômios
+
+Dividir polinômios é como dividir números: dividendo = divisor × quociente + resto, e o resto tem **grau menor** que o divisor (ou é zero). O método é o da divisão longa: divide-se o termo de maior grau, multiplica-se pelo divisor, subtrai-se e repete.
+
+<Brincando titulo="Divisão: repartir as moedas por andares">
+
+Pense nos coeficientes como moedas guardadas em andares de um prédio. Para dividir por (x − 3), você pega as moedas do andar mais alto e as "empurra" um andar para baixo, multiplicadas por 3, somando ao que já estava lá. Repete andar por andar, de cima para baixo.
+
+O que sobra no fim, no térreo, é o **resto**. Se não sobrar nada, a divisão foi exata, e o divisor é **fator** do polinômio.
+
+</Brincando>
+
+### Dispositivo de Briot-Ruffini
+
+Quando o divisor é do tipo **(x − a)**, há um atalho: o dispositivo de Briot-Ruffini. Escreve-se o número a e os coeficientes do polinômio. O primeiro coeficiente "desce". Depois, a cada passo, multiplica-se o número que desceu por a e soma-se ao próximo coeficiente.
+
+<DivisaoDeBriot />
+
+<ExemploResolvido titulo="Dividir x³ − 2x² − 5x + 6 por x − 3">
+  <Passo>Coeficientes: 1, −2, −5, 6. O número a é 3.</Passo>
+  <Passo>Desce o 1. Depois: −2 + 3·1 = 1. Depois: −5 + 3·1 = −2. Depois: 6 + 3·(−2) = 0.</Passo>
+  <Passo>Resto = **0**. Quociente: **x² + x − 2**.</Passo>
+  <Passo>Como o resto é 0, x − 3 é fator: x³ − 2x² − 5x + 6 = (x − 3)(x² + x − 2).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Dividindo x³ − 2x² − 5x + 6 por x − 3 pelo dispositivo de Briot-Ruffini, qual o termo independente do quociente?" resposta="-2" dica="O quociente é x² + x − 2." resolucao="−2." />
+
+## Teorema do resto e fatores
+
+Um resultado muito útil: o **resto** da divisão de p(x) por (x − a) é **p(a)**. É o <Termo cor="coral">teorema do resto</Termo>. Faz sentido: p(x) = (x − a)·q(x) + r; trocando x por a, o primeiro termo some, e sobra p(a) = r.
+
+Daí vem o <Termo cor="amarelo">teorema de D'Alembert</Termo>: p(x) é divisível por (x − a) **se e somente se** p(a) = 0. Ou seja, **a é raiz** exatamente quando (x − a) é um **fator**.
+
+<ExemploResolvido titulo="Resto sem dividir">
+  <Passo>Qual o resto da divisão de p(x) = x³ − 2x + 5 por x − 2?</Passo>
+  <Passo>Pelo teorema do resto, é p(2) = 8 − 4 + 5 = **9**.</Passo>
+  <Passo>Confira com Briot-Ruffini: 1; 0 + 2·1 = 2; −2 + 2·2 = 2; 5 + 2·2 = 9 ✓.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o resto da divisão de x³ − 2x + 5 por x − 2?" resposta="9" dica="Calcule p(2)." resolucao="8 − 4 + 5 = 9." />
+
+<Exercicio enunciado="Para qual valor de k o número 2 é raiz de x² − kx + 6?" resposta="5" dica="Imponha p(2) = 0." resolucao="4 − 2k + 6 = 0, logo k = 5." />
+
+## Raízes e forma fatorada
+
+Se r₁, r₂, ..., rₙ são as raízes de um polinômio de grau n, então ele se escreve como produto:
+
+<Formula>
+  <Linha>p(x) = a·(x − r₁)(x − r₂)…(x − rₙ)</Linha>
+  <Linha>a é o coeficiente do termo de maior grau</Linha>
+</Formula>
+
+<RaizesEFatores />
+
+<ExemploResolvido titulo="Achar as raízes de x² − 5x + 6">
+  <Passo>Procuramos os números que zeram x² − 5x + 6. Pela forma fatorada, ele é (x − r₁)(x − r₂).</Passo>
+  <Passo>Precisamos de dois números que **somem 5** e **multipliquem 6**: são 2 e 3.</Passo>
+  <Passo>Logo x² − 5x + 6 = (x − 2)(x − 3), e as raízes são **2 e 3**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a maior raiz de x² − 5x + 6?" resposta="3" dica="Dois números que somam 5 e multiplicam 6." resolucao="2 e 3; a maior é 3." />
+
+### Multiplicidade
+
+Uma raiz pode **se repetir**. Em (x − 2)²(x + 1), o fator (x − 2) aparece duas vezes: 2 é raiz de **multiplicidade 2**. No gráfico, quando a multiplicidade é par, a curva só **encosta** no eixo e volta; quando é ímpar, ela **atravessa**.
+
+<Exercicio enunciado="Quantas raízes distintas tem (x − 2)²(x + 1)?" resposta="2" dica="2 e −1; a repetição não cria raiz nova." resolucao="2 (a raiz 2 tem multiplicidade 2)." />
+
+<Exercicio enunciado="Quantas raízes complexas, contando as repetidas, tem um polinômio de grau 5?" resposta="5" dica="Teorema fundamental da álgebra." resolucao="Exatamente 5." />
+
+## Relações de Girard
+
+Há uma relação direta entre **raízes** e **coeficientes**, sem precisar achar as raízes. Para ax² + bx + c, com raízes r₁ e r₂:
+
+<Formula>
+  <Linha>r₁ + r₂ = −b ÷ a</Linha>
+  <Linha>r₁ · r₂ = c ÷ a</Linha>
+</Formula>
+
+Para um polinômio de grau 3 (ax³ + bx² + cx + d), a soma das raízes é −b ÷ a e o produto das três é −d ÷ a.
+
+<Brincando titulo="Girard: a soma e o produto escondidos">
+
+Ao desenvolver (x − r₁)(x − r₂), o termo do meio é −(r₁ + r₂)x e o termo livre é r₁·r₂. Ou seja, os coeficientes são **a soma e o produto das raízes disfarçados**. Quem lê o polinômio x² − 7x + 10 enxerga: "duas raízes que somam 7 e multiplicam 10".
+
+Basta pensar quais dois números fazem as duas coisas ao mesmo tempo: 2 e 5. É um jogo de adivinhação que dispensa fórmula.
+
+</Brincando>
+
+<ExemploResolvido titulo="Soma e produto sem resolver">
+  <Passo>Em x² − 7x + 10: a = 1, b = −7, c = 10.</Passo>
+  <Passo>Soma das raízes: −b ÷ a = 7. Produto: c ÷ a = 10.</Passo>
+  <Passo>Os números 2 e 5 servem: 2 + 5 = 7 e 2·5 = 10. As raízes são **2 e 5**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a soma das raízes de x² − 7x + 10?" resposta="7" dica="−b ÷ a." resolucao="7." />
+
+<Exercicio enunciado="Qual o produto das raízes de 2x² − 8x + 6?" resposta="3" dica="c ÷ a." resolucao="6 ÷ 2 = 3." />
+
+<Exercicio enunciado="Qual a soma das raízes de x³ − 6x² + 11x − 6?" resposta="6" dica="−b ÷ a." resolucao="−(−6) ÷ 1 = 6 (as raízes são 1, 2 e 3)." />
+
+<Aprofundar titulo="Equações de grau 3, 4, 5 e além">
+
+Para o grau 2 há a fórmula de Bhaskara. Para o grau 3, a fórmula de Cardano (de 1545) e para o grau 4, a de Ferrari (seu aluno). Elas são longas e envolvem raízes cúbicas e quadradas, e às vezes passam por números complexos mesmo quando as três raízes são reais.
+
+Para o grau 5 em diante, **não existe** fórmula geral usando só soma, subtração, multiplicação, divisão e raízes: foi provado por Ruffini e Abel. Isso não quer dizer que as raízes não existam (o teorema fundamental garante que sim), e sim que não dá para escrevê-las com uma fórmula fechada. Na prática, os computadores as aproximam com métodos numéricos, com a precisão que você quiser.
+
+</Aprofundar>
+
+## Polinômios que imitam outras funções
+
+Aqui vem uma das maiores surpresas: **polinômios aproximam quase qualquer curva suave**. Uma calculadora não "sabe" o seno de um ângulo. O que ela faz é calcular um polinômio que **imita o seno** com muita precisão. Quanto mais termos, mais fiel e por mais tempo ele acompanha a curva.
+
+<TaylorDoSeno />
+
+<Brincando titulo="Aproximar uma curva: o desenho com régua curta">
+
+Imagine desenhar um círculo só com segmentos de reta. Com 4 segmentos, é um quadrado. Com 8, é quase redondo; com 100, ninguém distingue. Aproximar uma curva com polinômios é parecido: o polinômio de grau 1 é uma reta, o de grau 3 acompanha a primeira ondulação, o de grau 5, mais ainda.
+
+Cada grau a mais "ensina" ao polinômio mais uma curva da função que ele imita. É uma conta sem fim, mas com poucos termos já dá resultados excelentes perto da origem.
+
+</Brincando>
+
+<Aprofundar titulo="A série de Taylor">
+
+Para o seno, o polinômio usado é x − x³/3! + x⁵/5! − x⁷/7! + …, onde n! é o fatorial de n. É um caso da **série de Taylor**, criada pelo matemático inglês Brook Taylor (1715), que mostra como escrever funções suaves como somas de potências. Com apenas os termos até x⁷, o erro em x = 1 já é menor que 3 milionésimos.
+
+Os termos de ordem alta pesam cada vez menos perto da origem, mas longe dela podem pesar muito: por isso o polinômio só imita a curva por um trecho. Quanto mais termos, mais longe ele vai.
+
+</Aprofundar>
+
+## Onde aparecem polinômios
+
+- **Curvas de Bézier:** os contornos das letras e dos desenhos vetoriais são polinômios de grau 2 ou 3, definidos por poucos pontos de controle. Foram desenvolvidas nos anos 1960 por engenheiros de montadoras de carros (Pierre Bézier, na Renault, e Paul de Casteljau, na Citroën).
+- **Trajetórias:** o arremesso de uma bola é um polinômio de grau 2 no tempo.
+- **Cálculo de áreas e volumes:** muitas fórmulas de geometria são polinômios em medidas (volume do cubo, 6x³).
+- **Combinatória:** o binômio de Newton (x + y)ⁿ é um polinômio cujos coeficientes são números do triângulo de Pascal.
+- **Cálculos numéricos:** computadores calculam seno, cosseno e exponencial por polinômios.
+
+## Erros comuns
+
+- **Somar termos de graus diferentes** (3x² + 2x não vira 5x³).
+- **Esquecer de trocar o sinal de todo o segundo polinômio** numa subtração.
+- **Achar que o grau do produto é o produto dos graus.** É a soma.
+- **Confundir "p(a) = 0" com "p(0) = a".** A raiz zera o polinômio; p(0) é o termo independente.
+- **Esquecer um coeficiente zero** no dispositivo de Briot-Ruffini (x³ − 5x + 2 tem coeficientes 1, 0, −5, 2).
+- **Achar que todo polinômio de grau n tem n raízes reais.** Tem n complexas; reais, no máximo n.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual é o grau de 5x³ − 2x⁵ + x?',
+    opcoes: ['3', '5', '9'],
+    correta: 1,
+    explicacao: 'O maior expoente de x é 5.',
+  },
+  {
+    enunciado: 'Qual dessas expressões é um polinômio?',
+    opcoes: ['x² + 3x − 1', 'x⁻¹ + 2', '√x + 1'],
+    correta: 0,
+    explicacao: 'Em polinômio os expoentes são naturais (0, 1, 2, ...). Expoente negativo ou fracionário não vale.',
+  },
+  {
+    enunciado: 'Se p(x) = x² − 4, o valor de p(3) é:',
+    opcoes: ['5', '9', '−1'],
+    correta: 0,
+    explicacao: '3² − 4 = 5.',
+  },
+  {
+    enunciado: 'O produto de um polinômio de grau 2 por um de grau 5 tem grau:',
+    opcoes: ['7', '10', '5'],
+    correta: 0,
+    explicacao: 'Os graus se somam: 2 + 5 = 7.',
+  },
+  {
+    enunciado: '(x + 3)(x − 3) é igual a:',
+    opcoes: ['x² − 9', 'x² + 9', 'x² − 6x + 9'],
+    correta: 0,
+    explicacao: 'Os termos do meio se cancelam: x² − 3x + 3x − 9 = x² − 9.',
+  },
+  {
+    enunciado: 'O resto da divisão de p(x) por (x − 2) é:',
+    opcoes: ['p(2)', 'p(−2)', 'p(0)'],
+    correta: 0,
+    explicacao: 'Teorema do resto: o resto da divisão por (x − a) é p(a).',
+  },
+  {
+    enunciado: 'Se p(5) = 0, então:',
+    opcoes: ['5 é raiz de p e (x − 5) é fator', 'p(x) é igual a 5', '5 não divide nada'],
+    correta: 0,
+    explicacao: 'D’Alembert: p(a) = 0 equivale a (x − a) ser fator.',
+  },
+  {
+    enunciado: 'A soma das raízes de x² − 9x + 20 é:',
+    opcoes: ['9', '20', '−9'],
+    correta: 0,
+    explicacao: 'Soma = −b ÷ a = 9. (As raízes são 4 e 5.)',
+  },
+  {
+    enunciado: 'O produto das raízes de x² − 9x + 20 é:',
+    opcoes: ['20', '9', '−20'],
+    correta: 0,
+    explicacao: 'Produto = c ÷ a = 20.',
+  },
+  {
+    enunciado: 'Um polinômio de grau 4 tem quantas raízes complexas (contando as repetidas)?',
+    opcoes: ['4', 'até 4, podendo ser menos', '8'],
+    correta: 0,
+    explicacao: 'Teorema fundamental da álgebra: exatamente 4, contando multiplicidades.',
+  },
+  {
+    enunciado: 'No dispositivo de Briot-Ruffini, se o último número (o resto) é zero:',
+    opcoes: ['a divisão é exata e o divisor é fator', 'o polinômio é zero', 'não há quociente'],
+    correta: 0,
+    explicacao: 'Resto zero: a é raiz de p e x − a é um fator.',
+  },
+  {
+    enunciado: 'A fórmula geral com radicais para raízes de equações do 5º grau:',
+    opcoes: ['foi criada por Bhaskara', 'foi provada impossível por Ruffini e Abel', 'é a mesma do 4º grau'],
+    correta: 1,
+    explicacao: 'Não existe uma fórmula geral por radicais para o 5º grau. Isso foi demonstrado no início do século 19.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Polinômio:** soma de aₖxᵏ com expoentes naturais. Grau: maior expoente com coeficiente não nulo.
+- **Valor numérico:** p(a). Raiz: p(a) = 0.
+- **Operações:** soma junta termos semelhantes; o produto multiplica cada termo por cada termo (grau = soma dos graus).
+- **Divisão:** D = d·q + r. Briot-Ruffini divide rápido por (x − a).
+- **Teorema do resto:** o resto da divisão por (x − a) é p(a). **D'Alembert:** resto 0 se e só se a é raiz.
+- **Forma fatorada:** a·(x − r₁)(x − r₂)… Raízes podem se repetir (multiplicidade).
+- **Girard (grau 2):** soma = −b ÷ a e produto = c ÷ a.
+- **Teorema fundamental:** grau n tem n raízes complexas. Para grau 5 ou mais não há fórmula por radicais.
+
+**Um pouco de história.** Cardano publicou a solução da cúbica em 1545, e a briga com Tartaglia ficou famosa. Descartes deu aos polinômios a notação que usamos, Gauss garantiu em 1799 que as raízes existem, e Abel e Ruffini mostraram que o grau 5 não tem fórmula geral. Galois explicou por quê, aos 20 anos, antes de morrer num duelo.
+
+</Resumo>
+
+A fórmula de Cardano esbarrou em raízes quadradas de números negativos. É o assunto da próxima cápsula: os **números complexos**.
+
+<Conexoes />
+
+</Etapa>

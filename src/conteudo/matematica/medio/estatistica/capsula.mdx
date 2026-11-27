@@ -1,0 +1,450 @@
+import MediaEExtremos from '../../../../components/simulacoes/MediaEExtremos'
+import GraficoEnganoso from '../../../../components/simulacoes/GraficoEnganoso'
+import HistogramaDeIntervalos from '../../../../components/simulacoes/HistogramaDeIntervalos'
+import AmostraDaPopulacao from '../../../../components/simulacoes/AmostraDaPopulacao'
+import MargemDeErroNaPesquisa from '../../../../components/simulacoes/MargemDeErroNaPesquisa'
+
+{/* Fatos históricos conferidos na Wikipedia (Statistics, History of statistics, Misleading graph, Margin of error), listadas no meta.ts. Números das pesquisas e da fórmula da margem são ilustrativos. */}
+
+<Etapa id="gancho">
+
+Uma pesquisa eleitoral ouve **1.000 pessoas** num país de 150 milhões de eleitores e anuncia: "o candidato tem 42% das intenções de voto, com margem de erro de 3 pontos para mais ou para menos". Como é possível saber o que milhões pensam perguntando a tão poucos? E o que a tal "margem de erro" quer dizer de verdade?
+
+A <Termo cor="azul">estatística</Termo> é a ciência de **aprender com dados**: coletar, organizar, resumir e, principalmente, tirar conclusões sobre o todo olhando uma parte. Ela também é a ciência de **desconfiar** de gráficos e números que parecem mais certos do que são.
+
+<Palpite
+  chave="inicial"
+  pergunta="Uma pesquisa com 1.000 pessoas num país de milhões de eleitores:"
+  opcoes={['Não diz nada, pois a amostra é pequena demais', 'Pode ser bem precisa, se as pessoas forem sorteadas direito', 'Só funciona se entrevistar pelo menos 1 milhão']}
+/>
+
+Nesta cápsula você vai ver como resumir dados (média, mediana e moda), como os gráficos podem mostrar a verdade ou enganar, e por que uma boa **amostra** vale mais do que uma amostra enorme.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Contar gente e coisas é tão antigo quanto os governos: censos já existiam no Egito e em Roma, para cobrar impostos e recrutar soldados. A palavra **estatística** vem de "estado", justamente por isso. Mas transformar números em ciência levou séculos.
+
+<LinhaDoTempo marcos={[
+  { ano: '1662', texto: 'John Graunt analisa as listas de mortes de Londres e descobre regularidades nos dados sobre mortalidade.' },
+  { ano: '1786', texto: 'William Playfair inventa o gráfico de linhas e o de barras.' },
+  { ano: '1835', texto: 'Adolphe Quételet, belga, aplica a estatística ao estudo das pessoas e cria a ideia do "homem médio".' },
+  { ano: '1850s', texto: 'Florence Nightingale usa gráficos coloridos para mostrar que muitos soldados morriam de doenças evitáveis.' },
+  { ano: '1936', texto: 'Uma pesquisa com milhões de cartas erra feio a eleição americana, enquanto uma amostra bem menor, mas bem sorteada, acerta.' },
+  { ano: '1950s em diante', texto: 'Os computadores dão à estatística o poder de lidar com bases gigantes.' },
+]} />
+
+## Graunt e as listas de mortes
+
+John Graunt era comerciante de tecidos, e não matemático. Em 1662, publicou um estudo das listas semanais de mortes de Londres. Sem teoria nenhuma, apenas organizando os números, descobriu coisas como: nascem mais meninos do que meninas, a mortalidade na cidade é maior do que no campo, e certas doenças aparecem em ondas. Foi um dos primeiros a mostrar que **dados organizados revelam padrões**.
+
+## Florence Nightingale, a enfermeira dos gráficos
+
+Na Guerra da Crimeia (1853–1856), a enfermeira Florence Nightingale percebeu que morriam muito mais soldados de doenças em hospitais sujos do que de ferimentos em batalha. Para convencer o governo, ela desenhou **gráficos coloridos** (os "diagramas polares", parecidos com uma rosa) que mostravam o problema de um golpe de vista. As reformas sanitárias que vieram depois salvaram muitas vidas. Ela é lembrada tanto como enfermeira quanto como pioneira da **visualização de dados**.
+
+## A pesquisa que errou com milhões
+
+Em 1936, uma revista americana mandou milhões de questionários para prever a eleição presidencial, e os resultados indicaram a derrota do presidente Roosevelt. Ele ganhou com folga. O erro: a revista pesquisou **donos de carro e de telefone**, gente mais rica numa época de crise, e quem respondeu era ainda mais particular. Já o jovem George Gallup, com uma amostra de poucos milhares de pessoas **bem sorteadas**, acertou. A lição ficou: **como** você escolhe a amostra importa mais do que **quantas** pessoas pergunta.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Da população à amostra
+
+Se você quer saber quantos alunos de uma escola gostam de futebol, pode perguntar a todos (um **censo**, caro e demorado) ou só a alguns. O grupo todo é a <Termo cor="azul">população</Termo>. O pedaço que você realmente pergunta é a <Termo cor="verde">amostra</Termo>.
+
+Uma boa amostra é como uma **colherada de sopa**: se a sopa estiver bem mexida, uma colher basta para saber o sabor da panela inteira. Se a sopa não estiver misturada (o sal ficou no fundo), a colher engana.
+
+<Brincando titulo="Amostra: a colherada de sopa">
+
+O cozinheiro experimenta uma colher e decide se falta sal. Ele não toma a panela inteira. Isso funciona por **duas condições**: a sopa estar bem mexida (a amostra é **aleatória**, todo pedaço tinha a mesma chance de ser provado) e a colher ter um tamanho razoável.
+
+Se ele provasse só a espuma da superfície, o gosto enganaria, mesmo que tomasse um litro dela: esse é o **viés**. Por isso aumentar a amostra **não corrige** uma amostra mal escolhida.
+
+</Brincando>
+
+## 2. Resumir com um número
+
+Uma lista de 1.000 notas não cabe na cabeça. Precisamos de **um número que represente o grupo**. Há três opções, e cada uma responde a uma pergunta diferente:
+
+- <Termo cor="coral">Média</Termo>: o valor que cada um teria se tudo fosse repartido igualmente.
+- <Termo cor="verde">Mediana</Termo>: o valor do **meio**, com metade dos dados abaixo e metade acima.
+- <Termo cor="amarelo">Moda</Termo>: o valor que **mais aparece**.
+
+<Brincando titulo="Média, mediana e moda: o grupo de amigos">
+
+Imagine 5 amigos com 2, 3, 3, 4 e 18 balas. **Média:** juntando tudo (30) e repartindo igualmente, cada um ficaria com 6. **Mediana:** em fila, do menor ao maior, o do meio tem 3. **Moda:** o número que mais se repete é 3.
+
+Repare: a média (6) é maior que quase todo mundo, porque o amigo de 18 balas puxou. Para dizer "quanto um amigo típico tem", a mediana (3) é mais honesta. Por isso as notícias de salário usam mediana, e não média.
+
+</Brincando>
+
+## 3. Um desenho vale mil números
+
+Gráficos são a outra ferramenta. Cada tipo serve a um objetivo: barras para **comparar categorias**, setores (pizza) para **partes de um todo**, linhas para **evolução no tempo**, histograma para ver **como os números estão distribuídos**. E todos eles podem **enganar** se forem desenhados com má-fé ou descuido.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Uma pesquisa com 1.000 pessoas num país de milhões de eleitores:"
+  opcoes={['Não diz nada, pois a amostra é pequena demais', 'Pode ser bem precisa, se as pessoas forem sorteadas direito', 'Só funciona se entrevistar pelo menos 1 milhão']}
+  correta={1}
+  explicacao="Com amostra aleatória, 1.000 pessoas dão uma margem de erro de cerca de 3 pontos percentuais, quase independente do tamanho do país. O que decide a qualidade é como as pessoas são escolhidas, mais do que quantas são."
+>
+
+Primeiro, a **média contra a mediana**. Aumente o salário do chefe e veja qual das duas se mexe:
+
+<MediaEExtremos />
+
+Agora uma **pesquisa de verdade**. Sorteie amostras de uma população e compare com o valor real. Depois ligue a opção "amostra enviesada" e veja o erro permanente:
+
+<AmostraDaPopulacao />
+
+Agora o palpite do começo. Uma pesquisa com 1.000 pessoas num país de milhões de eleitores:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Não diz nada, pois a amostra é pequena demais', 'Pode ser bem precisa, se as pessoas forem sorteadas direito', 'Só funciona se entrevistar pelo menos 1 milhão']}
+  correta={1}
+  seAcertou="Isso: com amostra bem sorteada, mil pessoas já dão cerca de ±3 pontos de margem."
+  seErrou="O certo é: pode ser bem precisa, desde que as pessoas sejam sorteadas direito. A qualidade da escolha vale mais que o tamanho."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Variáveis e tabelas de frequência
+
+Uma <Termo cor="azul">variável</Termo> é a característica que você mede. Ela pode ser:
+
+- **Qualitativa** (uma qualidade): cor favorita, time, curso. Pode ser **nominal** (sem ordem) ou **ordinal** (com ordem, como "ruim, bom, ótimo").
+- **Quantitativa** (um número): **discreta** quando se conta (filhos: 0, 1, 2...) e **contínua** quando se mede (altura, peso, tempo).
+
+Os dados brutos ficam organizados numa **tabela de frequências**: quantas vezes cada valor aparece (frequência absoluta) e que fração do total isso representa (frequência relativa).
+
+<ExemploResolvido titulo="Frequência relativa de uma pesquisa">
+  <Passo>Numa turma de 40 alunos, 12 preferem futebol, 16 preferem vôlei e 12 preferem basquete.</Passo>
+  <Passo>Frequência relativa do vôlei: 16 ÷ 40 = 0,4, ou **40%**.</Passo>
+  <Passo>Futebol e basquete: 12 ÷ 40 = 0,3 (30%) cada. A soma dá 40% + 30% + 30% = 100%.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em 60 respostas, 12 foram 'sim'. Qual a frequência relativa do 'sim' (em decimal)?" resposta="0,2" dica="12 ÷ 60." resolucao="12 ÷ 60 = 0,2, ou 20%." />
+
+<Exercicio enunciado="Num gráfico de setores, uma categoria tem 25% dos dados. Quantos graus tem a fatia dela?" resposta="90" dica="25% de 360°." resolucao="0,25 × 360 = 90°." />
+
+## Média, mediana e moda
+
+A <Termo cor="coral">média aritmética</Termo> é a soma dos valores dividida pela quantidade deles:
+
+<Formula>
+  <Linha>média = (soma dos valores) ÷ (quantidade de valores)</Linha>
+</Formula>
+
+A <Termo cor="verde">mediana</Termo> se acha **ordenando** os dados e pegando o valor do meio. Se a quantidade for par, é a média dos dois do meio. A <Termo cor="amarelo">moda</Termo> é o valor mais frequente.
+
+<ExemploResolvido titulo="Notas de um aluno">
+  <Passo>As notas são 6, 8, 5, 9 e 7.</Passo>
+  <Passo>Média: (6 + 8 + 5 + 9 + 7) ÷ 5 = 35 ÷ 5 = **7**.</Passo>
+  <Passo>Mediana: ordenando, 5, 6, 7, 8, 9. O do meio é **7**.</Passo>
+  <Passo>Moda: nenhum valor se repete, então não há moda.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a média de 4, 6, 8, 10 e 12?" resposta="8" dica="Some e divida por 5." resolucao="40 ÷ 5 = 8." />
+
+<Exercicio enunciado="Qual a mediana de 3, 9, 5, 7 e 1?" resposta="5" dica="Ordene: 1, 3, 5, 7, 9." resolucao="O do meio é 5." />
+
+<Exercicio enunciado="Qual a mediana de 2, 4, 6 e 10?" resposta="5" dica="Quantidade par: média dos dois do meio." resolucao="(4 + 6) ÷ 2 = 5." />
+
+<Exercicio enunciado="Qual a moda de 2, 3, 3, 4, 3, 5, 2?" resposta="3" dica="Quem aparece mais?" resolucao="O 3 aparece 3 vezes." />
+
+<Exercicio enunciado="A média de 4 notas é 7. Três delas são 6, 8 e 5. Qual a quarta nota?" resposta="9" dica="A soma total é 4 × 7." resolucao="28 − (6 + 8 + 5) = 28 − 19 = 9." />
+
+### Quando a média engana
+
+A média é muito sensível a **valores extremos**. A mediana, quase nada. Num bairro onde quatro pessoas ganham de R$ 1.000 a R$ 1.500 e uma ganha R$ 15.000, a média de renda é mais de R$ 3.800, mas ninguém ganha perto disso.
+
+<Brincando titulo="A média e a gangorra">
+
+Pense numa gangorra com os valores como bolinhas ao longo da tábua. A **média** é o ponto onde você precisa apoiar a tábua para ela ficar em equilíbrio. Uma bolinha muito longe do centro (o valor extremo) pesa muito no equilíbrio e **desloca o apoio** para o lado dela.
+
+A **mediana** é só o ponto que deixa metade das bolinhas de cada lado, sem se importar com o **quão longe** está a bolinha de fora. Por isso ela resiste a extremos.
+
+</Brincando>
+
+<ExemploResolvido titulo="O salário do chefe">
+  <Passo>Cinco salários: R$ 1.000, 1.200, 1.300, 1.500 e 15.000.</Passo>
+  <Passo>Média: 20.000 ÷ 5 = **R$ 4.000**.</Passo>
+  <Passo>Mediana: o do meio (ordenado) é **R$ 1.300**.</Passo>
+  <Passo>A média (4.000) é maior que quatro dos cinco salários. A mediana descreve melhor o salário típico.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a mediana de 1, 2, 3, 4 e 100?" resposta="3" dica="O valor extremo não muda o do meio." resolucao="O do meio é 3, mesmo com o 100." />
+
+<Exercicio enunciado="Cinco salários: 1.000, 1.200, 1.300, 1.500 e 15.000. Qual a média, em reais?" resposta="4000" dica="Some tudo e divida por 5." resolucao="20.000 ÷ 5 = 4.000." />
+
+### Média ponderada e dados agrupados
+
+Quando os valores têm **pesos** diferentes (provas valendo mais que trabalhos), multiplique cada um pelo peso, some, e divida pela **soma dos pesos**. O mesmo vale quando os valores se repetem: multiplique cada valor pela frequência.
+
+<ExemploResolvido titulo="Média ponderada">
+  <Passo>Uma prova vale peso 2 (nota 6) e um trabalho vale peso 3 (nota 9).</Passo>
+  <Passo>Soma ponderada: 6 × 2 + 9 × 3 = 12 + 27 = 39.</Passo>
+  <Passo>Soma dos pesos: 2 + 3 = 5.</Passo>
+  <Passo>Média: 39 ÷ 5 = **7,8**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Nota 6 com peso 2 e nota 9 com peso 3. Qual a média ponderada?" resposta="7,8" dica="(6·2 + 9·3) ÷ 5." resolucao="39 ÷ 5 = 7,8." />
+
+<Exercicio enunciado="O valor 2 aparece 3 vezes e o valor 5 aparece 2 vezes. Qual a média desses 5 valores?" resposta="3,2" dica="(2·3 + 5·2) ÷ 5." resolucao="16 ÷ 5 = 3,2." />
+
+<MediaEExtremos />
+
+<Aprofundar titulo="Mais um resumo: a amplitude e os quartis">
+
+A **amplitude** é a diferença entre o maior e o menor valor. É simples, mas só olha os extremos. Para dados 4, 9, 15 e 2, a amplitude é 15 − 2 = 13.
+
+Os **quartis** dividem os dados ordenados em quatro partes. O Q1 deixa 25% abaixo, a mediana (Q2) deixa 50%, e o Q3 deixa 75%. A diferença Q3 − Q1 (a "amplitude interquartil") resiste a extremos. No próximo tema, **dispersão e distribuição normal**, vamos ver outras maneiras de medir o quanto os dados se espalham.
+
+</Aprofundar>
+
+<Exercicio enunciado="Qual a amplitude dos dados 4, 9, 15 e 2?" resposta="13" dica="Maior menos menor." resolucao="15 − 2 = 13." />
+
+## Os gráficos mais comuns
+
+- **Barras:** compara categorias. As barras devem começar do **zero**.
+- **Setores (pizza):** partes de um todo, que somam 100%. Funciona com poucas fatias.
+- **Linhas:** evolução no tempo, mostrando tendências.
+- **Histograma:** barras coladas para dados numéricos agrupados em **classes** (intervalos). A altura (ou a área) mostra a frequência.
+
+<HistogramaDeIntervalos />
+
+<Brincando titulo="Histograma: arrumar os alunos por altura">
+
+Imagine alinhar todos os alunos do colégio em colunas pela altura: uma coluna para quem tem entre 1,50 e 1,55 m, outra de 1,55 a 1,60 m, e assim por diante. O desenho que sobra, com colunas de alturas desiguais, **é** o histograma.
+
+Se você fizer colunas muito largas (1,00 a 2,00 m, tudo junto), vira uma coluna só, sem informação. Se fizer muito estreitas (1 mm), cada coluna terá uma pessoa só, uma "poeira". A largura certa mostra o **formato** do conjunto.
+
+</Brincando>
+
+<ExemploResolvido titulo="Ler um histograma">
+  <Passo>Um histograma tem 4 classes, com frequências 5, 12, 8 e 5.</Passo>
+  <Passo>O total de dados é 5 + 12 + 8 + 5 = **30**.</Passo>
+  <Passo>A classe mais cheia (12) tem 12 ÷ 30 = **40%** dos dados.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um histograma tem frequências 5, 12, 8 e 5. Quantos dados há no total?" resposta="30" dica="Some as frequências." resolucao="5 + 12 + 8 + 5 = 30." />
+
+## Gráficos que enganam
+
+O mesmo número pode parecer **muito** ou **pouco**, só pela forma de desenhar. Os truques mais comuns:
+
+- **Eixo cortado:** barras que não começam do zero exageram a diferença.
+- **Escala irregular:** intervalos desiguais num eixo.
+- **Figuras 3D e áreas:** dobrar o desenho dobra altura e largura, e parece 4 vezes maior.
+- **Janela de tempo escolhida a dedo:** mostrar só o trecho que ajuda a tese.
+
+<GraficoEnganoso />
+
+<Brincando titulo="Eixo cortado: a lupa que exagera">
+
+Imagine duas torres de 50 m e 52 m de altura. Se você as olha de longe, por inteiro, a diferença é minúscula. Mas se tapar com um papel toda a parte de baixo e só olhar de 49 m para cima, uma parece muito mais alta que a outra. O papel é o **eixo cortado**: ele joga fora a base comum, que dava a verdadeira proporção.
+
+Barras comparam **comprimentos**, então precisam mostrar a barra inteira, do zero.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quanto B vende a mais que A">
+  <Passo>A vende 50 mil e B vende 52 mil unidades.</Passo>
+  <Passo>Diferença: 52 − 50 = 2 mil.</Passo>
+  <Passo>Em porcentagem: 2 ÷ 50 = 0,04, ou **4%** a mais.</Passo>
+  <Passo>Com o eixo começando em 49, a barra de A tem altura 1 e a de B altura 3, e B parece **3 vezes** maior, mesmo sendo apenas 4% maior.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se A vende 50 e B vende 52, quantos por cento a mais B vende?" resposta="4" dica="(52 − 50) ÷ 50." resolucao="2 ÷ 50 = 0,04 = 4%." />
+
+## Amostragem: como escolher quem perguntar
+
+Uma boa <Termo cor="verde">amostra</Termo> precisa ser **representativa**. A forma mais simples de garantir isso é a amostra **aleatória simples**: todos os elementos da população têm a mesma chance de entrar, por sorteio.
+
+Existem variações:
+
+- **Estratificada:** divide a população em grupos (idade, região) e sorteia dentro de cada um, na proporção certa.
+- **Por conglomerados:** sorteia grupos inteiros (bairros, escolas) e pesquisa todos neles.
+- **Sistemática:** pega um a cada k da lista.
+
+O inimigo é o <Termo cor="coral">viés</Termo>: perguntar só a quem passa na rua às 10 da manhã, só a quem atende telefone fixo, só a quem responde enquete na internet. Quem escolhe se responde ou não (**autosseleção**) também distorce, pois só opina quem tem opinião forte.
+
+<AmostraDaPopulacao />
+
+<Brincando titulo="Viés: a enquete do clube de fãs">
+
+Imagine uma enquete sobre "qual o melhor time" feita **dentro do estádio do time A**. Claro que A vai ganhar de goleada. A pesquisa pode ter 100 mil respostas e ainda assim estar completamente errada, porque o grupo que respondeu **não representa** a cidade.
+
+Esse é o erro da revista de 1936: milhões de respostas, mas de um grupo particular. Número grande não cura viés.
+
+</Brincando>
+
+<Exercicio enunciado="Uma amostra aleatória tem tamanho 50 e outra enviesada tem tamanho 5.000. Qual das duas é mais confiável (digite 1 para a aleatória, 2 para a enviesada)?" resposta="1" dica="Viés não some com o tamanho." resolucao="A aleatória: o viés da outra não desaparece, mesmo com amostra gigante." />
+
+## Margem de erro
+
+Mesmo uma amostra perfeita varia por **acaso**. Se você fizer a mesma pesquisa 30 vezes, vai achar 30 valores um pouco diferentes. A <Termo cor="azul">margem de erro</Termo> mede o quanto se espera que o resultado se afaste do valor real. Num nível de confiança de **95%**, quase sempre se usa:
+
+<Formula>
+  <Linha>margem de erro ≈ 1 ÷ √n</Linha>
+  <Linha>(em fração; n = tamanho da amostra)</Linha>
+</Formula>
+
+Isso dá, para n = 400, cerca de 5 pontos; para n = 1.000, cerca de 3 pontos; para n = 2.500, cerca de 2 pontos. Note a raiz: para **cortar a margem pela metade**, é preciso **quadruplicar** a amostra.
+
+<MargemDeErroNaPesquisa />
+
+<Brincando titulo="Margem de erro: o arqueiro e o alvo">
+
+Um arqueiro habilidoso atira 30 flechas num alvo, tentando acertar o centro. Nenhuma flecha cai exatamente no mesmo lugar, mas quase todas ficam dentro de um **círculo** em volta do centro. O raio do círculo é a **margem de erro**: o tamanho da "tremida" natural do arqueiro.
+
+Uma amostra maior é um arqueiro mais treinado: o círculo encolhe. Mas encolher devagar: para o círculo ficar com a metade do raio, o arqueiro precisa de quatro vezes mais treino.
+
+</Brincando>
+
+<ExemploResolvido titulo="Margem de uma pesquisa de 400 pessoas">
+  <Passo>Margem ≈ 1 ÷ √400 = 1 ÷ 20 = 0,05.</Passo>
+  <Passo>Isso é **5 pontos percentuais**, para mais ou para menos.</Passo>
+  <Passo>Se o candidato aparece com 42%, o valor real provavelmente está entre 37% e 47%.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Pela aproximação 1 ÷ √n, qual a margem de erro, em pontos percentuais, de uma pesquisa com 400 pessoas?" resposta="5" dica="√400 = 20." resolucao="1 ÷ 20 = 0,05 = 5 pontos." />
+
+<Exercicio enunciado="Pela aproximação 1 ÷ √n, quantas pessoas são necessárias para uma margem de 2 pontos percentuais?" resposta="2500" dica="1 ÷ √n = 0,02, logo √n = 50." resolucao="√n = 50, então n = 2.500." />
+
+### Empate técnico
+
+Duas pesquisas com candidatos em **42%** e **39%**, com margem de **3 pontos**: o primeiro pode ter de 39% a 45%, o segundo de 36% a 42%. As faixas se sobrepõem, então não dá para afirmar que o primeiro está de fato à frente. É o chamado <Termo cor="amarelo">empate técnico</Termo>.
+
+<Aprofundar titulo="De onde vem a margem de erro">
+
+Numa pesquisa com n pessoas e proporção p de apoio ao candidato, o resultado oscila de pesquisa em pesquisa com desvio-padrão de √(p(1 − p) ÷ n). Em 95% das pesquisas, o resultado fica a menos de 1,96 desse valor do real. A conta é máxima quando p = 0,5, e vale 1,96 × 0,5 ÷ √n ≈ **0,98 ÷ √n**, daí a regra de 1 ÷ √n.
+
+Duas observações importantes: a margem **não depende do tamanho da população** (desde que ela seja bem maior que a amostra), e ela só cobre o **erro do acaso**. Não cobre o viés da amostra, perguntas mal feitas ou pessoas que mentem. No Brasil, as pesquisas eleitorais precisam ser registradas na Justiça Eleitoral antes de divulgadas, informando o tamanho da amostra e a margem de erro.
+
+</Aprofundar>
+
+## Erros comuns
+
+- **Usar a média quando há valores extremos.** Prefira a mediana.
+- **Cortar o eixo de um gráfico de barras** (ou aceitar um gráfico assim sem perceber).
+- **Achar que amostra grande resolve tudo.** Amostra enviesada continua enviesada.
+- **Ler uma diferença menor que a margem de erro como "vitória".**
+- **Esquecer de ordenar os dados antes de achar a mediana.**
+- **Concluir "causa" a partir de "correlação".** Duas coisas variarem juntas não prova que uma causa a outra (sorvete e afogamentos aumentam juntos no verão, por causa do calor).
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'A população é:',
+    opcoes: ['só as pessoas que responderam', 'o grupo inteiro que se quer conhecer', 'o resultado da pesquisa'],
+    correta: 1,
+    explicacao: 'População é o grupo todo. A amostra é a parte dele que de fato é pesquisada.',
+  },
+  {
+    enunciado: 'Qual a média de 2, 4, 6, 8 e 10?',
+    opcoes: ['5', '6', '8'],
+    correta: 1,
+    explicacao: '30 ÷ 5 = 6.',
+  },
+  {
+    enunciado: 'Qual a mediana de 7, 1, 9, 3 e 5?',
+    opcoes: ['5', '3', '7'],
+    correta: 0,
+    explicacao: 'Ordenando: 1, 3, 5, 7, 9. O do meio é 5.',
+  },
+  {
+    enunciado: 'Qual a moda de 1, 2, 2, 3, 3, 3, 4?',
+    opcoes: ['2', '3', '4'],
+    correta: 1,
+    explicacao: 'O 3 é o que mais aparece (3 vezes).',
+  },
+  {
+    enunciado: 'Num bairro com uma pessoa milionária, a medida mais indicada para a renda típica é:',
+    opcoes: ['a média', 'a mediana', 'a amplitude'],
+    correta: 1,
+    explicacao: 'A média é puxada pelo valor extremo. A mediana resiste.',
+  },
+  {
+    enunciado: 'Nota 4 com peso 1 e nota 8 com peso 3: a média ponderada é:',
+    opcoes: ['6', '7', '5'],
+    correta: 1,
+    explicacao: '(4 × 1 + 8 × 3) ÷ 4 = 28 ÷ 4 = 7.',
+  },
+  {
+    enunciado: 'Qual gráfico é mais indicado para mostrar a evolução de uma temperatura ao longo do dia?',
+    opcoes: ['setores', 'linhas', 'barras de categorias'],
+    correta: 1,
+    explicacao: 'Gráficos de linhas mostram tendências no tempo.',
+  },
+  {
+    enunciado: 'Um gráfico de barras com o eixo cortado:',
+    opcoes: ['exagera as diferenças', 'esconde as diferenças', 'é sempre honesto'],
+    correta: 0,
+    explicacao: 'Sem a base comum (zero), uma diferença pequena parece enorme.',
+  },
+  {
+    enunciado: 'O que torna uma amostra boa?',
+    opcoes: ['ser enorme', 'ser aleatória e representativa', 'incluir só quem responde rápido'],
+    correta: 1,
+    explicacao: 'Sorteio garante que todos tenham a mesma chance de entrar. Tamanho não corrige viés.',
+  },
+  {
+    enunciado: 'A margem de erro de uma pesquisa com 1.600 pessoas é, aproximadamente (1 ÷ √n):',
+    opcoes: ['2,5 pontos', '4 pontos', '1,6 ponto'],
+    correta: 0,
+    explicacao: '√1600 = 40, e 1 ÷ 40 = 0,025, ou 2,5 pontos.',
+  },
+  {
+    enunciado: 'Para reduzir a margem de erro à metade, o tamanho da amostra deve:',
+    opcoes: ['dobrar', 'quadruplicar', 'ficar igual'],
+    correta: 1,
+    explicacao: 'A margem é proporcional a 1 ÷ √n. Para dividir por 2, é preciso multiplicar n por 4.',
+  },
+  {
+    enunciado: 'Duas pesquisas mostram 41% e 38%, com margem de 3 pontos. O que se pode dizer?',
+    opcoes: ['o primeiro está claramente à frente', 'há empate técnico', 'o segundo está à frente'],
+    correta: 1,
+    explicacao: 'As faixas (38% a 44% e 35% a 41%) se sobrepõem: não dá para afirmar quem está à frente.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Estatística:** aprender com dados. A amostra é parte da população; boa amostra é aleatória.
+- **Média:** soma ÷ quantidade (sensível a extremos). **Mediana:** valor do meio (resiste a extremos). **Moda:** o que mais se repete.
+- **Média ponderada:** soma dos valores vezes pesos, ÷ soma dos pesos.
+- **Gráficos:** barras comparam, setores mostram partes de um todo, linhas mostram tempo, histogramas mostram distribuição.
+- **Gráficos enganosos:** eixo cortado, escalas desiguais, figuras em 3D.
+- **Viés:** amostra que não representa a população. Aumentar o tamanho não cura.
+- **Margem de erro:** ≈ 1 ÷ √n (95% de confiança). Quadruplicar a amostra divide a margem por 2.
+- **Empate técnico:** quando as diferenças cabem dentro da margem.
+
+**Um pouco de história.** Graunt (1662) viu padrões nas listas de mortes de Londres. Playfair (1786) inventou os gráficos de barras e linhas. Nightingale usou gráficos para salvar vidas nos hospitais da Crimeia. A pesquisa de 1936 que errou com milhões de cartas ensinou que a **qualidade** da amostra vale mais que o tamanho.
+
+</Resumo>
+
+Falta ainda uma pergunta: duas turmas com a **mesma média** podem ser muito diferentes. É o tema da dispersão e da curva normal.
+
+<Conexoes />
+
+</Etapa>

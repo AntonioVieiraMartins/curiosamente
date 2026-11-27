@@ -1,0 +1,419 @@
+import DuasRetasEUmaSolucao from '../../../../components/simulacoes/DuasRetasEUmaSolucao'
+import CompraDeFrutas from '../../../../components/simulacoes/CompraDeFrutas'
+import EscalonaPassoAPasso from '../../../../components/simulacoes/EscalonaPassoAPasso'
+import ClassificaSistema from '../../../../components/simulacoes/ClassificaSistema'
+import RegraDeCramer from '../../../../components/simulacoes/RegraDeCramer'
+
+{/* Fatos históricos conferidos na Wikipedia (System of linear equations, Gaussian elimination, Cramer's rule, The Nine Chapters) e no MacTutor, listados no meta.ts. */}
+
+<Etapa id="gancho">
+
+Na feira, três clientes compram frutas. O primeiro leva 2 maçãs, 1 banana e 1 laranja e paga R$ 11. O segundo leva 1 maçã, 2 bananas e 1 laranja e paga R$ 9. O terceiro leva 1 maçã, 1 banana e 2 laranjas e paga R$ 8. **Quanto custa cada fruta?** Nenhuma compra tem uma fruta só, então nenhuma dá a resposta sozinha. Mas as **três juntas** dão.
+
+Isso é um <Termo cor="azul">sistema linear</Termo>: várias pistas (equações) sobre as mesmas incógnitas, que valem **ao mesmo tempo**. Ele aparece em receitas, circuitos elétricos, reações químicas, economia e até no GPS. Nesta cápsula você aprende a resolver sistemas grandes de um jeito organizado, e a perceber quando **não há resposta** (ou há infinitas).
+
+<Palpite
+  chave="inicial"
+  pergunta="Um sistema com 3 equações e 3 incógnitas sempre tem exatamente uma solução?"
+  opcoes={['Sim, sempre', 'Não: pode ter uma, nenhuma ou infinitas', 'Só se os números forem inteiros']}
+/>
+
+</Etapa>
+
+<Etapa id="historia">
+
+Resolver várias pistas ao mesmo tempo é uma das necessidades mais antigas da matemática: cobrar impostos, dividir heranças, misturar metais. O método que aprendemos hoje tem mais de dois mil anos.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Antiguidade', texto: 'Os "Nove capítulos sobre a arte matemática" (China) resolvem sistemas arrumando os números em tabelas e eliminando incógnitas.' },
+  { ano: '1750', texto: 'Gabriel Cramer publica a regra que usa determinantes para resolver sistemas.' },
+  { ano: 'Início do séc. 19', texto: 'Gauss usa a eliminação em cálculos de astronomia e de medições, e o método passa a levar seu nome.' },
+  { ano: '1845', texto: 'Gustav Kirchhoff formula as leis dos circuitos elétricos, que geram sistemas lineares.' },
+  { ano: '1888', texto: 'Wilhelm Jordan, um geodesista alemão, publica a versão que "limpa" a matriz inteira (Gauss-Jordan).' },
+  { ano: '1973', texto: 'Wassily Leontief recebe o Nobel de Economia por modelar economias inteiras com enormes sistemas lineares.' },
+]} />
+
+## O livro chinês das colheitas
+
+Num dos capítulos do antigo texto chinês, um problema pergunta quanto grão rende cada tipo de colheita: três tipos de espigas, três misturas de feixes, três pesos totais. O método era arrumar os números em colunas e **subtrair uma coluna de outra**, até sobrar uma incógnita só. É, em espírito, exatamente o escalonamento que se ensina hoje.
+
+## Gauss, o astrônomo e a "estrela perdida"
+
+Em 1801, o astrônomo italiano Piazzi achou um novo corpo no céu, e depois o perdeu. Gauss, aos 24 anos, calculou onde ele reapareceria, usando sistemas com mais equações do que incógnitas (por causa dos erros de medida). O método de eliminação ficou associado ao nome dele, embora a ideia seja bem anterior. Gauss o aplicou com tanto sucesso que passou a ser **o** método.
+
+## Do escritório do geodesista aos computadores
+
+Wilhelm Jordan fazia mapas de terrenos, e as medições geravam muitos sistemas para resolver à mão. Seu aperfeiçoamento do método ficou famoso nos livros de topografia. Hoje, os computadores resolvem sistemas com **milhões** de equações por segundo, para prever o tempo, projetar pontes e treinar inteligência artificial.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Pistas que se completam
+
+Uma única pista quase nunca resolve um mistério. "x + y = 10" tem **infinitas** respostas (1 e 9, 2 e 8, 5 e 5...). Mas se você acrescenta uma segunda pista, "x − y = 4", só **um** par satisfaz as duas: x = 7 e y = 3. Cada pista nova **corta** o número de possibilidades.
+
+<Brincando titulo="Sistema: o detetive e as duas pistas">
+
+Um detetive procura um suspeito escondido numa cidade em forma de quadriculado. A primeira pista diz: "ele está em alguma rua desta linha". Isso deixa uma **linha inteira** de possíveis lugares. A segunda pista diz: "ele também está nesta outra linha". Agora o suspeito só pode estar onde as duas linhas **se cruzam**.
+
+É assim que um sistema 2 × 2 funciona: cada equação é uma **reta** de possibilidades, e a solução é o cruzamento. Se as duas pistas fossem de linhas **paralelas**, nenhum lugar satisfaria as duas: sistema impossível.
+
+</Brincando>
+
+## 2. Linear: sem "x vezes y" e sem potências
+
+Uma equação é <Termo cor="verde">linear</Termo> quando cada incógnita aparece **só com expoente 1** e sem ser multiplicada por outra incógnita. Exemplos: 3x + 2y − z = 7 é linear. Já x² + y = 4, xy = 6 e √x = 3 **não** são.
+
+O nome vem do fato de que, no plano, as equações lineares com duas incógnitas desenham **retas**; com três incógnitas, desenham **planos**.
+
+## 3. Eliminar para simplificar
+
+A estratégia geral é a mesma em qualquer tamanho: usar uma equação para **eliminar** uma incógnita das outras, reduzindo o sistema a um menor. Repita até sobrar uma incógnita só. Depois "volte" substituindo. O escalonamento é só uma forma **organizada** de fazer isso.
+
+<Brincando titulo="Eliminação: resolver de cima para baixo e voltar">
+
+Imagine arrumar uma estante de livros bagunçada: primeiro você tira da prateleira de cima tudo o que está fora do lugar, depois da segunda, e assim por diante. No fim, a estante tem uma ordem em escada: cada prateleira só depende das de baixo.
+
+Resolver o sistema é igual: você "limpa" as incógnitas de cima para baixo até a última equação ter uma incógnita só. A partir dela, é só **subir a escada** descobrindo o resto.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Um sistema com 3 equações e 3 incógnitas sempre tem exatamente uma solução?"
+  opcoes={['Sim, sempre', 'Não: pode ter uma, nenhuma ou infinitas', 'Só se os números forem inteiros']}
+  correta={1}
+  explicacao="Pode ter uma solução (SPD), nenhuma (SI) ou infinitas (SPI). Tudo depende de as equações serem 'independentes' ou de se contradizerem. Com 2 equações e 2 incógnitas, é a diferença entre retas que se cruzam, são paralelas ou coincidem."
+>
+
+Primeiro, veja um sistema 2 × 2 como duas **retas**. Mexa nos coeficientes até as retas ficarem paralelas, ou iguais:
+
+<DuasRetasEUmaSolucao />
+
+Agora o problema da feira. Ajuste os preços até as três compras baterem (e note que mexer em um preço mexe nas três contas):
+
+<CompraDeFrutas />
+
+Agora o palpite do começo. Um sistema 3 × 3 sempre tem uma solução?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Sim, sempre', 'Não: pode ter uma, nenhuma ou infinitas', 'Só se os números forem inteiros']}
+  correta={1}
+  seAcertou="Isso: pode ter uma solução (SPD), infinitas (SPI) ou nenhuma (SI)."
+  seErrou="O certo é: nem sempre. Pode haver uma, infinitas ou nenhuma solução, conforme as equações."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Equações e sistemas lineares
+
+Uma <Termo cor="azul">equação linear</Termo> tem a forma **a₁x₁ + a₂x₂ + … + aₙxₙ = b**, com os aᵢ números fixos (os **coeficientes**) e b o **termo independente**. Um <Termo cor="azul">sistema linear</Termo> é um conjunto dessas equações. A **solução** é o conjunto de valores que satisfaz todas ao mesmo tempo.
+
+<ExemploResolvido titulo="Verificar uma solução">
+  <Passo>O sistema é x + y + z = 6, 2x − y + z = 3, x + 2y − z = 2. É (x, y, z) = (1, 2, 3) uma solução?</Passo>
+  <Passo>Primeira: 1 + 2 + 3 = 6 ✓. Segunda: 2 − 2 + 3 = 3 ✓. Terceira: 1 + 4 − 3 = 2 ✓.</Passo>
+  <Passo>Todas valem, então **sim**, é solução.</Passo>
+</ExemploResolvido>
+
+## Resolver 2 × 2: dois métodos
+
+### Método da adição
+
+Multiplique as equações de modo que uma incógnita fique com coeficientes **opostos**. Ao somar as equações, ela some.
+
+<ExemploResolvido titulo="Sistema 2x + y = 8 e x − y = 1">
+  <Passo>Os coeficientes de y já são opostos (+1 e −1). Soma as equações: (2x + x) + (y − y) = 8 + 1.</Passo>
+  <Passo>3x = 9, logo **x = 3**.</Passo>
+  <Passo>Volta na segunda: 3 − y = 1, logo **y = 2**.</Passo>
+  <Passo>Confira na primeira: 2·3 + 2 = 8 ✓.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No sistema 2x + y = 8 e x − y = 1, qual o valor de x?" resposta="3" dica="Some as duas equações." resolucao="3x = 9, logo x = 3." />
+
+<Exercicio enunciado="No mesmo sistema (2x + y = 8 e x − y = 1), qual o valor de y?" resposta="2" dica="Volte na segunda: 3 − y = 1." resolucao="y = 2." />
+
+### Método da substituição
+
+Isole uma incógnita numa equação e **substitua** nas outras.
+
+<Brincando titulo="Substituição: trocar figurinha">
+
+Se sua primeira pista diz "o preço do caderno é o preço da caneta mais 3", você pode **trocar** a palavra "caderno" por "caneta + 3" em qualquer outra pista. É como trocar uma figurinha repetida por uma que vale o mesmo: a pista continua verdadeira, mas agora fala só de caneta.
+
+Com a segunda pista reescrita assim, sobra uma incógnita só. Depois de achar a caneta, é fácil descobrir o caderno.
+
+</Brincando>
+
+<ExemploResolvido titulo="Canetas e cadernos">
+  <Passo>3 canetas + 2 cadernos custam R$ 19, e 1 caneta + 1 caderno custa R$ 8. Seja c a caneta e d o caderno.</Passo>
+  <Passo>Da segunda: c = 8 − d. Substitui na primeira: 3(8 − d) + 2d = 19.</Passo>
+  <Passo>24 − 3d + 2d = 19, logo 24 − d = 19 e **d = 5** (o caderno custa R$ 5).</Passo>
+  <Passo>Então c = 8 − 5 = **3** (a caneta custa R$ 3). Confira: 9 + 10 = 19 ✓.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="3 canetas + 2 cadernos custam R$ 19 e 1 caneta + 1 caderno custa R$ 8. Quanto custa o caderno, em reais?" resposta="5" dica="Substitua c = 8 − d." resolucao="3(8 − d) + 2d = 19, logo d = 5." />
+
+<Exercicio enunciado="Dois números somam 10 e a diferença deles é 4. Qual o maior?" resposta="7" dica="x + y = 10 e x − y = 4: some as duas." resolucao="2x = 14, logo x = 7." />
+
+<Exercicio enunciado="Num cofre há 20 moedas, só de 25 e 50 centavos, valendo R$ 7,50 no total. Quantas moedas de 50 centavos há?" resposta="10" dica="x + y = 20 e 25x + 50y = 750." resolucao="25x + 50(20 − x) = 750, logo 1000 − 25x = 750 e x = 10. Então y = 10." />
+
+<Exercicio enunciado="Misturam-se x litros de suco a 10% de polpa com y litros a 30% para obter 20 litros a 25% de polpa. Quantos litros de suco a 30% (y)?" resposta="15" dica="x + y = 20 e 0,10x + 0,30y = 5." resolucao="0,1(20 − y) + 0,3y = 5, logo 2 + 0,2y = 5 e y = 15." />
+
+<DuasRetasEUmaSolucao />
+
+### Classificação: SPD, SPI e SI
+
+Um sistema pode ter:
+
+- **Uma solução:** <Termo cor="verde">SPD</Termo> (possível e determinado). As retas se cruzam num ponto.
+- **Infinitas soluções:** <Termo cor="amarelo">SPI</Termo> (possível e indeterminado). As retas são a mesma. Ex.: x + y = 4 e 2x + 2y = 8.
+- **Nenhuma solução:** <Termo cor="coral">SI</Termo> (impossível). As retas são paralelas. Ex.: x + y = 4 e 2x + 2y = 9.
+
+<ExemploResolvido titulo="Qual valor de k torna o sistema impossível">
+  <Passo>O sistema é x + y = 3 e 2x + ky = 5.</Passo>
+  <Passo>Multiplicando a primeira por 2: 2x + 2y = 6. Para ser paralela à segunda, o coeficiente de y precisa ser igual: **k = 2**.</Passo>
+  <Passo>Com k = 2, as equações seriam 2x + 2y = 6 e 2x + 2y = 5, contraditórias (6 ≠ 5): **sem solução**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No sistema x + y = 3 e 2x + ky = 5, para qual valor de k o sistema é impossível?" resposta="2" dica="Retas paralelas, mas não iguais." resolucao="k = 2 (2x + 2y = 6 contra 2x + 2y = 5)." />
+
+<Exercicio enunciado="O sistema x + y = 4 e 2x + 2y = 9 tem quantas soluções? (digite 0 se for nenhuma)" resposta="0" dica="Multiplique a primeira por 2." resolucao="2x + 2y = 8 contra 9: contradição, nenhuma solução." />
+
+## Escalonamento (eliminação de Gauss)
+
+Para sistemas maiores, usa-se a **matriz ampliada**: uma tabela com os coeficientes e, na última coluna, os termos independentes. As operações permitidas sobre as linhas **não mudam a solução**:
+
+1. **Trocar** duas linhas de lugar.
+2. **Multiplicar** uma linha por um número diferente de zero.
+3. **Somar** a uma linha um múltiplo de outra.
+
+O objetivo é chegar a um sistema <Termo cor="azul">em escada</Termo>: cada linha começa com mais zeros que a anterior. Daí se resolve de baixo para cima.
+
+<EscalonaPassoAPasso />
+
+<Brincando titulo="Escalonamento: o jogo de zerar a escada">
+
+Pense num tabuleiro onde você precisa **zerar** todos os números abaixo da diagonal, usando só um tipo de jogada: pegar uma linha, multiplicá-la por algum número e **somar na outra**. Cada jogada "queima" um número abaixo da diagonal sem estragar a solução (a conta sempre continua verdadeira).
+
+Quando todos os números abaixo estiverem zerados, a última linha tem uma incógnita só, e você sobe a escada.
+
+</Brincando>
+
+<ExemploResolvido titulo="Escalonar um sistema 3 × 3">
+  <Passo>O sistema é x + y + z = 6, 2x − y + z = 3 e x + 2y − z = 2.</Passo>
+  <Passo>L2 ← L2 − 2·L1: a linha 2 vira 0x − 3y − z = −9.</Passo>
+  <Passo>L3 ← L3 − L1: a linha 3 vira 0x + y − 2z = −4.</Passo>
+  <Passo>L3 ← 3·L3 + L2: a linha 3 vira 0x + 0y − 7z = −21, logo **z = 3**.</Passo>
+  <Passo>Sobe: −3y − 3 = −9, então **y = 2**. E x + 2 + 3 = 6, então **x = 1**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num sistema escalonado, a última equação é −7z = −21. Quanto vale z?" resposta="3" dica="Divida por −7." resolucao="z = 3." />
+
+<Exercicio enunciado="Um sistema em escada tem x + y + z = 6, y + z = 5 e z = 3. Quanto vale x?" resposta="1" dica="Suba a escada: z = 3, depois y, depois x." resolucao="y = 2, e x = 6 − 2 − 3 = 1." />
+
+### Quando o escalonamento revela o tipo de sistema
+
+- Se aparece uma linha **0x + 0y + 0z = c com c ≠ 0** (por exemplo, 0 = 4), o sistema é **impossível**.
+- Se sobram linhas só de zeros (0 = 0) e há **menos equações úteis do que incógnitas**, o sistema tem **infinitas** soluções.
+- Se há uma equação útil para cada incógnita, é **SPD**.
+
+<ClassificaSistema />
+
+<Brincando titulo="Classificar: o espelho da contradição">
+
+Se, no meio da conta, uma linha de zeros fica igual a um número que não é zero (0 = 4), é como alguém dizer "o nada vale quatro". É uma contradição, e isso significa que **as pistas brigam entre si**: nenhum valor das incógnitas pode satisfazê-las.
+
+Já uma linha de zeros igual a zero (0 = 0) não diz nada de novo: era uma pista **repetida** disfarçada. Com menos pistas úteis do que incógnitas, sobra liberdade, e daí as infinitas soluções.
+
+</Brincando>
+
+<Aprofundar titulo="Variáveis livres no sistema indeterminado">
+
+Quando um sistema é SPI, as soluções podem ser descritas escolhendo **variáveis livres**. No sistema x + y + z = 6, 2x + 2y + 2z = 12 e x − y = 0 (as duas primeiras são a mesma pista), sobram duas equações úteis para três incógnitas. Da terceira, x = y. Da primeira, z = 6 − 2y. Então qualquer valor de y serve: (y, y, 6 − 2y). Para y = 1, tem-se (1, 1, 4); para y = 2, (2, 2, 2), e assim por diante.
+
+Geometricamente, três planos que se cruzam numa **reta** (e não num ponto) têm infinitos pontos em comum.
+
+</Aprofundar>
+
+## Regra de Cramer (2 × 2)
+
+Quando o sistema tem tantas equações quantas incógnitas, existe uma fórmula direta com **determinantes**. Para ax + by = c e dx + ey = f:
+
+<Formula>
+  <Linha>D = a·e − b·d (determinante dos coeficientes)</Linha>
+  <Linha>Dx = c·e − b·f (troca a coluna do x pelos termos c e f)</Linha>
+  <Linha>Dy = a·f − c·d (troca a coluna do y)</Linha>
+  <Linha>x = Dx ÷ D e y = Dy ÷ D (se D ≠ 0)</Linha>
+</Formula>
+
+<RegraDeCramer />
+
+<ExemploResolvido titulo="Cramer em 2x + y = 8 e x − y = 1">
+  <Passo>D = 2·(−1) − 1·1 = −2 − 1 = **−3**.</Passo>
+  <Passo>Dx = 8·(−1) − 1·1 = −8 − 1 = **−9**.</Passo>
+  <Passo>Dy = 2·1 − 8·1 = 2 − 8 = **−6**.</Passo>
+  <Passo>x = −9 ÷ −3 = **3** e y = −6 ÷ −3 = **2**. Igual ao que achamos antes.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No sistema 2x + y = 8 e x − y = 1, qual o determinante D dos coeficientes?" resposta="-3" dica="2·(−1) − 1·1." resolucao="−2 − 1 = −3." />
+
+<Exercicio enunciado="No mesmo sistema, qual o valor de Dx?" resposta="-9" dica="8·(−1) − 1·1." resolucao="−8 − 1 = −9." />
+
+Se **D = 0**, a regra não dá resposta, e o sistema é SPI ou SI (retas paralelas ou iguais). Nesse caso, é preciso olhar com mais cuidado (por escalonamento).
+
+<Aprofundar titulo="Cramer funciona, mas raramente é o mais prático">
+
+A regra de Cramer vale para qualquer tamanho (n equações e n incógnitas): cada incógnita é um quociente de determinantes. Mas, em sistemas grandes, calcular tantos determinantes é **muito mais lento** que escalonar. Por isso os computadores usam variações da eliminação de Gauss.
+
+Cramer ainda é útil em sistemas pequenos, e **teoricamente**: mostra que a solução depende de forma contínua dos coeficientes, e que o sistema tem solução única exatamente quando D ≠ 0.
+
+</Aprofundar>
+
+## Sistemas por toda parte
+
+Os sistemas lineares aparecem em muita coisa que parece não ter relação:
+
+- **Balancear uma reação química:** o número de átomos de cada elemento tem que ser igual dos dois lados, o que gera equações lineares nos coeficientes.
+- **Circuitos elétricos:** as leis de Kirchhoff (a soma das correntes que chegam a um nó é igual à das que saem) geram sistemas.
+- **Economia:** o modelo de Leontief liga quanto cada setor produz e consome dos outros, com equações lineares.
+- **Tráfego e redes:** quantos carros por hora passam em cada rua, sabendo o que entra e o que sai de cada cruzamento.
+
+<Brincando titulo="Balancear uma reação: contar os átomos">
+
+Queimar o gás propano (C₃H₈) com oxigênio gera gás carbônico e água. Você precisa de números a, b e c para que os átomos de cada tipo **fechem a conta** nos dois lados: a moléculas de O₂, b de CO₂ e c de H₂O.
+
+Carbono: 3 = b. Hidrogênio: 8 = 2c, logo c = 4. Oxigênio: 2a = 2b + c = 6 + 4 = 10, logo a = 5. Cada elemento dá **uma equação**, e as incógnitas são os coeficientes. Resolver o sistema é balancear a reação.
+
+</Brincando>
+
+<ExemploResolvido titulo="Balanceando a queima do propano">
+  <Passo>C₃H₈ + a O₂ → b CO₂ + c H₂O.</Passo>
+  <Passo>Carbono: 3 = b. Hidrogênio: 8 = 2c, logo c = 4.</Passo>
+  <Passo>Oxigênio: 2a = 2b + c = 6 + 4 = 10, logo **a = 5**.</Passo>
+  <Passo>A reação balanceada: C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na reação C₃H₈ + a O₂ → 3 CO₂ + 4 H₂O, qual o valor de a?" resposta="5" dica="Conte os oxigênios do lado direito: 3·2 + 4." resolucao="2a = 6 + 4 = 10, logo a = 5." />
+
+<Exercicio enunciado="Num nó de circuito, chegam duas correntes: 5 A e 2 A. Sai uma terceira corrente, de i amperes, e outra de 4 A. Quanto vale i? (a soma que entra é igual à que sai)" resposta="3" dica="5 + 2 = i + 4." resolucao="7 = i + 4, logo i = 3." />
+
+## Erros comuns
+
+- **Achar que sempre há uma única solução.** Pode haver nenhuma ou infinitas.
+- **Mexer em só um lado ao somar ou multiplicar equações.** A operação vale para a equação **inteira**.
+- **Esquecer de multiplicar também o termo independente** ao multiplicar uma linha.
+- **Errar o sinal ao subtrair equações.** Escreva cada passo.
+- **Aplicar Cramer com D = 0.** Não há divisão por zero: a regra não vale.
+- **Não conferir a solução** nas equações originais.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual das equações é linear?',
+    opcoes: ['x² + y = 3', '2x − 3y + z = 7', 'x·y = 5'],
+    correta: 1,
+    explicacao: 'Linear: cada incógnita com expoente 1 e sem multiplicar uma incógnita pela outra.',
+  },
+  {
+    enunciado: 'A solução de x + y = 10 e x − y = 4 é:',
+    opcoes: ['x = 7 e y = 3', 'x = 6 e y = 4', 'x = 8 e y = 2'],
+    correta: 0,
+    explicacao: 'Somando: 2x = 14, logo x = 7; y = 10 − 7 = 3.',
+  },
+  {
+    enunciado: 'Geometricamente, um sistema 2 × 2 impossível corresponde a:',
+    opcoes: ['duas retas que se cruzam', 'duas retas paralelas diferentes', 'duas retas iguais'],
+    correta: 1,
+    explicacao: 'Retas paralelas e distintas não têm ponto em comum: nenhuma solução.',
+  },
+  {
+    enunciado: 'O sistema x + y = 4 e 2x + 2y = 8 é:',
+    opcoes: ['SPD', 'SPI', 'SI'],
+    correta: 1,
+    explicacao: 'A segunda é o dobro da primeira: as retas coincidem, e há infinitas soluções.',
+  },
+  {
+    enunciado: 'Qual operação NÃO é permitida no escalonamento?',
+    opcoes: ['trocar duas linhas', 'multiplicar uma linha por 0', 'somar a uma linha um múltiplo de outra'],
+    correta: 1,
+    explicacao: 'Multiplicar por zero apagaria a equação e mudaria a solução. Só vale por um número diferente de zero.',
+  },
+  {
+    enunciado: 'Ao escalonar, aparece uma linha 0 0 0 | 5. Isso indica:',
+    opcoes: ['sistema impossível', 'sistema com infinitas soluções', 'solução x = y = z = 5'],
+    correta: 0,
+    explicacao: 'A linha diz 0 = 5, uma contradição: nenhuma solução.',
+  },
+  {
+    enunciado: 'Aparece uma linha 0 0 0 | 0 e restam 2 equações úteis para 3 incógnitas. O sistema:',
+    opcoes: ['é impossível', 'tem infinitas soluções', 'tem solução única'],
+    correta: 1,
+    explicacao: 'A equação 0 = 0 não traz informação nova. Com menos pistas do que incógnitas, sobra liberdade.',
+  },
+  {
+    enunciado: 'No sistema 2x + y = 8 e x − y = 1, o determinante dos coeficientes é:',
+    opcoes: ['−3', '3', '−1'],
+    correta: 0,
+    explicacao: 'D = 2·(−1) − 1·1 = −3.',
+  },
+  {
+    enunciado: 'Na regra de Cramer, x vale:',
+    opcoes: ['D ÷ Dx', 'Dx ÷ D', 'Dx − D'],
+    correta: 1,
+    explicacao: 'x = Dx ÷ D, em que Dx troca a coluna do x pelos termos independentes.',
+  },
+  {
+    enunciado: 'Se o determinante D é zero:',
+    opcoes: ['a regra de Cramer não dá a resposta (SPI ou SI)', 'a solução é x = y = 0', 'o sistema tem exatamente uma solução'],
+    correta: 0,
+    explicacao: 'Não se divide por zero. D = 0 significa retas paralelas ou coincidentes.',
+  },
+  {
+    enunciado: 'Dois números somam 20 e um é o triplo do outro. O maior vale:',
+    opcoes: ['5', '15', '10'],
+    correta: 1,
+    explicacao: 'x + 3x = 20, logo x = 5, e o maior é 15.',
+  },
+  {
+    enunciado: 'Na reação C₃H₈ + a O₂ → 3 CO₂ + 4 H₂O, o valor de a é:',
+    opcoes: ['3', '5', '7'],
+    correta: 1,
+    explicacao: 'Oxigênio: 2a = 3·2 + 4 = 10, logo a = 5.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Sistema linear:** várias equações lineares com as mesmas incógnitas; a solução satisfaz todas.
+- **Classificação:** SPD (uma solução, retas se cruzam), SPI (infinitas, retas iguais), SI (nenhuma, retas paralelas).
+- **Métodos 2 × 2:** adição e substituição.
+- **Escalonamento:** na matriz ampliada, trocar linhas, multiplicar por número não nulo e somar múltiplos. Resolve-se de baixo para cima.
+- **Linha 0 = c (c ≠ 0):** impossível. **Linhas 0 = 0:** infinitas soluções (se faltarem equações úteis).
+- **Regra de Cramer:** x = Dx ÷ D, y = Dy ÷ D, se D ≠ 0.
+- **Aplicações:** reações químicas, circuitos (Kirchhoff), economia (Leontief), tráfego.
+
+**Um pouco de história.** Os chineses dos "Nove capítulos" já eliminavam incógnitas há mais de dois mil anos. Cramer publicou sua regra em 1750, Gauss deu fama ao método ao calcular a órbita de um corpo celeste, e Jordan o refinou em 1888. Hoje, sistemas com milhões de equações são resolvidos em segundos.
+
+</Resumo>
+
+O próximo passo natural é olhar de perto os **polinômios**, as expressões que aparecem nas curvas e nas contas que acabamos de usar.
+
+<Conexoes />
+
+</Etapa>

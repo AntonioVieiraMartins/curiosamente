@@ -1,0 +1,459 @@
+import PixelsDeUmaImagem from '../../../../components/simulacoes/PixelsDeUmaImagem'
+import SomaDeMatrizes from '../../../../components/simulacoes/SomaDeMatrizes'
+import ProdutoDeMatrizes from '../../../../components/simulacoes/ProdutoDeMatrizes'
+import DeterminanteDois from '../../../../components/simulacoes/DeterminanteDois'
+import TransformacaoNoPlano from '../../../../components/simulacoes/TransformacaoNoPlano'
+import FiltroDeImagem from '../../../../components/simulacoes/FiltroDeImagem'
+
+{/* Fatos históricos conferidos na Wikipedia (Matrix (mathematics), Determinant) e no MacTutor, listados no meta.ts. Matrizes escritas como [a b ; c d] (linhas separadas por ponto e vírgula) para não usar chaves no MDX. */}
+
+<Etapa id="gancho">
+
+Você tira uma foto com o celular. Para o aparelho, a foto **não é uma imagem**: é uma **tabela enorme de números**. Cada ponto minúsculo da tela (um pixel) é guardado como um número que diz o quanto ele é claro ou escuro. Quando você aplica um filtro de "borrar" ou de "realçar bordas", o celular está fazendo **contas com essa tabela**.
+
+Uma tabela de números, organizada em linhas e colunas, é uma <Termo cor="azul">matriz</Termo>. Ela aparece nas imagens, nos jogos (para girar um personagem), na busca do Google, nos mapas e na inteligência artificial.
+
+<Palpite
+  chave="inicial"
+  pergunta="Uma foto de 1.000 × 1.000 pixels em tons de cinza é uma matriz com quantos números?"
+  opcoes={['Mil', 'Cerca de dois mil', 'Um milhão']}
+/>
+
+Nesta cápsula você vai aprender a ler e montar matrizes, somar, multiplicar (com o jeito esquisito de multiplicar "linha por coluna"), calcular o **determinante** e ver como uma matriz pequena consegue **girar figuras** e **filtrar fotos**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Tabelas de números são antigas. O que é mais recente é tratá-las como **um objeto só**, com operações próprias.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Antiguidade', texto: 'Um antigo texto chinês, os "Nove capítulos sobre a arte matemática", organiza sistemas de equações em tabelas e usa um método parecido com o que hoje se chama de escalonamento.' },
+  { ano: '1683', texto: 'O japonês Seki Takakazu e, de forma independente, Leibniz descrevem os determinantes.' },
+  { ano: '1850', texto: 'James Sylvester usa a palavra "matriz" (do latim "ventre", de onde algo é gerado).' },
+  { ano: '1858', texto: 'Arthur Cayley publica a teoria das matrizes, com as operações de soma e produto.' },
+  { ano: '1925', texto: 'Heisenberg usa matrizes para descrever a mecânica quântica.' },
+  { ano: 'Séc. 20 e 21', texto: 'Computadores, imagens digitais, jogos e inteligência artificial passam a funcionar à base de matrizes.' },
+]} />
+
+## Um livro chinês e a tabela de contas
+
+Há mais de dois mil anos, matemáticos chineses resolviam problemas sobre colheitas, usando tabelas de números. Para saber o preço de cada tipo de grão, a partir de várias compras misturadas, arrumavam os dados em colunas e iam **zerando** números por subtração, passo a passo. É a mesma ideia que Gauss formalizaria muito depois, e que veremos em Sistemas lineares.
+
+## Cayley e as "contas com tabelas"
+
+O inglês Arthur Cayley (1821–1895) era advogado de dia e matemático nas horas vagas. Em 1858, publicou o primeiro estudo completo sobre como **somar e multiplicar tabelas** de números. Ele percebeu algo curioso: o produto de matrizes **não obedece** a uma regra que todo mundo considerava óbvia: A × B nem sempre é igual a B × A.
+
+## As matrizes dentro da luz
+
+Quando Werner Heisenberg criou a mecânica quântica em 1925, descobriu que as grandezas físicas (posição, velocidade) se comportavam como matrizes. Justamente o fato de A × B ≠ B × A foi a chave do **princípio da incerteza**: medir a posição e depois a velocidade não dá o mesmo resultado que o inverso. Uma esquisitice da matemática virou uma esquisitice da natureza.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Uma tabela com endereço
+
+Pense numa planilha. Cada **célula** tem um endereço: uma **linha** e uma **coluna**. Uma matriz é exatamente isso. Ela é descrita por seu <Termo cor="azul">tamanho (ou ordem)</Termo>: **m × n** quer dizer **m linhas e n colunas**. Para uma matriz de 3 linhas e 4 colunas, escreve-se 3 × 4, e ela tem 3 × 4 = **12 elementos**.
+
+Cada elemento tem um nome com **dois números**: aᵢⱼ é o elemento da **linha i** e **coluna j**. Por exemplo, a₂₃ é o da segunda linha e terceira coluna. (Dica: primeiro desce, depois anda para o lado.)
+
+<Brincando titulo="Matriz: o endereço da poltrona no cinema">
+
+No cinema, o ingresso diz "fileira C, poltrona 7". Isso é um endereço de **duas informações**: a fileira (linha) e o número da poltrona (coluna). Sem os dois, ninguém acha o lugar.
+
+Um elemento de matriz funciona igual: aᵢⱼ é "a poltrona da fileira i, coluna j". A sala inteira de poltronas é a matriz.
+
+</Brincando>
+
+## 2. A foto é uma tabela
+
+Em tons de cinza, cada pixel é um número: 0 para preto, o máximo para branco, e valores no meio para os cinzas. Uma foto colorida usa **três** tabelas (vermelho, verde e azul), e as cores vêm da mistura.
+
+## 3. Multiplicar do jeito "linha por coluna"
+
+Somar matrizes é natural: posição por posição. Multiplicar é diferente: não se multiplica posição por posição. Cada elemento do resultado vem de uma **linha de A** combinada com uma **coluna de B**. Parece estranho, mas essa regra é exatamente a que faz as matrizes **girarem figuras** e **combinarem transformações**.
+
+<Brincando titulo="Produto de matrizes: o custo da cesta de compras">
+
+Você tem uma tabela com as **quantidades** de três itens comprados por duas pessoas (cada linha é uma pessoa) e uma tabela com o **preço** de cada item em dois mercados (cada coluna é um mercado). Quanto cada pessoa pagaria em cada mercado? Para a pessoa 1 no mercado 1: multiplique as quantidades dela pelos preços do mercado 1, **item por item**, e some tudo.
+
+É exatamente o "linha de A com a coluna de B": a conta da cesta. O resultado é uma nova tabela: pessoas nas linhas e mercados nas colunas. Daí a regra: só dá para multiplicar se o número de itens (**colunas de A**) é o mesmo que os itens de preço (**linhas de B**).
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Uma foto de 1.000 × 1.000 pixels em tons de cinza é uma matriz com quantos números?"
+  opcoes={['Mil', 'Cerca de dois mil', 'Um milhão']}
+  correta={2}
+  explicacao="São 1.000 linhas por 1.000 colunas: 1.000 × 1.000 = 1.000.000 números, um por pixel. E uma foto colorida precisa de três vezes isso."
+>
+
+Veja a imagem e a matriz lado a lado. Toque nos quadradinhos para mudar o tom e veja o número mudar:
+
+<PixelsDeUmaImagem />
+
+Agora a mesma matriz **aplicando um filtro**: borrar e realçar bordas são só um produto com uma matriz pequena.
+
+<FiltroDeImagem />
+
+Agora o palpite do começo. Uma foto de 1.000 × 1.000 pixels em cinza é uma matriz com:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Mil', 'Cerca de dois mil', 'Um milhão']}
+  correta={2}
+  seAcertou="Isso: 1.000 linhas × 1.000 colunas = 1.000.000 de números."
+  seErrou="O certo é um milhão. O número de elementos é linhas × colunas: 1.000 × 1.000."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O que é uma matriz
+
+Uma <Termo cor="azul">matriz</Termo> de ordem **m × n** é uma tabela com m linhas e n colunas. Escrevemos, aqui, as linhas separadas por ponto e vírgula: a matriz [1 2 ; 3 4] tem duas linhas (1 2) e (3 4), e é 2 × 2.
+
+<ExemploResolvido titulo="Ordem e elementos">
+  <Passo>A matriz A = [5 1 7 ; 2 0 4] tem 2 linhas e 3 colunas: é **2 × 3**.</Passo>
+  <Passo>Número de elementos: 2 × 3 = **6**.</Passo>
+  <Passo>O elemento a₁₃ (linha 1, coluna 3) é **7**. O a₂₁ (linha 2, coluna 1) é **2**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma matriz 3 × 4 tem quantos elementos?" resposta="12" dica="Linhas × colunas." resolucao="3 × 4 = 12." />
+
+<Exercicio enunciado="Na matriz [5 1 7 ; 2 0 4], qual o valor de a₁₃ (linha 1, coluna 3)?" resposta="7" dica="Primeiro a linha, depois a coluna." resolucao="Linha 1 é (5 1 7); a coluna 3 é o 7." />
+
+### Construir uma matriz com uma regra
+
+Às vezes a matriz é dada por uma **fórmula** para aᵢⱼ. Por exemplo, a matriz 2 × 2 em que aᵢⱼ = i + j: a₁₁ = 2, a₁₂ = 3, a₂₁ = 3, a₂₂ = 4.
+
+<Exercicio enunciado="Numa matriz 2 × 2 com aᵢⱼ = i + j, qual o valor de a₂₂?" resposta="4" dica="2 + 2." resolucao="a₂₂ = 2 + 2 = 4." />
+
+<Exercicio enunciado="Quantas linhas tem a transposta de uma matriz 2 × 5? (A transposta troca linhas por colunas.)" resposta="5" dica="O que era coluna vira linha." resolucao="A transposta é 5 × 2: tem 5 linhas." />
+
+### Tipos especiais
+
+- **Quadrada:** mesmo número de linhas e colunas. A **diagonal principal** vai do canto superior esquerdo ao inferior direito.
+- **Identidade (I):** quadrada, com **1** na diagonal principal e **0** no resto. Ela faz o papel do número 1.
+- **Nula:** só zeros.
+- **Transposta (Aᵗ):** troca as linhas pelas colunas. O elemento aᵢⱼ passa a ocupar o lugar j, i.
+
+<Brincando titulo="Transposta: virar a tabela de lado">
+
+Imagine uma tabela de horários escrita num papel, com os dias nas linhas e as aulas nas colunas. Gire o papel um quarto de volta e depois espelhe-o: o que era linha virou coluna, e vice-versa. A transposta é exatamente essa "tabela virada".
+
+O elemento que estava na linha 2, coluna 5 passa a ficar na linha 5, coluna 2. Na diagonal principal, nada muda de lugar.
+
+</Brincando>
+
+## Soma, subtração e múltiplo
+
+Duas matrizes de **mesmo tamanho** se somam posição por posição. Multiplicar uma matriz por um número k é multiplicar **cada** elemento por k.
+
+<Formula>
+  <Linha>[a b ; c d] + [e f ; g h] = [a+e b+f ; c+g d+h]</Linha>
+  <Linha>k · [a b ; c d] = [ka kb ; kc kd]</Linha>
+</Formula>
+
+<SomaDeMatrizes />
+
+<Brincando titulo="Soma de matrizes: o placar de dois jogos">
+
+Os pontos de três jogadores em dois jogos estão em duas tabelas iguais: cada linha, um jogador; cada coluna, uma fase. Para saber o **total** de cada jogador em cada fase, você soma as **células que ocupam a mesma posição**: o placar do jogo 1 e o placar do jogo 2 no mesmo lugar.
+
+Se as tabelas tiverem formatos diferentes, não há como "casar" as posições, e a soma não existe. Por isso só se soma matrizes de **mesma ordem**.
+
+</Brincando>
+
+<ExemploResolvido titulo="Soma e múltiplo">
+  <Passo>A = [1 2 ; 3 4] e B = [5 6 ; 7 8].</Passo>
+  <Passo>A + B = [1+5 2+6 ; 3+7 4+8] = **[6 8 ; 10 12]**.</Passo>
+  <Passo>3 · A = [3 6 ; 9 12].</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com A = [1 2 ; 3 4] e B = [5 6 ; 7 8], qual o elemento da linha 2, coluna 2 de A + B?" resposta="12" dica="4 + 8." resolucao="4 + 8 = 12." />
+
+<Exercicio enunciado="Qual o elemento da linha 1, coluna 2 de 3 · [1 −2 ; 0 4]?" resposta="-6" dica="3 × (−2)." resolucao="3 × (−2) = −6." />
+
+## Produto de matrizes
+
+O produto **A × B** só existe quando o número de **colunas de A** é igual ao número de **linhas de B**. Se A é m × n e B é n × p, o resultado é **m × p**. Cada elemento (i, j) do resultado é a linha i de A multiplicada **termo a termo** pela coluna j de B, tudo somado.
+
+<Formula>
+  <Linha>[a b ; c d] × [e f ; g h] = [ae+bg af+bh ; ce+dg cf+dh]</Linha>
+</Formula>
+
+<ProdutoDeMatrizes />
+
+<ExemploResolvido titulo="Um produto 2 × 2">
+  <Passo>A = [1 2 ; 3 4] e B = [2 0 ; 1 5].</Passo>
+  <Passo>Elemento (1, 1): 1·2 + 2·1 = **4**. Elemento (1, 2): 1·0 + 2·5 = **10**.</Passo>
+  <Passo>Elemento (2, 1): 3·2 + 4·1 = **10**. Elemento (2, 2): 3·0 + 4·5 = **20**.</Passo>
+  <Passo>A × B = **[4 10 ; 10 20]**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com A = [1 2 ; 3 4] e B = [2 0 ; 1 5], qual o elemento (1, 1) de A × B?" resposta="4" dica="Linha 1 de A com coluna 1 de B: 1·2 + 2·1." resolucao="2 + 2 = 4." />
+
+<Exercicio enunciado="Com as mesmas matrizes, qual o elemento (2, 2) de A × B?" resposta="20" dica="3·0 + 4·5." resolucao="0 + 20 = 20." />
+
+<Exercicio enunciado="A é 2 × 3 e B é 3 × 4. O produto A × B existe e é 2 × 4. Quantas colunas tem o produto?" resposta="4" dica="As colunas vêm de B." resolucao="4." />
+
+### O produto não é comutativo
+
+Com os mesmos A e B, B × A dá [2 4 ; 16 22], bem diferente de A × B = [4 10 ; 10 20]. Em geral, <Termo cor="coral">A × B ≠ B × A</Termo>. Isso difere do que acontece com números (3 × 5 = 5 × 3) e é uma das grandes diferenças das matrizes.
+
+<Brincando titulo="A ordem importa: meia e sapato">
+
+Colocar a **meia** e depois o **sapato** dá um resultado. Colocar o **sapato** e depois a **meia** dá outro (bem pior). Cada ação é como uma matriz que transforma o estado, e fazer uma depois da outra é o produto. Trocar a ordem muda o resultado.
+
+Com números isso não acontece: 3 × 5 e 5 × 3 são iguais. As matrizes lembram ações do mundo real, e a ordem dos passos importa.
+
+</Brincando>
+
+A <Termo cor="azul">matriz identidade</Termo> I é a exceção amigável: A × I = I × A = A, como multiplicar um número por 1.
+
+<Aprofundar titulo="Propriedades do produto">
+
+Embora não seja comutativo, o produto tem propriedades boas: é **associativo** ((A × B) × C = A × (B × C)) e **distributivo** (A × (B + C) = A × B + A × C). Isso permite agrupar contas à vontade, só sem trocar a ordem dos fatores.
+
+Também há um fato curioso: o produto de duas matrizes pode ser a matriz nula **sem que nenhuma delas seja nula**. Por exemplo, [1 1 ; 1 1] × [1 −1 ; −1 1] = [0 0 ; 0 0]. Com números, isso não acontece: se a × b = 0, algum deles é zero.
+
+</Aprofundar>
+
+## Determinante
+
+Para uma matriz quadrada, existe um número que a resume: o <Termo cor="verde">determinante</Termo>. Para uma 2 × 2:
+
+<Formula>
+  <Linha>det [a b ; c d] = a·d − b·c</Linha>
+</Formula>
+
+Multiplica-se a diagonal principal (a·d) e subtrai-se a diagonal secundária (b·c).
+
+<DeterminanteDois />
+
+<Brincando titulo="Determinante: a área da sombra">
+
+As duas colunas da matriz são duas **setas** que saem da mesma origem. Elas formam os lados de um paralelogramo, e o determinante diz **a área** dele. Se as setas apontam para direções diferentes, o paralelogramo tem área. Se as duas apontam para a **mesma direção** (uma sobre a outra), o paralelogramo "achata" numa linha e a área é **zero**.
+
+Determinante zero significa que a matriz **amassa tudo** numa linha: perdeu-se informação, e não há como desfazer. Por isso uma matriz com determinante 0 não tem inversa.
+
+</Brincando>
+
+<ExemploResolvido titulo="Determinantes de matrizes 2 × 2">
+  <Passo>det [3 1 ; 1 2] = 3·2 − 1·1 = 6 − 1 = **5**.</Passo>
+  <Passo>det [2 4 ; 1 2] = 2·2 − 4·1 = 4 − 4 = **0** (a segunda linha é metade da primeira).</Passo>
+  <Passo>det [5 3 ; 2 4] = 5·4 − 3·2 = 20 − 6 = **14**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o determinante de [3 1 ; 1 2]?" resposta="5" dica="3·2 − 1·1." resolucao="6 − 1 = 5." />
+
+<Exercicio enunciado="Qual o determinante de [2 4 ; 1 2]?" resposta="0" dica="2·2 − 4·1." resolucao="4 − 4 = 0." />
+
+<Exercicio enunciado="Qual o determinante de [5 3 ; 2 4]?" resposta="14" dica="5·4 − 3·2." resolucao="20 − 6 = 14." />
+
+### Determinante 3 × 3: a regra de Sarrus
+
+Para uma matriz 3 × 3, copie as duas primeiras colunas à direita da matriz. Some os produtos das **três diagonais descendentes** e subtraia os produtos das **três diagonais ascendentes**.
+
+<ExemploResolvido titulo="Sarrus em [1 2 3 ; 0 1 4 ; 5 6 0]">
+  <Passo>Diagonais descendentes: 1·1·0 = 0, 2·4·5 = 40 e 3·0·6 = 0. Soma: **40**.</Passo>
+  <Passo>Diagonais ascendentes: 3·1·5 = 15, 1·4·6 = 24 e 2·0·0 = 0. Soma: **39**.</Passo>
+  <Passo>Determinante: 40 − 39 = **1**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Pela regra de Sarrus, qual o determinante de [1 2 3 ; 0 1 4 ; 5 6 0]?" resposta="1" dica="40 menos 39." resolucao="40 − 39 = 1." />
+
+<Aprofundar titulo="Determinante e área: o que acontece ao multiplicar a matriz por k">
+
+Se você multiplica **todos** os elementos de uma matriz n × n por k, o determinante fica multiplicado por kⁿ. Para uma 2 × 2, isso é k². Faz sentido: se as duas "setas" ficam k vezes maiores, a **área** do paralelogramo fica k × k vezes maior.
+
+Por exemplo, se det A = 5 e A é 2 × 2, então det (2A) = 2² × 5 = **20**. Para uma 3 × 3, o volume cresce com k³.
+
+</Aprofundar>
+
+<Exercicio enunciado="A é uma matriz 2 × 2 com determinante 5. Qual o determinante de 2A?" resposta="20" dica="Multiplica por 2² = 4." resolucao="4 × 5 = 20." />
+
+## Matriz inversa
+
+A <Termo cor="amarelo">inversa</Termo> de uma matriz A é a matriz A⁻¹ tal que **A × A⁻¹ = I**. Ela "desfaz" o que A faz, como a divisão desfaz a multiplicação. Só existe quando o **determinante não é zero**. Para uma 2 × 2:
+
+<Formula>
+  <Linha>A⁻¹ = (1 ÷ det A) · [d −b ; −c a]</Linha>
+  <Linha>troca a e d, muda o sinal de b e c, divide pelo determinante</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Inversa de [2 1 ; 1 1]">
+  <Passo>Determinante: 2·1 − 1·1 = 1 (não é zero, então tem inversa).</Passo>
+  <Passo>Troca a e d: [1 . ; . 2]. Muda o sinal de b e c: [1 −1 ; −1 2].</Passo>
+  <Passo>Divide por 1: **A⁻¹ = [1 −1 ; −1 2]**.</Passo>
+  <Passo>Confira: [2 1 ; 1 1] × [1 −1 ; −1 2] = [2−1 −2+2 ; 1−1 −1+2] = [1 0 ; 0 1] = I. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na inversa de [2 1 ; 1 1], qual o elemento da linha 1, coluna 2?" resposta="-1" dica="Troca-se o sinal de b = 1." resolucao="−1." />
+
+## Matrizes que transformam figuras
+
+Aqui vem a parte mais divertida. Uma matriz 2 × 2 **transforma pontos** do plano: o ponto (x, y) vira (ax + by, cx + dy). O resultado pode **girar**, **esticar**, **inclinar** ou **espelhar** uma figura. É assim que um jogo gira um personagem ou um programa de desenho aumenta uma imagem.
+
+<TransformacaoNoPlano />
+
+<Brincando titulo="Matriz que transforma: o carimbo de borracha">
+
+Imagine um carimbo de borracha com um desenho de um quadradinho. Se você **esticar** o carimbo para o lado, o desenho sai esticado; se **girar** a mão, sai girado; se inclinar, sai torto. A matriz é a "regra de esticar, girar e inclinar" aplicada a **todos** os pontos do desenho ao mesmo tempo.
+
+E o determinante diz **quanto** a área do desenho muda: dobrar o tamanho nas duas direções multiplica a área por 4; um espelhamento troca o sinal.
+
+</Brincando>
+
+<ExemploResolvido titulo="Dobrar uma figura">
+  <Passo>A matriz [2 0 ; 0 2] leva (x, y) em (2x, 2y): cada ponto vai ao dobro da distância da origem.</Passo>
+  <Passo>O quadrado de lado 1 vira um quadrado de lado 2.</Passo>
+  <Passo>Determinante: 2·2 − 0·0 = **4**. A área quadruplicou, como esperado.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o determinante da matriz [2 0 ; 0 2], que dobra as figuras nas duas direções?" resposta="4" dica="2·2 − 0·0." resolucao="4." />
+
+## Matrizes e imagens
+
+Voltando à foto: um filtro é calculado "deslizando" uma matriz pequena (o núcleo, 3 × 3) sobre a imagem. Em cada pixel, multiplica-se cada vizinho pelo número correspondente do núcleo e **soma-se**. O núcleo "só 1s dividido por 9" borra (faz a média dos vizinhos); o núcleo "−1 em volta e 8 no centro" realça bordas.
+
+<FiltroDeImagem />
+
+<ExemploResolvido titulo="Um pixel borrado">
+  <Passo>Os 9 pixels em torno de um ponto valem 0, 0, 0, 9, 9, 9, 9, 9 e 9.</Passo>
+  <Passo>O filtro de média soma tudo: 0·1 + 0·1 + 0·1 + 9·1 + 9·1 + 9·1 + 9·1 + 9·1 + 9·1 = 54.</Passo>
+  <Passo>Divide por 9: 54 ÷ 9 = **6**. O pixel passa de um tom extremo a um cinza intermediário, e a borda "suaviza".</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Os 9 pixels de uma vizinhança valem 0, 0, 0, 9, 9, 9, 9, 9 e 9. Qual o valor do pixel depois do filtro de média?" resposta="6" dica="Some tudo e divida por 9." resolucao="54 ÷ 9 = 6." />
+
+<Exercicio enunciado="Uma imagem colorida tem 4 × 3 pixels e 3 canais de cor (vermelho, verde, azul). Quantos números ela guarda?" resposta="36" dica="Linhas × colunas × canais." resolucao="4 × 3 × 3 = 36." />
+
+<Aprofundar titulo="Matrizes por trás da internet e da IA">
+
+O ranqueamento original do Google (o PageRank) trata a internet como uma imensa matriz: cada linha e coluna é uma página, e cada número diz se uma página aponta para outra. Achar as páginas mais importantes é uma conta com essa matriz.
+
+As redes neurais (inteligência artificial) são, por dentro, muitos produtos de matrizes: os "pesos" aprendidos são as entradas das matrizes, e os dados passam por multiplicações sucessivas. Por isso as placas de vídeo, feitas para multiplicar matrizes rapidamente em jogos, viraram a máquina de treinar IA.
+
+</Aprofundar>
+
+## Erros comuns
+
+- **Somar matrizes de tamanhos diferentes.** Não existe.
+- **Multiplicar posição por posição** em vez de "linha por coluna".
+- **Achar que A × B = B × A.** Em geral, não.
+- **Trocar linha e coluna** ao nomear aᵢⱼ (primeiro a linha).
+- **Esquecer que só há inversa se o determinante ≠ 0.**
+- **Esquecer a ordem do produto:** A é m × n e B é n × p dá m × p; precisa o n igual.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Uma matriz com 4 linhas e 5 colunas tem ordem:',
+    opcoes: ['5 × 4', '4 × 5', '9'],
+    correta: 1,
+    explicacao: 'A ordem escreve primeiro as linhas e depois as colunas: 4 × 5, com 20 elementos.',
+  },
+  {
+    enunciado: 'Em aᵢⱼ, o índice i indica:',
+    opcoes: ['a coluna', 'a linha', 'o valor'],
+    correta: 1,
+    explicacao: 'aᵢⱼ está na linha i e na coluna j.',
+  },
+  {
+    enunciado: 'A matriz identidade tem:',
+    opcoes: ['1 em todos os elementos', '1 na diagonal principal e 0 nos demais', 'zeros na diagonal e 1 nos demais'],
+    correta: 1,
+    explicacao: 'Ela age como o número 1: A × I = A.',
+  },
+  {
+    enunciado: 'Quando se pode somar duas matrizes?',
+    opcoes: ['sempre', 'quando têm o mesmo tamanho', 'quando são quadradas'],
+    correta: 1,
+    explicacao: 'A soma é feita posição por posição, então os formatos precisam coincidir.',
+  },
+  {
+    enunciado: 'Se A é 2 × 3 e B é 3 × 5, o produto A × B é:',
+    opcoes: ['2 × 5', '3 × 3', 'não existe'],
+    correta: 0,
+    explicacao: 'As colunas de A (3) coincidem com as linhas de B (3), então existe, e o resultado é 2 × 5.',
+  },
+  {
+    enunciado: 'Qual a afirmação correta sobre o produto de matrizes?',
+    opcoes: ['A × B é sempre igual a B × A', 'A × B pode ser diferente de B × A', 'só existe para matrizes iguais'],
+    correta: 1,
+    explicacao: 'O produto de matrizes não é comutativo.',
+  },
+  {
+    enunciado: 'O determinante de [3 1 ; 2 4] é:',
+    opcoes: ['10', '14', '12'],
+    correta: 0,
+    explicacao: '3·4 − 1·2 = 12 − 2 = 10.',
+  },
+  {
+    enunciado: 'Uma matriz com determinante zero:',
+    opcoes: ['não tem inversa', 'é a identidade', 'só tem zeros'],
+    correta: 0,
+    explicacao: 'Determinante 0 quer dizer que a matriz "amassa" o plano numa reta, e isso não se desfaz.',
+  },
+  {
+    enunciado: 'O elemento (1, 1) do produto [1 2 ; 3 4] × [2 0 ; 1 5] é:',
+    opcoes: ['2', '4', '10'],
+    correta: 1,
+    explicacao: 'Linha 1 de A com coluna 1 de B: 1·2 + 2·1 = 4.',
+  },
+  {
+    enunciado: 'A matriz [2 0 ; 0 2] aplicada a uma figura do plano:',
+    opcoes: ['gira a figura 90°', 'dobra todas as distâncias, e a área fica 4 vezes maior', 'espelha a figura'],
+    correta: 1,
+    explicacao: 'Leva (x, y) em (2x, 2y). O determinante é 4, que é o fator da área.',
+  },
+  {
+    enunciado: 'Uma foto em cinza de 200 × 100 pixels é uma matriz de:',
+    opcoes: ['300 números', '20.000 números', '2.000 números'],
+    correta: 1,
+    explicacao: '200 × 100 = 20.000 elementos, um por pixel.',
+  },
+  {
+    enunciado: 'O filtro de "borrar" faz, em cada pixel:',
+    opcoes: ['a média dos pixels vizinhos', 'o dobro do pixel', 'apaga o pixel'],
+    correta: 0,
+    explicacao: 'Cada pixel vira a média dele com os vizinhos, e isso suaviza as diferenças.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Matriz m × n:** m linhas, n colunas, m·n elementos; aᵢⱼ está na linha i e coluna j.
+- **Tipos:** quadrada, identidade (1 na diagonal), nula, transposta (troca linhas por colunas).
+- **Soma e múltiplo:** posição por posição, só para o mesmo tamanho; k·A multiplica cada elemento.
+- **Produto:** linha de A × coluna de B, somando. Exige colunas de A = linhas de B. A × B ≠ B × A em geral.
+- **Determinante 2 × 2:** a·d − b·c, a área do paralelogramo. Zero: sem inversa. 3 × 3: regra de Sarrus.
+- **Inversa 2 × 2:** troca a e d, muda sinal de b e c, divide pelo determinante.
+- **Aplicações:** imagens (uma matriz por canal de cor), filtros (núcleo 3 × 3) e transformações do plano.
+
+**Um pouco de história.** Textos chineses antigos já usavam tabelas de números para resolver problemas de colheita. Leibniz e Seki descreveram os determinantes em 1683, Sylvester batizou a "matriz" em 1850 e Cayley criou a álgebra delas em 1858. Em 1925, Heisenberg viu que a física quântica fala a língua das matrizes.
+
+</Resumo>
+
+Com o produto de matrizes, falta pouco para resolver vários problemas de uma vez: os **sistemas lineares**.
+
+<Conexoes />
+
+</Etapa>

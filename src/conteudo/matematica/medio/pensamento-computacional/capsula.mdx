@@ -1,0 +1,447 @@
+import RoboNoLabirinto from '../../../../components/simulacoes/RoboNoLabirinto'
+import FluxogramaDoCollatz from '../../../../components/simulacoes/FluxogramaDoCollatz'
+import TartarugaEPadroes from '../../../../components/simulacoes/TartarugaEPadroes'
+import BuscaBinariaJogo from '../../../../components/simulacoes/BuscaBinariaJogo'
+import OrdenaPassoAPasso from '../../../../components/simulacoes/OrdenaPassoAPasso'
+import TorreDeHanoiJogo from '../../../../components/simulacoes/TorreDeHanoiJogo'
+
+{/* Fatos históricos conferidos na Wikipedia (Computational thinking, Algorithm, Euclidean algorithm, Ada Lovelace, Tower of Hanoi, Collatz conjecture), listados no meta.ts. A história do "inseto" no computador Harvard Mark II (1947) está no registro do Museu Nacional de História Americana (TODO: conferir antes de citar o ano). */}
+
+<Etapa id="gancho">
+
+Imagine que você precisa ensinar um robô a sair de um labirinto. O robô é **obediente, mas muito literal**: faz exatamente o que você manda, nem mais nem menos. Se você disser "vá até a porta", ele pergunta: "como?". Você precisa dizer: "ande para a frente, vire à direita, ande para a frente..." Cada passo é pequeno, claro e sem ambiguidade.
+
+Escrever esses passos é criar um <Termo cor="azul">algoritmo</Termo>, e o jeito de pensar para chegar até ele é o <Termo cor="verde">pensamento computacional</Termo>. Ele não é só para quem programa: é uma forma de resolver problemas (de receitas a rotas de entrega) que qualquer pessoa pode usar. E a matemática é a melhor academia para treiná-lo.
+
+<Palpite
+  chave="inicial"
+  pergunta="Para adivinhar um número secreto de 1 a 100, com a dica 'maior' ou 'menor' a cada palpite, qual a melhor estratégia?"
+  opcoes={['Chutar números ao acaso', 'Palpitar sempre no meio do que ainda sobra', 'Começar do 1 e ir subindo']}
+/>
+
+Nesta cápsula você vai programar um robô, ver como um algoritmo usa decisões e repetições, comparar dois jeitos de achar um número (um **muito** mais rápido) e descobrir por que alguns problemas **explodem** quando ficam um pouco maiores.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Algoritmos existem desde muito antes dos computadores: qualquer receita de bolo é um. A matemática os usa há milênios.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 300 a.C.', texto: 'Euclides descreve, nos "Elementos", um método para achar o maior divisor comum de dois números, que ainda se usa hoje.' },
+  { ano: 'Cerca de 820', texto: 'O matemático persa Al-Khwarizmi escreve sobre cálculos com regras passo a passo. Seu nome deu origem à palavra "algoritmo".' },
+  { ano: '1843', texto: 'Ada Lovelace publica notas sobre a "máquina analítica" de Babbage, com um método para calcular números de Bernoulli, considerado um dos primeiros programas.' },
+  { ano: '1936', texto: 'Alan Turing descreve uma máquina teórica que formaliza o que é "calcular".' },
+  { ano: '1967', texto: 'Seymour Papert e colegas criam a linguagem Logo, com uma "tartaruga" que desenha na tela e ensina crianças a programar.' },
+  { ano: '2006', texto: 'Jeannette Wing populariza a expressão "pensamento computacional", defendendo que ele é uma habilidade de todos.' },
+]} />
+
+## Euclides e o primeiro algoritmo famoso
+
+Para achar o maior divisor comum de dois números, Euclides não procurava os divisores: **dividia e repetia**. Divida o maior pelo menor, pegue o resto, e repita com o menor e o resto, até o resto ser zero. É um algoritmo **claro**, que **termina** e que funciona para qualquer par de números. Mais de 2.000 anos depois, continua sendo usado em programas (por exemplo, na criptografia).
+
+## Ada Lovelace e a primeira programadora
+
+Ada Lovelace (1815–1852), filha do poeta Lord Byron, entendeu antes de todos que a máquina de Babbage poderia fazer mais do que contas: poderia manipular símbolos, e até compor música, se as regras fossem escritas. Em suas notas de 1843, ela descreveu passo a passo como a máquina calcularia certos números. Por isso é lembrada como a primeira programadora, embora a máquina nunca tenha sido terminada.
+
+## Os bugs e os erros
+
+Todo programador sabe: o primeiro código **nunca** funciona de primeira. Achar e consertar os erros se chama **depurar** (*debug*). A palavra "bug" (inseto) já era usada por engenheiros para falar de defeitos, e uma anedota famosa é a de 1947, quando operadores do computador Harvard Mark II acharam uma mariposa presa num relé e colaram-na no caderno de registro com a frase "primeiro caso real de bug encontrado". O inseto sumiu, o erro ficou.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Os quatro pilares
+
+O pensamento computacional se apoia em quatro ideias, que você já usa sem saber:
+
+- <Termo cor="azul">Decomposição</Termo>: quebrar um problema grande em partes pequenas. Organizar uma festa vira: lista de convidados, comida, bebida, música, local.
+- <Termo cor="verde">Reconhecimento de padrões</Termo>: ver o que se repete. Se os três primeiros problemas se resolvem do mesmo jeito, o quarto provavelmente também.
+- <Termo cor="amarelo">Abstração</Termo>: esquecer os detalhes que não importam. Um mapa de metrô ignora as curvas dos trilhos e mostra só as estações e as ligações.
+- <Termo cor="coral">Algoritmo</Termo>: escrever os passos, na ordem, para uma máquina ou pessoa executar.
+
+<Brincando titulo="Os quatro pilares: fazer um bolo">
+
+Você quer ensinar o bolo para o robô. **Decomposição:** separe em massa, forno, cobertura. **Padrões:** percebe que "misturar ingredientes secos, depois líquidos" aparece em outras receitas. **Abstração:** para o robô, tanto faz se o ovo é branco ou marrom, o que importa é "1 ovo". **Algoritmo:** escreva: 1) ligue o forno a 180 °C; 2) misture 2 xícaras de farinha...; 3) ...
+
+Cada pilar ajuda a transformar uma ideia vaga ("faça um bolo") em instruções que não deixam dúvida.
+
+</Brincando>
+
+## 2. Três blocos para construir qualquer algoritmo
+
+Todo algoritmo, por mais complexo, se monta com três peças:
+
+1. <Termo cor="azul">Sequência</Termo>: fazer uma coisa depois da outra.
+2. <Termo cor="amarelo">Condição</Termo>: escolher o caminho ("**se** estiver chovendo, leve o guarda-chuva; **senão**, não leve").
+3. <Termo cor="coral">Repetição</Termo>: fazer algo várias vezes ("repita 4 vezes: ande 10 passos e vire 90°").
+
+<Brincando titulo="Os três blocos: a rotina da manhã">
+
+Sua manhã é um algoritmo: acordar, levantar, escovar os dentes (**sequência**). **Se** for dia de aula, coloque o uniforme; **senão**, a roupa de casa (**condição**). **Repita** até estar pronto: coloque um item na mochila (**repetição**). Com apenas esses três blocos, dá para descrever quase qualquer tarefa do dia a dia, e também quase qualquer programa de computador.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Para adivinhar um número secreto de 1 a 100, com a dica 'maior' ou 'menor' a cada palpite, qual a melhor estratégia?"
+  opcoes={['Chutar números ao acaso', 'Palpitar sempre no meio do que ainda sobra', 'Começar do 1 e ir subindo']}
+  correta={1}
+  explicacao="Palpitar no meio descarta metade das possibilidades a cada vez. Para 1 a 100, no máximo 7 palpites bastam (100, 50, 25, 12, 6, 3, 1 possibilidades). Já começar do 1 pode precisar de 100 palpites."
+>
+
+Primeiro, programe um robô. Escolha os comandos para levá-lo até a bandeira, desviando das paredes:
+
+<RoboNoLabirinto />
+
+Depois, o jogo de adivinhar o número. Veja o algoritmo "no meio" encontrar o segredo em poucos palpites:
+
+<BuscaBinariaJogo />
+
+Agora o palpite do começo. A melhor estratégia para adivinhar um número de 1 a 100 com dicas é:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Chutar números ao acaso', 'Palpitar sempre no meio do que ainda sobra', 'Começar do 1 e ir subindo']}
+  correta={1}
+  seAcertou="Isso: palpitar no meio corta pela metade as possibilidades, e 7 palpites bastam."
+  seErrou="O certo é palpitar sempre no meio. Cada palpite elimina metade do que sobra: 100, 50, 25, 12, 6, 3, 1."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O que é um algoritmo
+
+Um <Termo cor="azul">algoritmo</Termo> é uma sequência **finita** de passos, **claros** e **sem ambiguidade**, que resolve um problema. Três qualidades importam:
+
+- **Preciso:** cada passo diz exatamente o que fazer.
+- **Finito:** termina depois de um número limitado de passos.
+- **Correto:** dá a resposta certa para qualquer entrada válida.
+
+Um algoritmo pode ser escrito em português (**pseudocódigo**) ou desenhado como um **fluxograma**, com símbolos padronizados: oval (início e fim), retângulo (uma ação), losango (uma decisão com "sim" e "não") e setas (a ordem).
+
+<Brincando titulo="Fluxograma: o mapa de decisões">
+
+Um fluxograma é como um mapa de um parque de diversões com setas no chão. Você começa na entrada (oval), anda pelas setas, executa o que está escrito em cada retângulo (por exemplo, "compre o ingresso") e, quando encontra um losango, precisa **escolher o caminho** ("tem fila? sim ou não?"). Algumas setas voltam para trás: são as **repetições**.
+
+Seguir o fluxograma é executar o algoritmo à mão, e é a melhor forma de achar erros sem precisar de computador.
+
+</Brincando>
+
+## Variáveis
+
+Uma <Termo cor="verde">variável</Termo> é uma "caixa com nome" que guarda um valor, e que **muda** durante o algoritmo. A instrução x ← x + 1 não é uma equação (que seria impossível): lê-se "pegue o valor de x, some 1 e guarde de novo em x".
+
+<ExemploResolvido titulo="Acompanhando variáveis">
+  <Passo>Instruções: x ← 3; y ← x + 4; x ← y × 2.</Passo>
+  <Passo>Depois da primeira: x = 3. Depois da segunda: y = 3 + 4 = 7.</Passo>
+  <Passo>Depois da terceira: x = 7 × 2 = **14** (o valor antigo de x, 3, foi substituído).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Instruções: x ← 3; y ← x + 4; x ← y × 2. Qual o valor final de x?" resposta="14" dica="Siga uma instrução de cada vez." resolucao="y = 7 e depois x = 14." />
+
+<Exercicio enunciado="Comece com n ← 5 e repita 3 vezes: n ← n × 2. Qual o valor final de n?" resposta="40" dica="5 → 10 → 20 → ?" resolucao="40." />
+
+## Condições: SE, ENTÃO, SENÃO
+
+Uma <Termo cor="amarelo">condição</Termo> faz o algoritmo escolher: **SE** algo for verdade, faz um caminho; **SENÃO**, faz outro. Num fluxograma, é o losango.
+
+<ExemploResolvido titulo="Par ou ímpar">
+  <Passo>Regra: SE n é par, n ← n ÷ 2; SENÃO, n ← 3n + 1.</Passo>
+  <Passo>Com n = 7 (ímpar): 3 × 7 + 1 = **22**.</Passo>
+  <Passo>Com n = 22 (par): 22 ÷ 2 = **11**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Pela regra (SE n é par, n ÷ 2; SENÃO, 3n + 1), qual o próximo valor de n = 7?" resposta="22" dica="7 é ímpar." resolucao="3 × 7 + 1 = 22." />
+
+## Repetição: PARA e ENQUANTO
+
+Um <Termo cor="coral">laço</Termo> repete um bloco de instruções. Há dois tipos:
+
+- **PARA** (número fixo de vezes): "repita 4 vezes".
+- **ENQUANTO** (até a condição falhar): "enquanto n for maior que 1, continue".
+
+<TartarugaEPadroes />
+
+<Brincando titulo="Laço: a tartaruga que desenha">
+
+Imagine uma tartaruga com uma caneta presa ao casco. Você a instrui: "ande 60 passos, gire 90°". Para desenhar um quadrado, em vez de escrever o par de comandos quatro vezes, escreve-se: **repita 4 vezes: ande 60, gire 90°**. Uma linha só, com o laço, faz o trabalho de oito.
+
+Se mudar o ângulo, muda o desenho: giros de 120° viram triângulos, giros de 144° em 5 repetições viram uma estrela. O laço é o que torna os programas curtos e poderosos.
+
+</Brincando>
+
+<ExemploResolvido titulo="Somar de 1 a 5 com um laço">
+  <Passo>s ← 0. PARA i de 1 a 5: s ← s + i.</Passo>
+  <Passo>i = 1: s = 1. i = 2: s = 3. i = 3: s = 6. i = 4: s = 10. i = 5: s = 15.</Passo>
+  <Passo>Resultado: **s = 15**. É a soma de Gauss de 1 a 5, que você viu em Progressões.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="s ← 0; PARA i de 1 a 5: s ← s + i. Qual o valor final de s?" resposta="15" dica="1 + 2 + 3 + 4 + 5." resolucao="15." />
+
+<Exercicio enunciado="Repita 4 vezes: ande 10 passos e gire 90°. Quantos passos o robô andou no total?" resposta="40" dica="4 × 10." resolucao="40 (e ele desenhou um quadrado)." />
+
+### Um exemplo com ENQUANTO: a sequência de Collatz
+
+Pegue um número n. **ENQUANTO** n for diferente de 1: se n é par, divide por 2; se é ímpar, multiplica por 3 e soma 1. Quantos passos até chegar a 1?
+
+<FluxogramaDoCollatz />
+
+<ExemploResolvido titulo="Collatz começando em 6">
+  <Passo>6 (par) → 3. 3 (ímpar) → 10. 10 (par) → 5. 5 (ímpar) → 16.</Passo>
+  <Passo>16 (par) → 8. 8 (par) → 4. 4 (par) → 2. 2 (par) → 1.</Passo>
+  <Passo>Foram **8 passos**: 6, 3, 10, 5, 16, 8, 4, 2, 1.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos passos o algoritmo de Collatz leva para ir de 6 até 1?" resposta="8" dica="Siga a lista do exemplo." resolucao="8 passos." />
+
+<Aprofundar titulo="A conjectura de Collatz: simples demais para ser resolvida">
+
+Ninguém sabe provar que o algoritmo de Collatz **sempre** chega a 1, para qualquer número inicial. Computadores já o testaram com números enormes (bilhões e bilhões) e sempre deu certo, mas **teste não é prova**. Diz-se que o matemático Paul Erdős comentou que a matemática talvez ainda não esteja pronta para esse tipo de problema (TODO: conferir a frase).
+
+É um ótimo exemplo de como um algoritmo pode ser **simples de escrever e muito difícil de entender**. Em computação, isso aparece o tempo todo: o programa é curto, mas ninguém consegue prever se ele sempre termina.
+
+</Aprofundar>
+
+## O algoritmo de Euclides (MDC)
+
+O maior divisor comum (MDC) de 48 e 18 pode ser achado listando divisores, mas o jeito de Euclides é mais esperto e funciona com números enormes:
+
+1. Divida o maior pelo menor e guarde o **resto**.
+2. Troque: o menor vira o maior, e o resto vira o menor.
+3. Repita até o resto ser **zero**. O último divisor é o MDC.
+
+<ExemploResolvido titulo="MDC(48, 18) por Euclides">
+  <Passo>48 ÷ 18 = 2, resto **12**. Agora o par é (18, 12).</Passo>
+  <Passo>18 ÷ 12 = 1, resto **6**. Agora o par é (12, 6).</Passo>
+  <Passo>12 ÷ 6 = 2, resto **0**. Parou.</Passo>
+  <Passo>O último divisor foi **6**, então MDC(48, 18) = 6.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Pelo algoritmo de Euclides, qual o MDC de 48 e 18?" resposta="6" dica="Siga o exemplo." resolucao="6." />
+
+<Exercicio enunciado="Qual o MDC de 84 e 36 pelo algoritmo de Euclides?" resposta="12" dica="84 ÷ 36 deixa resto 12; 36 ÷ 12 deixa resto 0." resolucao="12." />
+
+## Eficiência: nem todo algoritmo é igual
+
+Dois algoritmos podem resolver o mesmo problema, e um ser **muito** mais rápido. É a pergunta da **eficiência**: quantos passos o algoritmo gasta quando o problema cresce?
+
+### Busca linear e busca binária
+
+Procurar um nome numa lista de 1.000 nomes. A <Termo cor="coral">busca linear</Termo> olha um por um: no pior caso, 1.000 comparações. A <Termo cor="verde">busca binária</Termo> exige que a lista esteja **ordenada**: abre no meio, vê se o nome buscado vem antes ou depois, e descarta metade. Repete com a metade que sobrou.
+
+<BuscaBinariaJogo />
+
+<Brincando titulo="Busca binária: o dicionário aberto no meio">
+
+Para achar a palavra "mochila" no dicionário, você não começa pela página 1. Abre mais ou menos no meio, vê que está em "L", e como "M" vem depois, **joga fora a primeira metade**. Abre de novo no meio do que sobrou, e assim vai. Em poucas aberturas você chega.
+
+Cada abertura corta pela metade o que falta olhar. Um dicionário de 1.000 páginas precisa de no máximo 10 aberturas (2¹⁰ = 1.024). Mas isso só funciona porque o dicionário está **em ordem alfabética**.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quantos palpites para 1 a 100">
+  <Passo>Cada palpite no meio reduz as possibilidades à metade: 100 → 50 → 25 → 12 → 6 → 3 → 1.</Passo>
+  <Passo>Contando os cortes: **7 palpites** bastam no pior caso.</Passo>
+  <Passo>Confira: 2⁷ = 128, que é maior que 100. Com 6 palpites, 2⁶ = 64 não cobriria.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No máximo quantos palpites a busca binária precisa para um número de 1 a 100?" resposta="7" dica="Menor n com 2ⁿ maior ou igual a 100." resolucao="2⁷ = 128, logo 7." />
+
+<Exercicio enunciado="No máximo quantos palpites precisa para um número de 1 a 1000?" resposta="10" dica="2¹⁰ = 1.024." resolucao="10." />
+
+<Exercicio enunciado="Na busca linear por um item numa lista de 50, no pior caso, quantas comparações são necessárias?" resposta="50" dica="Olhar um por um." resolucao="50." />
+
+### Ordenar uma lista
+
+Para usar a busca binária, a lista precisa estar ordenada. Um jeito simples de ordenar é o <Termo cor="amarelo">método das bolhas</Termo>: compare os vizinhos e troque os que estão fora de ordem; repita varrendo a lista até acabar. É fácil de entender, mas **lento** em listas grandes.
+
+<OrdenaPassoAPasso />
+
+<ExemploResolvido titulo="Comparações do método das bolhas">
+  <Passo>Numa lista de n itens, a primeira varredura faz n − 1 comparações, a segunda n − 2, e assim por diante até 1.</Passo>
+  <Passo>Para n = 5: 4 + 3 + 2 + 1 = **10** comparações.</Passo>
+  <Passo>É a soma de uma progressão aritmética: n(n − 1) ÷ 2. Para 1.000 itens, são quase meio milhão de comparações.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantas comparações o método das bolhas faz numa lista de 5 itens?" resposta="10" dica="4 + 3 + 2 + 1." resolucao="10." />
+
+<Aprofundar titulo="Algoritmos de ordenação mais rápidos">
+
+O método das bolhas gasta cerca de n² comparações. Existem algoritmos muito melhores, como o **merge sort** e o **quick sort**, que gastam cerca de n × log₂ n. Para 1 milhão de itens, o das bolhas faria da ordem de 500 bilhões de comparações; o merge sort, uns 20 milhões, **25 mil vezes menos**. Os programas reais, como o que organiza seus contatos, usam esses métodos mais rápidos.
+
+A lição: **a escolha do algoritmo importa mais do que a velocidade do computador**.
+
+</Aprofundar>
+
+## Recursão e a Torre de Hanói
+
+Alguns problemas têm uma estrutura especial: para resolver o grande, você resolve o mesmo problema **menor**. Isso se chama <Termo cor="azul">recursão</Termo>. A Torre de Hanói é o exemplo clássico: mova uma pilha de discos de um pino para outro, um disco por vez, sem nunca pôr um disco maior sobre um menor, usando um pino auxiliar.
+
+<TorreDeHanoiJogo />
+
+A ideia recursiva para n discos: 1) mova os n − 1 de cima para o pino auxiliar; 2) mova o maior para o destino; 3) mova os n − 1 de volta por cima dele.
+
+<Brincando titulo="Hanói: arrumar a pilha de panquecas">
+
+Você tem uma pilha de panquecas, da maior (embaixo) para a menor (em cima), e precisa levar a pilha inteira para outro prato, uma de cada vez, sem nunca pôr uma panqueca grande sobre uma menor. Trabalhar com 10 panquecas parece impossível... mas é só fazer o truque: "tire as 9 de cima (do mesmo jeito!), leve a grande, e traga as 9 de volta".
+
+O truque é sempre o mesmo, só muda o tamanho. Isso é recursão: confiar que o problema menor já sabe se resolver.
+
+</Brincando>
+
+Quantos movimentos? Com n discos: M(n) = 2 × M(n − 1) + 1, que dá **2ⁿ − 1**.
+
+<ExemploResolvido titulo="Movimentos de Hanói">
+  <Passo>1 disco: 1 movimento. 2 discos: 2 × 1 + 1 = 3.</Passo>
+  <Passo>3 discos: 2 × 3 + 1 = 7. 4 discos: 2 × 7 + 1 = **15**.</Passo>
+  <Passo>5 discos: 2 × 15 + 1 = **31**. E 64 discos: 2⁶⁴ − 1, mais de 18 quintilhões de movimentos, o que levaria bilhões de anos mesmo a um movimento por segundo.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos movimentos mínimos tem a Torre de Hanói com 4 discos?" resposta="15" dica="2⁴ − 1." resolucao="15." />
+
+<Exercicio enunciado="E com 5 discos?" resposta="31" dica="2⁵ − 1." resolucao="31." />
+
+## Padrões e depuração
+
+**Reconhecer padrões** é achar a regra de uma sequência. Em 3, 6, 12, 24, ... cada termo é o dobro do anterior; o próximo é 48. Em 1, 4, 9, 16, 25, ... são os quadrados perfeitos; o próximo é 36.
+
+<Exercicio enunciado="Qual o próximo número da sequência 3, 6, 12, 24, ...?" resposta="48" dica="Cada termo é o dobro do anterior." resolucao="48." />
+
+<Exercicio enunciado="Qual o próximo número da sequência 1, 4, 9, 16, 25, ...?" resposta="36" dica="Quadrados: 6²." resolucao="36." />
+
+**Depurar** é achar e corrigir os erros do algoritmo. A melhor técnica é **testar com exemplos pequenos** e acompanhar cada passo (o "teste de mesa").
+
+<ExemploResolvido titulo="Achar o erro">
+  <Passo>Um programa deveria somar os números de 1 a 4 (resultado 10), mas o laço foi de 1 a 3.</Passo>
+  <Passo>Teste de mesa: s = 0; i = 1 → 1; i = 2 → 3; i = 3 → 6. O laço parou: **resultado 6**.</Passo>
+  <Passo>O erro está no limite do laço (3 em vez de 4). Corrigindo, i = 4 → 10 ✓.</Passo>
+</ExemploResolvido>
+
+<Aprofundar titulo="Resolver o labirinto do robô com um laço">
+
+No labirinto da simulação, o caminho pedia 8 comandos. Mas muitos trechos se repetem ("ande para a frente" três vezes no final). Com **laços**, dá para encurtar: "repita 3 vezes: frente". Em programas maiores, é a diferença entre 8 linhas e 5, ou entre 10.000 linhas e 20.
+
+Outra ferramenta para reduzir repetição são as **funções**: dar um nome a um bloco ("desenhaQuadrado") e chamá-lo quando quiser. Funções, laços e condições são as três ferramentas que sustentam qualquer linguagem de programação, de Scratch a Python.
+
+</Aprofundar>
+
+## Erros comuns
+
+- **Instruções ambíguas.** "Vire um pouco" não serve: o robô precisa de "gire 90°".
+- **Laço infinito:** esquecer de mudar a condição, e o algoritmo nunca termina.
+- **Erro de limite:** o laço vai um passo a mais ou a menos (o famoso erro "por um").
+- **Achar que x ← x + 1 é uma equação.** É uma atribuição: pegue, some, guarde.
+- **Usar busca binária numa lista desordenada.** Ela só funciona se a lista estiver em ordem.
+- **Não testar com exemplos pequenos.** Quase todo erro aparece num teste de mesa simples.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Quais são os quatro pilares do pensamento computacional?',
+    opcoes: ['Somar, subtrair, multiplicar, dividir', 'Decomposição, padrões, abstração e algoritmos', 'Hardware, software, rede e dados'],
+    correta: 1,
+    explicacao: 'São os quatro: decompor, achar padrões, abstrair e escrever algoritmos.',
+  },
+  {
+    enunciado: 'Um algoritmo precisa ser:',
+    opcoes: ['claro, finito e correto', 'longo e complicado', 'escrito só em linguagem de computador'],
+    correta: 0,
+    explicacao: 'Passos precisos, que terminam e dão a resposta certa.',
+  },
+  {
+    enunciado: 'No fluxograma, o losango representa:',
+    opcoes: ['o início', 'uma ação', 'uma decisão'],
+    correta: 2,
+    explicacao: 'Oval: início/fim. Retângulo: ação. Losango: decisão (sim ou não).',
+  },
+  {
+    enunciado: 'Depois de x ← 2; x ← x × 5; x ← x + 1, o valor de x é:',
+    opcoes: ['11', '10', '8'],
+    correta: 0,
+    explicacao: '2 → 10 → 11.',
+  },
+  {
+    enunciado: 'A instrução x ← x + 1 significa:',
+    opcoes: ['uma equação sem solução', 'some 1 ao valor de x e guarde de novo em x', 'x é igual a x mais 1 para sempre'],
+    correta: 1,
+    explicacao: 'É uma atribuição: lê o valor atual, calcula e guarda.',
+  },
+  {
+    enunciado: 'Qual bloco permite escolher entre dois caminhos?',
+    opcoes: ['repetição', 'condição (SE/SENÃO)', 'sequência'],
+    correta: 1,
+    explicacao: 'A condição escolhe: se for verdadeira, um caminho; senão, outro.',
+  },
+  {
+    enunciado: 'Um laço cuja condição nunca deixa de ser verdadeira é chamado de:',
+    opcoes: ['laço infinito', 'função', 'variável'],
+    correta: 0,
+    explicacao: 'O algoritmo nunca termina: é um erro clássico.',
+  },
+  {
+    enunciado: 'A busca binária precisa que a lista esteja:',
+    opcoes: ['ordenada', 'embaralhada', 'com no máximo 10 itens'],
+    correta: 0,
+    explicacao: 'Só dá para descartar metade se souber de que lado fica o que procura.',
+  },
+  {
+    enunciado: 'Quantos palpites bastam, no máximo, para um número de 1 a 1000 com a busca binária?',
+    opcoes: ['10', '100', '500'],
+    correta: 0,
+    explicacao: '2¹⁰ = 1.024, maior que 1000.',
+  },
+  {
+    enunciado: 'O MDC de 48 e 18, pelo algoritmo de Euclides, é:',
+    opcoes: ['3', '6', '12'],
+    correta: 1,
+    explicacao: '48 ÷ 18 resto 12; 18 ÷ 12 resto 6; 12 ÷ 6 resto 0. O MDC é 6.',
+  },
+  {
+    enunciado: 'Quantos movimentos mínimos tem a Torre de Hanói com 6 discos?',
+    opcoes: ['12', '36', '63'],
+    correta: 2,
+    explicacao: '2⁶ − 1 = 64 − 1 = 63.',
+  },
+  {
+    enunciado: 'Por que a escolha do algoritmo pode importar mais que um computador mais rápido?',
+    opcoes: ['porque os algoritmos nunca erram', 'porque um algoritmo mais eficiente reduz o número de passos de forma enorme', 'porque os computadores não executam algoritmos'],
+    correta: 1,
+    explicacao: 'Trocar um algoritmo lento por outro eficiente pode reduzir os passos em milhares de vezes, muito mais que um processador novo.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Pensamento computacional:** decompor, achar padrões, abstrair e escrever algoritmos.
+- **Algoritmo:** sequência finita de passos claros e corretos. Pode ser pseudocódigo ou fluxograma.
+- **Blocos:** sequência, condição (SE/SENÃO) e repetição (PARA/ENQUANTO). Variáveis guardam valores.
+- **Euclides:** MDC por divisões sucessivas; termina quando o resto é 0.
+- **Eficiência:** busca binária (metade a cada passo, 1 a 100 em 7 palpites) contra busca linear. Método das bolhas: cerca de n² comparações.
+- **Recursão:** resolver o problema grande resolvendo o mesmo problema menor. Hanói: 2ⁿ − 1 movimentos.
+- **Depurar:** teste de mesa com exemplos pequenos. Cuidado com laços infinitos e erros de limite.
+
+**Um pouco de história.** Euclides escreveu o primeiro algoritmo famoso por volta de 300 a.C. O nome "algoritmo" vem de Al-Khwarizmi, no século 9. Ada Lovelace descreveu em 1843 um programa para a máquina de Babbage. Papert criou a tartaruga do Logo nos anos 1960, e Wing, em 2006, fez do pensamento computacional uma habilidade de todos.
+
+</Resumo>
+
+Daqui, se quiser seguir pelo lado da programação, a trilha de **Computação** continua com como a internet, os servidores e os bancos de dados funcionam por dentro.
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,480 @@
+import LeiDosGrandesNumeros from '../../../../components/simulacoes/LeiDosGrandesNumeros'
+import TabelaDeDoisDados from '../../../../components/simulacoes/TabelaDeDoisDados'
+import UniaoDeEventos from '../../../../components/simulacoes/UniaoDeEventos'
+import ParadoxoDoAniversario from '../../../../components/simulacoes/ParadoxoDoAniversario'
+import TesteDeDoenca from '../../../../components/simulacoes/TesteDeDoenca'
+
+{/* Fatos históricos conferidos na Wikipedia (Probability, History of probability, Birthday problem, Law of large numbers), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Numa sala de aula com **23 pessoas**, qual a chance de duas fazerem aniversário no mesmo dia? São 365 dias e só 23 pessoas, então a chance deve ser pequena, certo? A intuição de quase todo mundo diz que sim. A matemática diz que a chance é de **mais de 50%**.
+
+A <Termo cor="azul">probabilidade</Termo> é a ciência de medir a chance de as coisas acontecerem, e ela está cheia de resultados que **contrariam a intuição**. Por isso mesmo vale a pena aprender a calcular em vez de "achar".
+
+<Palpite
+  chave="inicial"
+  pergunta="Numa sala com 23 pessoas, a chance de duas fazerem aniversário no mesmo dia é:"
+  opcoes={['Cerca de 6% (23 em 365)', 'Cerca de 25%', 'Cerca de 50%, ou até mais']}
+/>
+
+Nesta cápsula você vai aprender a contar casos favoráveis e possíveis, usar o complementar para o "pelo menos um", somar e multiplicar chances, entender a probabilidade condicional (a base de todo teste médico) e ver por que uma moeda **não tem memória**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Povos antigos já jogavam com ossinhos de animais (os "astrágalos") e dados de seis faces. Mas, por muito tempo, o resultado era visto como **vontade dos deuses**, e não como algo que se pudesse calcular.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Séc. 16', texto: 'Gerolamo Cardano, médico e jogador italiano, escreve um manual sobre jogos de azar, com as primeiras contas de chances.' },
+  { ano: '1654', texto: 'Pascal e Fermat trocam cartas sobre como dividir o prêmio de um jogo interrompido.' },
+  { ano: '1657', texto: 'Christiaan Huygens publica o primeiro livro impresso sobre o assunto.' },
+  { ano: '1713', texto: 'A "Arte da conjectura", de Jakob Bernoulli, prova a lei dos grandes números.' },
+  { ano: '1763', texto: 'Sai o ensaio de Thomas Bayes (publicado depois de sua morte), com a ideia de atualizar uma probabilidade ao receber informação nova.' },
+  { ano: '1812', texto: 'Laplace publica a "Teoria analítica das probabilidades".' },
+  { ano: '1933', texto: 'Andrei Kolmogorov dá à probabilidade uma base axiomática rigorosa.' },
+]} />
+
+## O apostador e os dois gênios
+
+No século 17, um nobre francês apaixonado por jogos, o cavaleiro de Méré, tinha um problema: como dividir o dinheiro das apostas quando uma partida era interrompida antes do fim? Ele escreveu ao matemático **Blaise Pascal**. Pascal discutiu o problema por carta com **Pierre de Fermat**, e juntos mostraram que a divisão justa depende de **todas as maneiras possíveis** de o jogo terminar, ponderadas pela chance de cada uma. Essas cartas (1654) são lembradas como o ponto de partida da teoria.
+
+## De jogo de azar a ciência
+
+Os dados e as cartas foram só o começo. Jakob Bernoulli mostrou que **quanto mais vezes você repete um experimento, mais a frequência observada se aproxima da probabilidade**. Laplace usou as probabilidades para estudar astronomia, populações e erros de medida. Hoje a teoria sustenta seguros, previsão do tempo, testes médicos, jogos e a inteligência artificial.
+
+## Bayes e o raciocínio com informação nova
+
+Thomas Bayes, um pastor e matemático inglês, descobriu como **atualizar** uma probabilidade quando chega uma informação nova. A ideia, publicada depois de sua morte, ficou conhecida como teorema de Bayes e é a chave para entender por que um teste "de 95% de acerto" pode dar um resultado bem menos certo do que parece. Veremos isso na prática.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Medir a chance
+
+Jogue um dado comum. Quais são os resultados possíveis? 1, 2, 3, 4, 5 e 6, seis no total: é o <Termo cor="azul">espaço amostral</Termo>. Qual a chance de sair um número **par**? Há 3 resultados pares (2, 4 e 6) entre 6 possíveis. A probabilidade é **3 em 6**, ou seja, **1/2** (50%).
+
+Regra geral, quando todos os resultados são **igualmente prováveis**:
+
+<Formula>
+  <Linha>P(evento) = casos favoráveis ÷ casos possíveis</Linha>
+</Formula>
+
+A probabilidade vai sempre de **0** (impossível) a **1** (certo). Em porcentagem, de 0% a 100%.
+
+<Brincando titulo="Probabilidade: a fatia da pizza">
+
+Pense na probabilidade como a **fatia** de uma pizza. A pizza inteira é todos os resultados possíveis (100%). Cortada em 6 fatias iguais, como as 6 faces do dado, cada fatia é 1/6. "Sair par" é pegar 3 fatias: meia pizza.
+
+Se você pega todas as fatias, é certo (probabilidade 1). Se não pega nenhuma, é impossível (probabilidade 0). E tudo que existe entre uma coisa e outra é só **quanto da pizza** você pegou.
+
+</Brincando>
+
+## 2. O que não acontece e o "pelo menos um"
+
+Se a chance de chover amanhã é 30%, a chance de **não** chover é 70%. É o <Termo cor="verde">complementar</Termo>: P(não A) = 1 − P(A). Esse truque simplifica muita conta, principalmente os problemas de "pelo menos um".
+
+## 3. A moeda não tem memória
+
+Você lançou uma moeda 5 vezes e deu cara todas as vezes. Qual a chance de dar cara de novo? **Continua 1/2.** A moeda não lembra o que aconteceu: cada lançamento é um evento <Termo cor="coral">independente</Termo>. Quem acha que "agora tem que dar coroa" comete a chamada **falácia do apostador**.
+
+<Brincando titulo="Independência: a moeda sem memória">
+
+Imagine que a moeda é como um bebê recém-nascido: a cada lançamento ela "nasce de novo", sem nenhuma lembrança do que fez antes. Ela não sabe que já deu cara 5 vezes e não "deve" nada ao universo.
+
+Por isso, depois de 5 caras, a chance continua a mesma, 1/2. O que fica **raro** é a sequência inteira: 6 caras seguidas têm chance 1/2 multiplicada 6 vezes, ou seja, 1/64. Mas, **dado que as 5 primeiras já saíram**, só falta o último lançamento.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Numa sala com 23 pessoas, a chance de duas fazerem aniversário no mesmo dia é:"
+  opcoes={['Cerca de 6% (23 em 365)', 'Cerca de 25%', 'Cerca de 50%, ou até mais']}
+  correta={2}
+  explicacao="A chance é de cerca de 50,7%. O erro da intuição é pensar em 'alguém com o MEU aniversário'. O que importa é qualquer PAR de pessoas: com 23 pessoas há 253 pares, e cada par é uma chance de coincidir."
+>
+
+Primeiro, a **lei dos grandes números**: lance a moeda muitas vezes e veja a frequência de caras se aproximar de 50%, mas sem nunca "corrigir" exatamente.
+
+<LeiDosGrandesNumeros />
+
+Agora o aniversário. Mexa no número de pessoas e veja a chance de uma coincidência crescer, e sorteie mil salas para conferir:
+
+<ParadoxoDoAniversario />
+
+Agora o palpite do começo. Numa sala com 23 pessoas, a chance de dois aniversários iguais é:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Cerca de 6% (23 em 365)', 'Cerca de 25%', 'Cerca de 50%, ou até mais']}
+  correta={2}
+  seAcertou="Isso: cerca de 50,7%. Com 23 pessoas há 253 pares de pessoas, e cada par pode coincidir."
+  seErrou="O certo é cerca de 50%. O que conta são os pares de pessoas (23 × 22 ÷ 2 = 253), não só o seu aniversário."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Espaço amostral e probabilidade
+
+O <Termo cor="azul">espaço amostral</Termo> é o conjunto de **todos os resultados possíveis** de um experimento. Um <Termo cor="verde">evento</Termo> é qualquer parte dele (ex.: "sair número par"). Se os resultados são **igualmente prováveis**, vale a fórmula dos casos favoráveis sobre os possíveis.
+
+<TabelaDeDoisDados />
+
+<Brincando titulo="Dois dados: por que o 7 aparece tanto">
+
+Lance dois dados e some. Será que 2 e 7 são igualmente fáceis? Para tirar **2**, você precisa de 1 e 1: só um jeito. Para tirar **7**, vale 1 e 6, 2 e 5, 3 e 4, 4 e 3, 5 e 2, 6 e 1: seis jeitos!
+
+Cada par de faces tem a mesma chance (1/36), mas a soma 7 tem seis pares que a formam. Por isso o 7 é seis vezes mais provável que o 2. Todo jogo de tabuleiro com dois dados usa esse fato (como o Banco Imobiliário e o Catan).
+
+</Brincando>
+
+<ExemploResolvido titulo="Soma 8 com dois dados">
+  <Passo>O espaço amostral tem 6 × 6 = 36 resultados igualmente prováveis.</Passo>
+  <Passo>Os que somam 8: (2, 6), (3, 5), (4, 4), (5, 3), (6, 2): são **5**.</Passo>
+  <Passo>P = 5/36 ≈ 0,139, ou **13,9%**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num dado comum, qual a probabilidade de sair número par?" resposta="1/2" dica="Pares: 2, 4 e 6." resolucao="3 casos favoráveis em 6: 3/6 = 1/2." />
+
+<Exercicio enunciado="Num dado comum, qual a probabilidade de sair um número maior que 4?" resposta="1/3" dica="Os favoráveis são 5 e 6." resolucao="2 casos em 6: 2/6 = 1/3." />
+
+<Exercicio enunciado="Uma urna tem 3 bolas vermelhas e 7 azuis. Qual a probabilidade de sortear uma vermelha?" resposta="3/10" dica="Favoráveis ÷ total." resolucao="3 em 10 bolas: 3/10." />
+
+<Exercicio enunciado="Com dois dados, qual a probabilidade de a soma ser 7?" resposta="1/6" dica="Seis pares somam 7, entre 36." resolucao="6/36 = 1/6." />
+
+<Exercicio enunciado="Com dois dados, qual a probabilidade de a soma ser 12?" resposta="1/36" dica="Só (6, 6)." resolucao="Só um caso em 36: 1/36." />
+
+### Complementar: o "pelo menos um"
+
+Como **todas** as probabilidades somam 1, a de um evento acontecer é 1 menos a de **não** acontecer. Para os problemas de "pelo menos um", isso poupa muito trabalho.
+
+<Formula>
+  <Linha>P(não A) = 1 − P(A)</Linha>
+  <Linha>P(pelo menos um) = 1 − P(nenhum)</Linha>
+</Formula>
+
+<Brincando titulo="Complementar: o caminho mais curto">
+
+Para saber a chance de "pelo menos uma cara" em 3 lançamentos, você teria que somar os casos de 1, 2 e 3 caras, que é trabalhoso. O atalho é olhar o **único** caso em que o pedido **falha**: nenhuma cara, ou seja, coroa, coroa, coroa. Esse caso tem chance (1/2)³ = 1/8.
+
+Então "pelo menos uma cara" é todo o resto: 1 − 1/8 = **7/8**. É como achar o caminho para casa: em vez de listar todas as ruas certas, você mede só o trecho errado e tira do total.
+
+</Brincando>
+
+<ExemploResolvido titulo="Pelo menos uma cara em três lançamentos">
+  <Passo>Espaço amostral: 2 × 2 × 2 = 8 resultados.</Passo>
+  <Passo>O único em que **não** sai nenhuma cara: coroa, coroa, coroa. Probabilidade 1/8.</Passo>
+  <Passo>P(pelo menos uma cara) = 1 − 1/8 = **7/8** (87,5%).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A chance de chover amanhã é 0,3. Qual a chance de não chover?" resposta="0,7" dica="1 − P." resolucao="1 − 0,3 = 0,7." />
+
+<Exercicio enunciado="Em 3 lançamentos de uma moeda, qual a probabilidade de sair pelo menos uma cara?" resposta="7/8" dica="1 − P(nenhuma cara)." resolucao="1 − 1/8 = 7/8." />
+
+<Exercicio enunciado="Com dois dados, qual a probabilidade de sair pelo menos um 6?" resposta="11/36" dica="Nenhum 6: 5 × 5 = 25 casos." resolucao="1 − 25/36 = 11/36." />
+
+## "Ou" e a união de eventos
+
+Para a chance de acontecer **A ou B**, soma-se as duas e **tira-se a parte contada duas vezes** (a interseção, "A e B"):
+
+<Formula>
+  <Linha>P(A ou B) = P(A) + P(B) − P(A e B)</Linha>
+</Formula>
+
+Quando os eventos são <Termo cor="amarelo">mutuamente exclusivos</Termo> (não podem acontecer juntos), P(A e B) = 0 e basta somar.
+
+<UniaoDeEventos />
+
+<Brincando titulo="União: contar a pizza duas vezes">
+
+Numa turma, metade gosta de pizza e 40% gostam de hambúrguer, e 20% gostam dos dois. Quantos gostam de pelo menos um? Se somar 50% + 40%, você chega a 90%, mas os 20% que gostam dos dois foram contados **duas vezes**, uma em cada grupo.
+
+Tire um dos dois: 50% + 40% − 20% = **70%**. Como num desenho de dois círculos que se encontram: a parte do meio só entra uma vez.
+
+</Brincando>
+
+<ExemploResolvido titulo="Rei ou dama no baralho">
+  <Passo>Num baralho de 52 cartas, há 4 reis e 4 damas. Nenhuma carta é rei e dama ao mesmo tempo: eventos exclusivos.</Passo>
+  <Passo>P(rei) = 4/52. P(dama) = 4/52.</Passo>
+  <Passo>P(rei ou dama) = 4/52 + 4/52 = 8/52 = **2/13**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num baralho de 52 cartas, qual a probabilidade de tirar um rei ou uma dama?" resposta="2/13" dica="São 4 + 4 cartas favoráveis." resolucao="8/52 = 2/13." />
+
+<Exercicio enunciado="P(A) = 0,5, P(B) = 0,3 e P(A e B) = 0,1. Quanto vale P(A ou B)?" resposta="0,7" dica="Some e tire a interseção." resolucao="0,5 + 0,3 − 0,1 = 0,7." />
+
+## "E" e os eventos independentes
+
+Dois eventos são <Termo cor="coral">independentes</Termo> quando um **não influencia** o outro (dois lançamentos de moeda, dois dados). Então a chance de **os dois acontecerem** é o produto:
+
+<Formula>
+  <Linha>P(A e B) = P(A) × P(B)</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Três caras seguidas">
+  <Passo>Cada lançamento é independente, com P(cara) = 1/2.</Passo>
+  <Passo>P(3 caras) = 1/2 × 1/2 × 1/2 = **1/8**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a probabilidade de sair cara em 3 lançamentos seguidos de uma moeda (3 caras)?" resposta="1/8" dica="(1/2)³." resolucao="1/8." />
+
+<Exercicio enunciado="P(A) = 0,4 e P(B) = 0,5, independentes. Quanto vale P(A e B)?" resposta="0,2" dica="Multiplique." resolucao="0,4 × 0,5 = 0,2." />
+
+<Aprofundar titulo="A lei dos grandes números e a falácia do apostador">
+
+A **lei dos grandes números** diz: quanto mais vezes você repete um experimento, mais a **frequência relativa** (caras ÷ lançamentos) se aproxima da probabilidade (1/2). Repare que ela fala da **frequência**, e não da **diferença absoluta**: com 10.000 lançamentos, é comum ter 60 caras a mais que coroas, e mesmo assim a frequência fica perto de 50% (50,3%).
+
+Ela **não** diz que o futuro "compensa" o passado. Depois de uma sequência de caras, a moeda não fica "devendo" coroas. A diferença apenas se **dilui** com a chegada de lançamentos novos.
+
+</Aprofundar>
+
+## Probabilidade condicional
+
+Às vezes você recebe uma **informação** e precisa atualizar a chance. A probabilidade de A **sabendo que B aconteceu** é escrita P(A | B), e vale:
+
+<Formula>
+  <Linha>P(A | B) = P(A e B) ÷ P(B)</Linha>
+</Formula>
+
+Ou seja, em vez de olhar para todos os casos, você olha só os casos em que B ocorreu, e vê em quantos deles A também ocorre.
+
+<Brincando titulo="Condicional: a sala menor">
+
+Numa escola, 40% dos alunos usam óculos, e 10% usam óculos e jogam xadrez. Qual a chance de um aluno **de óculos** jogar xadrez? Você já sabe que ele usa óculos, então não está mais olhando a escola toda: está olhando só a "sala menor" dos de óculos. Nessa sala, os que jogam xadrez são 10 em cada 40: **1/4**.
+
+É a regra P(A | B) = P(A e B) ÷ P(B) = 10% ÷ 40% = 1/4. A informação nova (usa óculos) **diminui o universo** em que se calcula a chance.
+
+</Brincando>
+
+<ExemploResolvido titulo="Dois dados, o primeiro deu 3">
+  <Passo>Sabemos que o primeiro dado deu 3. O universo agora tem só 6 casos: (3,1), (3,2), (3,3), (3,4), (3,5), (3,6).</Passo>
+  <Passo>A soma ser 8 exige o segundo dado igual a 5: só um caso.</Passo>
+  <Passo>P = **1/6**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Lançam-se dois dados. Sabendo que o primeiro deu 3, qual a probabilidade de a soma ser 8?" resposta="1/6" dica="Só o segundo dado importa: precisa ser 5." resolucao="1/6." />
+
+### Tirar sem repor
+
+Quando você tira uma bola e **não a devolve**, as chances seguintes mudam, porque o total diminuiu.
+
+<ExemploResolvido titulo="Duas bolas vermelhas, sem reposição">
+  <Passo>A urna tem 4 bolas vermelhas e 6 azuis (10 no total). Tiram-se duas, sem devolver.</Passo>
+  <Passo>Primeira vermelha: 4/10.</Passo>
+  <Passo>Sabendo disso, restam 3 vermelhas em 9 bolas: 3/9.</Passo>
+  <Passo>P(duas vermelhas) = 4/10 × 3/9 = 12/90 = **2/15**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma urna tem 4 bolas vermelhas e 6 azuis. Tiram-se duas, sem devolver. Qual a probabilidade de as duas serem vermelhas?" resposta="2/15" dica="4/10 × 3/9." resolucao="12/90 = 2/15." />
+
+<Exercicio enunciado="Um casal tem dois filhos e pelo menos um é menina. Qual a probabilidade de os dois serem meninas?" resposta="1/3" dica="Os casos possíveis são MM, MH e HM (HH está fora)." resolucao="Dos 3 casos, só 1 tem duas meninas: 1/3." />
+
+## O teste que acerta 90% e engana
+
+Vamos ao exemplo mais importante da cápsula. Uma doença atinge **1% da população**. Um teste a detecta em **90%** dos doentes, mas dá **alarme falso em 10%** dos saudáveis. Você faz o teste e dá positivo. Qual a chance de estar doente? A maioria acha que **90%**. Veja de verdade.
+
+<TesteDeDoenca />
+
+<Brincando titulo="Teste positivo: o alarme do prédio">
+
+Imagine um alarme de incêndio muito sensível, que toca em 90% dos incêndios mas também toca "por engano" em 10% dos dias sem fogo. Num prédio onde incêndio é **raríssimo** (1 dia em 100), o alarme toca. Foi incêndio?
+
+Em 1000 dias, há 10 incêndios (o alarme toca em 9) e 990 dias sem fogo (o alarme toca em 99). São 108 dias de alarme, e só 9 com fogo de verdade: **8,3%**. Quando o evento é raro, os alarmes falsos são muito mais numerosos que os verdadeiros.
+
+</Brincando>
+
+<ExemploResolvido titulo="Árvore de 1000 pessoas">
+  <Passo>De 1000 pessoas, 1% (10) têm a doença e 990 não.</Passo>
+  <Passo>O teste acerta 90% dos doentes: 9 positivos verdadeiros.</Passo>
+  <Passo>Erra em 10% dos saudáveis: 99 falsos positivos.</Passo>
+  <Passo>Total de positivos: 9 + 99 = 108.</Passo>
+  <Passo>P(doente | positivo) = 9 ÷ 108 = 1/12 ≈ **8,3%**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Usando o exemplo acima (9 positivos verdadeiros e 99 falsos), qual a probabilidade de estar doente dado um teste positivo? (como fração)" resposta="1/12" dica="9 dividido por 9 + 99." resolucao="9/108 = 1/12." />
+
+<Aprofundar titulo="O teorema de Bayes">
+
+O raciocínio acima é o <Termo cor="azul">teorema de Bayes</Termo>. Em símbolos, para uma doença D e um teste positivo T:
+
+P(D | T) = P(T | D) × P(D) ÷ P(T)
+
+No exemplo: P(T | D) = 0,9, P(D) = 0,01 e P(T) = 0,9 × 0,01 + 0,1 × 0,99 = 0,108. Então P(D | T) = 0,009 ÷ 0,108 ≈ 0,083. O teorema formaliza o que a árvore de 1000 pessoas mostrou: o que importa é a **proporção de positivos que são verdadeiros**, e isso depende muito de **quão rara** é a doença.
+
+Por isso, em saúde, testes em pessoas **com sintomas** (onde a doença é mais comum) são bem mais confiáveis do que testes em massa na população toda.
+
+</Aprofundar>
+
+## Valor esperado
+
+Se você repetisse uma aposta muitas vezes, quanto ganharia **em média** por rodada? É o <Termo cor="verde">valor esperado</Termo>: soma de cada resultado vezes a sua probabilidade.
+
+<Formula>
+  <Linha>E = (valor 1 × P1) + (valor 2 × P2) + …</Linha>
+</Formula>
+
+Para um dado: E = (1 + 2 + 3 + 4 + 5 + 6) ÷ 6 = **3,5**. Você nunca tira 3,5 num lançamento, mas, em média, é isso.
+
+<Brincando titulo="Valor esperado: a média de muitas rodadas">
+
+Um jogo da feira paga R$ 10 se você acertar, com chance de 1 em 5, e nada se errar. Se você jogar **mil vezes**, deve acertar umas 200, ganhando cerca de R$ 2.000. Dividido por mil jogadas, são R$ 2 **por jogada**: esse é o valor esperado.
+
+Se a entrada custar R$ 3, você perde em média R$ 1 por jogada. Um jogo só é "justo" quando o preço da entrada é igual ao valor esperado. Cassinos e loterias cobram **mais** que o valor esperado: é assim que lucram.
+
+</Brincando>
+
+<ExemploResolvido titulo="Esperança de um jogo">
+  <Passo>Um jogo paga R$ 100 com probabilidade 1/20, e nada no resto.</Passo>
+  <Passo>E = 100 × 1/20 + 0 × 19/20 = **R$ 5** por jogada.</Passo>
+  <Passo>Pagar R$ 8 para jogar é, em média, perder R$ 3 por partida.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um jogo paga R$ 100 com chance de 1/20 e nada no resto. Qual o valor esperado, em reais?" resposta="5" dica="100 × 1/20." resolucao="100 ÷ 20 = 5." />
+
+<Exercicio enunciado="Qual o valor esperado do resultado de um dado comum?" resposta="3,5" dica="Média de 1 a 6." resolucao="21 ÷ 6 = 3,5." />
+
+## O paradoxo do aniversário
+
+Voltando ao gancho. Calcule a chance de **ninguém** repetir aniversário numa sala de n pessoas. A primeira pessoa pode ter qualquer data. A segunda precisa evitar a primeira: 364/365. A terceira precisa evitar as duas anteriores: 363/365. E assim por diante. A chance de **nenhuma coincidência** é o produto, e a de **pelo menos uma** é o complementar.
+
+<Formula>
+  <Linha>P(coincidência) = 1 − (365/365 × 364/365 × 363/365 × …)</Linha>
+</Formula>
+
+Com **23 pessoas**, o produto cai para 0,493, e a chance de coincidência é de **50,7%**. Com 57 pessoas, passa de **99%**. Parece absurdo, mas o que importa é o número de **pares**: 23 pessoas formam 253 pares, e cada um tem 1/365 de chance de coincidir.
+
+<ExemploResolvido titulo="Três pessoas">
+  <Passo>Chance de as 3 terem datas **todas diferentes**: 365/365 × 364/365 × 363/365 ≈ 0,992.</Passo>
+  <Passo>Chance de pelo menos duas coincidirem: 1 − 0,992 = **0,008** (cerca de 0,8%).</Passo>
+  <Passo>Com 3 pessoas há 3 pares, e cada um tem 1/365: 3/365 ≈ 0,8%, coerente.</Passo>
+</ExemploResolvido>
+
+<Aprofundar titulo="Monty Hall e outras armadilhas da intuição">
+
+O **problema de Monty Hall** é outro caso famoso: num programa de auditório com 3 portas (um carro e duas cabras), você escolhe uma, o apresentador abre uma das **outras duas**, mostrando uma cabra, e oferece a troca. Trocar dobra a chance de ganhar (de 1/3 para 2/3). A discussão ficou famosa em 1990, quando a colunista Marilyn vos Savant respondeu o problema numa revista e recebeu milhares de cartas de leitores (inclusive matemáticos) que discordavam. Está tudo na cápsula de Monty Hall.
+
+Outras armadilhas: o **paradoxo dos dois filhos** (visto nos exercícios), a **falácia do apostador** e a **negligência da taxa-base** (esquecer que a doença é rara, como no teste).
+
+</Aprofundar>
+
+## Erros comuns
+
+- **Achar que a moeda "compensa".** Depois de 5 caras, a próxima ainda é 1/2.
+- **Somar probabilidades de eventos que podem ocorrer juntos** sem descontar a interseção.
+- **Multiplicar para eventos que dependem um do outro** (tirar sem repor): a segunda chance muda.
+- **Confundir P(A | B) com P(B | A).** "Quem tem a doença dá positivo" não é o mesmo que "quem deu positivo tem a doença".
+- **Esquecer que só vale casos favoráveis ÷ possíveis quando os casos são igualmente prováveis.**
+- **Confiar na intuição** em aniversários e testes: confira com a conta.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Num dado comum, qual a probabilidade de sair um número ímpar?',
+    opcoes: ['1/3', '1/2', '1/6'],
+    correta: 1,
+    explicacao: 'Ímpares: 1, 3 e 5. São 3 em 6, ou seja, 1/2.',
+  },
+  {
+    enunciado: 'A probabilidade de um evento é sempre um número:',
+    opcoes: ['entre 0 e 1', 'maior que 1', 'negativo ou positivo'],
+    correta: 0,
+    explicacao: '0 quer dizer impossível e 1, certo. Nada fica fora desse intervalo.',
+  },
+  {
+    enunciado: 'Com dois dados, qual soma é a mais provável?',
+    opcoes: ['6', '7', '12'],
+    correta: 1,
+    explicacao: 'A soma 7 pode sair de 6 maneiras (1 e 6, 2 e 5, 3 e 4 e as trocadas): 6/36.',
+  },
+  {
+    enunciado: 'A chance de chover é 20%. A chance de não chover é:',
+    opcoes: ['20%', '80%', '100%'],
+    correta: 1,
+    explicacao: 'Complementar: 100% − 20% = 80%.',
+  },
+  {
+    enunciado: 'Uma moeda deu cara 5 vezes seguidas. A chance de dar cara no 6º lançamento é:',
+    opcoes: ['menor que 1/2', '1/2', 'maior que 1/2'],
+    correta: 1,
+    explicacao: 'Os lançamentos são independentes: a moeda não tem memória. Continua 1/2.',
+  },
+  {
+    enunciado: 'Qual a probabilidade de 3 caras seguidas em 3 lançamentos?',
+    opcoes: ['1/8', '1/6', '3/8'],
+    correta: 0,
+    explicacao: '1/2 × 1/2 × 1/2 = 1/8.',
+  },
+  {
+    enunciado: 'P(A) = 0,6, P(B) = 0,5 e P(A e B) = 0,3. Quanto vale P(A ou B)?',
+    opcoes: ['1,1', '0,8', '0,3'],
+    correta: 1,
+    explicacao: '0,6 + 0,5 − 0,3 = 0,8.',
+  },
+  {
+    enunciado: 'Para calcular a chance de "pelo menos uma cara em 4 lançamentos", o atalho é:',
+    opcoes: ['somar os casos de 1, 2, 3 e 4 caras', '1 − P(nenhuma cara) = 1 − 1/16', 'multiplicar 1/2 quatro vezes'],
+    correta: 1,
+    explicacao: 'O complementar de "pelo menos uma" é "nenhuma": 1 − (1/2)⁴ = 15/16.',
+  },
+  {
+    enunciado: 'Duas bolas são tiradas, sem reposição, de uma urna com 2 vermelhas e 3 azuis. A chance de as duas serem vermelhas é:',
+    opcoes: ['4/25', '1/10', '2/5'],
+    correta: 1,
+    explicacao: '2/5 × 1/4 = 2/20 = 1/10. Depois da primeira, sobram 1 vermelha em 4 bolas.',
+  },
+  {
+    enunciado: 'Numa sala com 23 pessoas, a chance de duas fazerem aniversário no mesmo dia é de cerca de:',
+    opcoes: ['6%', '25%', '50%'],
+    correta: 2,
+    explicacao: 'São 253 pares de pessoas, e a chance de nenhuma coincidência é cerca de 49%: a de coincidência é cerca de 51%.',
+  },
+  {
+    enunciado: 'Um teste de 90% de acerto dá positivo para uma doença que atinge 1% da população (com 10% de alarmes falsos). A chance de a pessoa estar doente é, aproximadamente:',
+    opcoes: ['90%', '50%', '8%'],
+    correta: 2,
+    explicacao: 'De 1000 pessoas: 9 positivos verdadeiros e 99 falsos. 9 ÷ 108 ≈ 8,3%. Quando a doença é rara, os falsos positivos dominam.',
+  },
+  {
+    enunciado: 'Um jogo paga R$ 20 com chance de 1/4 e nada no resto. O valor esperado por jogada é:',
+    opcoes: ['R$ 5', 'R$ 10', 'R$ 20'],
+    correta: 0,
+    explicacao: '20 × 1/4 = 5.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Probabilidade:** casos favoráveis ÷ casos possíveis (igualmente prováveis). Vai de 0 a 1.
+- **Complementar:** P(não A) = 1 − P(A). "Pelo menos um" = 1 − P(nenhum).
+- **União:** P(A ou B) = P(A) + P(B) − P(A e B). Exclusivos: só soma.
+- **Independentes:** P(A e B) = P(A) × P(B). A moeda não tem memória.
+- **Condicional:** P(A | B) = P(A e B) ÷ P(B). Sem reposição, as chances mudam.
+- **Teste e doença rara:** a maioria dos positivos pode ser alarme falso. Use uma árvore de 1000 pessoas.
+- **Valor esperado:** média dos resultados ponderada pelas probabilidades. Dado: 3,5.
+- **Aniversário:** com 23 pessoas, cerca de 50,7%; com 57, mais de 99%.
+
+**Um pouco de história.** Em 1654, as cartas de Pascal e Fermat sobre um jogo interrompido deram início à teoria. Bernoulli provou a lei dos grandes números em 1713, Bayes ensinou a atualizar chances com informação nova e Laplace levou tudo à ciência. Em 1933 Kolmogorov deu a ela uma base rigorosa.
+
+</Resumo>
+
+Daqui, a probabilidade abre caminho para a estatística: como usar amostras para descobrir algo sobre uma população inteira.
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,444 @@
+import VetorEntreDoisPontos from '../../../../components/simulacoes/VetorEntreDoisPontos'
+import SomaDeVetores from '../../../../components/simulacoes/SomaDeVetores'
+import VetorVezesNumero from '../../../../components/simulacoes/VetorVezesNumero'
+import AviaoNoVento from '../../../../components/simulacoes/AviaoNoVento'
+import ProdutoEscalarAngulo from '../../../../components/simulacoes/ProdutoEscalarAngulo'
+import DecomposicaoDeForca from '../../../../components/simulacoes/DecomposicaoDeForca'
+
+{/* Fatos históricos conferidos na Wikipedia (Euclidean vector, Dot product, Parallelogram law, Vector calculus), listados no meta.ts. */}
+
+<Etapa id="gancho">
+
+Um avião parte de uma cidade rumo ao leste, a 200 km/h. Mas há um vento de 60 km/h soprando para o **norte**. O piloto aponta o nariz do avião exatamente para o leste. O avião chega ao destino? **Não**: ele é empurrado para o lado e vai parar mais ao norte. Para chegar, o piloto precisa apontar um pouco para o **sul**. Quanto? A resposta está em uma ferramenta de duas informações juntas: **tamanho e direção**.
+
+Essa ferramenta é o <Termo cor="azul">vetor</Termo>. Ele está nas previsões de rota dos aviões e navios, nas forças da física, nos movimentos dos personagens de jogos e nos gráficos 3D. É um dos conceitos mais úteis da matemática do ensino médio.
+
+<Palpite
+  chave="inicial"
+  pergunta="Um barco anda a 30 km/h para o leste, e a correnteza leva a água a 40 km/h para o norte. A velocidade do barco em relação à margem é:"
+  opcoes={['70 km/h (soma direta)', '50 km/h', '10 km/h (diferença)']}
+/>
+
+Nesta cápsula você vai ver o que é um vetor, como somá-los e esticá-los, como a soma se faz com **componentes**, o que é o **produto escalar** e como as forças e os ventos se decompõem.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Muito antes de ter nome, a ideia de vetor já aparecia no problema de combinar movimentos e forças.
+
+<LinhaDoTempo marcos={[
+  { ano: '1586', texto: 'Simon Stevin, matemático flamengo, usa a regra do paralelogramo para somar forças.' },
+  { ano: '1687', texto: 'Newton apresenta, nos Principia, a regra do paralelogramo para a composição de forças e velocidades.' },
+  { ano: '1799 a 1806', texto: 'Wessel e Argand representam números complexos como setas no plano, uma ideia vizinha dos vetores.' },
+  { ano: '1843', texto: 'William Hamilton descobre os quatérnios e usa as palavras "vetor" e "escalar".' },
+  { ano: 'Anos 1880', texto: 'Josiah Willard Gibbs e Oliver Heaviside criam o cálculo vetorial moderno, mais simples que os quatérnios.' },
+  { ano: 'Séc. 20 e 21', texto: 'Os vetores viram a linguagem da física, da engenharia e dos gráficos de computador.' },
+]} />
+
+## Setas que se somam
+
+Quando duas pessoas empurram uma caixa em direções diferentes, o resultado não é a soma dos números, mas a soma das **setas**. Stevin e Newton viram que a força final é a diagonal do paralelogramo formado pelas duas forças. Era a primeira vez que direção e intensidade entravam juntas numa conta.
+
+## Hamilton, a ponte e os quatérnios
+
+Hamilton passou anos procurando uma forma de multiplicar "números em três dimensões", como os complexos fazem no plano. Em 1843, passeando por uma ponte em Dublin, teve a ideia dos quatérnios e a gravou com um canivete na pedra. A "parte vetorial" dos quatérnios deu origem à palavra **vetor**, do latim "portador": aquele que carrega algo de um ponto a outro.
+
+## O cálculo vetorial moderno
+
+Gibbs (EUA) e Heaviside (Inglaterra) perceberam que os quatérnios eram complicados demais para a física. Pegaram só a parte vetorial e criaram uma notação limpa, com soma, produto escalar e produto vetorial. As equações do eletromagnetismo de Maxwell, que eram enormes, ficaram escritas em quatro linhas curtas. Daí em diante, vetores viraram a língua da física.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Número com direção
+
+Algumas grandezas se descrevem com **um número só**: temperatura (25 °C), massa (3 kg), tempo (10 s). São as <Termo cor="verde">grandezas escalares</Termo>. Outras precisam de **tamanho, direção e sentido**: se alguém diz "ande 5 metros", você pergunta "para onde?". Deslocamento, velocidade e força são assim: as <Termo cor="azul">grandezas vetoriais</Termo>.
+
+Um **vetor** é a seta que representa uma grandeza vetorial: o **comprimento** da seta é o módulo (o quanto), a **reta** em que ela está é a direção, e a **ponta** diz o sentido.
+
+<Brincando titulo="Vetor: a dica do tesouro">
+
+Uma dica de caça ao tesouro diz "ande 10 passos". Sem mais, você não sabe onde o tesouro está. A dica completa é "ande 10 passos **para o norte**". O vetor é essa dica completa: tem **quanto** (10 passos), **qual reta** (norte-sul) e **que lado** (norte, e não sul).
+
+Duas pessoas em lugares diferentes, seguindo a mesma dica, andam o mesmo vetor, mesmo partindo de pontos distintos. Por isso o vetor guarda só "quanto e para onde", e não "onde começa".
+
+</Brincando>
+
+## 2. Somar setas
+
+Para somar dois vetores, "encaixe" a segunda seta na **ponta** da primeira. A seta que vai do **início da primeira até a ponta da segunda** é a soma. Em números, é só somar as componentes: o que andou de lado + o que andou de lado, o que subiu + o que subiu.
+
+<Brincando titulo="Soma de vetores: o caminho no mapa">
+
+Você anda 3 quarteirões para o leste e depois 4 para o norte. O quanto você se afastou do ponto de partida? Não é 3 + 4 = 7 quarteirões, porque as direções são diferentes: em linha reta, você está a **5 quarteirões** (o triângulo 3-4-5).
+
+Somar vetores é isso: juntar dois deslocamentos num só, o atalho em linha reta entre o começo e o fim. A soma dos comprimentos só é igual ao comprimento da soma quando os dois vetores apontam para o mesmo lado.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Um barco anda a 30 km/h para o leste, e a correnteza leva a água a 40 km/h para o norte. A velocidade do barco em relação à margem é:"
+  opcoes={['70 km/h (soma direta)', '50 km/h', '10 km/h (diferença)']}
+  correta={1}
+  explicacao="As duas velocidades são perpendiculares, então formam os catetos de um triângulo retângulo: a resultante é √(30² + 40²) = √2500 = 50 km/h, na diagonal. Só se somam os módulos diretamente quando os vetores apontam para o mesmo lado."
+>
+
+Veja o avião e o vento. Mexa no rumo e na velocidade do vento e observe a velocidade em relação ao solo:
+
+<AviaoNoVento />
+
+Agora veja a soma de dois vetores quaisquer, e experimente a subtração:
+
+<SomaDeVetores />
+
+Agora o palpite do começo. O barco a 30 km/h para o leste, com correnteza de 40 km/h para o norte, anda em relação à margem a:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['70 km/h (soma direta)', '50 km/h', '10 km/h (diferença)']}
+  correta={1}
+  seAcertou="Isso: √(30² + 40²) = 50 km/h. É o triângulo 3-4-5 em escala."
+  seErrou="O certo é 50 km/h. As velocidades são perpendiculares, então a resultante é a hipotenusa: √(900 + 1600) = 50."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Vetor e componentes
+
+No plano, um vetor se descreve por suas <Termo cor="azul">componentes</Termo>: quanto ele anda na horizontal (x) e na vertical (y). Escrevemos **u = (x, y)**. Por exemplo, u = (3, 4) anda 3 para a direita e 4 para cima.
+
+O vetor de um ponto A até um ponto B é a **diferença** das coordenadas: **AB = B − A**.
+
+<VetorEntreDoisPontos />
+
+<ExemploResolvido titulo="Vetor entre dois pontos">
+  <Passo>Seja A = (1, 2) e B = (4, 6).</Passo>
+  <Passo>AB = B − A = (4 − 1, 6 − 2) = **(3, 4)**.</Passo>
+  <Passo>Para ir de A até B, anda-se 3 para a direita e 4 para cima.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se A = (1, 2) e B = (4, 6), qual a componente x do vetor AB?" resposta="3" dica="4 − 1." resolucao="3." />
+
+<Exercicio enunciado="Com os mesmos pontos, qual a componente y do vetor AB?" resposta="4" dica="6 − 2." resolucao="4." />
+
+## Módulo
+
+O <Termo cor="verde">módulo</Termo> (comprimento) de u = (x, y) vem do teorema de Pitágoras:
+
+<Formula>
+  <Linha>|u| = √(x² + y²)</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Módulo do vetor (5, 12)">
+  <Passo>|u| = √(5² + 12²) = √(25 + 144) = √169.</Passo>
+  <Passo>√169 = **13**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o módulo do vetor (3, 4)?" resposta="5" dica="√(9 + 16)." resolucao="5." />
+
+<Exercicio enunciado="Qual o módulo do vetor (5, 12)?" resposta="13" dica="√(25 + 144)." resolucao="13." />
+
+<Exercicio enunciado="Quanto vale a distância entre os pontos A = (1, 1) e B = (4, 5)?" resposta="5" dica="É o módulo do vetor AB = (3, 4)." resolucao="5." />
+
+### Vetor unitário
+
+Um vetor de módulo 1 é um <Termo cor="amarelo">vetor unitário</Termo>. Para obter o unitário de u, divida cada componente pelo módulo.
+
+<Exercicio enunciado="O vetor unitário de (3, 4) tem componente x igual a quanto?" resposta="0,6" dica="3 ÷ 5." resolucao="3 ÷ 5 = 0,6 (e a componente y é 0,8)." />
+
+## Soma e subtração
+
+Somam-se (ou subtraem-se) as componentes correspondentes:
+
+<Formula>
+  <Linha>(x₁, y₁) + (x₂, y₂) = (x₁ + x₂, y₁ + y₂)</Linha>
+  <Linha>u − v = u + (−v)</Linha>
+</Formula>
+
+<SomaDeVetores />
+
+<ExemploResolvido titulo="Soma e diferença">
+  <Passo>u = (2, 3) e v = (1, −5).</Passo>
+  <Passo>u + v = (2 + 1, 3 + (−5)) = **(3, −2)**.</Passo>
+  <Passo>u − v = (2 − 1, 3 − (−5)) = **(1, 8)**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se u = (2, 3) e v = (1, −5), qual a componente y de u + v?" resposta="-2" dica="3 + (−5)." resolucao="−2." />
+
+<Exercicio enunciado="Se u = (5, 4) e v = (2, 6), qual a componente y de u − v?" resposta="-2" dica="4 − 6." resolucao="−2." />
+
+<Brincando titulo="Subtração de vetores: o caminho de volta">
+
+Subtrair um vetor é somar o **contrário** dele: a seta do mesmo tamanho, mas apontando para o lado oposto. Se você anda 5 metros para o leste e depois "desanda" 2 metros para o leste (ou seja, soma o vetor 2 metros para o **oeste**), chega a 3 metros do ponto de partida.
+
+É como desfazer um pedaço da viagem: a subtração é a soma do caminho de volta.
+
+</Brincando>
+
+## Vetor vezes um número
+
+Multiplicar um vetor por um número k multiplica **cada componente** por k. O vetor mantém a direção; se |k| for maior que 1, **estica**; se for menor que 1, **encolhe**; se k for negativo, **inverte** o sentido.
+
+<VetorVezesNumero />
+
+<ExemploResolvido titulo="Esticar e inverter">
+  <Passo>u = (2, −1).</Passo>
+  <Passo>3u = (6, −3): o triplo do tamanho, mesma direção e sentido.</Passo>
+  <Passo>−2u = (−4, 2): o dobro do tamanho, mesma direção, sentido contrário.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto vale a componente x de 3 · (2, −1)?" resposta="6" dica="3 × 2." resolucao="6." />
+
+<Exercicio enunciado="Os pontos A = (2, 4) e B = (6, 10). Qual a componente y do ponto médio de A e B?" resposta="7" dica="(4 + 10) ÷ 2." resolucao="7." />
+
+## Aplicação: o avião e o vento
+
+A velocidade do avião **em relação ao solo** é a **soma** de dois vetores: a velocidade do avião no ar e a velocidade do vento.
+
+<ExemploResolvido titulo="Barco na correnteza">
+  <Passo>Um barco anda a 30 km/h para o leste, e a correnteza empurra a 40 km/h para o norte.</Passo>
+  <Passo>Os vetores são perpendiculares: (30, 0) e (0, 40). A soma é (30, 40).</Passo>
+  <Passo>O módulo é √(30² + 40²) = √2500 = **50 km/h**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um barco anda a 30 km/h para o leste e a correnteza é de 40 km/h para o norte. Qual a velocidade em relação à margem, em km/h?" resposta="50" dica="Hipotenusa do triângulo 30-40." resolucao="50." />
+
+<Exercicio enunciado="Um avião voa a 220 km/h e o vento sopra de frente (contra), a 20 km/h. Qual a velocidade em relação ao solo, em km/h?" resposta="200" dica="Vetores opostos: subtrai." resolucao="220 − 20 = 200." />
+
+<Exercicio enunciado="Dois vetores opostos e de mesmo módulo são somados. Qual o módulo do resultado?" resposta="0" dica="Eles se cancelam." resolucao="0 (a soma é o vetor nulo)." />
+
+<Aprofundar titulo="Como o piloto corrige o rumo">
+
+Para voar exatamente para o leste com vento do sul para o norte, o piloto precisa apontar o nariz um pouco **para o sul**, de modo que a componente da velocidade do avião contra o vento **cancele** a componente do vento. Se o avião voa a 200 km/h e o vento é de 60 km/h, a componente norte-sul do avião deve ser −60 km/h, e o ângulo de correção é arcsen (60 ÷ 200) ≈ 17,5° para o sul.
+
+Esse é o chamado "ângulo de deriva". Navios e aviões o calculam o tempo todo, hoje com computadores de bordo que fazem a soma vetorial do vento a cada instante.
+
+</Aprofundar>
+
+## Decomposição de forças
+
+O contrário da soma é a **decomposição**: separar um vetor em duas componentes perpendiculares. Se você puxa uma caixa com uma corda inclinada em θ do chão, a força F se divide em:
+
+<Formula>
+  <Linha>componente horizontal: F · cos θ (arrasta a caixa)</Linha>
+  <Linha>componente vertical: F · sen θ (levanta a caixa)</Linha>
+</Formula>
+
+<DecomposicaoDeForca />
+
+<Brincando titulo="Decomposição: a sombra no chão e na parede">
+
+Acenda uma lanterna sobre um vetor (uma seta no ar). A sombra dele no chão é a componente horizontal; a sombra numa parede ao lado é a componente vertical. Cada sombra mostra "quanto da seta" vai para cada direção.
+
+Se a seta está inclinada de 60°, a sombra no chão é metade do comprimento (cos 60° = 0,5). Por isso, puxar uma corda muito inclinada arrasta pouco e levanta muito.
+
+</Brincando>
+
+<ExemploResolvido titulo="Puxar uma caixa">
+  <Passo>Uma força de 100 N é aplicada com a corda a 60° do chão.</Passo>
+  <Passo>Componente horizontal: 100 · cos 60° = 100 · 0,5 = **50 N**.</Passo>
+  <Passo>Componente vertical: 100 · sen 60° = 100 · 0,866 ≈ **86,6 N**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma força de 100 N forma 60° com o chão. Qual a componente horizontal, em newtons?" resposta="50" dica="100 · cos 60°." resolucao="50." />
+
+<Exercicio enunciado="Uma força de 80 N é aplicada na horizontal (0°). Qual a componente horizontal, em newtons?" resposta="80" dica="cos 0° = 1." resolucao="80." />
+
+## Produto escalar
+
+O <Termo cor="coral">produto escalar</Termo> de dois vetores é um **número** (e não um vetor), que mede o quanto eles "andam juntos". Dois jeitos de calcular:
+
+<Formula>
+  <Linha>u · v = x₁x₂ + y₁y₂</Linha>
+  <Linha>u · v = |u| · |v| · cos θ</Linha>
+</Formula>
+
+O sinal é revelador: **positivo** se o ângulo entre os vetores é agudo, **zero** se são perpendiculares, **negativo** se o ângulo é obtuso.
+
+<ProdutoEscalarAngulo />
+
+<Brincando titulo="Produto escalar: a sombra da lanterna">
+
+Imagine puxar um carrinho com uma corda. Quanto da sua força realmente **ajuda** o carrinho a andar para a frente? Só a parte da força que aponta na direção do movimento, ou seja, a "sombra" da força sobre a direção do carrinho. O produto escalar é exatamente o comprimento dessa sombra multiplicado pelo comprimento do deslocamento.
+
+Se você puxa a corda **na mesma direção** do movimento, toda a força ajuda (produto máximo). Se puxa **de lado** (perpendicular), nada ajuda (produto zero). Se puxa para trás, atrapalha (produto negativo). Na física, esse produto é o **trabalho** realizado.
+
+</Brincando>
+
+<ExemploResolvido titulo="Produto escalar e perpendicularidade">
+  <Passo>u = (2, 3) e v = (3, k). Para que sejam perpendiculares, u · v = 0.</Passo>
+  <Passo>u · v = 2·3 + 3·k = 6 + 3k = 0.</Passo>
+  <Passo>3k = −6, logo **k = −2**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto vale (2, 3) · (4, −1)?" resposta="5" dica="2·4 + 3·(−1)." resolucao="8 − 3 = 5." />
+
+<Exercicio enunciado="Para que (2, 3) e (3, k) sejam perpendiculares, qual o valor de k?" resposta="-2" dica="O produto escalar deve ser zero." resolucao="6 + 3k = 0, logo k = −2." />
+
+<Exercicio enunciado="Uma força (10, 0) N desloca um objeto por (3, 4) m. Qual o trabalho realizado, em joules? (Trabalho = F · d)" resposta="30" dica="10·3 + 0·4." resolucao="30 J." />
+
+### Ângulo entre vetores
+
+Da fórmula u · v = |u||v| cos θ, tira-se o ângulo: **cos θ = (u · v) ÷ (|u||v|)**.
+
+<ExemploResolvido titulo="Ângulo entre (1, 0) e (1, 1)">
+  <Passo>u · v = 1·1 + 0·1 = 1.</Passo>
+  <Passo>|u| = 1 e |v| = √2.</Passo>
+  <Passo>cos θ = 1 ÷ √2 ≈ 0,707, o que corresponde a **θ = 45°**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o ângulo, em graus, entre (1, 0) e (1, 1)?" resposta="45" dica="cos θ = 1 ÷ √2." resolucao="45°." />
+
+<Exercicio enunciado="Se u · v = 0 (com vetores não nulos), qual o ângulo entre eles, em graus?" resposta="90" dica="cos θ = 0." resolucao="90°." />
+
+<Aprofundar titulo="Vetores em 3D e o produto vetorial">
+
+Em três dimensões, o vetor ganha uma terceira componente: u = (x, y, z), e o módulo vira √(x² + y² + z²). Tudo o que vimos continua valendo, com uma parcela a mais. Os jogos em 3D usam esses vetores o tempo todo: a posição, a velocidade e a direção da luz são vetores.
+
+Existe ainda o **produto vetorial** (u × v), que dá como resultado um **vetor** perpendicular aos dois. Seu módulo é |u||v| sen θ, igual à área do paralelogramo formado por u e v. Ele aparece na física para descrever o torque e a força magnética. Em jogos, serve para calcular a "normal" de uma superfície, a direção que aponta para fora e determina como a luz bate.
+
+</Aprofundar>
+
+## A direção de um vetor: o ângulo
+
+Além do módulo, falta dizer **para onde** o vetor aponta. Em (x, y), o ângulo θ com o eixo horizontal sai da tangente: **tan θ = y ÷ x**. É a mesma trigonometria do triângulo retângulo que você viu: x é o cateto adjacente, y é o oposto, e o módulo é a hipotenusa. Voltando do módulo e do ângulo para as componentes, vale x = |u| cos θ e y = |u| sen θ, o que justifica a decomposição das forças.
+
+<ExemploResolvido titulo="Direção do vetor (1, 1)">
+  <Passo>tan θ = y ÷ x = 1 ÷ 1 = 1.</Passo>
+  <Passo>O ângulo cuja tangente vale 1 é **45°**.</Passo>
+  <Passo>O módulo é √2 ≈ 1,41: o vetor é a diagonal de um quadrado de lado 1.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o ângulo, em graus, do vetor (1, 1) com o eixo horizontal?" resposta="45" dica="tan θ = 1." resolucao="45°." />
+
+<Exercicio enunciado="Um vetor tem módulo 10 e ângulo 0° com o eixo horizontal. Qual a componente y dele?" resposta="0" dica="sen 0° = 0." resolucao="0 (o vetor é horizontal)." />
+
+## Vetores por toda parte
+
+- **Física:** velocidade, aceleração e força são vetores. A segunda lei de Newton é uma equação vetorial.
+- **Jogos e animação:** cada personagem tem um vetor de posição e outro de velocidade. A cada quadro, soma-se a velocidade à posição.
+- **GPS e mapas:** a rota é uma sequência de vetores de deslocamento.
+- **Inteligência artificial:** textos, imagens e sons são transformados em vetores com milhares de componentes. Dois itens parecidos têm vetores com ângulo pequeno, medido pelo produto escalar.
+- **Geometria analítica:** retas e planos podem ser descritos por pontos e vetores.
+
+## Erros comuns
+
+- **Somar módulos em vez de vetores.** |u + v| só é |u| + |v| quando apontam para o mesmo lado.
+- **Esquecer que AB = B − A** (e não A − B).
+- **Confundir o produto escalar (um número) com o vetor.**
+- **Esquecer o sinal** ao subtrair componentes negativas.
+- **Achar que vetor tem posição fixa.** O que importa é quanto e para onde, e não onde começa.
+- **Usar o ângulo errado** na decomposição: cos para o lado adjacente ao ângulo, sen para o oposto.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual das grandezas é vetorial?',
+    opcoes: ['temperatura', 'massa', 'velocidade'],
+    correta: 2,
+    explicacao: 'Velocidade tem módulo, direção e sentido. As outras duas só têm valor.',
+  },
+  {
+    enunciado: 'Se A = (2, 1) e B = (7, 4), o vetor AB é:',
+    opcoes: ['(5, 3)', '(−5, −3)', '(9, 5)'],
+    correta: 0,
+    explicacao: 'AB = B − A = (7 − 2, 4 − 1) = (5, 3).',
+  },
+  {
+    enunciado: 'O módulo de (6, 8) é:',
+    opcoes: ['14', '10', '48'],
+    correta: 1,
+    explicacao: '√(36 + 64) = √100 = 10.',
+  },
+  {
+    enunciado: '(1, 2) + (3, −5) é:',
+    opcoes: ['(4, −3)', '(4, 7)', '(−2, 7)'],
+    correta: 0,
+    explicacao: '1 + 3 = 4 e 2 − 5 = −3.',
+  },
+  {
+    enunciado: 'Multiplicar um vetor por −2 faz com que ele:',
+    opcoes: ['encolha pela metade', 'dobre de tamanho e inverta o sentido', 'gire 90°'],
+    correta: 1,
+    explicacao: '|−2| = 2 dobra o módulo, e o sinal negativo inverte o sentido.',
+  },
+  {
+    enunciado: 'Dois vetores perpendiculares de módulos 3 e 4 somados dão um vetor de módulo:',
+    opcoes: ['7', '5', '1'],
+    correta: 1,
+    explicacao: 'Pitágoras: √(9 + 16) = 5.',
+  },
+  {
+    enunciado: 'Um avião a 250 km/h tem vento de cauda (a favor) de 30 km/h. A velocidade em relação ao solo é:',
+    opcoes: ['280 km/h', '220 km/h', '250 km/h'],
+    correta: 0,
+    explicacao: 'Vetores no mesmo sentido: somam-se os módulos.',
+  },
+  {
+    enunciado: 'A componente horizontal de uma força F a um ângulo θ do chão é:',
+    opcoes: ['F sen θ', 'F cos θ', 'F tan θ'],
+    correta: 1,
+    explicacao: 'Horizontal: F cos θ. Vertical: F sen θ.',
+  },
+  {
+    enunciado: 'O produto escalar de (2, 3) e (4, −1) vale:',
+    opcoes: ['5', '11', '(8, −3)'],
+    correta: 0,
+    explicacao: '2·4 + 3·(−1) = 8 − 3 = 5. O resultado é um número.',
+  },
+  {
+    enunciado: 'Se u · v = 0 (com vetores não nulos), então:',
+    opcoes: ['u e v são paralelos', 'u e v são perpendiculares', 'u = v'],
+    correta: 1,
+    explicacao: 'cos θ = 0 quando θ = 90°.',
+  },
+  {
+    enunciado: 'Um produto escalar negativo indica que o ângulo entre os vetores é:',
+    opcoes: ['agudo', 'obtuso', 'reto'],
+    correta: 1,
+    explicacao: 'cos θ é negativo para ângulos entre 90° e 180°.',
+  },
+  {
+    enunciado: 'Uma força (10, 0) N desloca um corpo (3, 4) m. O trabalho (F · d) é:',
+    opcoes: ['30 J', '70 J', '50 J'],
+    correta: 0,
+    explicacao: '10·3 + 0·4 = 30 J. Só a componente da força na direção do deslocamento trabalha.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Vetor:** seta com módulo, direção e sentido; u = (x, y). Grandezas escalares só têm valor.
+- **AB = B − A.** Módulo: √(x² + y²). Unitário: dividir pelo módulo.
+- **Soma:** componente a componente (regra do paralelogramo). **Subtração:** somar o oposto.
+- **k · u:** multiplica cada componente; |k| &gt; 1 estica, k negativo inverte.
+- **Velocidade no solo:** vetor do avião no ar + vetor do vento.
+- **Decomposição:** F cos θ (horizontal) e F sen θ (vertical).
+- **Produto escalar:** x₁x₂ + y₁y₂ = |u||v| cos θ. Positivo: agudo; zero: perpendiculares; negativo: obtuso. Trabalho = F · d.
+
+**Um pouco de história.** Stevin (1586) e Newton (1687) já somavam forças pela regra do paralelogramo. Hamilton cunhou a palavra "vetor" ao inventar os quatérnios (1843), e Gibbs e Heaviside simplificaram tudo nos anos 1880, dando à física a linguagem que ela usa até hoje.
+
+</Resumo>
+
+Para fechar o Ensino Médio, uma cápsula sobre como **instruir um computador**: o pensamento computacional.
+
+<Conexoes />
+
+</Etapa>

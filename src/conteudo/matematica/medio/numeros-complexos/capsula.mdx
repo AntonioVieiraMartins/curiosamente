@@ -1,0 +1,446 @@
+import PlanoDeArgand from '../../../../components/simulacoes/PlanoDeArgand'
+import PotenciasDeI from '../../../../components/simulacoes/PotenciasDeI'
+import SomaDeComplexos from '../../../../components/simulacoes/SomaDeComplexos'
+import ProdutoComoRotacao from '../../../../components/simulacoes/ProdutoComoRotacao'
+import RaizesDaUnidade from '../../../../components/simulacoes/RaizesDaUnidade'
+import ConjuntoDeMandelbrot from '../../../../components/simulacoes/ConjuntoDeMandelbrot'
+
+{/* Fatos históricos conferidos na Wikipedia (Complex number, Imaginary unit, De Moivre's formula, Euler's formula, Root of unity), listados no meta.ts. */}
+
+<Etapa id="gancho">
+
+Qual é a raiz quadrada de **−1**? Durante séculos, a resposta dos matemáticos foi: "**não existe**". Afinal, qualquer número multiplicado por ele mesmo dá resultado positivo: 3 × 3 = 9 e (−3) × (−3) = 9. Mesmo assim, no século 16, alguém precisou dela para resolver uma equação do 3º grau, e **a conta funcionou**: o número imaginário apareceu no meio do caminho e sumiu no fim, deixando uma resposta real e correta.
+
+Hoje esse número, chamado <Termo cor="azul">i</Termo>, é essencial: aparece na eletricidade (corrente alternada), no som, nas imagens digitais, na mecânica quântica e nos fractais. O nome "imaginário" é só um apelido infeliz: é tão real quanto qualquer outro número, e muito útil.
+
+<Palpite
+  chave="inicial"
+  pergunta="Se i é um número tal que i × i = −1, quanto vale i elevado a 4 (i × i × i × i)?"
+  opcoes={['−1', '1', 'i']}
+/>
+
+Nesta cápsula você vai aprender a somar, multiplicar e dividir esses números, vê-los como **pontos num plano** e descobrir que multiplicar por um complexo é **esticar e girar**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A história dos complexos é a de um número que **ninguém queria** e que acabou sendo indispensável.
+
+<LinhaDoTempo marcos={[
+  { ano: '1545', texto: 'Cardano publica a fórmula da equação do 3º grau e menciona, quase de passagem, raízes quadradas de números negativos.' },
+  { ano: '1572', texto: 'Rafael Bombelli cria regras para calcular com essas raízes e mostra que levam a respostas reais.' },
+  { ano: '1637', texto: 'Descartes chama essas quantidades de "imaginárias", num sentido pejorativo.' },
+  { ano: '1748', texto: 'Euler publica a fórmula que liga exponencial, seno e cosseno.' },
+  { ano: '1797 a 1806', texto: 'Caspar Wessel e Jean-Robert Argand mostram que os complexos são pontos de um plano.' },
+  { ano: '1831', texto: 'Gauss populariza o plano complexo e usa o termo "número complexo".' },
+]} />
+
+## Bombelli e o número impossível
+
+Na equação x³ = 15x + 4, a fórmula de Cardano dá uma resposta que passa por √−121. Mas o próprio Cardano sabia que x = 4 é solução (4³ = 64 = 60 + 4). Bombelli, engenheiro e matemático de Bolonha, teve uma ideia ousada: tratar √−121 como se fosse um número comum e ver o que acontecia. Ao fazer as contas, as partes "impossíveis" **se cancelavam**, e sobrava exatamente 4. O número estranho era um **degrau**: servia para chegar à resposta real e depois sumia.
+
+## Imaginário, um nome injusto
+
+René Descartes batizou essas quantidades de "imaginárias", como crítica. O nome ficou, embora hoje a ideia seja natural. Euler escolheu o símbolo **i** para a unidade imaginária. Quando Wessel, Argand e Gauss mostraram que os complexos tinham uma imagem geométrica clara (pontos de um plano), a desconfiança acabou: o número "imaginário" era tão concreto quanto uma seta num mapa.
+
+## A fórmula mais bonita
+
+Euler descobriu, em 1748, que e^(iθ) = cos θ + i sen θ, ligando a exponencial às funções trigonométricas. Quando θ = 180° (π radianos), isso vira e^(iπ) = −1, ou e^(iπ) + 1 = 0, que reúne cinco números fundamentais (0, 1, e, i, π) numa só igualdade. Muitos matemáticos a consideram a equação mais elegante de todas.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Criar um número para quem faltava
+
+Com os números naturais, não dá para resolver x + 5 = 2. Inventaram-se os **negativos**. Com os inteiros, não dá para resolver 3x = 1. Inventaram-se as **frações**. Com os racionais, não dá para resolver x² = 2. Inventaram-se os **irracionais**. Falta resolver x² = −1: inventa-se o <Termo cor="azul">i</Termo>, definido por **i² = −1**.
+
+Cada ampliação parecia absurda no começo e acabou sendo normal. A dos complexos junta o i aos reais, formando números do tipo **a + bi**, em que a é a <Termo cor="verde">parte real</Termo> e b a <Termo cor="amarelo">parte imaginária</Termo>.
+
+<Brincando titulo="O número i: o botão de virar para a esquerda">
+
+Imagine que você está na reta numérica, olhando para os positivos. Multiplicar por **−1** é dar meia-volta (você passa a olhar para os negativos). Mas e se existisse um movimento que, **feito duas vezes**, desse a meia-volta? Esse movimento seria um **quarto de volta**: virar à esquerda, 90°.
+
+É exatamente o que o **i** faz: multiplicar por i gira 90° no sentido anti-horário. Duas vezes (i × i) dá meia-volta, ou seja, −1. Por isso i² = −1 não é mágica: é só um giro de 90°, feito duas vezes.
+
+</Brincando>
+
+## 2. Um plano em vez de uma reta
+
+Os números reais moram numa reta. Os complexos precisam de **duas** informações (a e b), então moram num **plano**: o eixo horizontal guarda a parte real e o vertical, a imaginária. O número 3 + 2i é o ponto (3, 2).
+
+## 3. Multiplicar é esticar e girar
+
+Num plano, cada número é uma seta que sai da origem. Multiplicar por outro complexo **estica** a seta (pelo comprimento do outro) e a **gira** (pelo ângulo do outro). É a razão de os complexos serem tão úteis para descrever **rotações**, ondas e vibrações.
+
+<Brincando titulo="Multiplicar: o zoom e o giro do mapa">
+
+Pense num mapa-múndi na tela do celular. Você pode dar **zoom** (aumentar) e **girar** o mapa com os dedos. Os dois movimentos juntos formam uma transformação que leva cada ponto para outro lugar. Multiplicar todos os pontos do plano por um número complexo faz exatamente isso: o módulo é o zoom e o ângulo é o giro.
+
+Se o módulo é 1, só gira; se o ângulo é 0, só amplia. Multiplicar por 2 é zoom de 2 vezes sem girar, e multiplicar por i é girar 90° sem ampliar.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Se i é um número tal que i × i = −1, quanto vale i elevado a 4 (i × i × i × i)?"
+  opcoes={['−1', '1', 'i']}
+  correta={1}
+  explicacao="i² = −1, então i⁴ = (i²)² = (−1)² = 1. As potências de i repetem em ciclo: i, −1, −i, 1, e de novo. Cada multiplicação por i é um giro de 90°, e quatro giros fecham a volta."
+>
+
+Gire a seta com o expoente e veja as potências de i repetirem em ciclo de 4:
+
+<PotenciasDeI />
+
+Agora o plano complexo. Mexa nas partes real e imaginária e veja o ponto, o módulo e o conjugado:
+
+<PlanoDeArgand />
+
+Agora o palpite do começo. i elevado a 4 vale:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['−1', '1', 'i']}
+  correta={1}
+  seAcertou="Isso: i⁴ = (i²)² = (−1)² = 1."
+  seErrou="O certo é 1. i² = −1, e i⁴ = (i²)² = (−1)² = 1."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## A unidade imaginária e as potências de i
+
+A <Termo cor="azul">unidade imaginária</Termo> i é definida por i² = −1. As suas potências repetem em ciclos de 4:
+
+<Formula>
+  <Linha>i⁰ = 1, i¹ = i, i² = −1, i³ = −i</Linha>
+  <Linha>i⁴ = 1 e o ciclo recomeça</Linha>
+</Formula>
+
+Para calcular iⁿ, divida n por 4 e olhe só o **resto**: ele diz qual posição do ciclo você ocupa.
+
+<ExemploResolvido titulo="Potências grandes de i">
+  <Passo>Calcular i²⁵: 25 ÷ 4 = 6, com resto **1**.</Passo>
+  <Passo>Logo, i²⁵ = i¹ = **i**.</Passo>
+  <Passo>E i¹⁰: 10 ÷ 4 = 2, resto 2. Logo i¹⁰ = i² = **−1**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto vale i²?" resposta="-1" dica="É a definição." resolucao="−1." />
+
+<Exercicio enunciado="Quanto vale i¹⁰⁰?" resposta="1" dica="100 é múltiplo de 4." resolucao="Resto 0: i⁰ = 1." />
+
+<Exercicio enunciado="i⁷ = −i. Qual o coeficiente de i (a parte imaginária) em i⁷?" resposta="-1" dica="7 ÷ 4 dá resto 3, e i³ = −i." resolucao="−1." />
+
+<Exercicio enunciado="Quanto vale i¹⁰ (a parte real do resultado)?" resposta="-1" dica="10 ÷ 4 dá resto 2." resolucao="i² = −1." />
+
+## Forma algébrica
+
+Todo complexo se escreve como <Termo cor="azul">z = a + bi</Termo>. Se b = 0, z é um número real; se a = 0 e b ≠ 0, é <Termo cor="amarelo">imaginário puro</Termo>. A soma e a subtração são feitas **parte a parte**.
+
+<SomaDeComplexos />
+
+<Brincando titulo="Soma de complexos: dois deslocamentos">
+
+Pense em andar num mapa quadriculado: 2 passos para a direita e 3 para cima (2 + 3i), depois mais 3 passos para a direita e 1 para baixo (3 − i). No total você andou 5 para a direita e 2 para cima: 5 + 2i.
+
+Somar complexos é somar deslocamentos: a parte real com a real (passos de lado), a imaginária com a imaginária (passos para cima ou baixo).
+
+</Brincando>
+
+<ExemploResolvido titulo="Soma e subtração">
+  <Passo>(3 + 2i) + (1 − 5i): parte real 3 + 1 = 4; parte imaginária 2 − 5 = −3.</Passo>
+  <Passo>Soma: **4 − 3i**.</Passo>
+  <Passo>(3 + 2i) − (1 − 5i) = (3 − 1) + (2 + 5)i = **2 + 7i**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em (3 + 2i) + (1 − 5i), qual a parte imaginária do resultado?" resposta="-3" dica="2 + (−5)." resolucao="−3." />
+
+<Exercicio enunciado="Em (3 + 2i) − (1 − 5i), qual a parte imaginária?" resposta="7" dica="2 − (−5)." resolucao="7." />
+
+## Multiplicação
+
+Multiplica-se como em polinômios (distributiva) e, no fim, troca-se **i² por −1**.
+
+<Formula>
+  <Linha>(a + bi)(c + di) = (ac − bd) + (ad + bc)i</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Produto de dois complexos">
+  <Passo>(2 + 3i)(1 + i) = 2·1 + 2·i + 3i·1 + 3i·i = 2 + 2i + 3i + 3i².</Passo>
+  <Passo>Como i² = −1, 3i² = −3.</Passo>
+  <Passo>Juntando: (2 − 3) + (2 + 3)i = **−1 + 5i**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No produto (2 + 3i)(1 + i), qual a parte real?" resposta="-1" dica="2 − 3." resolucao="−1." />
+
+<Exercicio enunciado="No produto (2 + 3i)(1 + i), qual a parte imaginária?" resposta="5" dica="2 + 3." resolucao="5." />
+
+<Exercicio enunciado="(1 + i)² = 2i. Qual a parte imaginária de (1 + i)²?" resposta="2" dica="1 + 2i + i² = 1 + 2i − 1." resolucao="2." />
+
+## Conjugado, módulo e divisão
+
+O <Termo cor="coral">conjugado</Termo> de a + bi é **a − bi**: troca o sinal da parte imaginária. No plano, é o espelho em relação ao eixo horizontal. O produto de um complexo pelo seu conjugado é sempre **real**:
+
+<Formula>
+  <Linha>(a + bi)(a − bi) = a² + b²</Linha>
+  <Linha>módulo: |z| = √(a² + b²)</Linha>
+</Formula>
+
+O módulo é a **distância** do ponto à origem (é o teorema de Pitágoras no plano!).
+
+<ExemploResolvido titulo="Módulo e conjugado">
+  <Passo>z = 3 + 4i. O módulo é √(3² + 4²) = √25 = **5**.</Passo>
+  <Passo>O conjugado é 3 − 4i.</Passo>
+  <Passo>Produto: (3 + 4i)(3 − 4i) = 9 − 12i + 12i − 16i² = 9 + 16 = **25** = |z|².</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o módulo de 3 + 4i?" resposta="5" dica="√(9 + 16)." resolucao="√25 = 5." />
+
+<Exercicio enunciado="Qual o módulo de 5 + 12i?" resposta="13" dica="√(25 + 144)." resolucao="√169 = 13." />
+
+<Exercicio enunciado="Quanto vale (3 + 4i)(3 − 4i)?" resposta="25" dica="a² + b²." resolucao="9 + 16 = 25." />
+
+### Dividir: o truque do conjugado
+
+Para dividir por um complexo, multiplica-se o numerador e o denominador pelo **conjugado do denominador**. O denominador vira um número real, e a divisão fica fácil.
+
+<Brincando titulo="Dividir: tirar o i debaixo da fração">
+
+Você já fez algo parecido ao tirar raiz do denominador: para simplificar 1/√2, multiplica-se em cima e embaixo por √2, e o denominador vira um número "limpo". Com complexos, o "limpa-denominador" é o conjugado: multiplicar por (1 + i) sobre (1 + i) é multiplicar por 1 (não muda o valor), mas arruma o denominador.
+
+O resultado: (a + bi) × (a − bi) = a² + b², um número real, sem i.
+
+</Brincando>
+
+<ExemploResolvido titulo="Divisão (1 + 2i) ÷ (1 − i)">
+  <Passo>Multiplica em cima e embaixo pelo conjugado do denominador, que é (1 + i).</Passo>
+  <Passo>Numerador: (1 + 2i)(1 + i) = 1 + i + 2i + 2i² = 1 + 3i − 2 = −1 + 3i.</Passo>
+  <Passo>Denominador: (1 − i)(1 + i) = 1 + 1 = 2.</Passo>
+  <Passo>Resultado: **(−1 + 3i) ÷ 2 = −0,5 + 1,5i**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na divisão (1 + 2i) ÷ (1 − i), qual a parte real do resultado?" resposta="-0,5" dica="Veja o exemplo resolvido." resolucao="−0,5." />
+
+<Exercicio enunciado="Qual a parte imaginária de (1 + 2i) ÷ (1 − i)?" resposta="1,5" dica="3 ÷ 2." resolucao="1,5." />
+
+## Equações que antes não tinham solução
+
+Com os complexos, **toda** equação do 2º grau tem solução. Se o delta é negativo, √Δ é um número imaginário. Por exemplo, x² + 4 = 0 dá x² = −4, e x = ±2i.
+
+<ExemploResolvido titulo="Resolver x² − 2x + 5 = 0">
+  <Passo>Delta: (−2)² − 4·1·5 = 4 − 20 = −16.</Passo>
+  <Passo>√−16 = √16 · √−1 = 4i.</Passo>
+  <Passo>x = (2 ± 4i) ÷ 2 = **1 ± 2i**.</Passo>
+  <Passo>As duas raízes são conjugadas uma da outra, o que sempre ocorre quando os coeficientes são reais.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="As raízes de x² − 2x + 5 = 0 são 1 + 2i e 1 − 2i. Qual a parte imaginária da raiz com sinal positivo?" resposta="2" dica="Veja o exemplo." resolucao="2." />
+
+<Exercicio enunciado="Resolvendo x² + 4 = 0, as raízes são ±bi. Qual o valor de b?" resposta="2" dica="x² = −4." resolucao="x = ±2i." />
+
+## Forma polar
+
+Em vez de (a, b), podemos descrever um ponto por **distância** e **ângulo**. O módulo r = |z| e o <Termo cor="verde">argumento</Termo> θ (o ângulo com o eixo real positivo) dão a <Termo cor="azul">forma polar</Termo>:
+
+<Formula>
+  <Linha>z = r · (cos θ + i · sen θ)</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Forma polar de 1 + i">
+  <Passo>Módulo: √(1² + 1²) = **√2** ≈ 1,41.</Passo>
+  <Passo>O ponto (1, 1) está na diagonal: o ângulo é **45°** (tangente igual a 1).</Passo>
+  <Passo>Logo, 1 + i = √2 · (cos 45° + i sen 45°).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o argumento (em graus) de 1 + i?" resposta="45" dica="O ponto (1, 1)." resolucao="45°." />
+
+### O produto na forma polar
+
+Na forma polar, **multiplicar** é fácil: os módulos se **multiplicam** e os ângulos se **somam**.
+
+<ProdutoComoRotacao />
+
+<ExemploResolvido titulo="Produto na forma polar">
+  <Passo>z₁ tem módulo 2 e ângulo 30°. z₂ tem módulo 3 e ângulo 60°.</Passo>
+  <Passo>O produto tem módulo 2 · 3 = **6** e ângulo 30° + 60° = **90°**.</Passo>
+  <Passo>Um ângulo de 90° com módulo 6 é o ponto (0, 6), isto é, **6i**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="z₁ tem módulo 2 e ângulo 30°; z₂ tem módulo 3 e ângulo 60°. Qual o módulo de z₁·z₂?" resposta="6" dica="Multiplicam-se os módulos." resolucao="2 × 3 = 6." />
+
+<Exercicio enunciado="Com os mesmos z₁ e z₂, qual o ângulo (em graus) de z₁·z₂?" resposta="90" dica="Somam-se os ângulos." resolucao="30 + 60 = 90." />
+
+<Aprofundar titulo="A fórmula de De Moivre e a de Euler">
+
+Se multiplicar soma ângulos, elevar a uma potência n **multiplica o ângulo por n**. É a <Termo cor="azul">fórmula de De Moivre</Termo>: [r(cos θ + i sen θ)]ⁿ = rⁿ(cos nθ + i sen nθ). Por exemplo, (cos 20° + i sen 20°)⁹ tem ângulo 180°, que dá cos 180° + i sen 180° = **−1**.
+
+A fórmula de Euler leva isso mais longe: e^(iθ) = cos θ + i sen θ. Com ela, a regra "ângulos somam" vira a regra das exponenciais, e^(iα)·e^(iβ) = e^(i(α + β)). Esse é o motivo de a engenharia elétrica e de o processamento de sinais usarem complexos: eles descrevem ondas (seno e cosseno) de forma compacta.
+
+</Aprofundar>
+
+<Exercicio enunciado="Pela fórmula de De Moivre, (cos 20° + i sen 20°)⁹ tem ângulo 180°. Qual a parte real do resultado?" resposta="-1" dica="cos 180° = −1." resolucao="−1." />
+
+## Raízes da unidade
+
+Quais números z cumprem zⁿ = 1? Há **n** soluções complexas, e elas se distribuem **igualmente** em volta do círculo de raio 1, formando os vértices de um polígono regular de n lados. A primeira é sempre z = 1, e as seguintes giram 360° ÷ n.
+
+<RaizesDaUnidade />
+
+<Brincando titulo="Raízes da unidade: as horas do relógio">
+
+Num relógio, as 12 marcas das horas estão a 30° uma da outra. Pense nelas como números complexos de módulo 1. Se você girar 12 vezes de 30°, dá uma volta completa de 360°, e volta ao ponto de partida (o "1" do relógio). Por isso cada marca elevada à 12ª potência vale 1.
+
+As 12 marcas são justamente as **12 raízes de z¹² = 1**. Raízes da unidade são só as marcas de um relógio com n horas.
+
+</Brincando>
+
+<ExemploResolvido titulo="Raízes cúbicas de 1">
+  <Passo>São 3 raízes, a 360° ÷ 3 = 120° uma da outra, começando em 0°.</Passo>
+  <Passo>Ângulos: 0°, 120° e 240°. Todas com módulo 1.</Passo>
+  <Passo>A primeira é 1. As outras duas são −1/2 + (√3/2)i e −1/2 − (√3/2)i. Os três pontos formam um triângulo equilátero.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o ângulo (em graus) da raiz cúbica de 1 que vem logo depois de z = 1?" resposta="120" dica="360 ÷ 3." resolucao="120°." />
+
+<Aprofundar titulo="A soma das raízes da unidade é zero">
+
+Se você soma as n raízes de zⁿ = 1, o resultado é **zero** (para n ≥ 2). Geometricamente, o polígono regular está "equilibrado" em volta da origem: para cada seta há outras que a compensam. Algebricamente, isso sai das relações de Girard: o polinômio zⁿ − 1 não tem termo em zⁿ⁻¹, então a soma das raízes é 0.
+
+Esse fato é a base da **transformada de Fourier**, que decompõe sons e imagens em ondas e permite comprimir arquivos (MP3, JPEG).
+
+</Aprofundar>
+
+## Os fractais: complexos em ação
+
+O conjunto de Mandelbrot, que você viu em Fractais, vive no plano complexo. Cada ponto c do plano é testado repetindo z → z² + c, partindo de z = 0. Se os números nunca fogem para o infinito, c está no conjunto. A conta é só multiplicar e somar complexos, como você acabou de aprender.
+
+<ConjuntoDeMandelbrot />
+
+<ExemploResolvido titulo="Duas voltas da regra z → z² + c com c = i">
+  <Passo>Começa em z₀ = 0. Primeira volta: z₁ = 0² + i = **i**.</Passo>
+  <Passo>Segunda volta: z₂ = i² + i = −1 + i.</Passo>
+  <Passo>Terceira: z₃ = (−1 + i)² + i = (1 − 2i − 1) + i = −2i + i = **−i**.</Passo>
+  <Passo>Quarta: z₄ = (−i)² + i = −1 + i. A partir daí, repete: os valores ficam presos (nunca fogem), e c = i pertence ao conjunto.</Passo>
+</ExemploResolvido>
+
+## Erros comuns
+
+- **Achar que i² = 1.** É −1.
+- **Esquecer de trocar i² por −1** ao multiplicar.
+- **Somar parte real com parte imaginária** (3 + 2i não é 5i nem 5).
+- **Esquecer o conjugado na divisão.**
+- **Usar a distância errada no módulo:** é √(a² + b²), sem o i.
+- **Achar que a equação x² + 4 = 0 "não tem solução".** Nos complexos, tem duas.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'A unidade imaginária i é definida por:',
+    opcoes: ['i = −1', 'i² = −1', 'i² = 1'],
+    correta: 1,
+    explicacao: 'i é o número cujo quadrado é −1.',
+  },
+  {
+    enunciado: 'Quanto vale i³?',
+    opcoes: ['i', '−i', '−1'],
+    correta: 1,
+    explicacao: 'i³ = i² · i = (−1) · i = −i.',
+  },
+  {
+    enunciado: 'Quanto vale i⁵⁰ (50 ÷ 4 dá resto 2)?',
+    opcoes: ['1', '−1', 'i'],
+    correta: 1,
+    explicacao: 'i⁵⁰ = i² = −1.',
+  },
+  {
+    enunciado: 'Qual a parte imaginária de 5 − 3i?',
+    opcoes: ['5', '−3', '3i'],
+    correta: 1,
+    explicacao: 'A parte imaginária é o coeficiente de i, com o sinal: −3.',
+  },
+  {
+    enunciado: '(2 + i) + (3 − 4i) vale:',
+    opcoes: ['5 − 3i', '5 + 5i', '6 − 4i'],
+    correta: 0,
+    explicacao: 'Parte real: 2 + 3 = 5. Parte imaginária: 1 − 4 = −3.',
+  },
+  {
+    enunciado: '(1 + i)(1 − i) vale:',
+    opcoes: ['0', '2', '1 − i²'],
+    correta: 1,
+    explicacao: '(1 + i)(1 − i) = 1 − i² = 1 + 1 = 2. É o produto de um complexo pelo seu conjugado.',
+  },
+  {
+    enunciado: 'O módulo de 6 + 8i é:',
+    opcoes: ['10', '14', '2'],
+    correta: 0,
+    explicacao: '√(36 + 64) = √100 = 10.',
+  },
+  {
+    enunciado: 'O conjugado de 4 + 7i é:',
+    opcoes: ['−4 − 7i', '4 − 7i', '7 + 4i'],
+    correta: 1,
+    explicacao: 'O conjugado troca só o sinal da parte imaginária.',
+  },
+  {
+    enunciado: 'Para dividir por 2 + i, multiplica-se em cima e embaixo por:',
+    opcoes: ['2 − i', '−2 − i', 'i'],
+    correta: 0,
+    explicacao: 'Pelo conjugado do denominador, que torna o denominador real.',
+  },
+  {
+    enunciado: 'As raízes de x² + 9 = 0 são:',
+    opcoes: ['3 e −3', '3i e −3i', 'não existem'],
+    correta: 1,
+    explicacao: 'x² = −9, logo x = ±3i.',
+  },
+  {
+    enunciado: 'Na forma polar, multiplicar dois complexos significa:',
+    opcoes: ['somar os módulos e multiplicar os ângulos', 'multiplicar os módulos e somar os ângulos', 'somar tudo'],
+    correta: 1,
+    explicacao: 'Os módulos se multiplicam e os ângulos se somam: esticar e girar.',
+  },
+  {
+    enunciado: 'As raízes quartas de 1 estão nos vértices de:',
+    opcoes: ['um triângulo equilátero', 'um quadrado', 'um pentágono'],
+    correta: 1,
+    explicacao: 'São 4 pontos igualmente espaçados (90°): 1, i, −1 e −i, os vértices de um quadrado.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **i:** definido por i² = −1. Potências repetem em ciclo de 4: 1, i, −1, −i.
+- **Complexo:** z = a + bi, com parte real a e parte imaginária b. É o ponto (a, b) do plano.
+- **Soma e subtração:** parte a parte. **Produto:** distributiva, trocando i² por −1.
+- **Conjugado:** a − bi. **Módulo:** |z| = √(a² + b²). (a + bi)(a − bi) = a² + b².
+- **Divisão:** multiplique em cima e embaixo pelo conjugado do denominador.
+- **Equações:** toda equação do 2º grau tem solução; com delta negativo, as raízes são conjugadas.
+- **Forma polar:** z = r(cos θ + i sen θ). Produto: multiplica módulos e soma ângulos. De Moivre: potências multiplicam o ângulo.
+- **Raízes de zⁿ = 1:** polígono regular de n lados no círculo unitário.
+
+**Um pouco de história.** Cardano e Bombelli toparam com raízes de negativos ao resolver equações do 3º grau (1545 e 1572). Descartes os chamou de "imaginários" e o nome ficou. Euler deu a fórmula com seno e cosseno (1748), Wessel e Argand desenharam o plano e Gauss o popularizou, fazendo dos complexos um número como os outros.
+
+</Resumo>
+
+Daqui, falta só a ideia de **seta com direção e tamanho** em geral: os vetores.
+
+<Conexoes />
+
+</Etapa>

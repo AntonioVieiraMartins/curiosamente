@@ -1,0 +1,404 @@
+import DesvioPassoAPasso from '../../../../components/simulacoes/DesvioPassoAPasso'
+import CurvaNormalInterativa from '../../../../components/simulacoes/CurvaNormalInterativa'
+import TabuleiroDeGalton from '../../../../components/simulacoes/TabuleiroDeGalton'
+import EscoreZ from '../../../../components/simulacoes/EscoreZ'
+import TeoremaCentralDoLimite from '../../../../components/simulacoes/TeoremaCentralDoLimite'
+
+{/* Fatos históricos conferidos na Wikipedia (Normal distribution, Standard deviation, Galton board, Central limit theorem), listadas no meta.ts. QI com média 100 e desvio 15 é uma convenção de várias escalas; os exemplos numéricos são ilustrativos. */}
+
+<Etapa id="gancho">
+
+Duas turmas fazem a mesma prova. As **duas** tiram média 5. Na turma A, todos os alunos tiraram 5. Na turma B, metade tirou 0 e metade tirou 10. A média diz que as turmas são iguais, mas é óbvio que **não são**: na B, a professora tem dois mundos dentro da sala.
+
+O que faltou foi uma medida de <Termo cor="azul">dispersão</Termo>: um número que diga o quanto os dados **se espalham** em volta da média. Com ela, entra em cena a mais famosa de todas as curvas da estatística: o **sino** da <Termo cor="verde">distribuição normal</Termo>.
+
+<Palpite
+  chave="inicial"
+  pergunta="Numa distribuição em forma de sino (normal), que fração dos valores fica a até 2 desvios padrão da média?"
+  opcoes={['Cerca de 50%', 'Cerca de 68%', 'Cerca de 95%']}
+/>
+
+Nesta cápsula você vai medir o espalhamento (variância e desvio padrão), conhecer a regra **68–95–99,7**, comparar valores de escalas diferentes com o **escore z** e descobrir por que o sino aparece em tantos lugares da natureza.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A curva em forma de sino parece ter sido "descoberta" em vários lugares ao mesmo tempo, porque aparece quando muitas pequenas causas se somam.
+
+<LinhaDoTempo marcos={[
+  { ano: '1733', texto: 'Abraham de Moivre usa a curva para aproximar as chances de muitos lançamentos de moeda.' },
+  { ano: '1809', texto: 'Carl Friedrich Gauss usa a curva para descrever erros de medições astronômicas, e ela passa a ser chamada de "gaussiana".' },
+  { ano: '1810', texto: 'Laplace demonstra a ideia que vira o teorema central do limite.' },
+  { ano: '1835', texto: 'Adolphe Quételet mostra que medidas do corpo humano seguem o sino.' },
+  { ano: '1870 e 1880', texto: 'Francis Galton constrói o tabuleiro de pinos para mostrar o sino se formando.' },
+  { ano: '1893', texto: 'Karl Pearson cunha o termo "desvio padrão".' },
+]} />
+
+## Gauss e os erros do astrônomo
+
+Quando vários astrônomos mediam a posição de uma mesma estrela, cada um chegava num valor um pouco diferente. Gauss percebeu que esses **erros** se espalham de um jeito regular: muitos erros pequenos, poucos grandes, igualmente para os dois lados. Ele deu a esse padrão uma fórmula, e a curva ganhou o nome dele. Um século e meio depois, a nota de 10 marcos alemã chegou a trazer o retrato de Gauss e a curva ao lado.
+
+## Quételet e o "homem médio"
+
+O belga Adolphe Quételet mediu, por exemplo, o tórax de milhares de soldados escoceses e viu que os valores formavam o mesmo sino. Daí nasceu a ideia do "homem médio". Ele viu que **quase todos ficam perto da média**, e pouquíssimos nas pontas. Esse retrato do "típico" mudou a maneira de ver as pessoas e a sociedade.
+
+## O tabuleiro de Galton
+
+Francis Galton, primo de Charles Darwin, inventou uma máquina para **ver** o sino nascer: um tabuleiro vertical cheio de pinos, no qual bolinhas caem batendo de pino em pino, indo para a esquerda ou para a direita ao acaso. No fundo, as bolinhas se acumulam em colunas, e o desenho vira um sino. Aqui, o acaso comum produz uma ordem bonita.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Mesma média, histórias diferentes
+
+Voltando às turmas: A tem notas 5, 5, 5, 5 e B tem 0, 10, 0, 10. Na A, **ninguém** se afasta da média. Na B, **todo mundo** está a 5 pontos dela. Precisamos de um número que meça esse afastamento típico: é o <Termo cor="amarelo">desvio padrão</Termo>.
+
+<Brincando titulo="Dispersão: dois arqueiros, mesmo centro">
+
+Dois arqueiros atiram 10 flechas cada. O arqueiro A coloca todas as flechas **juntas**, em volta do centro do alvo. O arqueiro B espalha as flechas pelo alvo todo, com algumas na ponta de cima e outras na de baixo, de forma que, em média, o "centro de massa" das flechas também é o centro.
+
+A **média** dos dois é a mesma: o centro. Mas qualquer um prefere o A, que é **consistente**. A dispersão mede justamente isso: o quanto cada flecha se afasta do centro.
+
+</Brincando>
+
+## 2. O sino
+
+Muitos conjuntos de dados da natureza (altura de adultos, erros de medida, pesos de pães de uma padaria) têm o mesmo formato: **muitos valores no meio** e cada vez menos nas pontas, simétrico dos dois lados. É a <Termo cor="verde">curva normal</Termo>. Ela é definida só por dois números: a **média** (onde fica o centro) e o **desvio padrão** (o quão larga ela é).
+
+<Brincando titulo="O sino: a fila de altura">
+
+Alinhe mil adultos por altura, de baixo para cima, e pare para contar quantos há em cada faixa de 2 cm. No meio (perto de 1,70 m) há uma multidão. Nas pontas, pouquíssimas pessoas: algum jogador de basquete de 2,10 m, alguém de 1,40 m.
+
+Se desenhar uma coluna para cada faixa, a silhueta é um **sino**: gordo no meio e fininho nas pontas. Quase todo mundo está perto do "típico". Isso se repete em tantas coisas que o sino virou o símbolo da estatística.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Numa distribuição em forma de sino (normal), que fração dos valores fica a até 2 desvios padrão da média?"
+  opcoes={['Cerca de 50%', 'Cerca de 68%', 'Cerca de 95%']}
+  correta={2}
+  explicacao="A regra 68–95–99,7 diz: a até 1 desvio, cerca de 68%; a até 2 desvios, cerca de 95%; a até 3, cerca de 99,7%."
+>
+
+Primeiro, veja o sino se formar sozinho. Solte bolinhas no tabuleiro de Galton:
+
+<TabuleiroDeGalton />
+
+Agora brinque com a curva normal. Mude a média e o desvio padrão, e marque 1, 2 ou 3 desvios para ver quanto dos dados cabem lá dentro:
+
+<CurvaNormalInterativa />
+
+Agora o palpite do começo. A até 2 desvios padrão da média, ficam:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Cerca de 50%', 'Cerca de 68%', 'Cerca de 95%']}
+  correta={2}
+  seAcertou="Isso: cerca de 95% dos valores ficam a até 2 desvios da média."
+  seErrou="O certo é cerca de 95%. A até 1 desvio são 68%, e a até 2 desvios, 95%."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Amplitude e desvio
+
+A medida mais simples é a <Termo cor="azul">amplitude</Termo>: maior valor menos menor valor. Só que ela olha **apenas as pontas** e ignora o que acontece no meio.
+
+Uma ideia melhor é olhar o <Termo cor="coral">desvio</Termo> de cada valor: a distância (com sinal) dele até a média, **valor − média**. Para a turma B (0, 10, 0, 10, com média 5), os desvios são −5, +5, −5, +5. Se somar tudo para ter um "desvio típico", dá **zero**: os negativos cancelam os positivos. (Isso sempre acontece, com qualquer conjunto de dados.)
+
+<Brincando titulo="O truque do quadrado: não deixar os sinais se cancelarem">
+
+Suponha que você e um amigo caminham em linha reta: você dá 5 passos para a frente e ele 5 para trás. Somando as direções, dá zero e parece que ninguém se mexeu. Mas os dois andaram, e bastante. O que importa para medir "o quanto se afastaram" é o **tamanho** da caminhada, sem o sentido.
+
+Elevar ao quadrado resolve: (+5)² e (−5)² dão ambos 25. O sinal some, e **afastar-se mais pesa mais** (um desvio de 10 vale 100, mas um de 5 vale só 25).
+
+</Brincando>
+
+<ExemploResolvido titulo="Amplitude, média e desvios">
+  <Passo>Dados: 2, 4, 4, 4, 5, 5, 7, 9.</Passo>
+  <Passo>Amplitude: 9 − 2 = **7**.</Passo>
+  <Passo>Média: (2 + 4 + 4 + 4 + 5 + 5 + 7 + 9) ÷ 8 = 40 ÷ 8 = **5**.</Passo>
+  <Passo>Desvios (valor − média): −3, −1, −1, −1, 0, 0, +2, +4. Somados: 0.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a amplitude dos dados 2, 4, 4, 4, 5, 5, 7, 9?" resposta="7" dica="Maior menos menor." resolucao="9 − 2 = 7." />
+
+<Exercicio enunciado="Qual a média dos dados 2, 4, 4, 4, 5, 5, 7, 9?" resposta="5" dica="40 ÷ 8." resolucao="40 ÷ 8 = 5." />
+
+## Variância e desvio padrão
+
+A <Termo cor="amarelo">variância</Termo> é a **média dos desvios ao quadrado**. O <Termo cor="amarelo">desvio padrão</Termo> é a **raiz quadrada** da variância, o que traz o resultado de volta à unidade original dos dados (metros, reais, pontos).
+
+<Formula>
+  <Linha>variância = [ (x₁ − média)² + (x₂ − média)² + … ] ÷ n</Linha>
+  <Linha>desvio padrão = √variância</Linha>
+</Formula>
+
+<DesvioPassoAPasso />
+
+<ExemploResolvido titulo="Desvio padrão passo a passo">
+  <Passo>Dados: 2, 4, 4, 4, 5, 5, 7, 9. Média: 5.</Passo>
+  <Passo>Desvios ao quadrado: 9, 1, 1, 1, 0, 0, 4, 16.</Passo>
+  <Passo>Somados: 9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32.</Passo>
+  <Passo>Variância: 32 ÷ 8 = **4**.</Passo>
+  <Passo>Desvio padrão: √4 = **2**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a variância dos dados 2, 4, 4, 4, 5, 5, 7, 9?" resposta="4" dica="A soma dos desvios ao quadrado é 32; divida por 8." resolucao="32 ÷ 8 = 4." />
+
+<Exercicio enunciado="Qual o desvio padrão dos dados 2, 4, 4, 4, 5, 5, 7, 9?" resposta="2" dica="Raiz da variância." resolucao="√4 = 2." />
+
+<Exercicio enunciado="Qual o desvio padrão dos dados 10, 10, 10, 10?" resposta="0" dica="Ninguém se afasta da média." resolucao="Todos os desvios são 0, então o desvio padrão é 0." />
+
+<Exercicio enunciado="Qual o desvio padrão das notas 0, 10, 0 e 10 (turma B, média 5)?" resposta="5" dica="Cada desvio vale 5 ou −5." resolucao="Desvios² = 25 cada. Variância = 25. Desvio padrão = 5." />
+
+### Mudar a escala dos dados
+
+O que acontece com o desvio padrão quando você transforma todos os dados?
+
+- **Somar** uma constante a todos (+10): o desvio padrão **não muda** (tudo desloca junto).
+- **Multiplicar** todos por um número k: o desvio padrão fica **multiplicado por |k|**.
+
+<ExemploResolvido titulo="Acrescentar pontos na prova">
+  <Passo>Uma turma tem desvio padrão 2. A professora soma 10 pontos a todas as notas.</Passo>
+  <Passo>As notas se deslocam todas juntas: as distâncias entre elas não mudam. Desvio padrão: **2**.</Passo>
+  <Passo>Se em vez disso triplicasse todas as notas, o desvio padrão iria a 3 × 2 = **6**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Os dados têm desvio padrão 2. Somando 10 a todos, qual o novo desvio padrão?" resposta="2" dica="Deslocar não muda o espalhamento." resolucao="Fica 2." />
+
+<Exercicio enunciado="Os dados têm desvio padrão 2. Multiplicando todos por 3, qual o novo desvio padrão?" resposta="6" dica="Multiplica-se por 3." resolucao="3 × 2 = 6." />
+
+<Aprofundar titulo="Variância populacional e amostral, e o coeficiente de variação">
+
+Quando os dados são só uma **amostra**, calcula-se a variância dividindo por **n − 1** (e não por n). É a chamada correção de Bessel: ela compensa o fato de a amostra, em geral, ficar um pouco "apertada" em relação à população. Para o exemplo acima, a variância amostral seria 32 ÷ 7 ≈ 4,57. Nas aulas do ensino médio, costuma-se usar a divisão por n, como fizemos.
+
+O <Termo cor="azul">coeficiente de variação</Termo> é o desvio padrão dividido pela média (em %). Serve para comparar dispersões de dados em **escalas diferentes**. Se a altura média é 170 cm com desvio 10 cm, o coeficiente é 10 ÷ 170 ≈ 5,9%. Se o peso médio é 70 kg com desvio de 14 kg, é 20%: o peso é relativamente **mais disperso** que a altura.
+
+</Aprofundar>
+
+<Exercicio enunciado="Média 50 e desvio padrão 10. Qual o coeficiente de variação, em porcentagem?" resposta="20" dica="10 ÷ 50." resolucao="10 ÷ 50 = 0,2 = 20%." />
+
+## A distribuição normal
+
+A <Termo cor="verde">distribuição normal</Termo> é uma curva em forma de sino, simétrica em torno da **média**. Dois números a definem: a **média** (posição do pico) e o **desvio padrão** (a largura: maior desvio, sino mais largo e baixo).
+
+<CurvaNormalInterativa />
+
+A regra mais útil é a <Termo cor="azul">regra 68–95–99,7</Termo>:
+
+- A até **1 desvio** da média: cerca de **68%** dos dados.
+- A até **2 desvios**: cerca de **95%**.
+- A até **3 desvios**: cerca de **99,7%**.
+
+<Brincando titulo="A regra 68–95–99,7: o alvo de dardos">
+
+Pense num alvo de dardos jogado por alguém bom, mas não perfeito. A maioria dos dardos cai perto do centro, e poucos caem longe. Desenhe um círculo de raio 1 (um desvio): dentro dele ficam cerca de 2 em cada 3 dardos. Um círculo de raio 2 pega quase todos (95 em 100), e o de raio 3 praticamente os 100.
+
+Os dardos "maluco-fora-do-alvo" (além de 3 desvios) são raríssimos: 3 em 1000. Se algo cai tão longe assim, vale desconfiar de que **não é do mesmo grupo**.
+
+</Brincando>
+
+<ExemploResolvido titulo="Notas de QI">
+  <Passo>Em muitos testes de QI, a escala foi feita com média 100 e desvio padrão 15.</Passo>
+  <Passo>Entre 85 e 115 (a 1 desvio): cerca de **68%** das pessoas.</Passo>
+  <Passo>Entre 70 e 130 (a 2 desvios): cerca de **95%**.</Passo>
+  <Passo>Acima de 130: metade dos 5% restantes, ou seja, cerca de **2,5%**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Média 100 e desvio padrão 15 (normal). Que porcentagem fica entre 85 e 115?" resposta="68" dica="A até 1 desvio." resolucao="Cerca de 68%." />
+
+<Exercicio enunciado="Média 100 e desvio padrão 15 (normal). Que porcentagem fica entre 70 e 130?" resposta="95" dica="A até 2 desvios." resolucao="Cerca de 95%." />
+
+<Exercicio enunciado="Numa normal, que porcentagem fica acima de média + 2 desvios? (use 95% dentro e simetria)" resposta="2,5" dica="Sobram 5% para as duas pontas." resolucao="5% ÷ 2 = 2,5%." />
+
+## Escore z: comparando o incomparável
+
+Quem foi melhor: um aluno que tirou 75 numa prova de média 60, ou outro que tirou 8 numa de média 6? As escalas são diferentes. O <Termo cor="coral">escore z</Termo> resolve: ele diz **quantos desvios padrão** o valor está acima (positivo) ou abaixo (negativo) da média.
+
+<Formula>
+  <Linha>z = (valor − média) ÷ desvio padrão</Linha>
+</Formula>
+
+<EscoreZ />
+
+<Brincando titulo="Escore z: a régua do grupo">
+
+Imagine que cada grupo tem a sua régua, e o tamanho de cada "centímetro" é o desvio padrão do grupo. O escore z responde: "quantos centímetros da régua do **meu grupo** eu estou acima do centro?". Assim, um aluno 2 desvios acima da média está a 2 "centímetros", seja a prova de 100 pontos ou de 10.
+
+Com a mesma régua para todos, dá para comparar notas, alturas e salários de escalas completamente diferentes.
+
+</Brincando>
+
+<ExemploResolvido titulo="Duas provas diferentes">
+  <Passo>Prova de Matemática: média 60, desvio 5. Ana tirou 75: z = (75 − 60) ÷ 5 = **3**.</Passo>
+  <Passo>Prova de História: média 6, desvio 1. Beto tirou 8: z = (8 − 6) ÷ 1 = **2**.</Passo>
+  <Passo>Ana ficou **3 desvios** acima da média, e Beto 2. Em relação aos seus grupos, a de Ana foi a nota mais rara.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Média 100 e desvio padrão 15. Qual o escore z de quem tem 130?" resposta="2" dica="(130 − 100) ÷ 15." resolucao="30 ÷ 15 = 2." />
+
+<Exercicio enunciado="Média 100 e desvio padrão 15. Qual o escore z de quem tem 70?" resposta="-2" dica="Abaixo da média, o z é negativo." resolucao="(70 − 100) ÷ 15 = −2." />
+
+<Exercicio enunciado="A altura média é 170 cm, com desvio padrão de 10 cm. Qual o escore z de quem mede 185 cm?" resposta="1,5" dica="15 ÷ 10." resolucao="(185 − 170) ÷ 10 = 1,5." />
+
+<Exercicio enunciado="Prova com média 60 e desvio 5. Qual o escore z da nota 75?" resposta="3" dica="15 ÷ 5." resolucao="3." />
+
+## Por que o sino aparece em todo lugar
+
+Quando um resultado é a **soma de muitas pequenas causas independentes**, o sino aparece. O tabuleiro de Galton mostra: cada bolinha vai somando "uma batida à esquerda ou à direita" em cada pino. O resultado final é a soma das batidas. Há muito mais caminhos que terminam no **meio** (as batidas se compensam) do que nas pontas (precisa bater sempre para o mesmo lado).
+
+<TabuleiroDeGalton />
+
+<ExemploResolvido titulo="Caminhos até o meio">
+  <Passo>Num tabuleiro de 4 fileiras de pinos, cada bolinha faz 4 escolhas, esquerda ou direita: 2⁴ = 16 caminhos possíveis.</Passo>
+  <Passo>Para parar no meio, ela precisa de exatamente 2 desvios para a direita e 2 para a esquerda: C(4, 2) = **6** caminhos.</Passo>
+  <Passo>Chance do meio: 6 ÷ 16 = 37,5%. Já a ponta extrema só tem 1 caminho: 1 ÷ 16 = 6,25%.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num tabuleiro com 4 fileiras, quantos caminhos levam a bolinha ao centro?" resposta="6" dica="C(4, 2)." resolucao="C(4, 2) = 6." />
+
+### O teorema central do limite
+
+Há um resultado profundo por trás disso: o <Termo cor="verde">teorema central do limite</Termo>. Ele diz que **a média de muitos valores independentes tende a seguir uma normal**, mesmo que cada valor sozinho tenha um formato bem diferente. Experimente: a distribuição de **um** dado é plana (todos os valores igualmente prováveis). Mas a **média de vários dados** vira um sino.
+
+<TeoremaCentralDoLimite />
+
+<Brincando titulo="Teorema central do limite: o sorvete de vários sabores">
+
+Imagine que uma sorveteria vende sabores de forma desigual: muita gente pede chocolate, quase ninguém pede abacate. O gráfico das vendas de **um** cliente é irregular. Agora pegue **a média de 30 clientes**: os fregueses de chocolate e os de abacate se compensam, e a média sai quase sempre perto do valor típico.
+
+Misturar muitos casos faz as pontas se anularem. Por isso as **médias** têm forma de sino, mesmo quando os **dados originais** não têm.
+
+</Brincando>
+
+<Aprofundar titulo="Quando o sino não vale">
+
+Nem todo dado é normal. A **renda** das pessoas, por exemplo, tem cauda longa à direita: muita gente ganha pouco, e uns poucos ganham muito mais. O tempo de espera numa fila e o número de curtidas em fotos também são assimétricos.
+
+Usar a regra 68–95–99,7 em dados assimétricos engana. Antes de usá-la, olhe o histograma: se ele parece um sino simétrico, vale; se tem uma cauda longa, não. Em situações assim, medidas como **mediana** e **quartis** são mais adequadas.
+
+</Aprofundar>
+
+## Erros comuns
+
+- **Achar que média igual significa grupos iguais.** Sempre olhe também a dispersão.
+- **Esquecer de tirar a raiz** ao passar da variância ao desvio padrão.
+- **Esquecer que somar uma constante não muda o desvio padrão.**
+- **Usar a regra 68–95–99,7** em dados que não são normais.
+- **Confundir "desvio" (de um valor) com "desvio padrão" (do conjunto).**
+- **Ler o z negativo como "erro".** Só quer dizer que o valor está abaixo da média.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Duas turmas têm a mesma média. Para saber qual tem notas mais parecidas entre si, usa-se:',
+    opcoes: ['outra média', 'o desvio padrão', 'a moda'],
+    correta: 1,
+    explicacao: 'O desvio padrão mede o espalhamento. Quanto menor, mais parecidas as notas.',
+  },
+  {
+    enunciado: 'A soma dos desvios (valor − média) de qualquer conjunto de dados é sempre:',
+    opcoes: ['zero', 'a variância', 'o desvio padrão'],
+    correta: 0,
+    explicacao: 'Os desvios positivos e negativos se cancelam exatamente. Por isso eleva-se ao quadrado.',
+  },
+  {
+    enunciado: 'O desvio padrão é:',
+    opcoes: ['o quadrado da variância', 'a raiz quadrada da variância', 'a média dos desvios'],
+    correta: 1,
+    explicacao: 'Desvio padrão = √variância. Volta à unidade original dos dados.',
+  },
+  {
+    enunciado: 'Dados 2, 4, 4, 4, 5, 5, 7, 9 têm desvio padrão:',
+    opcoes: ['2', '4', '5'],
+    correta: 0,
+    explicacao: 'Variância = 32 ÷ 8 = 4, e a raiz de 4 é 2.',
+  },
+  {
+    enunciado: 'Somando 7 a todos os valores de um conjunto, o desvio padrão:',
+    opcoes: ['aumenta 7', 'não muda', 'fica 7 vezes maior'],
+    correta: 1,
+    explicacao: 'Deslocar todos os dados não altera o quanto eles se espalham.',
+  },
+  {
+    enunciado: 'Multiplicando todos os valores por 5, o desvio padrão:',
+    opcoes: ['não muda', 'fica 5 vezes maior', 'aumenta 5'],
+    correta: 1,
+    explicacao: 'Multiplicar por k multiplica o desvio padrão por |k|.',
+  },
+  {
+    enunciado: 'Numa distribuição normal, cerca de quantos % ficam a até 1 desvio da média?',
+    opcoes: ['50%', '68%', '95%'],
+    correta: 1,
+    explicacao: 'Regra 68–95–99,7: 68% a 1 desvio, 95% a 2 e 99,7% a 3.',
+  },
+  {
+    enunciado: 'Média 100 e desvio padrão 15 (normal): cerca de quantos % ficam entre 70 e 130?',
+    opcoes: ['68%', '95%', '99,7%'],
+    correta: 1,
+    explicacao: '70 e 130 estão a 2 desvios da média: cerca de 95%.',
+  },
+  {
+    enunciado: 'O escore z de um valor 20 acima da média, com desvio padrão 10, é:',
+    opcoes: ['2', '20', '0,5'],
+    correta: 0,
+    explicacao: 'z = 20 ÷ 10 = 2: dois desvios acima da média.',
+  },
+  {
+    enunciado: 'Aumentando o desvio padrão, a curva normal fica:',
+    opcoes: ['mais alta e estreita', 'mais baixa e larga', 'deslocada para a direita'],
+    correta: 1,
+    explicacao: 'Mais espalhamento: a área total continua a mesma, então o sino achata e se alarga. Deslocar a curva é papel da média.',
+  },
+  {
+    enunciado: 'O tabuleiro de Galton forma um sino porque:',
+    opcoes: ['há muito mais caminhos até o meio do que até as pontas', 'as bolinhas são pesadas', 'o fundo tem um ímã'],
+    correta: 0,
+    explicacao: 'As escolhas esquerda/direita se compensam no meio, e as pontas exigem sempre o mesmo lado.',
+  },
+  {
+    enunciado: 'A média de muitos dados de seis faces tende a:',
+    opcoes: ['uma distribuição plana', 'um sino em torno de 3,5', 'sempre 6'],
+    correta: 1,
+    explicacao: 'É o teorema central do limite: médias de muitos valores independentes seguem uma normal, centrada em 3,5 para o dado.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Dispersão:** o quanto os dados se espalham. Mesma média não quer dizer grupos iguais.
+- **Variância:** média de (valor − média)². **Desvio padrão:** raiz da variância (mesma unidade dos dados).
+- **Escala:** somar uma constante não altera o desvio padrão; multiplicar por k multiplica por |k|.
+- **Normal:** curva em forma de sino, definida pela média (centro) e pelo desvio padrão (largura).
+- **Regra 68–95–99,7:** 68%, 95% e 99,7% dos dados a até 1, 2 e 3 desvios.
+- **Escore z:** (valor − média) ÷ desvio padrão. Compara valores de escalas diferentes.
+- **Teorema central do limite:** médias de muitos valores independentes tendem a uma normal.
+- **Cuidado:** nem todo dado é normal (renda, tempos de espera).
+
+**Um pouco de história.** De Moivre (1733) viu o sino nas moedas; Gauss (1809) o usou nos erros de medida dos astrônomos; Quételet mostrou que as medidas do corpo também o seguem; Galton construiu o tabuleiro que o faz nascer diante dos olhos; e Pearson (1893) batizou o desvio padrão.
+
+</Resumo>
+
+Daqui você já tem as ferramentas para a próxima etapa: transformar dados em matrizes e imagens.
+
+<Conexoes />
+
+</Etapa>

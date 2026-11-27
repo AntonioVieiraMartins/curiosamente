@@ -1,0 +1,533 @@
+import MontaOLook from '../../../../components/simulacoes/MontaOLook'
+import AnagramasDaPalavra from '../../../../components/simulacoes/AnagramasDaPalavra'
+import EscolheOTime from '../../../../components/simulacoes/EscolheOTime'
+import TrianguloDePascal from '../../../../components/simulacoes/TrianguloDePascal'
+import MegaSenaChance from '../../../../components/simulacoes/MegaSenaChance'
+import SenhaComRegras from '../../../../components/simulacoes/SenhaComRegras'
+
+{/* Fatos históricos conferidos na Wikipedia (Combinatorics, Pascal's triangle, Binomial theorem), listadas no meta.ts. Formato das placas: ver Resolução do Contran sobre a placa Mercosul (TODO: conferir). */}
+
+<Etapa id="gancho">
+
+Você cria uma senha de **4 dígitos** para o celular. Quantas senhas diferentes existem? Se você acha "uns mil", está longe: são **10.000**. E se a senha tivesse 6 dígitos? **Um milhão**. Cada dígito a mais multiplica o total por 10.
+
+Esse tipo de pergunta ("de quantas maneiras?") é o território da <Termo cor="azul">análise combinatória</Termo>. Ela ensina a **contar sem listar**: descobrir que existem 50.063.860 jogos possíveis na Mega-Sena sem escrever um por um. É a ferramenta por trás de senhas, placas de carro, campeonatos, loterias e, mais tarde, da probabilidade.
+
+<Palpite
+  chave="inicial"
+  pergunta="Numa fila de 10 pessoas, de quantas formas diferentes elas podem se ordenar?"
+  opcoes={['Cerca de 100', 'Cerca de 10 mil', 'Mais de 3 milhões']}
+/>
+
+Nesta cápsula você vai descobrir o truque de **multiplicar etapas**, a conta de **filas** (permutações), a diferença entre **escolher com ordem e sem ordem** (arranjo e combinação), o que fazer com letras repetidas e como o **triângulo de Pascal** guarda todos os resultados.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Contar é a matemática mais antiga: gente já fazia isso muito antes de existir álgebra. Mas contar **os jeitos de arrumar as coisas** é outra aventura, que aparece em lugares surpreendentes: poemas, jogos de azar e estudos sobre números.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Séc. 2 a.C. (aprox.)', texto: 'O indiano Pingala estuda as combinações de sílabas curtas e longas em versos, e descreve uma tabela que lembra o triângulo de Pascal.' },
+  { ano: 'Séc. 11', texto: 'O persa Omar Khayyam usa o triângulo para calcular potências e raízes.' },
+  { ano: 'Séc. 13', texto: 'Na China, Yang Hui publica o triângulo, que lá é chamado de "triângulo de Yang Hui".' },
+  { ano: '1654', texto: 'Blaise Pascal e Pierre de Fermat trocam cartas sobre jogos de azar, e nasce a teoria das probabilidades.' },
+  { ano: '1665', texto: 'Pascal publica o "Tratado do triângulo aritmético", com o triângulo que leva seu nome.' },
+  { ano: '1666', texto: 'Leibniz publica "Sobre a arte combinatória", um dos primeiros livros sobre o tema.' },
+  { ano: '1713', texto: 'Jakob Bernoulli publica "A arte da conjectura", com o estudo de permutações e combinações.' },
+  { ano: '1808', texto: 'Christian Kramp introduz a notação n! para o fatorial.' },
+]} />
+
+## Pascal, Fermat e o jogo interrompido
+
+Em 1654, um nobre apaixonado por jogos, o cavaleiro de Méré, fez uma pergunta a Pascal: dois jogadores interrompem uma partida antes do fim, e é preciso dividir o prêmio de forma justa. Como? Pascal escreveu a Fermat, e nas cartas que trocaram eles resolveram o problema **contando todos os finais possíveis do jogo**. Essas cartas costumam ser lembradas como o começo da teoria das probabilidades, e a contagem delas é combinatória pura.
+
+## O triângulo que viajou o mundo
+
+O arranjo de números que hoje chamamos de **triângulo de Pascal** foi descoberto várias vezes, em lugares que quase não se falavam: na Índia (Pingala, para contar versos), na Pérsia (Omar Khayyam), na China (Yang Hui). Pascal não o inventou, mas escreveu um tratado completo sobre ele, e por isso o nome ficou. É um bom exemplo de como a matemática **nasce em vários lugares** quando a pergunta é natural.
+
+## Leibniz e o sonho de calcular tudo
+
+Gottfried Leibniz, com apenas vinte anos, escreveu a *Arte combinatória* (1666), com a ideia de que todo pensamento poderia ser decomposto em peças básicas e recombinado, como letras formando palavras. Era um sonho ambicioso, e é parente das ideias que mais tarde levaram à lógica e aos computadores.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Etapas se multiplicam
+
+Você vai à padaria e escolhe **um pão** (francês, de forma ou integral) e **uma bebida** (café ou suco). Quantos combos existem? Liste: francês com café, francês com suco, forma com café, forma com suco, integral com café, integral com suco. São **6**, ou seja, 3 × 2.
+
+Regra geral, o <Termo cor="azul">princípio multiplicativo</Termo>: se uma escolha pode ser feita de **a** jeitos e, para cada um deles, a escolha seguinte pode ser feita de **b** jeitos, o total é **a × b**. Com três escolhas, multiplica-se as três.
+
+<Brincando titulo="Princípio multiplicativo: o cardápio da lanchonete">
+
+Imagine a lanchonete: 3 pães, 2 recheios e 4 molhos. Para montar o sanduíche você passa por **três portas**, uma de cada vez. Na primeira porta, 3 caminhos. Atrás de **cada** um deles, a segunda porta tem 2 caminhos, e atrás de cada um desses, a terceira tem 4.
+
+É como uma árvore que se ramifica: 3 galhos, cada um se divide em 2, cada um desses em 4. No fim, contando as pontinhas: 3 × 2 × 4 = **24 sanduíches**. Multiplicar é só uma forma rápida de contar as pontinhas de uma árvore.
+
+</Brincando>
+
+## 2. Fila: quantas ordens?
+
+Três amigos, Ana, Beto e Carla, entram numa fila. Quem fica em primeiro? Qualquer um dos 3. Quem fica em segundo? Sobram 2. Em terceiro? Sobra 1. Total: 3 × 2 × 1 = **6** filas. Esse tipo de produto de números que descem até 1 é tão comum que ganhou nome: o <Termo cor="verde">fatorial</Termo>, escrito **n!**.
+
+## 3. Escolher com ordem e sem ordem
+
+Quando você escolhe 3 pessoas de um grupo de 8, tem duas situações muito diferentes:
+
+- Escolher **presidente, vice e tesoureiro**: a ordem importa (Ana presidente e Beto vice é diferente de Beto presidente e Ana vice).
+- Escolher **um time de 3**: a ordem não importa, o time de Ana, Beto e Carla é o mesmo em qualquer ordem.
+
+A primeira é um <Termo cor="amarelo">arranjo</Termo>; a segunda, uma <Termo cor="coral">combinação</Termo>.
+
+<Brincando titulo="Arranjo e combinação: o pódio e o time">
+
+Numa corrida com 8 atletas, o **pódio** (ouro, prata, bronze) é um arranjo: Ana em primeiro e Beto em segundo é um resultado totalmente diferente de Beto em primeiro e Ana em segundo. Os três mesmos atletas dão **6 pódios** diferentes (as 6 filas de antes).
+
+Já se a pergunta é "quais três atletas **vão ao pódio**", sem dizer quem ficou em qual lugar, os 6 pódios com os mesmos três atletas viram **uma só** resposta. Por isso, o número de combinações é o de arranjos **dividido por 6** (que é 3!, as ordens possíveis dos escolhidos).
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Numa fila de 10 pessoas, de quantas formas diferentes elas podem se ordenar?"
+  opcoes={['Cerca de 100', 'Cerca de 10 mil', 'Mais de 3 milhões']}
+  correta={2}
+  explicacao="São 10! = 10 × 9 × 8 × ... × 1 = 3.628.800. A primeira posição tem 10 opções, a segunda 9, e assim por diante: o produto cresce depressa, muito mais do que a intuição imagina."
+>
+
+Comece montando looks com camisetas, calças e sapatos. Aumente as peças e veja o total **multiplicar**:
+
+<MontaOLook />
+
+Agora a fila. Escolha uma palavra e veja quantos anagramas ela tem (letras repetidas diminuem o total):
+
+<AnagramasDaPalavra />
+
+Agora o palpite do começo. De quantas formas 10 pessoas podem se ordenar numa fila?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Cerca de 100', 'Cerca de 10 mil', 'Mais de 3 milhões']}
+  correta={2}
+  seAcertou="Isso: 10! = 3.628.800. O fatorial cresce muito rápido."
+  seErrou="O certo é: mais de 3 milhões (10! = 3.628.800). A cada pessoa a mais, o total é multiplicado pelo tamanho da fila."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O princípio multiplicativo
+
+A regra central de toda a análise combinatória cabe numa frase: **se a tarefa tem etapas, e cada etapa tem seu número de opções, multiplique as opções das etapas**. É preciso, porém, ter cuidado em dois pontos:
+
+- **"E" multiplica, "OU" soma.** Escolher um pão **e** uma bebida: multiplica. Escolher **ou** um pão **ou** um bolo (nunca os dois): soma.
+- Se uma escolha **muda as opções da seguinte** (ex.: números sem repetir dígito), conte as opções de cada etapa **depois** de considerar as anteriores.
+
+<ExemploResolvido titulo="Looks com camisetas, calças e sapatos">
+  <Passo>Você tem 4 camisetas, 3 calças e 2 pares de tênis.</Passo>
+  <Passo>Cada look é formado por **uma** camiseta **e** uma calça **e** um tênis: multiplica-se.</Passo>
+  <Passo>4 × 3 × 2 = **24 looks** diferentes.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma lanchonete tem 4 tipos de pão e 3 recheios. Quantos sanduíches diferentes (um pão e um recheio)?" resposta="12" dica="Multiplique as opções." resolucao="4 × 3 = 12." />
+
+<Exercicio enunciado="Quantas senhas de 3 dígitos existem (0 a 9, podendo repetir)?" resposta="1000" dica="10 opções para cada um dos 3 dígitos." resolucao="10 × 10 × 10 = 1000." />
+
+### Senhas e placas
+
+Quando os símbolos **podem se repetir**, cada posição tem sempre o mesmo número de opções. Com **n** símbolos e **k** posições, o total é <Termo cor="azul">nᵏ</Termo>.
+
+- Senha de 4 dígitos: 10⁴ = **10.000**.
+- Senha de 6 letras minúsculas: 26⁶ = **308.915.776**.
+- Placa de carro antiga (3 letras e 4 números): 26³ × 10⁴ = **175.760.000**.
+- Placa Mercosul (4 letras e 3 números): 26⁴ × 10³ = **456.976.000**.
+
+<SenhaComRegras />
+
+<Brincando titulo="Senhas: a combinação do cadeado">
+
+Um cadeado de mala tem 3 rodinhas com dígitos de 0 a 9. Cada rodinha é uma "porta" com 10 opções. Para abrir a mala sem saber a senha, você teria que testar até **10 × 10 × 10 = 1000** posições. Acrescente uma quarta rodinha e o total vai a **10.000**: dez vezes mais, e não "só mais um pouquinho".
+
+É por isso que sites pedem senhas longas: cada caractere a mais **multiplica** o trabalho de quem tenta adivinhar.
+
+</Brincando>
+
+<ExemploResolvido titulo="Números de 3 algarismos distintos">
+  <Passo>Quantos números de 3 algarismos, todos **diferentes**, existem? O primeiro algarismo não pode ser 0.</Passo>
+  <Passo>Primeiro algarismo: 9 opções (1 a 9). Segundo: 9 opções (10 dígitos menos o já usado, e agora o 0 pode entrar). Terceiro: 8 opções.</Passo>
+  <Passo>9 × 9 × 8 = **648** números.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantas senhas de 3 dígitos existem se todos precisam ser diferentes?" resposta="720" dica="10 opções, depois 9, depois 8." resolucao="10 × 9 × 8 = 720." />
+
+<Exercicio enunciado="Quantos números de 3 algarismos distintos existem (o primeiro não pode ser zero)?" resposta="648" dica="Comece pela posição mais restrita: o primeiro algarismo." resolucao="9 × 9 × 8 = 648." />
+
+<Aprofundar titulo="Resolva primeiro a restrição">
+
+Quando uma regra proíbe algo (como zero na frente), comece pela **posição restrita**. Se você começar pelas posições livres e deixar a restrita por último, o número de opções dela depende do que aconteceu antes, e a conta fica confusa.
+
+Exemplo: números pares de 3 algarismos distintos. O último algarismo precisa ser par, e o primeiro não pode ser zero. Se o último for **zero**, o primeiro tem 9 opções e o do meio 8: 9 × 8 = 72. Se o último for **2, 4, 6 ou 8** (4 opções), o primeiro tem 8 opções (nem zero nem o usado) e o do meio 8: 4 × 8 × 8 = 256. Total: 72 + 256 = **328**. Repare que aqui a conta se **divide em casos** (um "ou" que soma), e cada caso é um princípio multiplicativo.
+
+</Aprofundar>
+
+## Fatorial e permutação simples
+
+O <Termo cor="verde">fatorial</Termo> de um número natural n, escrito **n!**, é o produto de todos os naturais de n até 1:
+
+<Formula>
+  <Linha>n! = n × (n − 1) × (n − 2) × … × 2 × 1</Linha>
+  <Linha>0! = 1 (por definição)</Linha>
+</Formula>
+
+Os primeiros valores: 1! = 1, 2! = 2, 3! = 6, 4! = 24, 5! = 120, 6! = 720, 7! = 5.040, 8! = 40.320, 9! = 362.880, 10! = 3.628.800.
+
+As maneiras de colocar **n coisas diferentes em fila** (todas elas) chamam-se <Termo cor="verde">permutações simples</Termo>, e valem **Pₙ = n!**.
+
+<Brincando titulo="Fatorial: a fila do cinema">
+
+Cinco amigos chegam juntos ao cinema e vão sentar nas 5 poltronas de uma fileira. Quem senta na primeira? Qualquer dos 5. A segunda poltrona? Sobram 4. A terceira? 3. A quarta? 2. A última? O único que sobrou: 1. A conta é 5 × 4 × 3 × 2 × 1 = **120** jeitos de se sentar.
+
+E por que 0! = 1? Porque existe **uma** maneira de arrumar zero coisas: não fazer nada. Combina com o resto das contas, como você verá logo abaixo nos exercícios de combinação.
+
+</Brincando>
+
+<ExemploResolvido titulo="Fila de 6 pessoas">
+  <Passo>A primeira posição tem 6 opções, a segunda 5, a terceira 4, a quarta 3, a quinta 2 e a sexta 1.</Passo>
+  <Passo>6! = 6 × 5 × 4 × 3 × 2 × 1 = **720** filas.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto vale 5! ?" resposta="120" dica="5 × 4 × 3 × 2 × 1." resolucao="5 × 4 × 3 × 2 × 1 = 120." />
+
+<Exercicio enunciado="De quantas maneiras 6 pessoas podem formar uma fila?" resposta="720" dica="6!." resolucao="6 × 5 × 4 × 3 × 2 × 1 = 720." />
+
+<Exercicio enunciado="Quantos anagramas tem a palavra AMOR (letras todas diferentes)?" resposta="24" dica="4!." resolucao="4 × 3 × 2 × 1 = 24." />
+
+<Exercicio enunciado="Quanto vale 7! ÷ 5! ?" resposta="42" dica="Corte o 5! de cima e de baixo: sobra 7 × 6." resolucao="7! ÷ 5! = 7 × 6 = 42." />
+
+### Quando algumas coisas são iguais
+
+Se a palavra tem **letras repetidas**, trocar duas letras iguais de lugar não gera um anagrama novo. A solução: calcule n! como se fossem todas diferentes e **divida pelo fatorial de cada repetição**.
+
+<Formula>
+  <Linha>anagramas = n! ÷ (a! × b! × …)</Linha>
+  <Linha>a, b, … são quantas vezes cada letra se repete</Linha>
+</Formula>
+
+<Brincando titulo="Letras repetidas: os gêmeos idênticos">
+
+Em BANANA há três A. Pinte-os de cores diferentes por um instante: A vermelho, A azul, A verde. Aí são 6 letras diferentes, e há 6! = 720 filas. Mas na vida real os três A são idênticos, e as 3! = 6 maneiras de trocar os A entre si **parecem a mesma palavra**. Então cada anagrama de verdade foi contado 6 vezes, e é preciso dividir por 6. O mesmo vale para os dois N: dividir por 2!.
+
+Resultado: 720 ÷ 6 ÷ 2 = **60 anagramas**.
+
+</Brincando>
+
+<ExemploResolvido titulo="Anagramas de BANANA">
+  <Passo>A palavra tem 6 letras: B (1 vez), A (3 vezes), N (2 vezes).</Passo>
+  <Passo>Total como se fossem diferentes: 6! = 720.</Passo>
+  <Passo>Divide-se pelas repetições: 3! = 6 (os A) e 2! = 2 (os N).</Passo>
+  <Passo>720 ÷ (6 × 2) = 720 ÷ 12 = **60** anagramas.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos anagramas tem a palavra ARARA (3 A e 2 R)?" resposta="10" dica="5! ÷ (3! × 2!)." resolucao="120 ÷ (6 × 2) = 10." />
+
+<Exercicio enunciado="Quantos anagramas tem a palavra BANANA?" resposta="60" dica="6! ÷ (3! × 2!)." resolucao="720 ÷ 12 = 60." />
+
+### Permutação circular
+
+Numa **mesa redonda**, girar todo mundo um lugar para o lado não muda a disposição (cada um continua com os mesmos vizinhos). Por isso, fixa-se uma pessoa e arrumam-se as outras: **(n − 1)!** jeitos.
+
+<Exercicio enunciado="De quantas formas 5 pessoas podem sentar em volta de uma mesa redonda (só importa quem fica ao lado de quem)?" resposta="24" dica="(n − 1)! com n = 5." resolucao="4! = 24." />
+
+<Aprofundar titulo="Por que 0! = 1 e o que vem depois do fatorial">
+
+A definição 0! = 1 não é um capricho: ela mantém a regra **n! = n × (n − 1)!** valendo para n = 1 (1! = 1 × 0! = 1). Também faz as fórmulas de combinação funcionarem quando se escolhe "ninguém" ou "todos" (C(n, 0) = C(n, n) = 1, como você verá).
+
+O fatorial cresce **mais rápido que qualquer potência**: 20! já passa de 2 quintilhões, e 52! (as maneiras de embaralhar um baralho) tem 68 algarismos. Por isso, é praticamente certo que um baralho bem embaralhado esteja numa ordem que **nunca existiu antes** na história.
+
+</Aprofundar>
+
+## Arranjo: escolher com ordem
+
+Um <Termo cor="amarelo">arranjo simples</Termo> escolhe **p** elementos de **n**, e a **ordem importa**. A primeira posição tem n opções, a segunda n − 1, e assim por diante, p vezes:
+
+<Formula>
+  <Linha>A(n, p) = n × (n − 1) × … (p fatores) = n! ÷ (n − p)!</Linha>
+</Formula>
+
+<Brincando titulo="Arranjo: o pódio das medalhas">
+
+Numa final com 8 corredores, quantos pódios (ouro, prata, bronze) são possíveis? O ouro pode ser de qualquer um dos 8. A prata, de qualquer um dos 7 que sobraram. O bronze, de um dos 6 restantes. Total: 8 × 7 × 6 = **336 pódios**.
+
+Repare que você só multiplicou **3 fatores**, e não todos até 1: parou em 3 porque só há 3 medalhas. A fórmula n! ÷ (n − p)! faz exatamente isso: o (n − p)! embaixo corta os fatores que sobram.
+
+</Brincando>
+
+<ExemploResolvido titulo="Presidente e vice entre 5 candidatos">
+  <Passo>São 5 candidatos e 2 cargos diferentes: a ordem importa (presidente e vice não são trocáveis).</Passo>
+  <Passo>Presidente: 5 opções. Vice: 4 opções.</Passo>
+  <Passo>A(5, 2) = 5 × 4 = **20** chapas possíveis.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantas chapas de presidente e vice podem ser formadas com 5 candidatos?" resposta="20" dica="A(5, 2) = 5 × 4." resolucao="5 × 4 = 20." />
+
+<Exercicio enunciado="Numa final com 8 atletas, quantos pódios (ouro, prata e bronze) existem?" resposta="336" dica="8 × 7 × 6." resolucao="8 × 7 × 6 = 336." />
+
+## Combinação: escolher sem ordem
+
+Numa <Termo cor="coral">combinação</Termo>, só importa **quem** foi escolhido, e não em que ordem. Para passar do arranjo à combinação, divide-se por **p!**, o número de ordens em que os mesmos p escolhidos podem aparecer:
+
+<Formula>
+  <Linha>C(n, p) = A(n, p) ÷ p! = n! ÷ (p! × (n − p)!)</Linha>
+</Formula>
+
+<Brincando titulo="Combinação: o time do recreio">
+
+Na hora de escolher time no recreio, ninguém liga para a **ordem** em que você foi chamado: o time de Ana, Beto e Carla é o mesmo, sendo Ana ou Carla a primeira escolhida. Os 6 modos de ordenar as mesmas três pessoas (3!) são "o mesmo time".
+
+Por isso: 8 × 7 × 6 = 336 maneiras de escolher **em ordem**, e 336 ÷ 6 = **56 times** de verdade. Sempre que a ordem não importa, divida por p!.
+
+</Brincando>
+
+<EscolheOTime />
+
+<ExemploResolvido titulo="Time de 3 entre 6 pessoas">
+  <Passo>A ordem não importa: é uma combinação C(6, 3).</Passo>
+  <Passo>Arranjo: 6 × 5 × 4 = 120. Divide-se por 3! = 6.</Passo>
+  <Passo>120 ÷ 6 = **20** times.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos times de 3 pessoas podem ser formados com 6 pessoas?" resposta="20" dica="C(6, 3) = 6 × 5 × 4 ÷ 3!." resolucao="120 ÷ 6 = 20." />
+
+<Exercicio enunciado="Quanto vale C(5, 2)?" resposta="10" dica="5 × 4 ÷ 2!." resolucao="20 ÷ 2 = 10." />
+
+<Exercicio enunciado="Quantos times de 5 jogadores podem ser formados com 8 pessoas?" resposta="56" dica="C(8, 5) = C(8, 3), pela simetria." resolucao="8 × 7 × 6 ÷ 6 = 56." />
+
+<Exercicio enunciado="Seis pessoas se cumprimentam, cada par com um aperto de mão. Quantos apertos acontecem?" resposta="15" dica="Escolher 2 pessoas, sem ordem: C(6, 2)." resolucao="6 × 5 ÷ 2 = 15." />
+
+### Como escolher: arranjo ou combinação?
+
+Pergunte-se: **se eu trocar a ordem dos escolhidos, o resultado muda?**
+
+- **Muda** → arranjo (cargos, pódio, senha, fila de p entre n).
+- **Não muda** → combinação (time, comissão, grupo, mão de cartas).
+
+<ExemploResolvido titulo="Comissão com homens e mulheres">
+  <Passo>De um grupo com 5 homens e 4 mulheres, formar uma comissão de 3 homens e 2 mulheres. A ordem dentro da comissão não importa.</Passo>
+  <Passo>Os homens: C(5, 3) = 10. As mulheres: C(4, 2) = 6.</Passo>
+  <Passo>As duas escolhas acontecem juntas ("e"): multiplica-se.</Passo>
+  <Passo>10 × 6 = **60** comissões.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="De 5 homens e 4 mulheres, quantas comissões de 3 homens e 2 mulheres existem?" resposta="60" dica="C(5, 3) × C(4, 2)." resolucao="10 × 6 = 60." />
+
+<Aprofundar titulo="A simetria C(n, p) = C(n, n − p)">
+
+Escolher quem **entra** no time é o mesmo que escolher quem **fica de fora**. Se há 8 pessoas e você escolhe 5 para o time, na verdade está escolhendo as 3 que ficam de fora. Por isso C(8, 5) = C(8, 3) = 56.
+
+Na prática, isso economiza conta: calcule sempre o menor entre p e n − p. Também explica por que C(n, 0) = C(n, n) = 1: há uma só maneira de não escolher ninguém (ou de escolher todo mundo).
+
+</Aprofundar>
+
+### "Pelo menos um": o truque do complemento
+
+Quando a pergunta é "**pelo menos** um...", somar todos os casos (1, 2, 3...) dá trabalho. É mais curto contar **o total** e tirar o caso que **não** serve (o caso "nenhum").
+
+<ExemploResolvido titulo="Pelo menos uma mulher na comissão">
+  <Passo>Entre 4 homens e 3 mulheres, forma-se uma comissão de 3 pessoas. Quantas têm **pelo menos uma mulher**?</Passo>
+  <Passo>Total de comissões, sem restrição: C(7, 3) = 35.</Passo>
+  <Passo>Comissões **sem nenhuma mulher** (só homens): C(4, 3) = 4.</Passo>
+  <Passo>35 − 4 = **31** comissões.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Entre 4 homens e 3 mulheres, quantas comissões de 3 pessoas têm pelo menos uma mulher?" resposta="31" dica="Total menos as comissões só de homens." resolucao="C(7, 3) − C(4, 3) = 35 − 4 = 31." />
+
+<Exercicio enunciado="Quantas diagonais tem um hexágono? (Dica: escolha 2 vértices e tire os lados.)" resposta="9" dica="C(6, 2) liga todos os pares de vértices; 6 deles são lados." resolucao="15 − 6 = 9 diagonais." />
+
+## A Mega-Sena
+
+Na Mega-Sena, sorteiam-se **6 números entre 60**. Como a ordem do sorteio não importa, a conta é uma combinação:
+
+<Formula>
+  <Linha>C(60, 6) = 60! ÷ (6! × 54!) = 50.063.860</Linha>
+</Formula>
+
+Ou seja, um jogo simples tem **1 chance em 50.063.860** de acertar a sena. Marcar mais números aumenta a chance, mas multiplica o preço quase na mesma proporção:
+
+<MegaSenaChance />
+
+<Brincando titulo="Mega-Sena: achar uma formiga em um estádio">
+
+Imagine um estádio com 50 mil pessoas. Agora imagine **mil** estádios iguais, lotados: são 50 milhões de pessoas. Uma delas tem uma moeda de ouro no bolso, e você precisa achá-la sorteando uma pessoa só. Essa é a chance de ganhar a sena com um jogo simples: **1 entre 50 milhões**.
+
+Isso não quer dizer que ninguém ganha: a loteria vende milhões de jogos por concurso. Quer dizer só que, para **você**, uma aposta só, é uma chance minúscula.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quantos jogos cobre quem marca 7 números">
+  <Passo>Quem marca 7 números ganha se os 6 sorteados estiverem entre os 7. Quantos grupos de 6 existem dentro de 7 números?</Passo>
+  <Passo>C(7, 6) = C(7, 1) = **7** jogos de 6 números.</Passo>
+  <Passo>A chance de acertar a sena passa a 7 em 50.063.860 (cerca de 1 em 7,15 milhões).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos jogos de 6 números estão dentro de uma aposta com 8 números marcados?" resposta="28" dica="C(8, 6) = C(8, 2)." resolucao="8 × 7 ÷ 2 = 28." />
+
+## O triângulo de Pascal
+
+Escreva 1 no topo. Em cada linha seguinte, ponha 1 nas pontas, e cada número do meio é a **soma dos dois que estão acima dele**. Aparece o <Termo cor="azul">triângulo de Pascal</Termo>:
+
+<TrianguloDePascal />
+
+A linha **n**, posição **k** (contando a partir de 0) vale exatamente **C(n, k)**. E há padrões lindos:
+
+- A soma de cada linha é **2ⁿ**: 1, 2, 4, 8, 16... É o número de subconjuntos de um conjunto com n elementos.
+- A tabela é **simétrica**, por causa de C(n, k) = C(n, n − k).
+- Cada número é a soma de dois de cima, que é a relação **C(n, k) = C(n − 1, k − 1) + C(n − 1, k)** (a regra de Pascal).
+
+<Brincando titulo="Pascal: o caminho no tabuleiro">
+
+Imagine um tabuleiro de caixas empilhadas como o triângulo, e uma bolinha que desce, indo sempre para a esquerda ou para a direita em cada nível. Em cada caixa, o número é **quantos caminhos diferentes** levam até ela: o mesmo número de formas de "chegar" a um ponto é a soma de chegar pelos dois de cima.
+
+Por isso as caixas das pontas valem 1 (só há um caminho: sempre esquerda ou sempre direita), e as do meio recebem mais caminhos.
+
+</Brincando>
+
+<ExemploResolvido titulo="Subconjuntos de um conjunto de 4 elementos">
+  <Passo>Para cada elemento, há duas escolhas: entra no subconjunto ou fica de fora.</Passo>
+  <Passo>Com 4 elementos: 2 × 2 × 2 × 2 = 2⁴ = **16 subconjuntos** (contando o vazio e o conjunto inteiro).</Passo>
+  <Passo>Confira pela linha 4 do triângulo: 1 + 4 + 6 + 4 + 1 = 16. São os subconjuntos com 0, 1, 2, 3 e 4 elementos.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos subconjuntos tem um conjunto com 4 elementos?" resposta="16" dica="2 elevado a 4." resolucao="2⁴ = 16." />
+
+<Exercicio enunciado="Quanto vale C(6, 2), pelo triângulo de Pascal?" resposta="15" dica="Linha 6, posição 2." resolucao="A linha 6 é 1, 6, 15, 20, 15, 6, 1. A posição 2 vale 15." />
+
+<Aprofundar titulo="O binômio de Newton">
+
+Os números do triângulo de Pascal são os **coeficientes** do desenvolvimento de (x + y)ⁿ. Por exemplo, (x + y)³ = 1x³ + 3x²y + 3xy² + 1y³, com coeficientes 1, 3, 3, 1 (a linha 3).
+
+A regra geral, o <Termo cor="azul">binômio de Newton</Termo>, diz que o coeficiente do termo com xⁿ⁻ᵏyᵏ é C(n, k). Faz sentido: para formar esse termo, de n parênteses você escolhe k para dar o y (e os outros dão x), e há C(n, k) escolhas. Exemplo: o coeficiente de x²y³ em (x + y)⁵ é C(5, 3) = 10.
+
+</Aprofundar>
+
+<Exercicio enunciado="Qual o coeficiente de x²y³ no desenvolvimento de (x + y)⁵?" resposta="10" dica="C(5, 2) ou C(5, 3)." resolucao="C(5, 3) = 10." />
+
+## Erros comuns
+
+- **Somar quando era para multiplicar** (e vice-versa). "E" multiplica; "OU" soma.
+- **Confundir arranjo com combinação.** Teste: trocar a ordem muda o resultado? Se sim, arranjo.
+- **Esquecer a restrição do zero na frente** em números de vários algarismos.
+- **Esquecer de dividir pelas repetições** nos anagramas com letras iguais.
+- **Contar "pelo menos um" somando casos** quando o complemento (total menos nenhum) é muito mais curto.
+- **Achar que 0! = 0.** Vale 1.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Um restaurante tem 3 entradas, 4 pratos e 2 sobremesas. Quantas refeições completas (uma de cada) existem?',
+    opcoes: ['9', '24', '12'],
+    correta: 1,
+    explicacao: 'Etapas independentes se multiplicam: 3 × 4 × 2 = 24.',
+  },
+  {
+    enunciado: 'Quantas senhas de 4 dígitos (0 a 9, podendo repetir) existem?',
+    opcoes: ['40', '5.040', '10.000'],
+    correta: 2,
+    explicacao: '10 opções para cada um dos 4 dígitos: 10⁴ = 10.000.',
+  },
+  {
+    enunciado: 'Quanto vale 5! ?',
+    opcoes: ['25', '120', '720'],
+    correta: 1,
+    explicacao: '5! = 5 × 4 × 3 × 2 × 1 = 120.',
+  },
+  {
+    enunciado: 'De quantos modos 4 pessoas formam uma fila?',
+    opcoes: ['16', '24', '4'],
+    correta: 1,
+    explicacao: '4! = 24.',
+  },
+  {
+    enunciado: 'Quantos anagramas tem a palavra ARARA?',
+    opcoes: ['120', '10', '60'],
+    correta: 1,
+    explicacao: '5! ÷ (3! × 2!) = 120 ÷ 12 = 10.',
+  },
+  {
+    enunciado: 'Qual dos casos é um ARRANJO (a ordem importa)?',
+    opcoes: ['Escolher 3 pessoas para um time', 'Escolher presidente, vice e secretário', 'Escolher 2 sabores de sorvete para uma casquinha dupla, sem se importar com a ordem'],
+    correta: 1,
+    explicacao: 'Em cargos diferentes, trocar a ordem muda o resultado. As outras duas opções são combinações.',
+  },
+  {
+    enunciado: 'Quanto vale A(5, 2)?',
+    opcoes: ['10', '20', '25'],
+    correta: 1,
+    explicacao: '5 × 4 = 20 (ou 5! ÷ 3! = 20).',
+  },
+  {
+    enunciado: 'Quanto vale C(5, 2)?',
+    opcoes: ['10', '20', '5'],
+    correta: 0,
+    explicacao: '20 ÷ 2! = 10. A combinação é o arranjo dividido pelas ordens possíveis dos escolhidos.',
+  },
+  {
+    enunciado: 'C(8, 3) é igual a:',
+    opcoes: ['C(8, 5)', 'C(8, 4)', 'C(3, 8)'],
+    correta: 0,
+    explicacao: 'Pela simetria, C(n, p) = C(n, n − p): C(8, 3) = C(8, 5) = 56.',
+  },
+  {
+    enunciado: 'De quantas formas 5 pessoas podem sentar numa mesa redonda (só importa quem fica ao lado de quem)?',
+    opcoes: ['120', '24', '25'],
+    correta: 1,
+    explicacao: 'Permutação circular: (5 − 1)! = 24.',
+  },
+  {
+    enunciado: 'A soma dos números da linha 5 do triângulo de Pascal (1, 5, 10, 10, 5, 1) é:',
+    opcoes: ['25', '32', '36'],
+    correta: 1,
+    explicacao: 'A soma da linha n é 2ⁿ: 2⁵ = 32 (1 + 5 + 10 + 10 + 5 + 1).',
+  },
+  {
+    enunciado: 'Quantas comissões de 3 pessoas, com pelo menos uma mulher, saem de 4 homens e 3 mulheres?',
+    opcoes: ['31', '35', '4'],
+    correta: 0,
+    explicacao: 'Total C(7, 3) = 35, menos as só de homens, C(4, 3) = 4: 31.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Princípio multiplicativo:** etapas independentes multiplicam as opções. "E" multiplica, "OU" soma.
+- **Fatorial:** n! = n × (n − 1) × … × 1, com 0! = 1. Permutação simples de n coisas: n!.
+- **Senhas com repetição:** nᵏ. Sem repetição: n × (n − 1) × … (k fatores).
+- **Letras repetidas:** divida n! pelo fatorial de cada repetição (BANANA: 60).
+- **Permutação circular:** (n − 1)!.
+- **Arranjo (ordem importa):** A(n, p) = n! ÷ (n − p)!. **Combinação (ordem não importa):** C(n, p) = n! ÷ (p! × (n − p)!).
+- **Pelo menos um:** total menos "nenhum". **Mega-Sena:** C(60, 6) = 50.063.860.
+- **Triângulo de Pascal:** linha n, posição k, vale C(n, k); cada linha soma 2ⁿ.
+
+**Um pouco de história.** O triângulo dos números apareceu na Índia, na Pérsia e na China séculos antes de Pascal. Em 1654, as cartas entre Pascal e Fermat sobre um jogo interrompido fizeram da contagem a base da teoria das probabilidades. Leibniz sonhou, em 1666, com uma "arte combinatória" que organizaria todo o pensamento.
+
+</Resumo>
+
+Agora, da próxima vez que alguém falar em "um milhão de senhas" ou "uma chance em milhões", você saberá fazer a conta. A contagem é a porta de entrada da probabilidade, que vem a seguir:
+
+<Conexoes />
+
+</Etapa>
