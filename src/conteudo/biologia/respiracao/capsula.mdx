@@ -1,0 +1,363 @@
+import DiafragmaEPulmao from '../../../components/simulacoes/DiafragmaEPulmao'
+import ArvoreDosBronquios from '../../../components/simulacoes/ArvoreDosBronquios'
+import RapidaOuProfunda from '../../../components/simulacoes/RapidaOuProfunda'
+import AlturaEOxigenio from '../../../components/simulacoes/AlturaEOxigenio'
+import SegurarOFolego from '../../../components/simulacoes/SegurarOFolego'
+
+{/* Fatos conferidos na Wikipedia em inglês (Respiratory system, Breathing, Pulmonary alveolus, Lung, Thoracic diaphragm, Boyle's law, Hemoglobin, Iron lung, Atmospheric pressure), listadas no meta.ts. As curvas e valores das simulações (pressão com a altitude, CO₂ ao segurar o fôlego, espaço morto) são aproximações ilustrativas, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Você respira cerca de **20 mil vezes por dia** sem pensar nisso nenhuma vez. Se alguém pedisse para você "lembrar de respirar", em poucos minutos você esqueceria. E mesmo assim o corpo não esquece, nem quando você dorme.
+
+Mas o que o corpo faz com o ar? Ele **não gasta tudo**. Uma parte do oxigênio passa para o sangue, e o resto **volta** na sua expiração. É por isso que a respiração boca a boca funciona: o ar que sai de uma pessoa **ainda tem oxigênio** de sobra para outra.
+
+<Palpite
+  chave="inicial"
+  pergunta="O ar que você solta (expira) tem quanto de oxigênio, comparado aos 21% do ar que você puxa?"
+  opcoes={['Nenhum, o corpo usa tudo', 'Cerca de 16%, o corpo usa só uma parte', 'Os mesmos 21%, nada muda']}
+/>
+
+Nesta cápsula você vai ver **o caminho do ar**, como o peito funciona como uma **bomba de ar**, por que o pulmão tem a superfície de uma **sala** e o que faz você **respirar sem pensar**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Entender a respiração foi um quebra-cabeça de **séculos**: o que o ar faz dentro do corpo?
+
+<LinhaDoTempo marcos={[
+  { ano: 'Século II', texto: 'Galeno acha que a respiração esfria o coração e que o ar leva "espírito vital" ao corpo.' },
+  { ano: '1543', texto: 'Andreas Vesalius mantém um cachorro vivo soprando ar por um tubo na traqueia, com um fole.' },
+  { ano: '1662', texto: 'Robert Boyle publica a relação entre pressão e volume dos gases.' },
+  { ano: '1774', texto: 'Joseph Priestley isola o oxigênio, e Scheele chegou a ele pouco antes.' },
+  { ano: '1777-1789', texto: 'Antoine Lavoisier mostra que respirar consome oxigênio e solta gás carbônico, como uma queima lenta.' },
+  { ano: '1846', texto: 'John Hutchinson cria o espirômetro e mede a capacidade dos pulmões.' },
+  { ano: '1928', texto: 'O "pulmão de aço", um tanque que respira pela pessoa, é usado em hospitais.' },
+]} />
+
+## Uma vela e um camundongo
+
+No século XVIII, descobriu-se que uma **vela apagava** dentro de um frasco fechado, e que um **camundongo morria** ali também. Parecia que alguma parte do ar era "gasta". Em **1774**, **Joseph Priestley** aqueceu um óxido de mercúrio e obteve um gás em que a vela **queimava mais forte** e o camundongo vivia **mais tempo**. Era o **oxigênio**, que o sueco Scheele também tinha obtido pouco antes.
+
+## Respirar é queimar devagar
+
+**Antoine Lavoisier** deu o nome ao **oxigênio** e fez experimentos que mostraram algo grande: **respirar é uma queima lenta**. O corpo consome oxigênio, solta gás carbônico e produz **calor**, como uma vela. Num de seus experimentos, ele mediu o calor de um porquinho-da-índia e o comparou ao calor da queima do carbono. Essa ideia é a base do que você viu em **Respiração celular**.
+
+## Os pulmões de aço
+
+Na primeira metade do século XX, a **poliomielite** (pólio) deixava muita gente sem conseguir mover os músculos do peito. O **pulmão de aço** (1928) era um tanque onde a pessoa ficava com a cabeça de fora. A pressão dentro do tanque variava, **puxando** e **soltando** o peito, e o ar entrava e saía. Salvou muitas vidas, até as vacinas quase acabarem com a doença.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Duas respirações diferentes
+
+A palavra "respiração" tem dois sentidos:
+
+- **Respiração pulmonar** (ou ventilação): puxar e soltar ar, e trocar gases com o sangue.
+- **Respiração celular:** o que cada célula faz com o oxigênio, **queimando** a glicose para obter energia (você viu na cápsula anterior).
+
+Uma depende da outra: o pulmão **entrega o oxigênio**, e as células o **usam**, devolvendo gás carbônico.
+
+## 2. O caminho do ar
+
+O ar entra pelo **nariz** (ou pela boca) e passa por:
+
+1. **Nariz:** **pelos e muco** seguram a poeira, e o ar é **aquecido e umedecido**.
+2. **Faringe e laringe:** a laringe guarda as **cordas vocais**, que vibram quando você fala.
+3. **Traqueia:** um tubo de uns 12 cm com **anéis de cartilagem**, que o mantêm aberto.
+4. **Brônquios:** dois ramos, um para cada pulmão, que se **dividem** em vários.
+5. **Bronquíolos:** tubinhos cada vez mais finos.
+6. **Alvéolos:** saquinhos de ar no fim, onde ocorrem as **trocas**.
+
+A traqueia e os brônquios são forrados de **muco** e de pelinhos chamados **cílios**, que levam a poeira e os micróbios **para cima**, até você tossir ou engolir.
+
+<Brincando titulo="O caminho do ar: a árvore de cabeça para baixo">
+
+Imagine uma **árvore de cabeça para baixo**: o **tronco** é a traqueia, os **galhos** grossos são os brônquios, os galhinhos são os bronquíolos e as **folhas**, bem no fim, são os alvéolos. É nas folhas que a árvore faz o seu trabalho (como na fotossíntese), e é nos alvéolos que o pulmão faz o dele. O tronco e os galhos grossos só servem de **estrada** para o ar chegar.
+
+</Brincando>
+
+## 3. O peito é uma bomba
+
+Os pulmões **não têm músculos** próprios. Quem os move é o **diafragma**, um músculo em forma de cúpula logo abaixo deles, e os **músculos entre as costelas**.
+
+- **Inspirar:** o diafragma **se contrai e desce**, e as costelas **sobem**. O peito **aumenta de volume**, a **pressão** lá dentro **cai**, e o ar de fora, com pressão maior, **entra**.
+- **Expirar:** o diafragma **relaxa e sobe**, o peito **diminui**, a pressão **sobe** e o ar **sai**. Em repouso, é um movimento quase passivo.
+
+Para uma quantidade fixa de gás, quando o volume **cresce**, a pressão **cai**. Isso é a **lei de Boyle**.
+
+<Brincando titulo="Pulmão: a seringa e o balão na garrafa">
+
+Pegue uma **seringa** sem agulha, tampe a ponta e **puxe o êmbolo**: você sente uma **resistência** puxando de volta, pois o volume aumentou e a pressão **caiu**. Agora imagine **um balão dentro de uma garrafa cortada**, com um plástico esticado no fundo. Quando você **puxa o plástico para baixo**, o balão **se enche**. O plástico é o diafragma, e o balão, o pulmão. Não é o balão que "puxa" o ar: é o **espaço aumentado** que o deixa entrar.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="O que acontece com a pressão do ar dentro do peito quando o diafragma desce?"
+  opcoes={['Ela sobe', 'Ela cai', 'Fica igual']}
+  correta={1}
+  explicacao="O volume do peito aumenta, e para a mesma quantidade de gás, mais volume significa menos pressão. O ar de fora, com pressão maior, entra."
+>
+
+Mexa no diafragma e veja o volume do pulmão mudar:
+
+<DiafragmaEPulmao />
+
+Agora desça pela árvore: quantos tubos há depois de cada divisão?
+
+<ArvoreDosBronquios />
+
+Volte ao palpite do começo: quanto oxigênio tem o ar que sai?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Nenhum, o corpo usa tudo', 'Cerca de 16%, o corpo usa só uma parte', 'Os mesmos 21%, nada muda']}
+  correta={1}
+  seAcertou="Certo: o corpo fica com uns 5 pontos percentuais de oxigênio, e devolve o resto."
+  seErrou="O ar expirado tem cerca de 16% de oxigênio (e uns 4% de gás carbônico). O corpo só aproveita uma parte do que entra, por isso a respiração boca a boca funciona."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Dentro do pulmão
+
+Os pulmões ficam na **caixa torácica**, protegidos pelas **costelas**, e cada um é envolvido por uma membrana dupla, a **pleura**, com um líquido que reduz o atrito quando eles se movem. O **pulmão direito** tem **3 lobos**, e o **esquerdo** tem **2**, para deixar espaço para o coração.
+
+Cada brônquio se divide e se divide de novo, **cerca de 23 vezes**, até chegar aos **alvéolos**. É uma conta de **potências de 2**: depois de 1 divisão há 2 tubos, de 2 divisões há 4, e de 10 divisões há mais de mil. Um pulmão tem **de 300 a 500 milhões de alvéolos**.
+
+<ExemploResolvido titulo="A árvore que se divide">
+  <Passo>Cada tubo se divide em **2**. Depois de 1 divisão: 2 tubos.</Passo>
+  <Passo>Depois de 4 divisões: 2⁴ = **16 tubos**. Depois de 10: 2¹⁰ = **1.024**.</Passo>
+  <Passo>Depois de 16 divisões: 2¹⁶ = **65.536**, o número aproximado de bronquíolos terminais.</Passo>
+  <Passo>Em 23 divisões, o número passa de 8 milhões de saquinhos. O corpo "cresce" a superfície com um truque simples: **dividir, dividir, dividir**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se cada tubo se divide em 2, quantos tubos há depois de 4 divisões?" resposta="16" dica="2 vezes 2 vezes 2 vezes 2." resolucao="2⁴ = 16." />
+
+<Exercicio enunciado="Quantos tubos há depois de 10 divisões, se cada tubo se divide em 2?" resposta="1024" dica="2 elevado a 10." resolucao="2¹⁰ = 1.024." />
+
+<Exercicio enunciado="Somando os lobos do pulmão direito (3) e do esquerdo (2), quantos lobos há nos dois?" resposta="5" dica="Some." resolucao="3 + 2 = 5." />
+
+## O alvéolo: onde a troca acontece
+
+Um alvéolo é um **saquinho minúsculo** de parede finíssima (menor que 1 micrômetro), **envolto por capilares**. O ar de um lado e o sangue do outro ficam separados por quase nada. A troca acontece por **difusão**: as moléculas se movem de onde há **mais** delas para onde há **menos**.
+
+- O **oxigênio** é abundante no ar do alvéolo e pouco no sangue que chega, então ele **passa para o sangue**, onde se liga à **hemoglobina** das hemácias.
+- O **gás carbônico** é abundante no sangue que chega e pouco no ar do alvéolo, então ele **passa para o ar** e sai quando você expira.
+
+Os alvéolos, somados, têm uma área de **cerca de 70 m²** (as estimativas vão de 50 a 75), mais ou menos **a de uma sala**. Para comparação, a pele de um adulto tem cerca de 2 m². Essa área enorme **cabe no peito** graças à divisão em milhões de saquinhos.
+
+<Brincando titulo="Alvéolos: os cachos de uva">
+
+Um **cacho de uvas** tem uma superfície muito maior que a de uma bola do mesmo volume. Os alvéolos são **cachos de saquinhos** no fim de cada galhinho. Se o pulmão fosse **uma bolsa lisa**, a troca seria lenta e o pulmão teria de ser **do tamanho do corpo**. Em vez disso, fica dividido em **milhões de bolinhas**, cada uma com uma pele fina. Não custa nada ao espaço, e rende uma sala de superfície.
+
+</Brincando>
+
+<ExemploResolvido titulo="Ar que entra e ar que sai">
+  <Passo>O ar que entra tem cerca de **21%** de oxigênio.</Passo>
+  <Passo>O ar que sai tem cerca de **16%**.</Passo>
+  <Passo>O corpo "ficou" com 21 − 16 = **5 pontos percentuais** do ar.</Passo>
+  <Passo>Em 500 mL de ar, isso dá 500 · 0,05 = **25 mL** de oxigênio por respiração (valor aproximado, pois o ar expirado também tem mais vapor de água).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O ar inspirado tem 21% de oxigênio e o expirado, 16%. Quantos pontos percentuais o corpo ficou?" resposta="5" dica="Subtraia." resolucao="21 − 16 = 5." />
+
+<Exercicio enunciado="Se os alvéolos têm 70 m² e a pele de um adulto tem 2 m², quantas vezes a área dos alvéolos é maior?" resposta="35" dica="70 dividido por 2." resolucao="70 ÷ 2 = 35 vezes." />
+
+<Aprofundar titulo="Como o oxigênio e o gás carbônico viajam">
+
+A **hemoglobina**, dentro das hemácias, tem quatro "bolsos" com **ferro**, e cada um pega **uma molécula de O₂**. Quase todo o oxigênio do sangue vai assim, e só uma pequena parte vai dissolvida no plasma. Já o **gás carbônico** viaja de **três** jeitos: a maior parte, perto de 70%, como **bicarbonato** dissolvido no plasma (ele reage com a água dentro das hemácias); uma parte presa à **hemoglobina**; e uma pequena parte **dissolvida**. No pulmão, tudo se inverte: o bicarbonato vira CO₂ de novo e sai pelo ar. O **monóxido de carbono** (CO), gás de motores mal regulados, se liga à hemoglobina **muito mais forte** que o oxigênio, e por isso é tão perigoso.
+
+</Aprofundar>
+
+## Quanto ar movemos?
+
+Em repouso, um adulto respira **12 a 20 vezes por minuto**, e cada respiração move cerca de **500 mL** de ar, o **volume corrente**. Multiplicando, são uns **6 litros por minuto**. Em exercício, a frequência e o volume sobem, e pode chegar a mais de 100 litros por minuto em atletas.
+
+Nem todo o ar que entra chega aos alvéolos: os primeiros **150 mL** de cada respiração ficam na **traqueia e nos brônquios**, o chamado **espaço morto**, e são os **primeiros** a sair na expiração. Por isso, respirar **rápido e raso** aproveita **menos** que respirar **devagar e fundo**.
+
+<RapidaOuProfunda />
+
+<Brincando titulo="Espaço morto: o corredor do prédio">
+
+Imagine que você precisa levar uma encomenda a **salas no fim de um corredor**. Se você faz uma viagem **com muita coisa**, o corredor fica "gasto" só uma vez. Se faz **dezenas de viagens com pouca coisa**, passa a maior parte do tempo no **corredor** e entrega pouco nas salas. O corredor é o **espaço morto**: o ar que fica ali na hora de soltar nem chegou às salas (os alvéolos). Respirar fundo **entrega mais por viagem**.
+
+</Brincando>
+
+<ExemploResolvido titulo="Ventilação total e útil">
+  <Passo>Uma pessoa respira **12 vezes por minuto**, com **500 mL** cada.</Passo>
+  <Passo>Ar movido: 12 · 500 = **6.000 mL**, ou 6 L por minuto.</Passo>
+  <Passo>Ar que chega aos alvéolos: (500 − 150) · 12 = 350 · 12 = **4.200 mL**.</Passo>
+  <Passo>Com **30 respirações de 200 mL**: o total também é 30 · 200 = 6.000 mL, mas o útil é (200 − 150) · 30 = **1.500 mL**. Muito menos!</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com 12 respirações por minuto, quantas respirações em 1 dia (24 horas)?" resposta="17280" dica="12 vezes 60 vezes 24." resolucao="12 · 60 = 720 por hora, e 720 · 24 = 17.280." />
+
+<Exercicio enunciado="Em repouso, 500 mL por respiração e 12 respirações por minuto. Quantos litros de ar por minuto?" resposta="6" dica="500 vezes 12, dividido por 1.000." resolucao="500 · 12 = 6.000 mL = 6 L." />
+
+<Exercicio enunciado="Com 500 mL por respiração, dos quais 150 mL ficam no espaço morto, e 12 respirações por minuto, quantos mL chegam aos alvéolos por minuto?" resposta="4200" dica="Primeiro 500 menos 150, depois vezes 12." resolucao="(500 − 150) · 12 = 4.200 mL." />
+
+<Exercicio enunciado="Com 6 litros de ar por minuto, quantos litros movemos em 1 dia (1.440 minutos)?" resposta="8640" dica="6 vezes 1.440." resolucao="6 · 1.440 = 8.640 litros." />
+
+## O que controla a respiração
+
+A respiração é **automática**, comandada por um grupo de neurônios do **tronco encefálico** (o bulbo). Mas dá para **assumir o controle** por um tempo: prender o fôlego, respirar fundo, falar, cantar. O principal sinal que o corpo usa não é a falta de oxigênio, e sim o **excesso de gás carbônico** no sangue, que deixa o sangue um pouco mais ácido e **dispara a vontade de respirar**. Quando o gás carbônico sobe (no exercício, por exemplo), você **respira mais**, e quando cai, respira menos.
+
+<SegurarOFolego />
+
+Aprender isso tem um aviso de **segurança**: respirar muito e rápido **antes de mergulhar** deixa o gás carbônico baixo, e o aviso de "preciso respirar" **demora a chegar**. Mas o oxigênio continua acabando! O mergulhador pode **desmaiar sem ter sentido nada**, e quem mergulha assim perto de piscina ou mar pode se afogar. **Nunca** prenda o fôlego em competição de "quem aguenta mais" na água.
+
+<Brincando titulo="Respiração: o alarme do alarme">
+
+O alarme da cozinha **não** dispara quando falta comida, e sim quando **fica cheio de fumaça**. A respiração é parecida: o alarme (a vontade de respirar) é ligado pelo excesso de **gás carbônico**, a "fumaça" do corpo, e não pela falta de oxigênio, a "comida". Se você **tira a fumaça** antes (respirando muito rápido), o alarme demora a tocar, mesmo que a comida esteja acabando. Por isso o truque é **perigoso**.
+
+</Brincando>
+
+## Altitude e oxigênio
+
+O ar tem **21% de oxigênio** no nível do mar e **também no alto de uma montanha**. O que muda é a **pressão** do ar: quanto mais alto, menos ar acima de você empurrando, e **cada respiração traz menos moléculas**. A uns 5.500 m, a pressão é cerca de **metade** da do nível do mar. No topo do Everest (8.849 m), é cerca de **um terço**.
+
+<AlturaEOxigenio />
+
+Quem sobe aos poucos **se aclimata**: o corpo respira mais fundo e produz **mais hemácias** em semanas. Quem sobe muito depressa pode ter **mal de altitude** (dor de cabeça, enjoo, falta de ar). Já os povos que vivem há milênios nos Andes e no Himalaia têm **adaptações** que os ajudam. Atletas às vezes treinam em altitude para aumentar as hemácias.
+
+<ExemploResolvido titulo="Oxigênio lá no alto">
+  <Passo>Ao nível do mar, a pressão do ar é de cerca de **100 kPa**, e **21%** é oxigênio.</Passo>
+  <Passo>A pressão parcial do oxigênio é 100 · 0,21 = **21 kPa**.</Passo>
+  <Passo>A uns 5.500 m, a pressão é **metade**: 50 kPa. O oxigênio ainda é 21%.</Passo>
+  <Passo>Pressão parcial: 50 · 0,21 = **10,5 kPa**, a metade de antes. É como respirar um ar com **10,5%** de oxigênio no nível do mar.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A pressão do ar é 50 kPa e o oxigênio é 21% do ar. Qual a pressão do oxigênio, em kPa?" resposta="10,5" dica="50 vezes 0,21." resolucao="50 · 0,21 = 10,5 kPa." />
+
+<Exercicio enunciado="No topo do Everest a pressão do ar é cerca de um terço dos 100 kPa do nível do mar. Qual a pressão do oxigênio (21% do ar), arredondada para o inteiro mais próximo, em kPa?" resposta="7" dica="Um terço de 100 é cerca de 33. Depois, 21% disso." resolucao="33,3 · 0,21 ≈ 7 kPa." />
+
+<Exercicio enunciado="Em repouso movemos 6 litros de ar por minuto. Num esforço intenso, 60 litros. Quantas vezes maior?" resposta="10" dica="Divida 60 por 6." resolucao="60 ÷ 6 = 10 vezes." />
+
+## Cuidando dos pulmões
+
+- **Cigarro:** paralisa os cílios, irrita as vias, destrói os alvéolos (enfisema) e aumenta muito o risco de **câncer de pulmão**. Parar de fumar já ajuda em semanas.
+- **Poluição** e fumaça de queimadas: a poeira fina chega fundo nos alvéolos.
+- **Asma:** os bronquíolos **estreitam** e a pessoa fica com falta de ar. Remédios (broncodilatadores) os alargam.
+- **Infecções:** gripe, **pneumonia** (alvéolos cheios de líquido) e **tuberculose**. Vacinas e higiene protegem.
+- **Exercício** aumenta a eficiência: o corpo usa melhor o oxigênio.
+- Falta de ar forte, dor no peito ou lábios arroxeados pedem **atendimento imediato**.
+
+<Aprofundar titulo="O pulmão de aço e a respiração por pressão">
+
+No pulmão de aço, o corpo ficava num tanque selado com a cabeça de fora. Uma bomba **diminuía a pressão** no tanque: o peito se expandia, e o ar **entrava** pelo nariz, como na respiração normal. Depois a pressão voltava ao normal, e o ar saía. Os respiradores de hoje fazem o oposto: **empurram o ar para dentro** por um tubo, com pressão **positiva**. A diferença mostra que o que importa é **a diferença de pressão** entre fora e dentro do pulmão, e que ela pode ser criada de qualquer lado.
+
+</Aprofundar>
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual é o caminho do ar até os alvéolos?',
+    opcoes: ['Nariz, faringe, laringe, traqueia, brônquios, bronquíolos e alvéolos', 'Boca, esôfago, estômago e alvéolos', 'Nariz, traqueia, coração e alvéolos'],
+    correta: 0,
+    explicacao: 'O esôfago e o estômago são do sistema digestório, e não do respiratório.',
+  },
+  {
+    enunciado: 'O que acontece com o diafragma quando você inspira?',
+    opcoes: ['Contrai e desce, aumentando o volume do peito', 'Relaxa e sobe', 'Fica parado'],
+    correta: 0,
+    explicacao: 'Ao descer, ele aumenta o volume do peito, e a pressão cai.',
+  },
+  {
+    enunciado: 'Por que o ar entra quando o peito aumenta de volume?',
+    opcoes: ['A pressão lá dentro cai e fica menor que a de fora', 'Porque o pulmão puxa com um músculo', 'Porque o ar é leve'],
+    correta: 0,
+    explicacao: 'É a lei de Boyle: mais volume, menos pressão. O ar de fora, com pressão maior, entra.',
+  },
+  {
+    enunciado: 'Onde ocorre a troca de gases com o sangue?',
+    opcoes: ['Nos alvéolos', 'Na traqueia', 'No nariz'],
+    correta: 0,
+    explicacao: 'Os alvéolos têm parede finíssima e são cercados de capilares.',
+  },
+  {
+    enunciado: 'O que é difusão?',
+    opcoes: ['Movimento das moléculas de onde há mais para onde há menos', 'Um tipo de enzima', 'O ato de tossir'],
+    correta: 0,
+    explicacao: 'O oxigênio passa do ar para o sangue, e o gás carbônico do sangue para o ar, por difusão.',
+  },
+  {
+    enunciado: 'Quanto oxigênio tem, aproximadamente, o ar expirado?',
+    opcoes: ['Cerca de 16%', '0%', '21%'],
+    correta: 0,
+    explicacao: 'O corpo só usa uma parte do oxigênio, e por isso a respiração boca a boca funciona.',
+  },
+  {
+    enunciado: 'Por que os pulmões têm milhões de alvéolos?',
+    opcoes: ['Para ter uma área de troca enorme dentro do peito', 'Para o pulmão ficar mais pesado', 'Para guardar comida'],
+    correta: 0,
+    explicacao: 'Dividir em saquinhos dá uma área de cerca de 70 m².',
+  },
+  {
+    enunciado: 'Depois de 10 divisões em dois, quantos tubos há?',
+    opcoes: ['1.024', '20', '100'],
+    correta: 0,
+    explicacao: '2¹⁰ = 1.024.',
+  },
+  {
+    enunciado: 'O que mais dispara a vontade de respirar?',
+    opcoes: ['O aumento do gás carbônico no sangue', 'A falta de oxigênio, apenas', 'A fome'],
+    correta: 0,
+    explicacao: 'O tronco encefálico monitora principalmente o CO₂ (e o pH do sangue).',
+  },
+  {
+    enunciado: 'Por que respirar muito antes de mergulhar é perigoso?',
+    opcoes: ['Baixa o gás carbônico e o aviso de respirar demora, mesmo com o oxigênio acabando', 'Porque enche demais o pulmão', 'Porque estraga o nariz'],
+    correta: 0,
+    explicacao: 'O mergulhador pode desmaiar sem ter sentido necessidade de respirar.',
+  },
+  {
+    enunciado: 'Por que falta ar no alto de uma montanha?',
+    opcoes: ['A pressão do ar cai, e o oxigênio também, mesmo seguindo 21% do ar', 'Porque o oxigênio vira outro gás', 'Porque o ar fica mais pesado'],
+    correta: 0,
+    explicacao: 'Cada respiração traz menos moléculas de oxigênio.',
+  },
+  {
+    enunciado: 'Com 500 mL por respiração, 150 mL de espaço morto e 12 respirações por minuto, quanto ar chega aos alvéolos por minuto?',
+    opcoes: ['4.200 mL', '6.000 mL', '1.800 mL'],
+    correta: 0,
+    explicacao: '(500 − 150) · 12 = 4.200 mL.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Dois sentidos:** a respiração pulmonar troca gases com o sangue, e a respiração celular usa o oxigênio para liberar energia.
+- **O caminho:** nariz, faringe, laringe, traqueia, brônquios, bronquíolos e alvéolos. Cílios e muco limpam o ar.
+- **O peito é uma bomba:** o diafragma desce, o volume aumenta, a pressão cai e o ar entra (lei de Boyle). Expirar é o contrário.
+- **Troca:** nos alvéolos (cerca de 70 m²), o O₂ passa ao sangue e se liga à hemoglobina, e o CO₂ passa ao ar, por difusão.
+- **Números:** ar inspirado com 21% de O₂ e expirado com cerca de 16%. Cerca de 12 a 20 respirações por minuto, 500 mL cada.
+- **Controle:** o tronco encefálico responde sobretudo ao CO₂. Em altitude, a pressão do ar cai e o oxigênio também.
+
+**Um pouco de história.** Vesalius manteve um cachorro vivo com um fole em 1543. Boyle descreveu a relação entre pressão e volume em 1662, Priestley isolou o oxigênio em 1774 e Lavoisier mostrou que respirar é uma queima lenta. Em 1928, o pulmão de aço passou a salvar vidas na pólio.
+
+</Resumo>
+
+Você já viu o que o corpo faz com o alimento, o sangue e o ar. Falta quem **comanda tudo isso**: o sistema nervoso. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,410 @@
+import CaminhoDoSangue from '../../../components/simulacoes/CaminhoDoSangue'
+import DebitoDoCoracao from '../../../components/simulacoes/DebitoDoCoracao'
+import FluxoNosVasos from '../../../components/simulacoes/FluxoNosVasos'
+import PressaoArterial from '../../../components/simulacoes/PressaoArterial'
+import TiposSanguineos from '../../../components/simulacoes/TiposSanguineos'
+
+{/* Fatos conferidos na Wikipedia em inglês (Circulatory system, Heart, William Harvey, Blood pressure, ABO blood group system, Blood, Capillary, Cardiac output, Christiaan Barnard), listadas no meta.ts. Áreas dos vasos, vazão e faixas de pressão das simulações são aproximações de livros de fisiologia, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Coloque a mão no peito. Há uma **bomba do tamanho de um punho** trabalhando ali, **sem descanso**, desde algumas semanas depois que você foi concebido. Ela não para para dormir, nem para almoçar, nem nas férias.
+
+A cada batida, ela empurra sangue por uma rede de **tubos** que, esticados, dariam **dezenas de milhares de quilômetros** (as estimativas variam). Esse sangue leva **oxigênio e comida** até cada célula e traz de volta o **lixo**. Se a bomba parar por poucos minutos, o cérebro sofre.
+
+<Palpite
+  chave="inicial"
+  pergunta="Quantas vezes o coração bate por dia, em uma pessoa em repouso?"
+  opcoes={['Cerca de 10 mil vezes', 'Cerca de 100 mil vezes', 'Cerca de 1 milhão de vezes']}
+/>
+
+Nesta cápsula você vai seguir o **caminho do sangue**, entender por que o coração tem **quatro câmaras**, ver por que o sangue anda **devagar** nos vasos mais finos e descobrir como funcionam a **pressão** e os **tipos sanguíneos**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Durante mais de mil anos, a ideia de como o sangue se movia estava **errada**, e quase ninguém duvidava.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Século II', texto: 'O médico romano Galeno ensina que o fígado fabrica o sangue e o corpo o consome, sem circular.' },
+  { ano: '1242', texto: 'O médico árabe Ibn al-Nafis descreve a passagem do sangue pelos pulmões (a circulação pequena).' },
+  { ano: '1553', texto: 'Miguel Servet também descreve a circulação pelos pulmões.' },
+  { ano: '1628', texto: 'William Harvey publica que o sangue circula, bombeado pelo coração.' },
+  { ano: '1661', texto: 'Marcello Malpighi vê, ao microscópio, os capilares que ligam artérias e veias.' },
+  { ano: '1816', texto: 'Laënnec inventa o estetoscópio.' },
+  { ano: '1901', texto: 'Karl Landsteiner descobre os tipos sanguíneos ABO.' },
+  { ano: '1967', texto: 'Christiaan Barnard faz o primeiro transplante de coração humano, na Cidade do Cabo.' },
+]} />
+
+## O erro de mil anos
+
+Galeno, no século II, achava que o **fígado** fabricava sangue o tempo todo e que o corpo o **gastava**, como lenha numa fogueira. Seguindo essa ideia, o sangue só ia e **não voltava**. Como o ensino de Galeno virou verdade oficial por séculos, quase ninguém ousava discordar. Ibn al-Nafis e Servet já tinham desconfiado do caminho pelos pulmões, mas suas ideias tiveram pouca divulgação.
+
+## A conta de Harvey
+
+Em **1628**, o inglês **William Harvey** fez uma pergunta com **números**: quanto sangue o coração joga a cada batida, e quantas batidas há por hora? Ele estimou algumas colheres de sangue por batida, multiplicou por **dezenas de milhares de batidas** e chegou a uma quantidade **maior do que o peso do corpo inteiro**, a cada hora. O fígado não podia fabricar tanto sangue assim, e o corpo não podia consumi-lo. A única saída era que o sangue **fosse reaproveitado**: saía do coração pelas artérias, passava pelos tecidos e **voltava pelas veias**. Era uma conclusão tirada de uma **conta**, antes mesmo de alguém ver os capilares.
+
+## O elo que faltava
+
+Harvey não sabia como o sangue passava das artérias para as veias. Isso só foi visto em **1661**, quando o italiano **Malpighi**, olhando um pulmão de rã ao microscópio, enxergou os **capilares**. Foi a peça que fechou o circuito.
+
+## Transfusões e transplantes
+
+Houve tentativas de transfusão desde o século XVII, e muitas **mataram** o paciente. Em **1901**, **Karl Landsteiner** descobriu que existem **tipos de sangue** (A, B e O, depois AB): misturar tipos errados faz as hemácias se **grudarem**. Com essa descoberta, as transfusões ficaram seguras, e ele ganhou o Nobel em 1930. Em **1967**, o cirurgião sul-africano **Christiaan Barnard** fez o primeiro **transplante de coração** em humanos. O paciente viveu 18 dias, e a cirurgia abriu o caminho para as milhares de operações que vieram depois.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Para que serve a circulação?
+
+Uma célula do dedo do pé está a **mais de um metro** do pulmão e do intestino. Ela precisa de **oxigênio** e **nutrientes**, e precisa se livrar do **gás carbônico** e de outros resíduos. O **sistema circulatório** é o serviço de entregas e de coleta de lixo do corpo todo. Ele tem três partes:
+
+- O **sangue**, o líquido que transporta.
+- Os **vasos**, os tubos por onde ele corre.
+- O **coração**, a bomba.
+
+O sangue também carrega **hormônios** e **células de defesa**, e ajuda a espalhar o calor pelo corpo.
+
+## 2. Uma bomba com quatro câmaras
+
+O coração é um **músculo oco**, do tamanho de um punho fechado, com **quatro câmaras**:
+
+- Dois **átrios**, que **recebem** o sangue.
+- Dois **ventrículos**, que o **lançam** para fora com força.
+
+Entre as câmaras há **válvulas**, que funcionam como **portas de um só sentido**: abrem para o sangue passar e fecham para ele não voltar. O som do coração, o "tum-tá", é o de **válvulas se fechando**.
+
+<Brincando titulo="Coração: duas bombas coladas">
+
+Imagine **duas bombas d'água** lado a lado, **coladas**. A da direita só manda água **até os pulmões**, que ficam pertinho. A da esquerda precisa mandar água para **o corpo inteiro**, da cabeça aos pés, e por isso é **mais forte** e tem a parede **mais grossa**. As duas batem **ao mesmo tempo**, como um único coração. Cada bomba tem uma "sala de espera" (o átrio) e uma "sala de força" (o ventrículo), com uma **porta de um sentido só** entre elas.
+
+</Brincando>
+
+## 3. Circulação dupla
+
+O sangue faz **um 8** em cada volta. Ele passa **duas vezes** pelo coração:
+
+1. **Circulação pequena (pulmonar):** do coração aos **pulmões** e de volta. No pulmão, o sangue **solta gás carbônico** e **pega oxigênio**.
+2. **Circulação grande (sistêmica):** do coração ao **corpo todo** e de volta. Nas células, o sangue **entrega oxigênio** e **recolhe gás carbônico**.
+
+Esse sistema em dois circuitos é uma característica das **aves e dos mamíferos**: o sangue "novo" dos pulmões **não se mistura** com o sangue "velho" do corpo, e chega ao corpo com **pressão alta**.
+
+<Brincando titulo="Circulação: a pista de corrida em 8">
+
+Uma pista de corrida tem o formato de um **8**, e o coração fica **no cruzamento**. Quem corre a volta da direita vai até os **pulmões** e volta, e passa pelo coração. Quem corre a volta da esquerda vai até o **corpo todo** e volta, e **passa de novo pelo coração**. Em cada passagem, o coração dá um **empurrão extra**, e é por isso que o sangue consegue chegar tão longe e tão rápido.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="O sangue sai do coração pela aorta e passa por vasos cada vez mais finos. Onde ele anda mais devagar?"
+  opcoes={['Na aorta, o maior vaso', 'Nos capilares, os vasos mais finos', 'Nas veias grandes']}
+  correta={1}
+  explicacao="Nos capilares. Cada capilar é fino, mas há bilhões deles, e a área total é enorme. A mesma vazão espalhada em tanta área anda devagar, o que dá tempo para as trocas."
+>
+
+Siga o sangue por um circuito completo, passo a passo:
+
+<CaminhoDoSangue />
+
+Agora mude a velocidade em cada vaso:
+
+<FluxoNosVasos />
+
+Volte ao palpite do começo: quantas batidas por dia?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Cerca de 10 mil vezes', 'Cerca de 100 mil vezes', 'Cerca de 1 milhão de vezes']}
+  correta={1}
+  seAcertou="Certo: 70 batimentos por minuto vezes 60 minutos vezes 24 horas dá perto de 100 mil por dia."
+  seErrou="O certo é cerca de 100 mil. Com 70 batimentos por minuto, são 70 · 60 · 24 = 100.800 por dia."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O coração por dentro
+
+O sangue entra no coração pelos **átrios** e sai pelos **ventrículos**. Cada lado tem dois "andares":
+
+- **Lado direito:** o **átrio direito** recebe o sangue pobre em oxigênio vindo do corpo (pelas **veias cavas**). O **ventrículo direito** o manda para os **pulmões**, pela **artéria pulmonar**.
+- **Lado esquerdo:** o **átrio esquerdo** recebe o sangue rico em oxigênio dos pulmões (pelas **veias pulmonares**). O **ventrículo esquerdo** o lança pela **aorta**, a maior artéria, para o corpo.
+
+Os dois lados são **separados por uma parede**, o septo. Por isso o sangue "azulado" (pobre em oxigênio) e o "vermelho vivo" (rico) não se misturam. Em **peixes**, o coração tem **2 câmaras**; em **anfíbios e muitos répteis**, **3**; em **aves e mamíferos**, **4**.
+
+<ExemploResolvido titulo="O caminho do sangue em 6 passos">
+  <Passo>**1.** O sangue pobre em oxigênio chega ao **átrio direito**, vindo do corpo.</Passo>
+  <Passo>**2.** Passa ao **ventrículo direito**, que o bombeia pela artéria pulmonar para os **pulmões**.</Passo>
+  <Passo>**3.** Nos pulmões, ele **solta CO₂** e **pega O₂**. Volta pelas veias pulmonares ao **átrio esquerdo**.</Passo>
+  <Passo>**4.** Segue ao **ventrículo esquerdo**, que o lança pela **aorta** para o corpo todo.</Passo>
+  <Passo>**5.** Nas células, entrega O₂ e pega CO₂, e **volta** ao átrio direito. O circuito recomeça.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantas câmaras tem o coração humano?" resposta="4" dica="Dois átrios e dois ventrículos." resolucao="2 + 2 = 4 câmaras." />
+
+## O ritmo do coração
+
+Em um adulto em repouso, o coração bate **60 a 100 vezes por minuto**, em geral perto de 70. O "marcapasso" do coração é um pequeno grupo de células, o **nó sinoatrial**, que dispara um sinal elétrico a cada batida. Atletas costumam ter o coração **mais forte** e, por isso, bater **mais devagar** em repouso: cada batida joga mais sangue.
+
+Quanto sangue o coração bombeia? O **débito cardíaco** é:
+
+<Formula>
+  <Linha>débito = batimentos por minuto × volume por batimento</Linha>
+</Formula>
+
+<DebitoDoCoracao />
+
+<Brincando titulo="Débito: o balde e a pessoa">
+
+Imagine alguém **enchendo baldes** de água. Cada balde leva **70 mL**, e a pessoa faz **70 viagens por minuto**. A água total é 70 · 70 = **4.900 mL por minuto**, perto de 5 litros. Se ela **corre mais** (mais viagens) ou **usa um balde maior** (mais volume por viagem), leva mais água. No exercício, o coração faz as duas coisas: bate **mais rápido** e **mais forte**, e o débito pode chegar a **quatro a cinco vezes** o de repouso.
+
+</Brincando>
+
+<ExemploResolvido titulo="Batimentos em um dia e em uma vida">
+  <Passo>Em repouso, 70 batimentos por minuto.</Passo>
+  <Passo>Em 1 hora: 70 · 60 = **4.200**. Em 1 dia: 4.200 · 24 = **100.800**.</Passo>
+  <Passo>Em um ano, são cerca de 100.800 · 365 = **36,8 milhões** de batimentos.</Passo>
+  <Passo>Em 80 anos, passa de **2,9 bilhões**. Tudo isso sem uma manutenção parada, e é por isso que o músculo do coração é tão resistente.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com 70 batimentos por minuto, quantos batimentos em 1 dia (24 horas)?" resposta="100800" dica="70 vezes 60 vezes 24." resolucao="70 · 60 = 4.200 por hora, e 4.200 · 24 = 100.800." />
+
+<Exercicio enunciado="Se cada batimento bombeia 70 mL e há 70 batimentos por minuto, quantos litros por minuto?" resposta="4,9" dica="70 vezes 70, e divida por 1.000." resolucao="70 · 70 = 4.900 mL, ou 4,9 litros por minuto." />
+
+<Exercicio enunciado="Um atleta tem 50 batimentos por minuto em repouso, e outra pessoa, 70. Quantos batimentos a menos o atleta tem por dia?" resposta="28800" dica="A diferença é de 20 por minuto. Multiplique por 60 e por 24." resolucao="20 · 60 · 24 = 28.800 batimentos." />
+
+<Exercicio enunciado="Em cada batimento o coração bombeia 70 mL. Quantos litros por hora, com 70 batimentos por minuto? (a conta de Harvey)" resposta="294" dica="70 vezes 70 vezes 60, dividido por 1.000." resolucao="70 · 70 · 60 = 294.000 mL, ou 294 litros por hora, muito mais que o peso do corpo. Logo o sangue precisa circular." />
+
+<Aprofundar titulo="O que bate no ritmo certo">
+
+O coração tem um **sistema elétrico próprio**. O **nó sinoatrial**, no átrio direito, dispara um sinal que se espalha pelos átrios e faz com que se contraiam. O sinal chega ao **nó atrioventricular**, **espera uma fração de segundo** e segue para os ventrículos, que então se contraem de baixo para cima, empurrando o sangue para fora. Esse atraso dá tempo de os ventrículos **encherem** antes de bater. O **eletrocardiograma** registra esse sinal elétrico, e o **marcapasso artificial** ajuda quando o natural falha.
+
+</Aprofundar>
+
+## Os vasos
+
+O sangue corre por três tipos de vasos:
+
+- **Artérias:** saem do coração. Têm **paredes grossas e elásticas**, para aguentar a pressão. É nelas que você sente o **pulso**.
+- **Veias:** voltam ao coração. Têm paredes mais finas e **válvulas**, que impedem o sangue de descer de novo. Os **músculos das pernas**, ao se contrair, ajudam a empurrar o sangue para cima.
+- **Capilares:** finíssimos, com a parede de **uma única célula**. É neles que o oxigênio e os nutrientes saem do sangue e entram nos tecidos, e o gás carbônico faz o caminho contrário.
+
+Uma **pegadinha**: "artéria leva sangue com oxigênio e veia leva sem oxigênio" **nem sempre** é verdade. A definição certa é pela **direção**: artéria sai do coração, veia chega a ele. A **artéria pulmonar** leva sangue **pobre** em oxigênio, e as **veias pulmonares** trazem sangue **rico**.
+
+## Por que o sangue anda devagar nos capilares?
+
+Quanto mais o sangue se espalha, **mais devagar anda**, como um rio que chega a um delta e vira vários braços. A regra é:
+
+<Formula>
+  <Linha>velocidade = vazão ÷ área total</Linha>
+</Formula>
+
+A **vazão** é a mesma em todo o circuito (cerca de 5 litros por minuto, ou uns 83 cm³ por segundo). Mas a **área total** dos capilares é milhares de vezes maior que a da aorta. A aorta tem uns 2,5 cm², e todos os capilares juntos têm perto de **2.500 cm²** (valores aproximados). Então o sangue corre a **uns 30 cm/s** na aorta e a **uns 0,3 mm/s** nos capilares. Essa lentidão **não é um defeito**: dá tempo para as trocas acontecerem.
+
+<Brincando titulo="Capilares: o rio que vira delta">
+
+Um rio largo e rápido chega à foz e se **espalha em centenas de braços**, cada um fino, mas todos juntos **muito largos**. A água fica **lenta**, deposita areia e alimenta o mangue. Os capilares são o **delta do sangue**: a aorta é o rio, e os capilares, os braços. Ali o sangue anda **devagar**, e é lá que as células **recebem a entrega**.
+
+</Brincando>
+
+<ExemploResolvido titulo="Velocidade pela área">
+  <Passo>A vazão do coração é de cerca de **83 cm³ por segundo**.</Passo>
+  <Passo>Na aorta, com área de **2,5 cm²**: 83 ÷ 2,5 = **33 cm/s**.</Passo>
+  <Passo>Nos capilares, com área total de **2.500 cm²**: 83 ÷ 2.500 = **0,033 cm/s**, ou 0,33 mm/s.</Passo>
+  <Passo>A área é 1.000 vezes maior, então a velocidade é **1.000 vezes menor**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma vazão de 100 cm³/s passa por uma área total de 4 cm². Qual a velocidade, em cm/s?" resposta="25" dica="Divida a vazão pela área." resolucao="100 ÷ 4 = 25 cm/s." />
+
+<Exercicio enunciado="Uma vazão de 80 cm³/s passa por uma área de 2.000 cm². Qual a velocidade, em cm/s?" resposta="0,04" dica="80 dividido por 2.000." resolucao="80 ÷ 2.000 = 0,04 cm/s." />
+
+## O sangue
+
+Um adulto tem cerca de **5 litros** de sangue. Ele é feito de:
+
+- **Plasma** (cerca de **55%**): a parte líquida, quase toda água, com sais, proteínas, nutrientes e hormônios.
+- **Hemácias** (glóbulos vermelhos): carregam **oxigênio** pela **hemoglobina**, uma proteína com ferro. Vivem cerca de **120 dias** e são fabricadas na **medula óssea**, em quantidade de milhões por segundo.
+- **Leucócitos** (glóbulos brancos): **defendem** o corpo, e você vai vê-los de novo em **Imunidade e vacinas**.
+- **Plaquetas**: pedaços de células que **fecham feridas** e iniciam a coagulação.
+
+Quem tem **pouca hemoglobina** tem **anemia**: o sangue carrega pouco oxigênio, e a pessoa se sente cansada e pálida. Uma causa comum é a falta de **ferro** na alimentação.
+
+<ExemploResolvido titulo="Plasma em 5 litros">
+  <Passo>O sangue total tem cerca de **5 litros**, e **55%** é plasma.</Passo>
+  <Passo>Plasma: 5 · 0,55 = **2,75 litros**.</Passo>
+  <Passo>O resto, 5 − 2,75 = **2,25 litros**, é de células (quase todas hemácias).</Passo>
+  <Passo>Repare que **quase metade** do sangue é feito de células, e não de "água vermelha".</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com 5 litros de sangue e 55% de plasma, quantos litros de plasma?" resposta="2,75" dica="5 vezes 0,55." resolucao="5 · 0,55 = 2,75 litros." />
+
+<Exercicio enunciado="Uma hemácia vive cerca de 120 dias. Em 360 dias, quantas gerações de hemácias passam por ali, uma depois da outra?" resposta="3" dica="Divida 360 por 120." resolucao="360 ÷ 120 = 3." />
+
+## A pressão do sangue
+
+O coração **empurra** o sangue, e o sangue **empurra a parede** dos vasos. Essa força é a **pressão arterial**, medida em **mmHg** com um aparelho. Ela tem dois números: a **sistólica** (quando o coração se contrai, a maior) e a **diastólica** (quando relaxa, a menor). O valor de referência de um adulto em repouso é em torno de **120 por 80**, que se lê "doze por oito".
+
+<PressaoArterial />
+
+Pressão **muito alta**, por muito tempo, **machuca** as artérias e o coração, e é um grande fator de risco para **infarto** e **AVC** (derrame). O problema é que muitas vezes **não dá sintoma**, e por isso é preciso **medir**. Mudanças como menos sal, atividade física, peso saudável, não fumar e, quando indicado, remédios ajudam a controlar. A pressão **baixa** também pode dar tontura. Em ambos os casos, o certo é falar com um profissional de saúde.
+
+<ExemploResolvido titulo="A pressão de pulso">
+  <Passo>Uma pessoa tem pressão de **120 por 80**.</Passo>
+  <Passo>A diferença entre a sistólica e a diastólica é a **pressão de pulso**: 120 − 80 = **40 mmHg**.</Passo>
+  <Passo>É essa variação que você sente como **pulso** nas artérias, a cada batida.</Passo>
+  <Passo>Em artérias endurecidas, essa diferença costuma aumentar, e é um dos sinais que os médicos acompanham.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a pressão de pulso (sistólica menos diastólica) de uma pessoa com pressão 130 por 80?" resposta="50" dica="Subtraia." resolucao="130 − 80 = 50 mmHg." />
+
+<Brincando titulo="Pressão: a mangueira do jardim">
+
+Abra uma mangueira: a água sai **com força**. Se você aperta a ponta (como as artérias endurecidas), a **pressão sobe**. Se o registro está quase fechado, a pressão **cai**. Seu corpo tem **sensores** nas artérias que avisam o cérebro, e este manda o coração bater mais rápido ou mais devagar e os vasos **apertarem ou relaxarem**. Os dois números da pressão são como **a força do jato** quando a bomba empurra (sistólica) e quando descansa (diastólica).
+
+</Brincando>
+
+## Tipos sanguíneos
+
+Na superfície das hemácias há **marcas**, os **antígenos**. No sistema **ABO**, há dois: **A** e **B**. Quem tem só A é do tipo **A**; só B, do tipo **B**; os dois, **AB**; nenhum, **O**. No plasma, a pessoa tem **anticorpos** contra os antígenos que **não** tem: o tipo A tem anticorpos contra B, o B contra A, o O contra os dois, e o AB não tem nenhum.
+
+Numa transfusão, se o doador tem um antígeno que o receptor **não** tem, os anticorpos do receptor **atacam** as hemácias doadas, que se **grudam**. Por isso o tipo **O** (sem antígenos) é **doador universal** de hemácias, e o **AB** (sem anticorpos) é **receptor universal**. Existe também o **fator Rh** (positivo ou negativo), descoberto em 1940, que é conferido nas transfusões e na gravidez.
+
+<TiposSanguineos />
+
+<Brincando titulo="Tipos de sangue: crachás e seguranças">
+
+Cada hemácia usa um **crachá**: A, B, os dois ou nenhum. Seu corpo tem **seguranças** (os anticorpos) que **expulsam** quem usa um crachá que você não tem. Quem tem tipo A tem seguranças contra crachá B. Se uma pessoa de tipo O (sem crachá) doa sangue, **nenhum segurança tem motivo para atacar**, e é por isso que é a doadora universal. Já quem é AB usa os dois crachás e **não tem segurança nenhum**, então aceita sangue de qualquer um.
+
+</Brincando>
+
+<Exercicio enunciado="Quantos tipos sanguíneos existem no sistema ABO (A, B, AB e O)?" resposta="4" dica="Conte os tipos citados." resolucao="São 4 tipos." />
+
+<Exercicio enunciado="Harvey publicou sua teoria da circulação em 1628 e Landsteiner descobriu os tipos ABO em 1901. Quantos anos depois?" resposta="273" dica="Subtraia os anos." resolucao="1901 − 1628 = 273 anos." />
+
+<Aprofundar titulo="Por que o ventrículo esquerdo é mais grosso">
+
+A pressão do **lado esquerdo** é muito maior que a do direito. O ventrículo esquerdo precisa vencer a resistência do corpo inteiro, enquanto o direito só empurra o sangue por uns centímetros de pulmão. Por isso, a parede do esquerdo tem **cerca de três vezes a espessura** da do direito. Com o treino, o músculo cardíaco **cresce** (coração de atleta). Com a pressão alta por anos, ele também engrossa, mas aí é um sinal de **sobrecarga**, não de saúde.
+
+</Aprofundar>
+
+## Cuidar do coração
+
+O **infarto** acontece quando uma artéria que alimenta o músculo do coração (as **coronárias**) é **bloqueada**, em geral por placas de gordura e coágulo. O músculo sem oxigênio sofre. Os fatores de risco incluem **pressão alta**, **cigarro**, **colesterol alto**, **diabetes**, **sedentarismo** e **obesidade**. O que ajuda:
+
+- **Exercício** regular: o coração fica mais forte e mais eficiente.
+- **Alimentação** com frutas, verduras e menos sal e gordura saturada.
+- **Não fumar.**
+- **Medir** a pressão e fazer **exames** periódicos.
+- Dor forte no peito, falta de ar ou suor frio pedem **socorro imediato** (no Brasil, o **SAMU** é o 192).
+
+Doar sangue **salva vidas**, e um doador pode ajudar várias pessoas: uma bolsa de sangue é separada em componentes (hemácias, plasma, plaquetas), usados por pacientes diferentes.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Quantas câmaras tem o coração humano?',
+    opcoes: ['Quatro: dois átrios e dois ventrículos', 'Duas', 'Três'],
+    correta: 0,
+    explicacao: 'Os átrios recebem o sangue, e os ventrículos o lançam para fora.',
+  },
+  {
+    enunciado: 'Para onde o ventrículo direito manda o sangue?',
+    opcoes: ['Para os pulmões', 'Para o corpo todo', 'Para o fígado'],
+    correta: 0,
+    explicacao: 'Pela artéria pulmonar. O ventrículo esquerdo é que lança o sangue para o corpo, pela aorta.',
+  },
+  {
+    enunciado: 'Por que a parede do ventrículo esquerdo é mais grossa?',
+    opcoes: ['Porque ele empurra o sangue para o corpo inteiro', 'Porque guarda mais sangue', 'Porque é mais velho'],
+    correta: 0,
+    explicacao: 'Quanto mais longe e mais resistência, mais força é preciso.',
+  },
+  {
+    enunciado: 'O que é a circulação dupla?',
+    opcoes: ['O sangue passa duas vezes pelo coração em cada volta: pelos pulmões e pelo corpo', 'O coração bate duas vezes', 'Há dois corações'],
+    correta: 0,
+    explicacao: 'É a circulação pequena (pulmonar) e a grande (sistêmica).',
+  },
+  {
+    enunciado: 'Qual a diferença básica entre artéria e veia?',
+    opcoes: ['Artéria sai do coração e veia volta a ele', 'Artéria é azul e veia é vermelha', 'Artéria só leva sangue sem oxigênio'],
+    correta: 0,
+    explicacao: 'A definição é pela direção. A artéria pulmonar, por exemplo, leva sangue pobre em oxigênio.',
+  },
+  {
+    enunciado: 'Onde acontecem as trocas de gases e nutrientes com as células?',
+    opcoes: ['Nos capilares', 'Na aorta', 'No átrio direito'],
+    correta: 0,
+    explicacao: 'A parede do capilar é de uma célula só, e o sangue ali anda devagar.',
+  },
+  {
+    enunciado: 'Por que o sangue anda devagar nos capilares?',
+    opcoes: ['A área total deles é enorme, e a velocidade é a vazão dividida pela área', 'Porque os capilares são entupidos', 'Porque o coração bate mais devagar neles'],
+    correta: 0,
+    explicacao: 'Com a mesma vazão espalhada numa área muito maior, a velocidade cai.',
+  },
+  {
+    enunciado: 'Com 70 batimentos por minuto, quantos batimentos por dia?',
+    opcoes: ['100.800', '10.080', '1.008.000'],
+    correta: 0,
+    explicacao: '70 · 60 · 24 = 100.800.',
+  },
+  {
+    enunciado: 'O que carrega o oxigênio no sangue?',
+    opcoes: ['A hemoglobina das hemácias', 'O plasma sozinho', 'As plaquetas'],
+    correta: 0,
+    explicacao: 'A hemoglobina é uma proteína com ferro que se liga ao oxigênio.',
+  },
+  {
+    enunciado: 'O que significa uma pressão arterial de "120 por 80"?',
+    opcoes: ['Sistólica de 120 mmHg (coração aperta) e diastólica de 80 mmHg (relaxa)', 'Que o coração bate 120 vezes em 80 segundos', 'Que há 120 litros de sangue'],
+    correta: 0,
+    explicacao: 'Os dois números são a pressão no aperto e no relaxamento do coração.',
+  },
+  {
+    enunciado: 'Por que o tipo O é doador universal de hemácias?',
+    opcoes: ['Porque suas hemácias não têm antígenos A nem B para serem atacados', 'Porque tem muito sangue', 'Porque não tem hemácias'],
+    correta: 0,
+    explicacao: 'Sem antígenos A ou B, não há o que os anticorpos do receptor ataquem.',
+  },
+  {
+    enunciado: 'O que Harvey mostrou com sua conta em 1628?',
+    opcoes: ['Que o sangue circula e é reaproveitado, pois o coração bombeia mais do que o corpo poderia fabricar', 'Que o fígado produz o sangue sem parar', 'Que o coração é um filtro'],
+    correta: 0,
+    explicacao: 'A quantidade bombeada por hora era bem maior que o peso do corpo, então o sangue só podia estar voltando.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Circulação:** leva oxigênio e nutrientes às células e recolhe gás carbônico e resíduos. É feita de sangue, vasos e coração.
+- **Coração:** quatro câmaras (dois átrios e dois ventrículos) e válvulas de um só sentido. Bate cerca de 70 vezes por minuto e bombeia uns 5 litros por minuto.
+- **Circulação dupla:** pelos pulmões (pega O₂, solta CO₂) e pelo corpo (entrega O₂, recolhe CO₂), passando duas vezes pelo coração.
+- **Vasos:** artérias saem do coração, veias voltam a ele e capilares fazem as trocas. A velocidade é a vazão dividida pela área, por isso o sangue é lento nos capilares.
+- **Sangue:** plasma (cerca de 55%), hemácias, leucócitos e plaquetas. A pressão tem dois números, e os tipos ABO definem quem pode doar para quem.
+
+**Um pouco de história.** Galeno achava que o sangue era fabricado e gasto. Em 1628, Harvey provou com uma conta que ele circula. Malpighi viu os capilares em 1661, Landsteiner descobriu os tipos ABO em 1901 e Barnard fez o primeiro transplante de coração em 1967.
+
+</Resumo>
+
+Você já sabe como o alimento vira nutriente e como o sangue o entrega. Falta o outro lado da entrega: **o oxigênio que o sangue pega nos pulmões**. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

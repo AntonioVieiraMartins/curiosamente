@@ -1,0 +1,385 @@
+import ViagemDoPao from '../../../components/simulacoes/ViagemDoPao'
+import AmilaseNaBoca from '../../../components/simulacoes/AmilaseNaBoca'
+import PhDasEnzimas from '../../../components/simulacoes/PhDasEnzimas'
+import AreaDasVilosidades from '../../../components/simulacoes/AreaDasVilosidades'
+import QuemDigereOQue from '../../../components/simulacoes/QuemDigereOQue'
+
+{/* Fatos conferidos na Wikipedia em inglês (Human digestive system, William Beaumont, Gastric acid, Pepsin, Small intestine, Helicobacter pylori, Ivan Pavlov, Peristalsis), listadas no meta.ts. Tempos, curvas de enzimas e fatores de área das simulações são aproximações ilustrativas, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Você come um pão com manteiga. Em menos de um minuto ele já virou uma pasta e desceu por um tubo escuro. Nas próximas horas, ele vai ser **cortado por substâncias químicas**, **espremido por músculos** e **absorvido**. O que sobra sai um ou dois dias depois.
+
+Mas o pão não vira "energia" por mágica. Ele é feito de moléculas **grandes demais** para passar pela parede do intestino. A digestão é, no fundo, uma **fábrica de desmontagem**: ela corta cada molécula em peças pequenas, e só as peças passam para o sangue.
+
+<Palpite
+  chave="inicial"
+  pergunta="Em que parte do corpo a maior parte do pão é digerida e absorvida?"
+  opcoes={['No estômago', 'No intestino delgado', 'Na boca']}
+/>
+
+Nesta cápsula você vai acompanhar o **caminho do alimento**, descobrir **quem corta o quê**, por que o estômago é tão **ácido** e como o intestino cabe tanta superfície dentro da barriga.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Durante séculos, ninguém sabia o que acontecia dentro do estômago. Alguns pensavam que ele **cozinhava** a comida, outros que ela **apodrecia** ali. A pergunta só teve resposta quando alguém conseguiu **olhar para dentro**.
+
+<LinhaDoTempo marcos={[
+  { ano: '1760s', texto: 'O italiano Lazzaro Spallanzani engole tubinhos com comida e mostra que o suco do estômago dissolve o alimento.' },
+  { ano: '1822', texto: 'Alexis St. Martin é baleado no estômago, e o médico William Beaumont o trata. A ferida fecha com um buraco que dá para ver a digestão.' },
+  { ano: '1833', texto: 'Beaumont publica seus experimentos com o suco gástrico.' },
+  { ano: '1836', texto: 'Theodor Schwann descreve e nomeia a pepsina, a primeira enzima digestiva animal.' },
+  { ano: '1904', texto: 'Ivan Pavlov ganha o Nobel por seus estudos sobre a fisiologia da digestão.' },
+  { ano: '1982', texto: 'Barry Marshall e Robin Warren ligam a bactéria Helicobacter pylori às úlceras do estômago. Eles ganham o Nobel em 2005.' },
+]} />
+
+## O homem com a janela no estômago
+
+Em **1822**, no Canadá, um jovem caçador chamado **Alexis St. Martin** levou um tiro acidental no lado do corpo. O médico do exército **William Beaumont** o tratou, e St. Martin sobreviveu. Mas a ferida cicatrizou deixando uma **abertura permanente** para o estômago. Beaumont viu ali uma chance única: **amarrava pedaços de comida em fios** e os baixava pelo buraco, retirava de tempos em tempos e anotava o que tinha mudado. Provou que a digestão é um processo **químico**: o estômago produz um **suco ácido** que dissolve a comida, e não apenas a esmaga. Publicou tudo em **1833**.
+
+## Enzimas e Pavlov
+
+Em 1836, **Theodor Schwann** isolou no suco do estômago uma substância que digeria proteínas e a chamou de **pepsina**. Era uma das primeiras **enzimas** descobertas. Já o russo **Ivan Pavlov** estudou, em cães, como o corpo **controla** a digestão: o simples cheiro da comida já faz a saliva e o suco gástrico começarem a sair. Ele ganhou o Nobel de **1904** por esse trabalho (e só depois ficou famoso pelos cães que salivavam ao som de um sino).
+
+## A bactéria da úlcera
+
+Por muito tempo, achava-se que a **úlcera** vinha de estresse e comida picante. Nos anos 1980, os australianos **Marshall** e **Warren** mostraram que a causa de muitas úlceras era uma **bactéria**, a *Helicobacter pylori*, que vive no muco do estômago. Marshall chegou a **beber um caldo dessa bactéria** para provar a ideia, e ficou doente. Hoje, um tratamento com **antibióticos** cura grande parte desses casos.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Por que digerir?
+
+Os alimentos são feitos de **moléculas grandes**: amido (açúcares ligados em longas cadeias), proteínas (aminoácidos em cadeia) e gorduras. Elas são **grandes demais** para atravessar a parede do intestino. A **digestão** quebra cada uma em **peças pequenas** que passam para o sangue:
+
+- **Amido** vira **glicose** (e outros açúcares simples).
+- **Proteínas** viram **aminoácidos**.
+- **Gorduras** viram **ácidos graxos** e **glicerol**.
+
+Depois, as células usam essas peças como **combustível** (respiração celular) e como **material de construção**.
+
+## 2. Dois tipos de digestão
+
+- **Mecânica:** triturar, amassar, misturar. É o trabalho dos **dentes**, da **língua** e dos **movimentos do estômago**.
+- **Química:** cortar as moléculas com **enzimas**, proteínas que **aceleram** reações. Cada enzima corta um tipo de ligação.
+
+A mecânica **aumenta a superfície** do alimento, e a química faz o corte de verdade. As duas juntas deixam a digestão rápida.
+
+<Brincando titulo="Enzimas: a tesoura certa para cada fio">
+
+Imagine um colar de contas **muito comprido**, como o amido. Para passar pela porta, precisa ser **desmontado**. A enzima é uma **tesoura que só corta um tipo de fio**: a amilase corta o colar de açúcares, a pepsina corta o colar de aminoácidos e a lipase corta a gordura. Se você tentar usar a tesoura errada no fio errado, nada acontece. E cada tesoura trabalha melhor numa **temperatura e acidez** certas, como um carpinteiro que prefere a bancada limpa.
+
+</Brincando>
+
+## 3. Um tubo com muitos ajudantes
+
+O **tubo digestório** é um caminho contínuo, da boca ao fim: **boca, esôfago, estômago, intestino delgado e intestino grosso**. O alimento passa **por dentro** do tubo, e tecnicamente ainda está "fora" do corpo até ser absorvido. Fora do tubo, três órgãos ajudam: o **fígado** (faz a bile), a **vesícula** (a guarda) e o **pâncreas** (fabrica enzimas).
+
+## 4. O que empurra a comida
+
+A parede do tubo tem **músculos** que se contraem em ondas, o **peristaltismo**. Por isso dá para engolir até de cabeça para baixo, e é por isso que astronautas comem no espaço sem gravidade.
+
+<Brincando titulo="Peristaltismo: pasta de dente no tubo">
+
+Pegue um **tubo de pasta de dente** e aperte com os dedos, **de baixo para cima, em ondas**. A pasta vai saindo na direção certa. O esôfago e os intestinos fazem a mesma coisa por dentro, só que com **músculos da própria parede**, sem você pensar. Se um trecho não funcionasse, a comida **não teria como subir ou descer sozinha**.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Quanto tempo, em média, o alimento passa no intestino grosso, comparado com o estômago e o intestino delgado juntos?"
+  opcoes={['Muito menos', 'Quase o mesmo tempo', 'Bem mais tempo']}
+  correta={2}
+  explicacao="O estômago e o delgado levam cerca de 3 a 4 h cada, enquanto o intestino grosso costuma ficar com o resto por 1 dia ou mais. É onde a água é retirada devagar."
+>
+
+Acompanhe um pedaço de pão pelo tubo e veja onde ele passa mais tempo:
+
+<ViagemDoPao />
+
+Agora mastigue: quanto mais tempo, mais doce o pão fica. É a saliva trabalhando:
+
+<AmilaseNaBoca />
+
+Volte ao palpite do começo: onde o pão é mais digerido?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['No estômago', 'No intestino delgado', 'Na boca']}
+  correta={1}
+  seAcertou="Certo: o intestino delgado termina a digestão e absorve quase tudo."
+  seErrou="O certo é o intestino delgado. O estômago e a boca só começam o trabalho. A digestão termina e a absorção acontece no delgado."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Boca: onde tudo começa
+
+Os **dentes** cortam e trituram, a **língua** mistura, e as **glândulas salivares** liberam cerca de **1 litro de saliva por dia**. A saliva tem **água**, **muco** (que une tudo num bolo) e a **amilase salivar**, que começa a quebrar o amido. Experimente: mastigue um pedaço de pão por **um minuto**. Ele vai ficar docinho, porque o amido está virando açúcar.
+
+O resultado é o **bolo alimentar**. Ao engolir, a **epiglote**, uma tampinha, cobre a entrada da traqueia, para o alimento não ir para os pulmões. Se algo vai pelo "caminho errado", você tosse.
+
+<ExemploResolvido titulo="Quanta saliva em uma semana">
+  <Passo>Uma pessoa produz cerca de **1 litro** de saliva por dia (valor aproximado).</Passo>
+  <Passo>Em **7 dias**: 1 · 7 = **7 litros**.</Passo>
+  <Passo>Em um ano: 365 litros, o suficiente para encher uma banheira pequena várias vezes.</Passo>
+  <Passo>Boa parte é engolida sem você perceber, e a produção aumenta na hora de comer.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se uma pessoa produz cerca de 1 litro de saliva por dia, quantos litros em 7 dias?" resposta="7" dica="1 vezes 7." resolucao="1 · 7 = 7 litros." />
+
+<Exercicio enunciado="Um pão tem 50 g de amido, e a amilase da saliva quebra 20% dele na boca. Quantos gramas?" resposta="10" dica="20% de 50." resolucao="50 · 0,2 = 10 g." />
+
+## Esôfago: a descida
+
+O **esôfago** é um tubo de cerca de **25 cm** que liga a garganta ao estômago. O alimento leva **segundos** para descer, empurrado pelo peristaltismo. Na entrada do estômago, uma **válvula muscular** (o esfíncter) se fecha para o conteúdo não subir. Quando ela falha, o ácido sobe e causa a **azia** (refluxo).
+
+## Estômago: a panela ácida
+
+O estômago é um **saco muscular** que se expande para guardar o alimento por **2 a 4 horas**. Suas células liberam o **suco gástrico**, que contém **ácido clorídrico** e **pepsina**. O pH do estômago fica por volta de **1,5 a 3,5**, o que é **muito ácido** (o suco de limão tem pH 2).
+
+Esse ácido faz três coisas:
+
+- **Mata** muitos micróbios que chegam com a comida.
+- **Ativa** a pepsina, que só corta proteínas bem nessa acidez.
+- **Desmancha** o alimento numa pasta chamada **quimo**.
+
+<PhDasEnzimas />
+
+<Brincando titulo="Estômago: a máquina de lavar roupa">
+
+Pense no estômago como uma **máquina de lavar** com sabão forte. O tambor **gira e amassa** a roupa, e o sabão (o ácido e a pepsina) **dissolve a sujeira**. A roupa não rasga, porque a máquina é **forrada por dentro**: no estômago, essa forração é uma camada de **muco** que protege a parede. Se o muco falha, o ácido ataca a própria parede, e nasce a **úlcera**.
+
+</Brincando>
+
+<ExemploResolvido titulo="A escala do pH">
+  <Passo>O pH é uma escala **logarítmica**: cada unidade a menos significa **10 vezes mais ácido**.</Passo>
+  <Passo>O suco gástrico tem pH 2, e a água pura tem pH 7. A diferença é de **5 unidades**.</Passo>
+  <Passo>Então o suco gástrico é 10 · 10 · 10 · 10 · 10 = 10⁵ = **100.000 vezes mais ácido** que a água pura.</Passo>
+  <Passo>Por isso uma pequena mudança de pH importa tanto: cada enzima trabalha numa faixa estreita.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O suco gástrico tem pH 2 e a água pura, pH 7. Quantas vezes o suco gástrico é mais ácido?" resposta="100000" dica="Diferença de 5 unidades, cada uma vale 10 vezes: 10 elevado a 5." resolucao="10⁵ = 100.000 vezes." />
+
+<Aprofundar titulo="Por que o estômago não se digere?">
+
+A parede do estômago é protegida por uma camada de **muco com bicarbonato**, que mantém um pH quase neutro rente às células. Além disso, as células da superfície **se renovam a cada poucos dias**, então qualquer dano é logo consertado. A pepsina também é liberada numa forma **inativa** (**pepsinogênio**), que só vira pepsina quando encontra o ácido, já dentro do estômago. É um **sistema de segurança em camadas**. Quando ele falha, a úlcera aparece, e muitas vezes por causa da *H. pylori* ou do uso exagerado de certos remédios.
+
+</Aprofundar>
+
+## Intestino delgado: onde tudo termina
+
+O **intestino delgado** é um tubo **fino e comprido**: tem alguns metros (de 3 a 7, conforme o jeito de medir). Ali o quimo ácido encontra **três ajudas** ao mesmo tempo:
+
+- **Bile**, do **fígado** (guardada na **vesícula**): não é enzima. Ela **separa a gordura em gotinhas**, como o detergente faz com a gordura da panela.
+- **Suco pancreático**, do **pâncreas**: traz **amilase**, **lipase** e **proteases**, além de **bicarbonato**, que **neutraliza o ácido** do estômago.
+- **Enzimas da própria parede** do intestino, que dão o último corte (por exemplo, a **lactase**, que quebra o açúcar do leite).
+
+<QuemDigereOQue />
+
+<Brincando titulo="Bile: o detergente da gordura">
+
+Jogue óleo na água: ele forma **uma poça grande** e não se mistura. Pingue **detergente** e mexa: o óleo vira **gotinhas minúsculas** espalhadas. A bile faz isso com a gordura da comida. Gotinhas pequenas têm **muito mais superfície** no total, então a lipase consegue **cortar mais rápido**. Sem bile, boa parte da gordura passaria direto sem ser aproveitada.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quanto tempo no estômago e no delgado">
+  <Passo>O alimento fica cerca de **3 h** no estômago e **4 h** no intestino delgado.</Passo>
+  <Passo>Somando: 3 + 4 = **7 h**.</Passo>
+  <Passo>Se o intestino delgado tem uns 6 m e o alimento anda por ele em 4 h, a velocidade é 6 ÷ 4 = **1,5 m por hora**.</Passo>
+  <Passo>É um passeio bem **lento**, e de propósito: dá tempo de absorver.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O alimento passa 3 horas no estômago e 4 horas no intestino delgado. Quantas horas nos dois?" resposta="7" dica="Some." resolucao="3 + 4 = 7 h." />
+
+<Exercicio enunciado="Se o alimento anda 6 metros do intestino delgado em 4 horas, qual a velocidade média, em metros por hora?" resposta="1,5" dica="Divida a distância pelo tempo." resolucao="6 ÷ 4 = 1,5 m/h." />
+
+## Absorção: a superfície que importa
+
+Para o nutriente passar para o sangue, precisa **encostar** na parede do intestino. Por isso o intestino delgado tem **três níveis de dobras**:
+
+- **Pregas** na parede.
+- **Vilosidades**: dedinhos minúsculos que cobrem as pregas.
+- **Microvilosidades**: pelinhos ainda menores nas células de cada vilosidade.
+
+Cada nível **multiplica a área**. Um tubo liso teria cerca de 0,5 m². Com as dobras, as estimativas modernas ficam **em torno de 30 m²**. (Você pode ler por aí que são 200 a 300 m², uma quadra de tênis: essa conta antiga está **superestimada**.)
+
+<AreaDasVilosidades />
+
+Dentro de cada vilosidade há **vasos sanguíneos** (que levam glicose e aminoácidos) e um **vasinho linfático** (que leva boa parte das gorduras). Os nutrientes vão para o **fígado**, que os organiza antes de distribuir pelo corpo.
+
+<Brincando titulo="Vilosidades: a toalha felpuda">
+
+Compare uma **toalha de banho** com um **pano liso** do mesmo tamanho. Qual seca mais? A toalha, porque os **fios felpudos** dão muito mais superfície para a água. As vilosidades e microvilosidades são a **felpa do intestino**: no mesmo espaço, absorvem muito mais. É assim que 30 m² **cabem na barriga**.
+
+</Brincando>
+
+<ExemploResolvido titulo="Multiplicando a área">
+  <Passo>Um tubo liso tem **0,5 m²** de superfície.</Passo>
+  <Passo>As pregas multiplicam por 3: 0,5 · 3 = **1,5 m²**.</Passo>
+  <Passo>As vilosidades multiplicam por 6: 1,5 · 6 = **9 m²**.</Passo>
+  <Passo>As microvilosidades multiplicam por 3,5: 9 · 3,5 = **31,5 m²**, perto da estimativa moderna. Os fatores são aproximados.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um tubo liso tem 0,5 m². Se as pregas multiplicam a área por 3 e as vilosidades por 6, qual a área em m²?" resposta="9" dica="0,5 vezes 3 vezes 6." resolucao="0,5 · 3 = 1,5, e 1,5 · 6 = 9 m²." />
+
+## Intestino grosso: água e bactérias
+
+O que o delgado não absorveu segue para o **intestino grosso**, que é **mais largo** e **mais curto** (cerca de 1,5 m). Ele **retira água e sais** e forma as **fezes**. No fim, só uma pequena parte da água sai, porque quase tudo é reabsorvido. Todos os dias, o corpo recebe **cerca de 9 litros de líquidos** (o que você bebe mais o que as glândulas liberam) e **quase tudo volta para o corpo**: apenas uns 100 mL saem nas fezes.
+
+No intestino grosso vive a **microbiota**, trilhões de bactérias. Elas **digerem fibras** que as nossas enzimas não cortam, **produzem algumas vitaminas** e **competem** com micróbios perigosos. Estimativas dizem que temos **tantas células bacterianas quanto células humanas**, na mesma ordem de grandeza. Mas elas não são vilãs: **fazem parte de nós**.
+
+<ExemploResolvido titulo="Água que volta">
+  <Passo>Chegam ao intestino grosso cerca de **1,5 litro** de líquido por dia.</Passo>
+  <Passo>Saem nas fezes cerca de **0,1 litro**.</Passo>
+  <Passo>A diferença, 1,5 − 0,1 = **1,4 litro**, foi absorvida.</Passo>
+  <Passo>É por isso que a diarreia desidrata: o líquido passa rápido e a água **não é recuperada**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Chegam ao intestino grosso 1,5 litro de líquido e saem 0,1 litro. Quantos litros foram absorvidos?" resposta="1,4" dica="Subtraia." resolucao="1,5 − 0,1 = 1,4 litro." />
+
+## Os nutrientes e a energia
+
+A comida tem três grupos de **nutrientes que dão energia**: **carboidratos**, **proteínas** e **gorduras**. Em média, **1 g de carboidrato ou de proteína dá cerca de 4 kcal**, e **1 g de gordura dá cerca de 9 kcal**. Além deles, precisamos de **vitaminas**, **minerais**, **água** e **fibras**, que não dão energia, mas são essenciais.
+
+<ExemploResolvido titulo="Calorias de um prato">
+  <Passo>Um prato tem **30 g de carboidrato**, **20 g de proteína** e **10 g de gordura**.</Passo>
+  <Passo>Carboidrato: 30 · 4 = **120 kcal**. Proteína: 20 · 4 = **80 kcal**.</Passo>
+  <Passo>Gordura: 10 · 9 = **90 kcal**.</Passo>
+  <Passo>Total: 120 + 80 + 90 = **290 kcal**. Repare que a gordura, só com 10 g, já dá quase um terço.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um prato tem 30 g de carboidrato, 20 g de proteína e 10 g de gordura. Quantas kcal ele tem? (4 kcal por g de carboidrato e de proteína; 9 kcal por g de gordura)" resposta="290" dica="Some as três contas." resolucao="30·4 + 20·4 + 10·9 = 120 + 80 + 90 = 290 kcal." />
+
+<Exercicio enunciado="Uma pessoa come 3 refeições por dia e cada uma tem 8 g de fibras. Quantos gramas de fibra por dia?" resposta="24" dica="3 vezes 8." resolucao="3 · 8 = 24 g." />
+
+<Exercicio enunciado="Uma porção tem 20 g de gordura, e cada grama de gordura dá cerca de 9 kcal. Quantas kcal vêm da gordura?" resposta="180" dica="20 vezes 9." resolucao="20 · 9 = 180 kcal." />
+
+<Exercicio enunciado="O tubo digestório principal tem boca, esôfago, estômago, intestino delgado e intestino grosso. Quantas partes?" resposta="5" dica="Conte as partes." resolucao="São 5 partes." />
+
+<Exercicio enunciado="Beaumont tratou St. Martin em 1822 e publicou seus experimentos em 1833. Quantos anos depois?" resposta="11" dica="Subtraia os anos." resolucao="1833 − 1822 = 11 anos." />
+
+<Aprofundar titulo="Intolerância à lactose">
+
+O açúcar do leite, a **lactose**, é cortado pela **lactase**, uma enzima da parede do intestino. Em muitas pessoas do mundo, a produção de lactase **cai depois da infância**. Sem lactase, a lactose chega ao intestino grosso, onde as **bactérias a fermentam**, e aparecem gases, dor e diarreia. Em algumas populações, uma **mutação** manteve a lactase ativa por toda a vida, o que está ligado a séculos de criação de gado e consumo de leite. É um bom exemplo de **evolução** recente, como você viu na seleção natural. Leite sem lactose já vem com a lactase adicionada.
+
+</Aprofundar>
+
+## Cuidando da digestão
+
+- **Mastigue bem**: a digestão mecânica ajuda a química.
+- **Beba água** e coma **fibras** (frutas, verduras, grãos integrais), que ajudam o peristaltismo.
+- **Lave as mãos** e os alimentos: muitos micróbios entram pela boca.
+- Dor forte, sangue nas fezes ou azia que não passa pedem **atendimento médico**: aqui você aprende, mas não faz diagnóstico.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Por que o alimento precisa ser digerido?',
+    opcoes: ['Porque suas moléculas são grandes demais para atravessar o intestino', 'Para ficar quente', 'Para o estômago não ficar vazio'],
+    correta: 0,
+    explicacao: 'A digestão corta as moléculas em peças pequenas que passam para o sangue.',
+  },
+  {
+    enunciado: 'Onde começa a digestão do amido?',
+    opcoes: ['Na boca, com a amilase da saliva', 'No estômago', 'No intestino grosso'],
+    correta: 0,
+    explicacao: 'A amilase salivar começa o trabalho. É por isso que o pão mastigado fica doce.',
+  },
+  {
+    enunciado: 'O que a pepsina digere?',
+    opcoes: ['Proteínas', 'Gorduras', 'Água'],
+    correta: 0,
+    explicacao: 'Ela corta proteínas em pedaços, no estômago ácido.',
+  },
+  {
+    enunciado: 'Por que o estômago é tão ácido?',
+    opcoes: ['Para ativar a pepsina e matar muitos micróbios', 'Para fazer o gosto da comida', 'Para produzir bile'],
+    correta: 0,
+    explicacao: 'O ácido clorídrico ativa a pepsina, ajuda a desmanchar o alimento e mata parte dos micróbios.',
+  },
+  {
+    enunciado: 'Qual é a função da bile?',
+    opcoes: ['Separar a gordura em gotinhas, ajudando a lipase', 'Digerir proteínas', 'Absorver água'],
+    correta: 0,
+    explicacao: 'A bile não é enzima: ela age como detergente, e é feita no fígado.',
+  },
+  {
+    enunciado: 'O que o pâncreas libera no intestino delgado?',
+    opcoes: ['Enzimas e bicarbonato', 'Só ácido', 'Só água'],
+    correta: 0,
+    explicacao: 'As enzimas digerem os nutrientes, e o bicarbonato neutraliza o ácido que vem do estômago.',
+  },
+  {
+    enunciado: 'Onde ocorre a maior parte da absorção dos nutrientes?',
+    opcoes: ['No intestino delgado', 'No esôfago', 'Na boca'],
+    correta: 0,
+    explicacao: 'O delgado tem pregas, vilosidades e microvilosidades que aumentam muito a área.',
+  },
+  {
+    enunciado: 'Para que servem as vilosidades?',
+    opcoes: ['Aumentar a área de contato para absorver mais', 'Triturar o alimento', 'Produzir ácido'],
+    correta: 0,
+    explicacao: 'Como a felpa de uma toalha, elas ampliam a superfície.',
+  },
+  {
+    enunciado: 'O suco gástrico tem pH 2 e a água pura, pH 7. Quantas vezes o suco é mais ácido?',
+    opcoes: ['100.000', '5', '50'],
+    correta: 0,
+    explicacao: 'Cada unidade de pH vale 10 vezes. Cinco unidades: 10⁵ = 100.000.',
+  },
+  {
+    enunciado: 'O que é o peristaltismo?',
+    opcoes: ['Ondas de contração que empurram o alimento pelo tubo', 'Um tipo de enzima', 'Um tipo de vitamina'],
+    correta: 0,
+    explicacao: 'Músculos da parede do tubo se contraem em ondas, por isso dá para engolir até de cabeça para baixo.',
+  },
+  {
+    enunciado: 'Qual é a principal função do intestino grosso?',
+    opcoes: ['Absorver água e sais e formar as fezes', 'Produzir bile', 'Digerir proteínas'],
+    correta: 0,
+    explicacao: 'Ali também vive a microbiota, que digere fibras e produz algumas vitaminas.',
+  },
+  {
+    enunciado: 'Quantas kcal tem um prato com 30 g de carboidrato, 20 g de proteína e 10 g de gordura?',
+    opcoes: ['290', '60', '540'],
+    correta: 0,
+    explicacao: '30·4 + 20·4 + 10·9 = 120 + 80 + 90 = 290 kcal.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Digestão:** quebra as moléculas do alimento em peças pequenas, que atravessam o intestino e chegam ao sangue.
+- **Dois tipos:** mecânica (dentes, movimentos) e química (enzimas). Amido vira glicose, proteínas viram aminoácidos, gorduras viram ácidos graxos e glicerol.
+- **O caminho:** boca, esôfago, estômago, intestino delgado e intestino grosso, empurrados pelo peristaltismo.
+- **Ajudantes:** o fígado faz a bile, a vesícula a guarda e o pâncreas fabrica enzimas e bicarbonato.
+- **Estômago:** muito ácido (pH 1,5 a 3,5), com pepsina e uma camada de muco que o protege.
+- **Absorção:** quase tudo acontece no delgado, com pregas, vilosidades e microvilosidades (cerca de 30 m²). O grosso absorve água e abriga a microbiota.
+
+**Um pouco de história.** Em 1822, Alexis St. Martin sobreviveu a um tiro e ganhou uma janela para o estômago, que o médico William Beaumont usou para mostrar que a digestão é química. Schwann descreveu a pepsina em 1836, Pavlov ganhou o Nobel em 1904 e, nos anos 1980, Marshall e Warren provaram que uma bactéria causa muitas úlceras.
+
+</Resumo>
+
+Agora você sabe como o alimento vira nutriente. Falta entender **como esses nutrientes chegam a cada célula**: é a vez do sangue e do coração. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,378 @@
+import TempoDeReacao from '../../../components/simulacoes/TempoDeReacao'
+import ArcoReflexo from '../../../components/simulacoes/ArcoReflexo'
+import LimiarDoNeuronio from '../../../components/simulacoes/LimiarDoNeuronio'
+import VelocidadeDoImpulso from '../../../components/simulacoes/VelocidadeDoImpulso'
+import MapaDoCerebro from '../../../components/simulacoes/MapaDoCerebro'
+
+{/* Fatos conferidos na Wikipedia em inglês (Nervous system, Neuron, Action potential, Myelin, Synapse, Reflex arc, Phineas Gage, Santiago Ramón y Cajal, Suzana Herculano-Houzel), listadas no meta.ts. Velocidades, voltagens e tempos das simulações são valores típicos e ilustrativos, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Você encosta o dedo numa panela quente e **tira a mão antes de sentir dor**. Só depois vem o "ai!". Como seu corpo reagiu **antes** de você perceber? E como o aviso saiu do dedo, subiu pelo braço e virou uma **sensação** na sua cabeça, tudo em uma fração de segundo?
+
+A resposta é uma rede de **fios vivos** por todo o corpo, que carregam **sinais elétricos** e se conectam a um centro de comando que usa **muito mais energia** do que qualquer outro órgão do seu tamanho.
+
+<Palpite
+  chave="inicial"
+  pergunta="Quantos neurônios (células nervosas) tem o cérebro humano?"
+  opcoes={['Cerca de 86 milhões', 'Cerca de 86 bilhões', 'Cerca de 86 trilhões']}
+/>
+
+Nesta cápsula você vai ver **como um neurônio funciona**, como o sinal **viaja** e **pula** de uma célula para outra, o que é um **reflexo** e para que serve cada região do **encéfalo**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Durante séculos, gente muito sábia achava que o pensamento morava no **coração**. A ideia de que ele mora no cérebro, e de que o cérebro é feito de **células**, é bem mais nova.
+
+<LinhaDoTempo marcos={[
+  { ano: '1780s', texto: 'Luigi Galvani vê pernas de rã se mexerem ao receber eletricidade e sugere que os nervos usam "eletricidade animal".' },
+  { ano: '1848', texto: 'Phineas Gage sobrevive a uma barra de ferro que atravessa sua cabeça, e o caso intriga os médicos.' },
+  { ano: '1861', texto: 'Paul Broca liga uma região do lobo frontal esquerdo à fala.' },
+  { ano: '1888', texto: 'Santiago Ramón y Cajal usa uma técnica de coloração e mostra que o cérebro é feito de neurônios separados.' },
+  { ano: '1906', texto: 'Cajal e Camillo Golgi dividem o Nobel de Medicina.' },
+  { ano: '1921', texto: 'Otto Loewi mostra que os nervos passam o sinal por substâncias químicas.' },
+  { ano: '1952', texto: 'Hodgkin e Huxley descrevem como funciona o impulso nervoso, em axônios gigantes de lula.' },
+  { ano: '2009', texto: 'Suzana Herculano-Houzel e colegas contam os neurônios do cérebro humano: cerca de 86 bilhões.' },
+]} />
+
+## As pernas de rã de Galvani
+
+No fim do século XVIII, o médico italiano **Luigi Galvani** estudava pernas de rã dissecadas. Percebeu que elas **se contraíam** quando tocadas por dois metais, ou por faíscas. Galvani concluiu que **os nervos e os músculos têm eletricidade própria**. Seu rival **Alessandro Volta** discordou: achava que a eletricidade vinha dos **metais**. A discussão levou à invenção da **pilha** elétrica, e, com o tempo, os dois estavam parcialmente certos: o corpo **tem** eletricidade, mas ela é **diferente** da dos fios.
+
+## O homem da barra de ferro
+
+Em **1848**, o trabalhador de ferrovia **Phineas Gage** estava socando pólvora num buraco de rocha quando a carga explodiu e uma **barra de ferro** de mais de um metro atravessou sua cabeça, entrando abaixo da bochecha e saindo no topo do crânio. Ele **sobreviveu** e andava e falava. Relatos da época dizem que seu **temperamento mudou**, embora historiadores debatam o quanto. O caso foi um dos primeiros indícios de que **partes diferentes do cérebro têm funções diferentes**.
+
+## A briga que virou Nobel
+
+Até o fim do século XIX, havia uma disputa: o sistema nervoso era uma **rede contínua**, como uma teia, ou feito de **células separadas**? O italiano **Camillo Golgi** inventou uma coloração que mostrava neurônios inteiros, e o espanhol **Santiago Ramón y Cajal** usou-a para provar, com **desenhos belíssimos**, que os neurônios são **células separadas**, que se encostam sem se fundir. Os dois dividiram o **Nobel de 1906**, embora discordassem até o fim.
+
+## Faíscas e química
+
+Em **1952**, **Alan Hodgkin** e **Andrew Huxley** mediram o impulso nervoso no axônio gigante da **lula**, que é grosso o bastante para caber um eletrodo. Mostraram que ele é causado por **íons** (sódio e potássio) atravessando a membrana. Já o impulso entre **dois** neurônios é passado por **substâncias químicas**, como mostrou **Otto Loewi**, que tirou a ideia de um **sonho** e a testou com corações de rã, em 1921.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O que o sistema nervoso faz
+
+O sistema nervoso **capta** informações (luz, som, tato, cheiro, gosto, dor), **decide** o que fazer e **comanda** músculos e glândulas. Também cuida de coisas **automáticas** (batimentos, digestão) e de coisas **que a gente vive** (pensar, lembrar, sentir). Ele tem duas partes:
+
+- **Sistema nervoso central (SNC):** o **encéfalo** (cérebro, cerebelo, tronco encefálico) e a **medula espinhal**, protegidos pelo crânio e pela coluna.
+- **Sistema nervoso periférico (SNP):** os **nervos** que saem do SNC e chegam a todo o corpo (12 pares saem do encéfalo e 31 pares, da medula).
+
+## 2. O neurônio
+
+O **neurônio** é a célula nervosa. Ele tem três partes:
+
+- **Dendritos:** ramos finos que **recebem** os sinais de outros neurônios, como antenas.
+- **Corpo celular:** onde fica o núcleo e onde se **decide** se o sinal segue ou não.
+- **Axônio:** um fio comprido que leva o sinal para frente. Alguns passam de **um metro**, como os que vão da medula ao pé.
+
+Há **três tipos** por função: **sensitivos** (levam informação ao SNC), **motores** (levam ordens aos músculos) e **interneurônios** (conectam os outros, quase todos no cérebro).
+
+<Brincando titulo="Neurônio: a árvore que escuta">
+
+Imagine uma **árvore** de raízes finas e um tronco comprido. As **raízes** (dendritos) escutam o que as árvores vizinhas dizem. O **tronco** (o axônio) leva o recado até os **galhos** da ponta, que **conversam** com os vizinhos da frente. No meio fica o **corpo celular**, que decide: "isso é importante o bastante para repassar?". Cada neurônio assim está ligado a **milhares** de outros, e é essa **rede** que forma o pensamento.
+
+</Brincando>
+
+## 3. A mensagem é elétrica... e química
+
+Dentro do axônio, o sinal é **elétrico**: uma onda rápida de mudança de voltagem, o **potencial de ação**. Na ponta do axônio, o sinal precisa **pular** para o neurônio seguinte, e entre os dois há uma **fendinha** minúscula, a **sinapse**. Lá, o sinal **vira química**: o primeiro neurônio libera **neurotransmissores**, que atravessam a fenda e se encaixam no segundo, e o sinal **vira elétrico de novo**.
+
+<Brincando titulo="Sinapse: o rio e o barqueiro">
+
+O sinal elétrico viaja pelo axônio como um **carro numa estrada**. Mas no fim da estrada há um **rio** (a fenda). O carro **não passa**, então deixa a **carga** (os neurotransmissores) num **barco**, que atravessa o rio e entrega do outro lado, onde outro carro a pega e **segue viagem**. Se faltar barco, ou se o barco entregar a carga errada, a mensagem **não passa**. Muitos remédios e substâncias agem **exatamente nesse rio**.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Você encosta a mão numa chapa quente. O que acontece primeiro?"
+  opcoes={['O cérebro decide e manda tirar a mão', 'A medula manda tirar a mão antes de o cérebro saber (reflexo)', 'A mão decide sozinha, sem nervos']}
+  correta={1}
+  explicacao="O reflexo passa só pela medula, que é mais perto e tem menos sinapses. A mão sai antes de você sentir dor, e o cérebro é avisado quase ao mesmo tempo."
+>
+
+Compare o caminho do reflexo com o caminho que passa pelo cérebro:
+
+<ArcoReflexo />
+
+Agora teste o seu próprio sistema nervoso, de verdade:
+
+<TempoDeReacao />
+
+Volte ao palpite do começo: quantos neurônios no cérebro?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Cerca de 86 milhões', 'Cerca de 86 bilhões', 'Cerca de 86 trilhões']}
+  correta={1}
+  seAcertou="Certo: cerca de 86 bilhões, contados em 2009 por uma equipe da brasileira Suzana Herculano-Houzel."
+  seErrou="São cerca de 86 bilhões. A contagem, feita em 2009, é de uma equipe liderada pela brasileira Suzana Herculano-Houzel."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O potencial de ação
+
+Em repouso, o neurônio tem a parte de **dentro** da membrana **negativa** em relação à de **fora**: cerca de **−70 mV** (milivolts). Quando um estímulo chega e **passa de um limiar** (perto de −55 mV), canais da membrana se abrem. Entra **sódio**, a voltagem sobe até uns **+40 mV** e logo depois o **potássio** sai e a voltagem volta ao repouso. Esse pico rápido, de uns 1 a 2 milésimos de segundo, é o **potencial de ação**. Ele se propaga pelo axônio como uma **onda**.
+
+A regra é **tudo ou nada**: se o estímulo é **fraco demais**, nada acontece. Se passa do limiar, o pico é **sempre o mesmo**, seja o estímulo forte ou muito forte. O que muda é **quantos picos por segundo**. Um estímulo mais forte, por exemplo, uma luz mais forte, dispara mais picos por segundo, e é assim que o cérebro sabe da **intensidade**.
+
+<LimiarDoNeuronio />
+
+<Brincando titulo="Tudo ou nada: a descarga do banheiro">
+
+Aperte **bem devagar** a descarga: nada acontece. Passou de um certo ponto, e ela **dispara inteira**, sempre com o mesmo tanto de água, quer você aperte forte ou fraco. Para **mais água**, você aperta **de novo e de novo**. O neurônio é igual: não existe meio disparo, e a força do estímulo vira **quantas vezes por segundo** ele dispara.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quanto o neurônio precisa subir">
+  <Passo>O neurônio está em repouso a **−70 mV** e o limiar é **−55 mV**.</Passo>
+  <Passo>Para disparar, a voltagem precisa subir −55 − (−70) = **15 mV**.</Passo>
+  <Passo>No pico, a voltagem chega a **+40 mV**. A subida total, do repouso ao pico, é 40 − (−70) = **110 mV**.</Passo>
+  <Passo>Esse pico dura cerca de **1 a 2 ms** e o neurônio logo volta ao repouso, pronto para disparar de novo.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em repouso o neurônio está a −70 mV e o limiar é −55 mV. Quantos mV a voltagem precisa subir para disparar?" resposta="15" dica="Subtraia: −55 menos −70." resolucao="−55 − (−70) = 15 mV." />
+
+<Exercicio enunciado="Se a voltagem vai de −70 mV até +40 mV no pico, qual a subida total, em mV?" resposta="110" dica="40 menos −70." resolucao="40 − (−70) = 110 mV." />
+
+<Exercicio enunciado="Um neurônio dispara 100 vezes por segundo. Quantos disparos em 1 minuto?" resposta="6000" dica="100 vezes 60." resolucao="100 · 60 = 6.000 disparos." />
+
+## Mielina: a capa que acelera
+
+Quanto mais depressa o sinal viaja, melhor. Muitos axônios são **envolvidos por mielina**, uma capa de gordura feita por células de apoio, com **pequenos intervalos** (os nós de Ranvier). O impulso **pula de nó em nó**, em vez de percorrer o fio inteiro, e fica **muito mais rápido**. As fibras sem mielina andam a **cerca de 1 m/s**, e as bem mielinizadas, a **uns 100 m/s** (360 km/h). Na **esclerose múltipla**, o sistema de defesa ataca a mielina, e os sinais passam a ser lentos ou falhar.
+
+<VelocidadeDoImpulso />
+
+<Brincando titulo="Mielina: a capa do fio e o pulo do sapo">
+
+Um **fio de eletricidade** tem uma **capa plástica**, para o sinal não vazar. A mielina é a capa do axônio. E os **pequenos buracos** entre pedaços de capa fazem o sinal **pular**, como um sapo atravessando um riacho em **pedras**, em vez de nadar no riacho todo. Pular é **muito** mais rápido do que nadar.
+
+</Brincando>
+
+<ExemploResolvido titulo="Do dedão do pé ao cérebro">
+  <Passo>Do dedão do pé ao cérebro são cerca de **1,7 m**.</Passo>
+  <Passo>Com fibras bem mielinizadas (**100 m/s**): tempo = 1,7 ÷ 100 = **0,017 s**, ou 17 ms.</Passo>
+  <Passo>Com fibras sem mielina (**1 m/s**): 1,7 ÷ 1 = **1,7 s**.</Passo>
+  <Passo>É por isso que, ao bater o dedo, você sente primeiro a **pontada** (fibras rápidas) e, um tempinho depois, a dor que **arde** (fibras lentas).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um sinal viaja 1,7 m a 100 m/s. Quantos milissegundos leva?" resposta="17" dica="1,7 ÷ 100 dá segundos. Multiplique por 1.000." resolucao="1,7 ÷ 100 = 0,017 s = 17 ms." />
+
+<Exercicio enunciado="O mesmo percurso de 1,7 m, numa fibra sem mielina a 1 m/s. Quantos segundos?" resposta="1,7" dica="Distância dividida pela velocidade." resolucao="1,7 ÷ 1 = 1,7 s." />
+
+## Reflexos
+
+Um **reflexo** é uma resposta **rápida e automática**, sem passar pela decisão do cérebro. O caminho, o **arco reflexo**, é curto:
+
+1. Um **receptor** na pele ou no músculo sente o estímulo.
+2. Um neurônio **sensitivo** leva o sinal à **medula**.
+3. Na medula, um **interneurônio** (ou uma ligação direta) passa o sinal.
+4. Um neurônio **motor** leva a ordem ao músculo, que se contrai.
+
+O cérebro é avisado **ao mesmo tempo**, mas a reação já ocorreu. Exemplos: tirar a mão do fogo, piscar quando algo vai ao seu olho e o **reflexo do joelho**, que o médico testa com um martelinho.
+
+<ExemploResolvido titulo="Reflexo contra decisão">
+  <Passo>O caminho do reflexo tem **1,2 m** de nervo a **60 m/s**: 1,2 ÷ 60 = 0,02 s = **20 ms**.</Passo>
+  <Passo>Se o sinal tivesse que ir ao cérebro e voltar, seriam uns 1,6 m a mais: (1,2 + 1,6) ÷ 60 = 2,8 ÷ 60 ≈ 47 ms **só de viagem**.</Passo>
+  <Passo>Somando o tempo para o cérebro decidir (cerca de 100 ms, como ordem de grandeza), são uns **150 ms**.</Passo>
+  <Passo>O reflexo é **mais de 7 vezes** mais rápido, e numa queimadura isso faz toda a diferença.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um reflexo percorre 1,2 m de nervo a 60 m/s. Quantos milissegundos de viagem?" resposta="20" dica="1,2 ÷ 60, vezes 1.000." resolucao="1,2 ÷ 60 = 0,02 s = 20 ms." />
+
+## A sinapse e os neurotransmissores
+
+Cada neurônio faz **milhares de sinapses**. Lá, o primeiro neurônio libera **neurotransmissores**, que se encaixam em receptores do segundo, como uma **chave numa fechadura**. Alguns **excitam** (empurram o neurônio a disparar) e outros **inibem** (o seguram). Exemplos:
+
+- **Acetilcolina:** manda os músculos se contraírem.
+- **Dopamina:** ligada ao movimento, à motivação e à sensação de recompensa. Na doença de **Parkinson**, os neurônios que a fazem em uma região do cérebro morrem aos poucos.
+- **Serotonina:** ligada ao humor, ao sono e ao apetite.
+
+Medicamentos e outras substâncias agem **alterando a sinapse**: ajudam a produzir, bloqueiam um receptor, ou impedem a retirada do neurotransmissor. Por isso, qualquer uso de remédios e drogas muda o funcionamento do cérebro, e **só deve ser decidido com orientação médica**.
+
+<Aprofundar titulo="Plasticidade: o cérebro se refaz">
+
+As conexões do cérebro **não são fixas**. Quando você **aprende** algo, certas sinapses ficam **mais fortes** e outras se formam, e as que quase não se usam **enfraquecem**. É a **plasticidade**. Por isso, treinar um instrumento, uma língua ou um esporte muda de fato o cérebro. Depois de um AVC, outras regiões podem **assumir** parte da função perdida, com fisioterapia e prática. O **sono** também é importante: durante ele o cérebro organiza o que foi aprendido no dia.
+
+</Aprofundar>
+
+## O encéfalo
+
+O **encéfalo** de um adulto pesa cerca de **1,3 a 1,4 kg**, ou **2% do peso** do corpo, mas gasta uns **20% da energia**. Tem três grandes partes:
+
+- **Cérebro:** a parte grande e enrugada, dividida em **dois hemisférios**, cada um com **quatro lobos** (frontal, parietal, temporal e occipital). A camada de fora, o **córtex**, tem cerca de 16 bilhões de neurônios.
+- **Cerebelo:** atrás e embaixo. Cuida do **equilíbrio** e da **coordenação**. Curiosamente, tem a **maior parte dos neurônios** do cérebro humano, uns 69 bilhões.
+- **Tronco encefálico:** liga o cérebro à medula e cuida do automático: **respiração**, **batimentos**, **sono**.
+
+<MapaDoCerebro />
+
+<Brincando titulo="Cérebro: a cidade e seus bairros">
+
+O cérebro é uma **cidade** com bairros especializados: o **frontal** é a prefeitura (decide), o **occipital** é o cinema (a visão), o **temporal** é o bairro da música e da memória, o **parietal** é o do tato e o **cerebelo** é a academia de dança, que cuida do equilíbrio. O **tronco** é a usina de energia, que mantém a cidade acordada e viva. Nenhum bairro funciona sozinho: **estradas** (os axônios) ligam todos, e a **vida da cidade** nasce dessas conversas.
+
+</Brincando>
+
+<ExemploResolvido titulo="Gasto de energia do cérebro">
+  <Passo>Uma pessoa de **70 kg** tem um cérebro de uns 2% do peso: 70 · 0,02 = **1,4 kg**.</Passo>
+  <Passo>Se ela gasta **2.000 kcal por dia**, o cérebro usa cerca de 20%: 2.000 · 0,2 = **400 kcal**.</Passo>
+  <Passo>Em 1 hora, isso dá 400 ÷ 24 ≈ **17 kcal**, perto da energia de uma lâmpada fraca ligada.</Passo>
+  <Passo>É muita energia para **2% do corpo**: manter os neurônios é caro.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se o cérebro é 2% do peso de uma pessoa de 70 kg, quantos kg ele pesa?" resposta="1,4" dica="70 vezes 0,02." resolucao="70 · 0,02 = 1,4 kg." />
+
+<Exercicio enunciado="Uma pessoa gasta 2.000 kcal por dia e o cérebro usa 20%. Quantas kcal por dia?" resposta="400" dica="2.000 vezes 0,2." resolucao="2.000 · 0,2 = 400 kcal." />
+
+<Exercicio enunciado="O cérebro humano tem cerca de 86 bilhões de neurônios, e o córtex tem cerca de 16 bilhões. Quantos bilhões estão fora do córtex?" resposta="70" dica="Subtraia." resolucao="86 − 16 = 70 bilhões, a maioria no cerebelo." />
+
+<Exercicio enunciado="Cada hemisfério do cérebro tem 4 lobos. Quantos lobos nos dois hemisférios?" resposta="8" dica="2 vezes 4." resolucao="2 · 4 = 8 lobos." />
+
+<Exercicio enunciado="Do encéfalo saem 12 pares de nervos. Quantos nervos ao todo?" resposta="24" dica="Cada par tem 2 nervos." resolucao="12 · 2 = 24 nervos." />
+
+## Tempo de reação
+
+Entre **ver** algo e **mover um músculo** passam, em média, de **200 a 300 ms** (um quarto de segundo). Esse tempo inclui a viagem do sinal, o processamento do cérebro e a resposta do músculo. Parece pouco, mas no trânsito pesa muito.
+
+<ExemploResolvido titulo="Um quarto de segundo no trânsito">
+  <Passo>Um carro anda a **72 km/h**, que é 72 ÷ 3,6 = **20 m/s**.</Passo>
+  <Passo>O motorista leva **0,25 s** para reagir a um obstáculo.</Passo>
+  <Passo>Nesse tempo, o carro anda 20 · 0,25 = **5 m** sem que o pé toque o freio.</Passo>
+  <Passo>E só depois a frenagem começa. Sono, celular e álcool **aumentam** o tempo de reação e esse trecho fica bem maior.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um carro a 20 m/s anda quantos metros durante 0,25 s de tempo de reação?" resposta="5" dica="Velocidade vezes tempo." resolucao="20 · 0,25 = 5 m." />
+
+## O sistema nervoso autônomo
+
+Parte do sistema nervoso periférico cuida do que **não precisa de decisão**: batimentos, digestão, suor, tamanho da pupila. É o **sistema autônomo**, com dois lados que se equilibram:
+
+- **Simpático:** prepara o corpo para **luta ou fuga**. O coração acelera, a respiração aumenta, a digestão fica mais lenta e as pupilas se abrem.
+- **Parassimpático:** favorece o **descanso e a digestão**. O coração desacelera, e a digestão acelera.
+
+Quando você leva um susto, o simpático domina. Depois, o parassimpático acalma.
+
+## Cuidando do sistema nervoso
+
+- **Durma bem**: o sono ajuda a fixar a memória.
+- **Mexa o corpo**: exercício faz bem ao cérebro.
+- **Proteja a cabeça**: capacete e cinto de segurança evitam lesões graves.
+- **Aprenda coisas novas**: o cérebro continua "plástico" por toda a vida.
+- **Evite o excesso de álcool e drogas**, que alteram as sinapses.
+- Dor de cabeça forte e súbita, perda de força ou da fala de repente pedem **socorro imediato**.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual é a célula do sistema nervoso que conduz os sinais?',
+    opcoes: ['O neurônio', 'A hemácia', 'A plaqueta'],
+    correta: 0,
+    explicacao: 'O neurônio recebe, conduz e passa os sinais.',
+  },
+  {
+    enunciado: 'Qual parte do neurônio recebe os sinais de outros neurônios?',
+    opcoes: ['Os dendritos', 'O axônio', 'A mielina'],
+    correta: 0,
+    explicacao: 'Os dendritos funcionam como antenas. O axônio leva o sinal adiante.',
+  },
+  {
+    enunciado: 'O que forma o sistema nervoso central?',
+    opcoes: ['O encéfalo e a medula espinhal', 'Os nervos do corpo', 'O coração e os pulmões'],
+    correta: 0,
+    explicacao: 'Os nervos que saem deles formam o sistema periférico.',
+  },
+  {
+    enunciado: 'O que é o potencial de ação?',
+    opcoes: ['Um pico rápido de voltagem que viaja pelo axônio', 'Um tipo de hormônio', 'Um músculo'],
+    correta: 0,
+    explicacao: 'É o sinal elétrico do neurônio, de uns 1 a 2 ms.',
+  },
+  {
+    enunciado: 'O que significa "tudo ou nada"?',
+    opcoes: ['Passou do limiar, o neurônio dispara com o mesmo pico, e abaixo dele, não dispara', 'O neurônio sempre dispara', 'O neurônio nunca dispara'],
+    correta: 0,
+    explicacao: 'O estímulo mais forte aumenta o número de disparos por segundo, e não o tamanho do pico.',
+  },
+  {
+    enunciado: 'O que acontece na sinapse?',
+    opcoes: ['O sinal passa de um neurônio a outro, em geral por neurotransmissores', 'O neurônio se divide', 'O neurônio morre'],
+    correta: 0,
+    explicacao: 'O sinal elétrico vira químico para cruzar a fenda e elétrico de novo.',
+  },
+  {
+    enunciado: 'Para que serve a mielina?',
+    opcoes: ['Acelerar o impulso no axônio', 'Fabricar neurotransmissores', 'Guardar memórias'],
+    correta: 0,
+    explicacao: 'O impulso pula de nó em nó e chega a uns 100 m/s.',
+  },
+  {
+    enunciado: 'Um sinal viaja 1,7 m a 100 m/s. Quanto tempo leva?',
+    opcoes: ['17 ms', '1,7 s', '170 ms'],
+    correta: 0,
+    explicacao: '1,7 ÷ 100 = 0,017 s = 17 ms.',
+  },
+  {
+    enunciado: 'Por que o reflexo é mais rápido que uma decisão do cérebro?',
+    opcoes: ['Porque passa só pela medula, com caminho curto e poucas sinapses', 'Porque o cérebro é lento por natureza', 'Porque o reflexo não usa neurônios'],
+    correta: 0,
+    explicacao: 'A medula responde antes de o cérebro processar.',
+  },
+  {
+    enunciado: 'O que o cerebelo faz?',
+    opcoes: ['Cuida do equilíbrio e da coordenação', 'Guarda a visão', 'Comanda os batimentos'],
+    correta: 0,
+    explicacao: 'O tronco encefálico é que cuida dos batimentos e da respiração.',
+  },
+  {
+    enunciado: 'Quantos neurônios tem o cérebro humano, aproximadamente?',
+    opcoes: ['86 bilhões', '86 milhões', '86 trilhões'],
+    correta: 0,
+    explicacao: 'Contagem de 2009, liderada por Suzana Herculano-Houzel.',
+  },
+  {
+    enunciado: 'Um carro a 20 m/s e um motorista que leva 0,25 s para reagir: quanto o carro anda nesse tempo?',
+    opcoes: ['5 m', '0,5 m', '50 m'],
+    correta: 0,
+    explicacao: '20 · 0,25 = 5 m, antes de o pé tocar o freio.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Partes:** o sistema nervoso central (encéfalo e medula) e o periférico (nervos). O autônomo cuida do automático, com os lados simpático (luta ou fuga) e parassimpático (descanso).
+- **Neurônio:** dendritos recebem, o corpo celular decide e o axônio leva o sinal. Há neurônios sensitivos, motores e interneurônios.
+- **Sinal:** potencial de ação de tudo ou nada, a partir de um limiar. Mais estímulo, mais disparos por segundo.
+- **Sinapse:** o sinal passa de um neurônio a outro por neurotransmissores (acetilcolina, dopamina, serotonina).
+- **Mielina:** acelera o impulso, de uns 1 m/s para uns 100 m/s. Reflexos passam só pela medula.
+- **Encéfalo:** cerca de 86 bilhões de neurônios, 2% do peso e uns 20% da energia. Cérebro, cerebelo e tronco têm funções diferentes.
+
+**Um pouco de história.** Galvani mostrou que músculos reagem à eletricidade. Gage sobreviveu a uma barra de ferro em 1848, Cajal provou que o cérebro é feito de neurônios separados (Nobel de 1906) e Hodgkin e Huxley explicaram o impulso em 1952. Em 2009, uma equipe de Suzana Herculano-Houzel contou os neurônios humanos.
+
+</Resumo>
+
+Com isso, você completou um passeio pelo corpo: **digestão, circulação, respiração e sistema nervoso**, todos trabalhando juntos. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>
