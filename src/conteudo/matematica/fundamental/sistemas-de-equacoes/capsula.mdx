@@ -1,0 +1,398 @@
+import PlanosDeCelular from '../../../../components/simulacoes/PlanosDeCelular'
+import RetasDoSistema from '../../../../components/simulacoes/RetasDoSistema'
+import SubstituicaoPassoAPasso from '../../../../components/simulacoes/SubstituicaoPassoAPasso'
+import SomaDasEquacoes from '../../../../components/simulacoes/SomaDasEquacoes'
+import IngressosDoCinema from '../../../../components/simulacoes/IngressosDoCinema'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (System of linear equations, Gaussian elimination, The Nine Chapters on the Mathematical Art, Sunzi Suanjing, Cartesian coordinate system), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Você vai trocar de plano de celular. O **plano A** cobra R$ 20 fixos por mês mais **R$ 3 por gigabyte** usado. O **plano B** cobra R$ 50 fixos e **R$ 1 por gigabyte**. Qual compensa? Depende de **quanto você usa**: quem usa pouco paga menos no A, e quem usa muito paga menos no B. Em algum ponto no meio, os dois **custam exatamente o mesmo**.
+
+Achar esse ponto de empate é resolver um **sistema de equações**: duas condições sobre as mesmas incógnitas, que precisam valer **ao mesmo tempo**. É uma das ferramentas mais úteis da álgebra, e aparece em preços, misturas, velocidades, idades e muito mais.
+
+<Palpite
+  chave="inicial"
+  pergunta="Plano A: R$ 20 + R$ 3 por GB. Plano B: R$ 50 + R$ 1 por GB. Com quantos GB por mês os dois custam o mesmo?"
+  opcoes={['10 GB', '15 GB', '30 GB']}
+/>
+
+Nesta cápsula você aprende três jeitos de resolver sistemas (**substituição**, **adição** e **gráfico**), descobre quando um sistema **não tem solução** (ou tem infinitas) e usa tudo para resolver **problemas com texto**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Resolver várias equações ao mesmo tempo é uma necessidade tão antiga quanto o comércio.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 1800 a.C.', texto: 'Tabletes babilônicos trazem problemas que equivalem a sistemas de duas equações.' },
+  { ano: 'Séc. I', texto: 'Os Nove Capítulos sobre a Arte Matemática, da China, resolvem sistemas com um método de eliminação em tabelas.' },
+  { ano: 'Séc. IV ou V', texto: 'O livro chinês Sunzi Suanjing propõe o problema das galinhas e coelhos.' },
+  { ano: '1637', texto: 'Descartes publica a ideia de usar coordenadas, que permite ver cada equação como uma reta.' },
+  { ano: 'Séc. XIX', texto: 'O método de eliminação passa a levar o nome de Gauss.' },
+]} />
+
+## Os babilônios e os preços
+
+Há quase 4.000 anos, escribas da Babilônia gravaram em argila problemas como: "dois campos juntos têm tanta área, e a diferença entre eles é tanta; qual é a área de cada um?" Eles não tinham o símbolo de x e y, mas resolviam com raciocínios que hoje escrevemos como um sistema.
+
+## A China e as tabelas
+
+O livro chinês **Nove Capítulos sobre a Arte Matemática** (compilado ao longo de vários séculos, com origem por volta do século I) tem um capítulo inteiro sobre sistemas, chamado *fangcheng*. Os problemas eram colocados em **tabelas de varetas** sobre uma mesa, e o método de eliminar uma incógnita de cada vez era usado com varetas. É o que hoje se chama **eliminação gaussiana**: o nome vem de Gauss, que a usou no século XIX, mas os chineses a conheciam mais de mil anos antes.
+
+## Galinhas e coelhos
+
+Um problema famoso do livro chinês **Sunzi Suanjing** (século IV ou V) pergunta: numa jaula, há **35 cabeças** e **94 pés**. Quantas galinhas e quantos coelhos? É um sistema com duas incógnitas, e você vai resolvê-lo mais adiante. Esse tipo de problema atravessou séculos e ainda aparece em provas.
+
+## Descartes e o mapa das equações
+
+Em **1637**, o francês **René Descartes** publicou *A Geometria*, ligando álgebra e desenho. Com **coordenadas**, cada equação com x e y vira uma **curva** no plano, e a equação de primeiro grau vira uma **reta**. Resolver um sistema passa a ser perguntar: **onde as retas se encontram?**
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Uma equação com duas incógnitas
+
+Veja a equação **x + y = 10**. Quais valores servem? Muitos: (1, 9), (2, 8), (5, 5), (10, 0)... Até números como (2,5; 7,5). Uma equação com duas incógnitas tem **infinitas soluções**. Cada solução é um **par** (x, y).
+
+Desenhando todos esses pares no plano cartesiano, os pontos formam uma **reta**. É por isso que equações de primeiro grau são chamadas de **lineares**.
+
+## 2. Duas pistas escolhem o par
+
+Se eu disser só "dois números somam 10", há infinitas respostas. Mas, se eu disser **também** que "o primeiro é 2 a mais que o segundo", só **um par** serve: 6 e 4.
+
+Um **sistema** é um conjunto de equações que valem **ao mesmo tempo**:
+
+<Formula>
+  <Linha>x + y = 10</Linha>
+  <Linha>x − y = 2</Linha>
+</Formula>
+
+A **solução** do sistema é o par que satisfaz as duas. Aqui, **(6, 4)**: 6 + 4 = 10 e 6 − 4 = 2.
+
+<Brincando titulo="Sistema: dois detetives, duas pistas">
+
+Um detetive recebe uma pista: "o ladrão mora numa rua com 10 casas". Isso deixa **muitos suspeitos**. Chega a segunda pista: "mora numa casa **2 números** à frente da casa da vizinha". Agora só **um** suspeito se encaixa nas duas pistas. Um sistema é isso: cada equação é uma **pista**, e a solução é o **único suspeito** que se encaixa em todas.
+
+</Brincando>
+
+## 3. Conferir é a regra de ouro
+
+A solução precisa servir em **todas** as equações. Basta trocar x e y pelos valores e ver se as duas ficam verdadeiras. Se uma falhar, o par não é solução.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Plano A: R$ 20 + R$ 3 por GB. Plano B: R$ 50 + R$ 1 por GB. Qual é o mais barato para quem usa 5 GB?"
+  opcoes={['Plano A: R$ 35 contra R$ 55 do B', 'Plano B, porque o GB é mais barato', 'Os dois custam o mesmo']}
+  correta={0}
+  explicacao="Com 5 GB, A custa 20 + 15 = 35 e B custa 50 + 5 = 55. Quem usa pouco paga menos no A, porque a parte fixa dele é menor."
+>
+
+Arraste o uso de dados e veja as duas retas de custo:
+
+<PlanosDeCelular />
+
+Agora com duas retas quaisquer:
+
+<RetasDoSistema />
+
+Volte ao palpite do começo: com quantos GB os planos custam o mesmo?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['10 GB', '15 GB', '30 GB']}
+  correta={1}
+  seAcertou="Certo: com 15 GB os dois custam R$ 65. É onde as retas se cruzam. Depois disso, o plano B compensa mais."
+  seErrou="O certo é 15 GB: 20 + 3 · 15 = 65 e 50 + 15 = 65. Esse é o ponto onde as retas se cruzam, a solução do sistema."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## A solução de um sistema
+
+Para saber se um par é solução, **substitua** nas duas equações.
+
+<ExemploResolvido titulo="O par (4, 3) é solução?">
+  <Passo>Considere o sistema x + y = 7 e 2x − y = 5.</Passo>
+  <Passo>Na primeira: 4 + 3 = 7. Confere.</Passo>
+  <Passo>Na segunda: 2 · 4 − 3 = 8 − 3 = 5. Confere. Então **(4, 3) é solução**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Para o par (x, y) = (4, 3), quanto vale 2x − y?" resposta="5" dica="Troque x por 4 e y por 3." resolucao="2 · 4 − 3 = 8 − 3 = 5." />
+
+## Método da substituição
+
+A ideia: **isolar uma incógnita** numa equação e **trocá-la** na outra. Assim sobra uma equação com uma incógnita só, que você já sabe resolver.
+
+<Brincando titulo="Substituição: trocar uma peça por outra">
+
+Imagine que alguém diz: "uma maçã custa o mesmo que 2 bananas". Se depois você ouvir "3 maçãs e 1 banana custam R$ 14", você pode **trocar cada maçã por 2 bananas**: então são 6 bananas mais 1, ou seja, 7 bananas por R$ 14, e cada banana custa R$ 2. Substituir é isso: **trocar uma coisa pelo que ela vale** e simplificar.
+
+</Brincando>
+
+<SubstituicaoPassoAPasso />
+
+<ExemploResolvido titulo="Resolvendo x + y = 10 e x − y = 2 por substituição">
+  <Passo>Isole x na primeira: **x = 10 − y**.</Passo>
+  <Passo>Substitua na segunda: (10 − y) − y = 2, ou seja, 10 − 2y = 2.</Passo>
+  <Passo>Resolva: −2y = −8, então **y = 4**.</Passo>
+  <Passo>Volte: x = 10 − 4 = **6**. A solução é (6, 4). Conferindo: 6 + 4 = 10 e 6 − 4 = 2.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Resolvendo y = 2x e x + y = 12">
+  <Passo>A primeira já diz quanto vale y: **y = 2x**.</Passo>
+  <Passo>Substitua na segunda: x + 2x = 12, então 3x = 12.</Passo>
+  <Passo>**x = 4**, e y = 2 · 4 = **8**. Conferindo: 4 + 8 = 12.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No sistema x + y = 10 e x − y = 2, qual é o valor de x?" resposta="6" dica="Isole x = 10 − y e substitua na outra." resolucao="(10 − y) − y = 2 dá y = 4, e x = 10 − 4 = 6." />
+
+<Exercicio enunciado="No mesmo sistema, qual é o valor de y?" resposta="4" dica="Depois de achar x = 6, volte em x + y = 10." resolucao="y = 10 − 6 = 4." />
+
+<Exercicio enunciado="No sistema y = 2x e x + y = 12, qual é o valor de x?" resposta="4" dica="Troque y por 2x na segunda equação." resolucao="x + 2x = 12, então 3x = 12 e x = 4." />
+
+## Método da adição
+
+Quando duas equações têm **termos opostos** (como +y e −y), é só **somar** as duas equações: uma incógnita **desaparece**. Se não tiver termos opostos, **multiplique** uma equação por um número para criá-los.
+
+<Brincando titulo="Adição: duas balanças juntas">
+
+Pense em duas balanças equilibradas. Na primeira, um prato tem x + y e o outro tem 10. Na segunda, x − y de um lado e 2 do outro. **Juntando** os pratos esquerdos e os pratos direitos, a balança continua equilibrada: (x + y) + (x − y) = 10 + 2. O y **some** (um +y e um −y se cancelam) e sobra 2x = 12. Somar equações é juntar duas balanças equilibradas numa só.
+
+</Brincando>
+
+<SomaDasEquacoes />
+
+<ExemploResolvido titulo="Resolvendo 2x + y = 11 e x − y = 1 por adição">
+  <Passo>Os termos y e −y são opostos. Some as equações: 3x = 12.</Passo>
+  <Passo>**x = 4**.</Passo>
+  <Passo>Volte: 4 − y = 1, então **y = 3**. Conferindo: 2 · 4 + 3 = 11.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Quando é preciso multiplicar: 3x + 2y = 16 e x + y = 6">
+  <Passo>Nada se cancela. Multiplique a segunda por 2: **2x + 2y = 12**.</Passo>
+  <Passo>Agora subtraia da primeira: (3x + 2y) − (2x + 2y) = 16 − 12, ou seja, **x = 4**.</Passo>
+  <Passo>Volte: 4 + y = 6, então **y = 2**. Conferindo: 3 · 4 + 2 · 2 = 16.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No sistema 2x + y = 11 e x − y = 1, qual é o valor de x?" resposta="4" dica="Some as equações: 3x = 12." resolucao="Somando, 3x = 12 e x = 4." />
+
+<Exercicio enunciado="No sistema 3x + 2y = 16 e x + y = 6, qual é o valor de y?" resposta="2" dica="Multiplique a segunda por 2 e subtraia." resolucao="2x + 2y = 12. Subtraindo da primeira, x = 4. Então y = 6 − 4 = 2." />
+
+<Exercicio enunciado="Dois números somam 11, e o dobro do primeiro mais o segundo dá 17. Qual é o primeiro número?" resposta="6" dica="Monte x + y = 11 e 2x + y = 17. Subtraia." resolucao="Subtraindo: (2x + y) − (x + y) = 17 − 11, então x = 6." />
+
+## Método gráfico
+
+Cada equação é uma **reta**. A **solução** do sistema é o **ponto em que as retas se cruzam**, porque esse ponto está nas duas retas ao mesmo tempo.
+
+<ExemploResolvido titulo="Onde y = 2x + 1 e y = −x + 7 se cruzam?">
+  <Passo>No cruzamento, os dois y são iguais: 2x + 1 = −x + 7.</Passo>
+  <Passo>Então 3x = 6 e **x = 2**.</Passo>
+  <Passo>Volte: y = 2 · 2 + 1 = **5**. O ponto de encontro é **(2, 5)**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="As retas y = 2x + 1 e y = −x + 7 se cruzam em (2, y). Quanto vale esse y?" resposta="5" dica="Troque x por 2 em uma delas." resolucao="y = 2 · 2 + 1 = 5." />
+
+## Quantas soluções existem?
+
+Duas retas podem se relacionar de **três** jeitos:
+
+- **Se cruzam** em um ponto: o sistema tem **uma solução**.
+- **São paralelas**: nunca se encontram, e o sistema **não tem solução**. Exemplo: x + y = 4 e x + y = 7 (a mesma soma não pode ser 4 e 7).
+- **São a mesma reta**: todos os pontos servem, e o sistema tem **infinitas soluções**. Exemplo: x + y = 4 e 2x + 2y = 8.
+
+<Brincando titulo="Retas paralelas: duas escadas rolantes">
+
+Duas escadas rolantes lado a lado, subindo com a mesma inclinação: elas **nunca se encontram**, por mais que subam. Um sistema com equações assim (mesma inclinação, alturas diferentes) não tem solução. Já se as duas escadas forem **a mesma**, uma colada na outra, elas se encontram em **todos os pontos**.
+
+</Brincando>
+
+<Exercicio enunciado="Quantas soluções tem o sistema x + y = 4 e x + y = 7?" resposta="0" dica="A mesma soma não pode valer 4 e 7 ao mesmo tempo." resolucao="As retas são paralelas, então não há solução: 0." />
+
+## Resolvendo problemas com texto
+
+Os passos de todo problema são:
+
+1. **Dê letras** ao que não sabe (x e y).
+2. **Traduza** cada informação em uma equação.
+3. **Resolva** o sistema.
+4. **Confira** com o texto do problema.
+
+<ExemploResolvido titulo="Ingressos do cinema">
+  <Passo>Num cinema, a entrada inteira custa R$ 20 e a meia, R$ 10. Foram vendidos 50 ingressos, num total de R$ 800. Quantos de cada?</Passo>
+  <Passo>Seja x o número de inteiras e y o de meias: **x + y = 50** e **20x + 10y = 800**.</Passo>
+  <Passo>De x + y = 50, y = 50 − x. Substitua: 20x + 10(50 − x) = 800, ou seja, 10x + 500 = 800, então **x = 30**.</Passo>
+  <Passo>y = 50 − 30 = **20**. Foram 30 inteiras e 20 meias. Conferindo: 30 · 20 + 20 · 10 = 600 + 200 = 800.</Passo>
+</ExemploResolvido>
+
+<IngressosDoCinema />
+
+<Exercicio enunciado="No cinema do exemplo (inteira R$ 20, meia R$ 10), foram vendidos 50 ingressos por R$ 800. Quantas foram as inteiras?" resposta="30" dica="x + y = 50 e 20x + 10y = 800." resolucao="Substituindo y = 50 − x: 10x + 500 = 800, então x = 30." />
+
+<ExemploResolvido titulo="Galinhas e coelhos (Sunzi Suanjing)">
+  <Passo>Numa jaula há 35 cabeças e 94 pés. Seja g o número de galinhas (2 pés) e c o de coelhos (4 pés).</Passo>
+  <Passo>As equações são **g + c = 35** e **2g + 4c = 94**. Da primeira, g = 35 − c.</Passo>
+  <Passo>Substitua: 2(35 − c) + 4c = 94, ou 70 + 2c = 94, então **c = 12**.</Passo>
+  <Passo>g = 35 − 12 = **23**. São 23 galinhas e 12 coelhos. Conferindo os pés: 46 + 48 = 94.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa jaula há 35 cabeças e 94 pés (galinhas e coelhos). Quantos são os coelhos?" resposta="12" dica="Use g + c = 35 e 2g + 4c = 94." resolucao="Substituindo g = 35 − c: 70 + 2c = 94, então c = 12." />
+
+<Exercicio enunciado="Dois números somam 30 e a diferença entre eles é 8. Qual é o maior?" resposta="19" dica="x + y = 30 e x − y = 8. Some." resolucao="Somando, 2x = 38 e x = 19. O outro é 11." />
+
+<Exercicio enunciado="O pai tem o triplo da idade do filho, e juntos têm 48 anos. Quantos anos tem o filho?" resposta="12" dica="p = 3f e p + f = 48." resolucao="3f + f = 48, então 4f = 48 e f = 12." />
+
+<Exercicio enunciado="Ana tem 5 anos a mais que Bia, e juntas somam 41 anos. Quantos anos tem Ana?" resposta="23" dica="a = b + 5 e a + b = 41." resolucao="(b + 5) + b = 41, então 2b = 36 e b = 18. Ana tem 18 + 5 = 23." />
+
+<Exercicio enunciado="Num porta-moedas há 12 moedas, de R$ 0,50 e de R$ 1,00, que somam R$ 9,00. Quantas são as de R$ 1,00?" resposta="6" dica="x + y = 12 e 0,5x + y = 9." resolucao="Subtraindo: 0,5x = 3, então x = 6 moedas de R$ 0,50 e y = 12 − 6 = 6 moedas de R$ 1,00." />
+
+<Exercicio enunciado="O perímetro de um retângulo é 30 cm e o comprimento é 3 cm maior que a largura. Quanto mede o comprimento, em cm?" resposta="9" dica="2(c + l) = 30 e c = l + 3." resolucao="c + l = 15 e c = l + 3, então 2l + 3 = 15, l = 6 e c = 9." />
+
+<Exercicio enunciado="Plano A: R$ 20 + R$ 3 por GB. Plano B: R$ 50 + R$ 1 por GB. Com quantos GB os dois custam o mesmo?" resposta="15" dica="20 + 3g = 50 + g." resolucao="2g = 30, então g = 15 GB. Os dois custam R$ 65." />
+
+<Aprofundar titulo="Por que a adição funciona?">
+
+Se duas igualdades são verdadeiras (A = B e C = D), então a **soma** dos lados esquerdos é igual à **soma** dos lados direitos (A + C = B + D). Isso é só juntar duas balanças equilibradas. Multiplicar uma equação inteira por um número diferente de zero também mantém a igualdade. Por isso, usar essas duas operações **não muda a solução** do sistema: ele só fica mais fácil de ler.
+
+</Aprofundar>
+
+<Aprofundar titulo="Três incógnitas e além">
+
+Sistemas com **três** incógnitas precisam de três equações, e cada uma vira um **plano** no espaço. A solução é onde os três planos se encontram. O método de eliminação de Gauss, o mesmo dos chineses antigos, resolve esses sistemas indo de uma incógnita a outra e é a base de programas que resolvem **milhares** de equações ao mesmo tempo, como os usados em previsão do tempo e em engenharia. Você verá isso no Ensino Médio, com matrizes.
+
+</Aprofundar>
+
+<Aprofundar titulo="Por que o sistema pode não ter solução">
+
+No sistema x + y = 4 e x + y = 7, subtraindo as equações sobra 0 = 3, uma **contradição**. Quando a eliminação termina em algo falso, o sistema não tem solução. Quando termina em algo sempre verdadeiro (como 0 = 0), as equações dizem a mesma coisa e há infinitas soluções. Esse é o sinal que a álgebra dá, equivalente a retas paralelas ou coincidentes.
+
+</Aprofundar>
+
+## Para que serve isso
+
+- **Escolher planos**: celular, internet, academia, transporte por aplicativo.
+- **Misturas**: quanto de cada ingrediente para uma receita ter certo preço, concentração ou teor.
+- **Física**: dois móveis em movimento (quando se encontram?).
+- **Negócios**: o ponto de equilíbrio, onde o custo e a receita são iguais.
+- **Computação**: gráficos 3D e inteligência artificial resolvem sistemas enormes.
+
+## Erros comuns
+
+- Achar x e **esquecer de achar y**.
+- Esquecer de **multiplicar tudo** (os dois lados) ao multiplicar uma equação.
+- Errar o **sinal** ao subtrair equações.
+- Não **conferir** nas duas equações.
+- Montar a equação **sem ler com calma** o enunciado (por exemplo, trocar "a mais" por "a menos").
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é a solução de um sistema com duas incógnitas?',
+    opcoes: ['Um par (x, y) que satisfaz as duas equações', 'Um valor de x que satisfaz a primeira equação', 'A soma das duas equações'],
+    correta: 0,
+    explicacao: 'O par precisa servir nas duas equações ao mesmo tempo.',
+  },
+  {
+    enunciado: 'Quantas soluções tem uma equação sozinha, como x + y = 10?',
+    opcoes: ['Infinitas', 'Só uma', 'Nenhuma'],
+    correta: 0,
+    explicacao: 'Qualquer par que some 10 serve: (1, 9), (2, 8), (5, 5)...',
+  },
+  {
+    enunciado: 'Qual é a solução de x + y = 10 e x − y = 2?',
+    opcoes: ['(6, 4)', '(4, 6)', '(5, 5)'],
+    correta: 0,
+    explicacao: '6 + 4 = 10 e 6 − 4 = 2.',
+  },
+  {
+    enunciado: 'No método da substituição, o que se faz?',
+    opcoes: ['Isola-se uma incógnita e troca-se na outra equação', 'Somam-se as incógnitas', 'Desenha-se um triângulo'],
+    correta: 0,
+    explicacao: 'Assim sobra uma equação com uma incógnita só.',
+  },
+  {
+    enunciado: 'No sistema x + y = 7 e x − y = 1, o que acontece ao somar as equações?',
+    opcoes: ['O y desaparece e sobra 2x = 8', 'O x desaparece e sobra 2y = 8', 'Nada muda'],
+    correta: 0,
+    explicacao: '(x + y) + (x − y) = 7 + 1, e o y se cancela.',
+  },
+  {
+    enunciado: 'Qual é o valor de x no sistema x + y = 7 e x − y = 1?',
+    opcoes: ['4', '3', '6'],
+    correta: 0,
+    explicacao: '2x = 8, então x = 4. E y = 3.',
+  },
+  {
+    enunciado: 'Na representação gráfica, a solução de um sistema é...',
+    opcoes: ['o ponto em que as retas se cruzam', 'a inclinação das retas', 'a origem do plano'],
+    correta: 0,
+    explicacao: 'Só esse ponto está nas duas retas ao mesmo tempo.',
+  },
+  {
+    enunciado: 'Quantas soluções tem x + y = 4 e x + y = 7?',
+    opcoes: ['Nenhuma', 'Uma', 'Infinitas'],
+    correta: 0,
+    explicacao: 'As retas são paralelas, e a mesma soma não pode ser 4 e 7.',
+  },
+  {
+    enunciado: 'Quantas soluções tem x + y = 4 e 2x + 2y = 8?',
+    opcoes: ['Infinitas', 'Nenhuma', 'Uma'],
+    correta: 0,
+    explicacao: 'A segunda equação é o dobro da primeira: é a mesma reta.',
+  },
+  {
+    enunciado: 'Dois números somam 20 e a diferença é 4. Quais são?',
+    opcoes: ['12 e 8', '10 e 10', '14 e 6'],
+    correta: 0,
+    explicacao: '12 + 8 = 20 e 12 − 8 = 4.',
+  },
+  {
+    enunciado: 'Um caderno e uma caneta custam juntos R$ 12. O caderno custa R$ 8 a mais que a caneta. Quanto custa a caneta?',
+    opcoes: ['R$ 2', 'R$ 4', 'R$ 10'],
+    correta: 0,
+    explicacao: 'c + p = 12 e c = p + 8. Então 2p + 8 = 12 e p = 2.',
+  },
+  {
+    enunciado: 'No plano A (R$ 20 + R$ 3 por GB) e no B (R$ 50 + R$ 1 por GB), para quem usa 20 GB, qual compensa mais?',
+    opcoes: ['Plano B (R$ 70 contra R$ 80)', 'Plano A (R$ 80 contra R$ 70)', 'Os dois custam o mesmo'],
+    correta: 0,
+    explicacao: 'Depois dos 15 GB, o plano B passa a ser mais barato: A custa 20 + 60 = 80 e B custa 50 + 20 = 70.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Sistema:** equações que valem ao mesmo tempo. A solução é o par (x, y) que serve em todas.
+- **Substituição:** isole uma incógnita e troque na outra equação.
+- **Adição:** some (ou subtraia) as equações para uma incógnita sumir. Multiplique antes, se preciso.
+- **Gráfico:** cada equação é uma reta, e a solução é o ponto de cruzamento.
+- **Quantas soluções:** retas que se cruzam têm uma; paralelas, nenhuma; coincidentes, infinitas.
+- **Problemas:** dê letras, escreva as equações, resolva e confira.
+- **Conferir:** troque nas duas equações originais.
+
+**Um pouco de história.** Tabletes babilônicos, os Nove Capítulos da China e o problema das galinhas e coelhos mostram que sistemas existem há milênios. Descartes ligou álgebra e desenho em 1637, e o método de eliminação ganhou o nome de Gauss.
+
+</Resumo>
+
+Para ver onde tudo isso vai dar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,389 @@
+import TriangulosCorrespondentes from '../../../../components/simulacoes/TriangulosCorrespondentes'
+import TresPalitos from '../../../../components/simulacoes/TresPalitos'
+import LadoAnguloLado from '../../../../components/simulacoes/LadoAnguloLado'
+import AngulosIguaisNaoBastam from '../../../../components/simulacoes/AngulosIguaisNaoBastam'
+import CasoAmbiguo from '../../../../components/simulacoes/CasoAmbiguo'
+import LarguraDoRio from '../../../../components/simulacoes/LarguraDoRio'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Congruence (geometry), Euclid's Elements, Pons asinorum, Thales of Miletus, Triangulation (surveying)), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Você tem duas peças de um quebra-cabeça de **papel cartão**, cada uma em forma de triângulo. Se você **colocar uma sobre a outra** e elas coincidirem perfeitamente, sem sobra e sem falta, elas são **exatamente iguais**. Mas e se você não puder colocar uma sobre a outra? Dá para saber que são iguais só **medindo algumas coisas**? Quantas?
+
+Essa pergunta vale muito. Um engenheiro que fabrica **mil peças iguais** para uma ponte não quer comparar as mil, uma a uma, sobre a mesa. Ele quer um **teste curto**: "se esses poucos números baterem, as peças são iguais".
+
+<Palpite
+  chave="inicial"
+  pergunta="Dois triângulos têm os três ângulos iguais: 50°, 60° e 70°. Eles são sempre exatamente iguais (congruentes)?"
+  opcoes={['Sim, sempre', 'Não: podem ter tamanhos diferentes', 'Só se forem retângulos']}
+/>
+
+Dois triângulos são **congruentes** quando têm a **mesma forma e o mesmo tamanho**. Nesta cápsula você vai descobrir os **testes curtos** (os casos de congruência) e usá-los para **provar fatos** e **medir o que não dá para medir**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A ideia de "figuras que se encaixam" é muito antiga, e foi a base da geometria grega.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Séc. VI a.C.', texto: 'Tales de Mileto, segundo relatos antigos, usa triângulos para medir a altura da pirâmide e a distância de navios.' },
+  { ano: 'Séc. III a.C.', texto: 'Euclides reúne os casos de congruência no Livro I dos Elementos.' },
+  { ano: 'Cerca de 1615', texto: 'O holandês Willebrord Snellius mede um arco da Terra com uma rede de triângulos, a triangulação.' },
+  { ano: 'Séc. XIX em diante', texto: 'Treliças de ferro formadas por triângulos sustentam pontes e estações de trem.' },
+]} />
+
+## Tales e o navio
+
+Os gregos contavam que **Tales de Mileto**, um dos primeiros filósofos e matemáticos, sabia medir coisas **sem alcançá-las**. Diziam que ele calculou a altura de uma pirâmide do Egito pela sombra e a distância de navios no mar. Os relatos que sobraram foram escritos séculos depois, então os detalhes são incertos, mas a ideia por trás é correta: se você **constrói um triângulo igual (ou da mesma forma)** perto de você, as medidas dele revelam as do triângulo distante.
+
+## Euclides organiza tudo
+
+Por volta de 300 a.C., **Euclides** escreveu os *Elementos*, uma das obras mais influentes da história. Já no **Livro I**, ele prova que dois triângulos são iguais quando têm dois lados e o ângulo entre eles iguais (proposição 4), três lados iguais (proposição 8) e dois ângulos e um lado iguais (proposição 26). Também prova um fato curioso (proposição 5): num triângulo **isósceles**, os ângulos da base são iguais. Na Idade Média, essa proposição era tão temida por estudantes que ganhou o apelido de **"ponte dos burros"** (*pons asinorum*).
+
+## Medindo a Terra com triângulos
+
+Se você conhece um lado de um triângulo e dois ângulos, os outros lados ficam decididos. Foi com essa ideia que, a partir do século XVI, topógrafos criaram a **triangulação**: cobrir uma região com uma rede de triângulos e medir só **uma base** no chão e os **ângulos**. Por volta de 1615, **Snellius** usou isso na Holanda para medir um trecho da curvatura da Terra. A mesma técnica fez mapas de países inteiros.
+
+## O triângulo que não deforma
+
+Experimente: monte um **quadrado** de palitos com tachinhas nos cantos e empurre. Ele **tomba** para um losango. Monte um **triângulo** e empurre: ele **não se deforma**. Se os três lados estão fixos, o triângulo está fixo, e isso é a congruência LLL em ação. Por isso pontes, telhados e torres usam **treliças**, estruturas feitas de triângulos.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O que significa "exatamente iguais"
+
+Dois triângulos são **congruentes** quando um **encaixa no outro** depois de ser movido: **deslizar**, **girar** ou até **virar de cabeça para baixo** (como um espelho). Os movimentos não mudam tamanhos. Por isso lados e ângulos continuam iguais.
+
+Quando são congruentes, cada parte de um tem uma **parte correspondente** no outro, que ocupa o mesmo lugar. Os **lados correspondentes são iguais** e os **ângulos correspondentes são iguais**. Escrevemos △ABC ≡ △DEF, e a **ordem das letras** diz quem corresponde a quem: A com D, B com E, C com F.
+
+<TriangulosCorrespondentes />
+
+## 2. Medir tudo seria exagero
+
+Um triângulo tem **seis medidas**: três lados e três ângulos. Para saber se dois triângulos são congruentes, comparar as **seis** seria um trabalhão. A boa notícia: bastam **três** medidas bem escolhidas.
+
+Mas atenção: **não é qualquer trio**. Algumas escolhas funcionam, outras não. Descobrir quais é o assunto da cápsula.
+
+<Brincando titulo="Congruência: o molde de biscoito">
+
+Pense num **cortador de biscoito**: todos os biscoitos saem com a mesma forma e o mesmo tamanho. Dois biscoitos do mesmo cortador são congruentes. Se você os vira de cabeça para baixo, continuam iguais. Agora a pergunta é: "Que **informações mínimas** eu teria de passar para alguém fazer um cortador **idêntico**?" Os casos de congruência são exatamente as receitas curtas que bastam.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Você tem três palitos de 3 cm, 4 cm e 8 cm. Dá para formar um triângulo com eles?"
+  opcoes={['Dá, sempre dá', 'Não dá: 3 + 4 é menor que 8', 'Dá, mas só um triângulo retângulo']}
+  correta={1}
+  explicacao="Os dois palitos menores, juntos, somam 7 cm e não alcançam o palito de 8 cm. Para fechar, o maior lado tem que ser menor que a soma dos outros dois."
+>
+
+Tente montar triângulos com três palitos:
+
+<TresPalitos />
+
+Repare: quando fecha, só existe **um** triângulo possível (a menos de girar ou espelhar). Os ângulos ficam **decididos** pelos três lados.
+
+Agora com dois lados e o ângulo entre eles:
+
+<LadoAnguloLado />
+
+Volte ao palpite do começo: três ângulos iguais bastam?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Sim, sempre', 'Não: podem ter tamanhos diferentes', 'Só se forem retângulos']}
+  correta={1}
+  seAcertou="Certo: três ângulos iguais deixam o triângulo com a mesma forma, mas ele pode ser maior ou menor. Isso é semelhança, não congruência."
+  seErrou="O certo é a segunda: um triângulo de ângulos 50°, 60° e 70° pode ter qualquer tamanho. Ele fica com a mesma forma, mas não igual."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Elementos correspondentes
+
+Quando △ABC ≡ △DEF, a ordem das letras manda: **AB corresponde a DE**, **BC a EF**, **CA a FD**, e **∠A corresponde a ∠D**, **∠B a ∠E**, **∠C a ∠F**.
+
+<ExemploResolvido titulo="Achando medidas pela correspondência">
+  <Passo>Sabemos que △ABC ≡ △DEF, com AB = 7 cm, BC = 9 cm e ∠A = 50°.</Passo>
+  <Passo>A ordem das letras diz que **DE = AB = 7 cm** e **EF = BC = 9 cm**.</Passo>
+  <Passo>E o ângulo ∠D corresponde a ∠A, então **∠D = 50°**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se △ABC ≡ △DEF e AB = 7 cm, quanto mede DE, em cm?" resposta="7" dica="Pela ordem das letras, AB corresponde a DE." resolucao="A e D correspondem, B e E correspondem. Então DE = AB = 7 cm." />
+
+<Exercicio enunciado="Se △ABC ≡ △DEF, com ∠A = 50° e ∠B = 60°, quanto mede ∠F, em graus?" resposta="70" dica="∠F corresponde a ∠C, e a soma dos ângulos é 180°." resolucao="∠C = 180° − 50° − 60° = 70°. Como F corresponde a C, ∠F = 70°." />
+
+<Exercicio enunciado="Se △ABC ≡ △PQR, com AB = 5 cm, AC = 7 cm e BC = 9 cm, qual é o perímetro de PQR, em cm?" resposta="21" dica="Os lados correspondentes são iguais, então o perímetro é o mesmo." resolucao="PQ = 5, PR = 7 e QR = 9. Perímetro: 5 + 7 + 9 = 21 cm." />
+
+## Caso LLL: três lados
+
+Se os **três lados** de um triângulo são iguais aos três lados de outro, os triângulos são congruentes.
+
+<Brincando titulo="LLL: três varetas e um triângulo rígido">
+
+Pegue três varetas de tamanhos fixos e junte as pontas com tachinhas. Por mais que você mexa, o triângulo só tem **uma forma possível**: os ângulos não podem mudar sem os lados mudarem. Qualquer pessoa que pegar três varetas com **os mesmos tamanhos** vai montar um triângulo **igual** ao seu. É por isso que o triângulo é rígido e o quadrado não: o quadrado, com quatro varetas, pode tombar.
+
+</Brincando>
+
+Para três segmentos formarem um triângulo, o **maior** precisa ser **menor que a soma dos outros dois**. Com 3, 4 e 8, não fecha, pois 3 + 4 = 7 não alcança 8.
+
+<ExemploResolvido titulo="Quando três segmentos formam um triângulo?">
+  <Passo>Os segmentos medem 5, 7 e 12.</Passo>
+  <Passo>O maior é 12. A soma dos outros dois é 5 + 7 = 12.</Passo>
+  <Passo>12 **não** é menor que 12, então o triângulo **não fecha**: fica achatado em uma reta.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Dois lados de um triângulo medem 3 cm e 4 cm. Qual é o maior valor inteiro, em cm, que o terceiro lado pode ter?" resposta="6" dica="O terceiro lado precisa ser menor que 3 + 4 = 7." resolucao="O lado tem que ser menor que 7. O maior inteiro menor que 7 é 6." />
+
+## Caso LAL: lado, ângulo, lado
+
+Se dois lados e o **ângulo entre eles** são iguais, os triângulos são congruentes. O ângulo precisa estar **entre** os dois lados, como a boca de um compasso aberto com as duas pernas de tamanhos fixos.
+
+<Brincando titulo="LAL: o compasso aberto">
+
+Imagine um **compasso** com pernas de 6 cm e 8 cm, aberto em 60°. Ligue as pontas das pernas com uma linha: você tem um triângulo. Se outra pessoa usar um compasso igual, aberto no mesmo ângulo, a linha que liga as pontas terá **exatamente o mesmo comprimento**. A abertura decide o terceiro lado, e é por isso que dois lados e o ângulo entre eles bastam.
+
+</Brincando>
+
+<ExemploResolvido titulo="Duas peças são congruentes?">
+  <Passo>A peça 1 tem lados de 6 cm e 9 cm e um ângulo de 50° entre eles.</Passo>
+  <Passo>A peça 2 tem lados de 6 cm e 9 cm, com um ângulo de 50° **entre eles**.</Passo>
+  <Passo>É o caso **LAL**: dois lados e o ângulo entre eles iguais. As peças são congruentes, e o terceiro lado de ambas é o mesmo.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Dois triângulos têm lados de 6 cm e 9 cm com 50° entre eles. Em um deles, o terceiro lado mede 7,2 cm. Quanto mede no outro, em cm?" resposta="7,2" dica="Eles são congruentes pelo caso LAL." resolucao="Pelo caso LAL, os triângulos são congruentes, então os lados correspondentes são iguais: 7,2 cm." />
+
+## Caso ALA: ângulo, lado, ângulo
+
+Se dois ângulos e o **lado entre eles** são iguais, os triângulos são congruentes. Como os ângulos de um triângulo somam 180°, o **terceiro ângulo** também fica igual. Por isso, vale também o caso **LAAo**: um lado, um ângulo ao lado dele e o ângulo oposto.
+
+<ExemploResolvido titulo="Achando o terceiro ângulo">
+  <Passo>Num triângulo, ∠A = 40°, ∠B = 60° e o lado AB entre eles mede 8 cm.</Passo>
+  <Passo>O terceiro ângulo é ∠C = 180° − 40° − 60° = **80°**.</Passo>
+  <Passo>Qualquer triângulo com ângulos 40° e 60° e o lado de 8 cm entre eles é **congruente** a este (caso ALA).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um triângulo tem ângulos de 40° e 60°. Quanto mede o terceiro, em graus?" resposta="80" dica="A soma dos ângulos é 180°." resolucao="180° − 40° − 60° = 80°." />
+
+<Exercicio enunciado="Um triângulo tem ângulos de 50° e 70°. Quanto mede o terceiro, em graus?" resposta="60" dica="180° menos a soma dos dois." resolucao="180° − 50° − 70° = 60°." />
+
+## Caso especial dos triângulos retângulos
+
+Em triângulos retângulos, basta saber a **hipotenusa** (o lado maior, oposto ao ângulo reto) e **um cateto**. O outro cateto fica decidido, porque no 9º ano você vai ver que, no triângulo retângulo, a soma dos quadrados dos catetos é o quadrado da hipotenusa.
+
+<Exercicio enunciado="Um triângulo retângulo tem hipotenusa de 10 cm e um cateto de 6 cm. Quanto mede o outro cateto, em cm?" resposta="8" dica="Use 6² + x² = 10²: 36 + x² = 100." resolucao="x² = 100 − 36 = 64, então x = 8 cm. Todo triângulo retângulo com hipotenusa 10 e cateto 6 tem o outro cateto igual a 8, então são congruentes." />
+
+## O que não garante: AAA e LLA
+
+Dois casos parecem bons, mas **falham**.
+
+**AAA (três ângulos).** Os ângulos de 37°, 53° e 90° servem para triângulos de qualquer tamanho. Eles têm a mesma forma, mas não o mesmo tamanho. São **semelhantes**, não congruentes.
+
+<AngulosIguaisNaoBastam />
+
+**LLA (dois lados e um ângulo que não está entre eles).** Fixe um ângulo e o lado b. Com um lado a "solto" na ponta, ele pode alcançar a semirreta em **dois pontos diferentes**: duas figuras diferentes com os mesmos dados.
+
+<CasoAmbiguo />
+
+<Brincando titulo="Os casos que falham: a pegadinha do desenho">
+
+Alguém pede: "desenhe um triângulo com um ângulo de 35°, um lado de 7 cm e outro lado de 5 cm". Você coloca a ponta do compasso e traça um arco de 5 cm. O arco pode **cortar a semirreta em dois pontos**, e os dois servem! Dois desenhos, ambos obedecendo ao pedido. Como o pedido não decide **qual** dos dois, ele não garante congruência.
+
+</Brincando>
+
+<Exercicio enunciado="Triângulos com ângulos de 30°, 60° e 90° podem ter lados diferentes? Responda 1 para sim e 0 para não." resposta="1" dica="AAA garante a forma, não o tamanho." resolucao="Sim: basta ampliar. Têm a mesma forma, mas não são congruentes." />
+
+## Usando a congruência para provar
+
+Os casos servem para **provar fatos** que parecem óbvios, mas precisam de justificativa.
+
+<ExemploResolvido titulo="Por que os ângulos da base de um triângulo isósceles são iguais?">
+  <Passo>Seja o triângulo ABC com AB = AC (isósceles). Trace a **bissetriz** do ângulo A, que encontra BC em M.</Passo>
+  <Passo>Os triângulos ABM e ACM têm: AB = AC, o ângulo em A dividido ao meio (iguais) e o lado AM em comum.</Passo>
+  <Passo>É o caso **LAL**, então os triângulos são congruentes e os ângulos correspondentes **∠B e ∠C são iguais**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num triângulo isósceles, o ângulo do vértice mede 40°. Quanto mede cada ângulo da base, em graus?" resposta="70" dica="Os ângulos da base são iguais, e a soma é 180°." resolucao="(180° − 40°) / 2 = 70°." />
+
+<ExemploResolvido titulo="Mediatriz: pontos à mesma distância das pontas">
+  <Passo>A mediatriz de um segmento AB passa pelo ponto médio M e forma 90° com AB.</Passo>
+  <Passo>Para um ponto P da mediatriz, os triângulos PMA e PMB têm: AM = BM, ângulos retos em M e o lado PM em comum.</Passo>
+  <Passo>É o caso **LAL**: são congruentes, então **PA = PB**. Todo ponto da mediatriz fica à mesma distância de A e de B.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um ponto P está na mediatriz do segmento AB, com PA = 9 cm. Quanto mede PB, em cm?" resposta="9" dica="Todo ponto da mediatriz fica à mesma distância das pontas." resolucao="PA = PB = 9 cm." />
+
+<Exercicio enunciado="Um retângulo mede 6 cm por 4 cm. Sua diagonal o divide em dois triângulos congruentes. Qual é a área de cada triângulo, em cm²?" resposta="12" dica="Área do retângulo: 6 · 4. Depois divida por 2." resolucao="A área do retângulo é 24 cm². Os dois triângulos são congruentes, então cada um tem 12 cm²." />
+
+<Exercicio enunciado="As diagonais de um quadrado o dividem em quantos triângulos congruentes?" resposta="4" dica="Desenhe as duas diagonais." resolucao="As duas diagonais se cruzam no centro e formam 4 triângulos iguais." />
+
+## Os paralelogramos
+
+Uma **diagonal** divide um paralelogramo em dois triângulos congruentes (caso LLL ou ALA), e por isso os **lados opostos** são iguais e os **ângulos opostos** também.
+
+<Exercicio enunciado="Um paralelogramo tem lados consecutivos de 8 cm e 5 cm. Qual é o perímetro, em cm?" resposta="26" dica="Lados opostos são iguais." resolucao="Os lados são 8, 5, 8 e 5. O perímetro é 26 cm." />
+
+## Medindo o que não dá para alcançar
+
+Você está de um lado do rio e vê uma árvore na outra margem. Como saber a largura do rio **sem atravessar**? Tales usaria triângulos. Veja um jeito com **ALA**:
+
+<LarguraDoRio />
+
+<ExemploResolvido titulo="A largura do rio">
+  <Passo>De A, você olha a árvore T. Vire 90° e ande um trecho AB até B, e depois o mesmo trecho BC até C.</Passo>
+  <Passo>Em C, vire 90° e ande até D, o ponto em que B fica alinhado com a árvore T.</Passo>
+  <Passo>Os triângulos ABT e CBD têm ângulo reto, AB = CB e ângulos iguais em B. Pelo caso **ALA**, são congruentes. Então **CD = AT**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No método do rio, AB = BC e a distância CD medida é 12 m. Qual é a largura do rio AT, em m?" resposta="12" dica="Os triângulos são congruentes e CD corresponde a AT." resolucao="Pelo caso ALA, CD = AT = 12 m." />
+
+<Exercicio enunciado="Um hexágono regular é dividido em triângulos equiláteros congruentes ligando o centro aos vértices. Quantos triângulos são?" resposta="6" dica="Um triângulo para cada lado." resolucao="O hexágono tem 6 lados, então são 6 triângulos congruentes." />
+
+<Aprofundar titulo="Por que LAL e LLL funcionam: a ideia da prova">
+
+Euclides prova o caso LAL **sobrepondo** um triângulo ao outro. Se os dois lados e o ângulo entre eles coincidem, os terceiros vértices coincidem, e então o terceiro lado também coincide. Essa prova pressupõe que mover uma figura não a deforma, uma ideia que na geometria moderna vira um **axioma** (um ponto de partida aceito sem prova). Em muitos livros de hoje, o caso LAL é o ponto de partida, e os outros casos são provados a partir dele.
+
+</Aprofundar>
+
+<Aprofundar titulo="A ponte dos burros">
+
+A proposição 5 de Euclides diz que os ângulos da base de um triângulo isósceles são iguais. A prova original usa congruência de dois triângulos auxiliares e tem uma figura que lembra uma ponte. Dizem que, na Idade Média, quem não passava dessa proposição "não atravessava a ponte". Daí o apelido *pons asinorum*. Hoje se usa a prova pela bissetriz, mais curta, como você viu.
+
+</Aprofundar>
+
+<Aprofundar titulo="Congruência e semelhança">
+
+Triângulos **semelhantes** têm a mesma forma e podem ter tamanhos diferentes: os ângulos são iguais e os lados são **proporcionais**. Congruência é o caso especial em que a razão de proporção é 1. Você vai ver a semelhança no 9º ano, e verá que o caso AAA, que falha na congruência, é o suficiente para ela.
+
+</Aprofundar>
+
+## Para que serve isso
+
+- **Engenharia**: treliças de pontes e telhados usam triângulos, que não deformam.
+- **Fabricação**: peças feitas no mesmo molde são congruentes, e basta conferir poucas medidas.
+- **Mapas e topografia**: a triangulação mede distâncias grandes com uma base curta e ângulos.
+- **Provas**: a congruência de triângulos é a ferramenta mais usada nas provas da geometria.
+
+## Erros comuns
+
+- Achar que **AAA** garante congruência. Garante só a forma.
+- Usar **LLA** como caso de congruência.
+- Esquecer que, em **LAL**, o ângulo precisa estar **entre** os dois lados.
+- Escrever △ABC ≡ △DEF **fora de ordem** e acabar com lados correspondentes trocados.
+- Esquecer a **desigualdade triangular**: com 3, 4 e 8 não existe triângulo.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Dois triângulos são congruentes quando...',
+    opcoes: ['têm a mesma forma e o mesmo tamanho', 'têm só a mesma forma', 'têm a mesma área, qualquer forma'],
+    correta: 0,
+    explicacao: 'Congruentes: um encaixa perfeitamente no outro.',
+  },
+  {
+    enunciado: 'Se △ABC ≡ △DEF, qual lado corresponde a AB?',
+    opcoes: ['DE', 'EF', 'DF'],
+    correta: 0,
+    explicacao: 'A ordem das letras: A com D e B com E.',
+  },
+  {
+    enunciado: 'Qual caso usa os três lados?',
+    opcoes: ['LLL', 'LAL', 'ALA'],
+    correta: 0,
+    explicacao: 'LLL: lado, lado, lado.',
+  },
+  {
+    enunciado: 'No caso LAL, onde precisa estar o ângulo?',
+    opcoes: ['Entre os dois lados', 'Oposto a um dos lados', 'Em qualquer lugar'],
+    correta: 0,
+    explicacao: 'O ângulo tem que ser o formado pelos dois lados.',
+  },
+  {
+    enunciado: 'Dois triângulos têm os três ângulos iguais. Eles são...',
+    opcoes: ['semelhantes, mas podem não ser congruentes', 'sempre congruentes', 'sempre diferentes'],
+    correta: 0,
+    explicacao: 'AAA garante só a forma.',
+  },
+  {
+    enunciado: 'Três segmentos de 3 cm, 4 cm e 8 cm formam um triângulo?',
+    opcoes: ['Não, 3 + 4 é menor que 8', 'Sim, sempre', 'Sim, se for retângulo'],
+    correta: 0,
+    explicacao: 'O maior lado tem que ser menor que a soma dos outros dois.',
+  },
+  {
+    enunciado: 'Num triângulo isósceles, o ângulo do vértice é 80°. Quanto mede cada ângulo da base?',
+    opcoes: ['50°', '80°', '100°'],
+    correta: 0,
+    explicacao: '(180° − 80°) / 2 = 50°.',
+  },
+  {
+    enunciado: 'Por que o triângulo é rígido e o quadrado não?',
+    opcoes: ['Três lados fixam os ângulos (LLL), quatro lados não', 'Porque o triângulo é menor', 'Porque o quadrado tem ângulos retos'],
+    correta: 0,
+    explicacao: 'Com três lados fixos, só existe um triângulo. Um quadrado de varetas pode tombar.',
+  },
+  {
+    enunciado: 'Qual é a propriedade de um ponto na mediatriz de AB?',
+    opcoes: ['Fica à mesma distância de A e de B', 'Fica sobre AB', 'Fica a 90° de A'],
+    correta: 0,
+    explicacao: 'PA = PB, pela congruência dos triângulos PMA e PMB.',
+  },
+  {
+    enunciado: 'Uma diagonal divide um paralelogramo em dois triângulos...',
+    opcoes: ['congruentes', 'semelhantes, mas diferentes', 'de áreas diferentes'],
+    correta: 0,
+    explicacao: 'Os dois triângulos são iguais, e por isso os lados opostos são iguais.',
+  },
+  {
+    enunciado: 'Por que o caso LLA não garante congruência?',
+    opcoes: ['Com os mesmos dados, pode haver dois triângulos', 'Porque nunca existe triângulo', 'Porque o ângulo é sempre reto'],
+    correta: 0,
+    explicacao: 'O lado oposto ao ângulo pode tocar a semirreta em dois pontos.',
+  },
+  {
+    enunciado: 'No método do rio, por que CD é igual a AT?',
+    opcoes: ['Os triângulos ABT e CBD são congruentes (ALA)', 'Porque o rio é reto', 'Porque B é o ponto médio de AT'],
+    correta: 0,
+    explicacao: 'Têm ângulo reto, AB = CB e ângulos opostos pelo vértice iguais.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Congruentes:** mesma forma e mesmo tamanho; lados e ângulos correspondentes iguais. Escreve-se △ABC ≡ △DEF, e a ordem das letras importa.
+- **LLL:** três lados iguais.
+- **LAL:** dois lados e o ângulo **entre** eles.
+- **ALA e LAAo:** dois ângulos e um lado.
+- **Triângulos retângulos:** hipotenusa e um cateto.
+- **Não garantem:** AAA (só semelhança) e LLA (caso ambíguo).
+- **Desigualdade triangular:** o maior lado é menor que a soma dos outros dois.
+- **Aplicações:** ângulos da base do isósceles, mediatriz, paralelogramo, medir rios e construir treliças.
+
+**Um pouco de história.** Tales usava triângulos para medir o que não alcançava. Euclides, no Livro I dos *Elementos*, reuniu os casos de congruência. Séculos depois, a triangulação mediu terras e mapeou países, e as treliças de ferro ergueram pontes.
+
+</Resumo>
+
+Para ver onde tudo isso vai dar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

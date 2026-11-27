@@ -1,0 +1,403 @@
+import MediatrizComCompasso from '../../../../components/simulacoes/MediatrizComCompasso'
+import BissetrizComCompasso from '../../../../components/simulacoes/BissetrizComCompasso'
+import HexagonoComCompasso from '../../../../components/simulacoes/HexagonoComCompasso'
+import TrianguloComArcos from '../../../../components/simulacoes/TrianguloComArcos'
+import AngulosComCompasso from '../../../../components/simulacoes/AngulosComCompasso'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Compass-and-straightedge construction, Euclid's Elements, Angle trisection, Doubling the cube, Squaring the circle, Constructible polygon, Mohr–Mascheroni theorem), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Pegue **uma folha de papel, um lápis e um compasso**. Sem régua com números e sem transferidor, sem calculadora. Com só isso dá para desenhar um **hexágono perfeito**, dividir um ângulo exatamente ao meio e traçar uma reta que corta um segmento **no ponto médio** e a 90°. Parece mágica, mas é geometria pura.
+
+Esse era o jeito de fazer geometria na Grécia antiga, e é ainda hoje um dos exercícios mais bonitos da matemática. Cada desenho tem **uma razão** (uma prova), e é isso que torna a construção divertida: você não mede, você **argumenta com o compasso**.
+
+<Palpite
+  chave="inicial"
+  pergunta="Com o compasso aberto exatamente no tamanho do raio de uma circunferência, você marca pontos em volta dela, um depois do outro. Quantas marcas cabem até voltar ao início?"
+  opcoes={['5 marcas', '6 marcas', '8 marcas']}
+/>
+
+Nesta cápsula você aprende as **construções fundamentais**: mediatriz, bissetriz, ângulos notáveis, o hexágono e o triângulo com três lados dados. No caminho, descobre por que **três problemas famosos** ficaram sem solução por mais de 2.000 anos, e por que a resposta, no fim, foi "é impossível".
+
+</Etapa>
+
+<Etapa id="historia">
+
+Construir com régua e compasso foi a forma de fazer geometria por quase toda a Antiguidade.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Séc. V a.C.', texto: 'Matemáticos gregos propõem três problemas: duplicar o cubo, trisseccionar o ângulo e quadrar o círculo.' },
+  { ano: 'Séc. III a.C.', texto: 'Euclides começa os Elementos com construções feitas só com régua e compasso.' },
+  { ano: '1796', texto: 'Gauss, aos 19 anos, constrói o polígono regular de 17 lados.' },
+  { ano: '1837', texto: 'Pierre Wantzel prova que duplicar o cubo e trisseccionar um ângulo qualquer são impossíveis.' },
+  { ano: '1882', texto: 'Lindemann prova que o pi é transcendente, o que mostra que quadrar o círculo é impossível.' },
+]} />
+
+## As regras de Euclides
+
+No Livro I dos *Elementos*, Euclides começa com **três pedidos** (postulados): dá para traçar uma reta ligando dois pontos, dá para prolongar uma reta, e dá para traçar uma circunferência com qualquer centro e qualquer raio. Só. A régua é **sem marcas**, porque a régua não mede: só traça. A primeira proposição do livro já é uma construção: um **triângulo equilátero** sobre um segmento dado, com dois arcos de compasso.
+
+## Três problemas que deram trabalho
+
+Os gregos se perguntaram se, só com régua e compasso, seria possível:
+
+- **duplicar o cubo**: construir um cubo com o **dobro do volume** de um cubo dado (conta-se que o problema nasceu de um oráculo na ilha de Delos);
+- **trisseccionar o ângulo**: dividir **qualquer ângulo** em três partes iguais;
+- **quadrar o círculo**: construir um quadrado com a **mesma área** de um círculo dado.
+
+Por mais de 2.000 anos, ninguém conseguiu. Em 1837, o francês **Pierre Wantzel** provou que os dois primeiros são **impossíveis**. Em 1882, o alemão **Ferdinand von Lindemann** provou que o número pi é de um tipo especial (transcendente), e isso mostrou que o terceiro também é impossível. Na matemática, às vezes a grande descoberta é mostrar que algo **não dá**.
+
+## Gauss e os 17 lados
+
+Os gregos sabiam construir polígonos regulares de 3, 4, 5, 6 e 15 lados, e dobrar os lados. Durante mais de 2.000 anos, ninguém achou jeito de construir o de **7**, de **9** ou de **17** lados. Em **1796**, com 19 anos, **Carl Friedrich Gauss** mostrou como construir o de **17 lados**, e foi tão importante para ele que, conta-se, pediu que o polígono fosse gravado em seu túmulo. Ele também mostrou quais polígonos são construíveis e quais não são.
+
+## Só o compasso
+
+Em 1672, o dinamarquês **Georg Mohr**, e em 1797 o italiano **Lorenzo Mascheroni**, mostraram algo surpreendente: **tudo o que se faz com régua e compasso também se faz só com o compasso**. A régua, nesse sentido, é só um conforto para o desenho: serve para ver a reta, mas não é necessária para marcar os pontos.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O compasso guarda uma distância
+
+O compasso faz duas coisas: **traça uma circunferência** (ou um arco) com um centro e uma abertura e **guarda uma distância** enquanto você o move. Todos os pontos do arco ficam à **mesma distância** do centro.
+
+É daí que vem todo o poder das construções: um arco é uma **lista infinita de pontos à mesma distância** de um ponto.
+
+## 2. A régua só liga pontos
+
+A régua das construções **não tem números**. Ela só serve para traçar a reta que passa por dois pontos. As medidas não vêm dela: vêm do **compasso**, que carrega uma distância de um lugar para outro.
+
+## 3. Cruzar arcos para achar pontos
+
+A técnica de todas as construções é a mesma:
+
+1. Escolha uma abertura e trace arcos em dois centros diferentes.
+2. O ponto onde os arcos **se cruzam** está à distância escolhida dos **dois centros ao mesmo tempo**.
+3. Esse ponto (e uma reta por ele) é a resposta.
+
+<Brincando titulo="Cruzar arcos: dois amigos e um ponto de encontro">
+
+Imagine dois amigos em casas diferentes que combinam de se encontrar num ponto que fique **a 5 km de cada um**. Cada amigo desenha, no mapa, um círculo de 5 km em volta de casa. O ponto de encontro é onde os círculos **se cruzam**. É exatamente isso que o compasso faz: cada arco é a lista de pontos "a tantos centímetros daqui", e o cruzamento é o ponto "a tantos centímetros de **lá** também".
+
+</Brincando>
+
+## 4. Construir é provar
+
+Cada construção tem uma **prova**, quase sempre por **congruência de triângulos**. Você não precisa medir para saber que o resultado está certo, porque as distâncias são iguais por construção.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Para achar o meio de um segmento AB com compasso, qual abertura serve para fazer arcos nas duas pontas?"
+  opcoes={['Qualquer abertura', 'Qualquer abertura maior que a metade de AB', 'Exatamente a metade de AB']}
+  correta={1}
+  explicacao="Se a abertura for menor ou igual à metade de AB, os arcos nem se encontram. Maior que a metade, eles se cruzam em dois pontos, e a reta por eles é a mediatriz."
+>
+
+Teste você mesmo: mude a abertura e veja os arcos.
+
+<MediatrizComCompasso />
+
+Agora vamos partir um ângulo ao meio:
+
+<BissetrizComCompasso />
+
+Volte ao palpite do começo: quantas marcas com a abertura do raio?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['5 marcas', '6 marcas', '8 marcas']}
+  correta={1}
+  seAcertou="Certo: seis marcas, e a sexta cai de volta no ponto de partida. Mais adiante você vê por quê."
+  seErrou="O certo é 6: o centro e dois pontos vizinhos formam um triângulo equilátero, e cada ângulo central mede 60°. Seis vezes 60° dá a volta completa."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## A mediatriz e o ponto médio
+
+A **mediatriz** de um segmento AB é a reta que passa pelo **ponto médio** e forma **90°** com o segmento. Todos os pontos dela ficam à **mesma distância** de A e de B.
+
+**Como construir:**
+
+1. Abra o compasso com **mais da metade de AB**.
+2. Com centro em A, trace um arco acima e outro abaixo do segmento.
+3. Com a **mesma abertura** e centro em B, repita.
+4. Os arcos se cruzam em dois pontos. Ligue-os com a régua: essa é a mediatriz.
+
+<Brincando titulo="Mediatriz: a linha da justiça">
+
+Imagine que A e B são duas casas e você quer um ponto de encontro que seja **justo**: igualmente distante das duas. Cada ponto "justo" está sobre a mediatriz. Os dois cruzamentos dos arcos são dois desses pontos, e a reta que os liga junta **todos** os pontos justos. Por isso ela passa pelo meio do segmento, sem favorecer ninguém.
+
+</Brincando>
+
+<ExemploResolvido titulo="Por que a construção funciona">
+  <Passo>Os dois cruzamentos são P e Q. Como as aberturas são iguais, **PA = PB** e **QA = QB**.</Passo>
+  <Passo>Os triângulos PAQ e PBQ têm três lados iguais (PA = PB, QA = QB e PQ em comum): são congruentes por **LLL**.</Passo>
+  <Passo>Daí, a reta PQ divide o ângulo P ao meio, e esse fato mostra que ela corta AB no meio e forma 90° com ele.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O segmento AB mede 18 cm. Construída a mediatriz, ela corta AB em M. Quanto mede AM, em cm?" resposta="9" dica="M é o ponto médio." resolucao="M é o ponto médio, então AM = AB / 2 = 9 cm." />
+
+<Exercicio enunciado="O segmento AB mede 6 cm. Qual é a menor abertura inteira do compasso, em cm, que permite traçar a mediatriz?" resposta="4" dica="A abertura tem de ser maior que a metade de 6." resolucao="Maior que 3 cm. A menor abertura inteira maior que 3 é 4 cm." />
+
+## A bissetriz
+
+A **bissetriz** de um ângulo é a semirreta que o divide em **dois ângulos iguais**.
+
+**Como construir:**
+
+1. Com centro no vértice O, trace um arco que corte os dois lados em P e Q.
+2. Com centro em P e depois em Q, trace arcos de **mesma abertura**, que se cruzem em M.
+3. Ligue O a M: essa é a bissetriz.
+
+<ExemploResolvido titulo="Por que a bissetriz funciona">
+  <Passo>OP = OQ (raio do primeiro arco) e PM = QM (mesma abertura nos dois arcos).</Passo>
+  <Passo>OM é lado comum dos triângulos OPM e OQM.</Passo>
+  <Passo>Os três lados são iguais: caso **LLL**. Os triângulos são congruentes, então os ângulos em O são iguais: **POM = QOM**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um ângulo de 70° é dividido pela bissetriz. Quanto mede cada parte, em graus?" resposta="35" dica="Divida por 2." resolucao="70° / 2 = 35°." />
+
+<Exercicio enunciado="Quanto mede cada parte quando a bissetriz divide um ângulo de 50°, em graus?" resposta="25" dica="Metade de 50." resolucao="50° / 2 = 25°." />
+
+## Triângulo equilátero e o ângulo de 60°
+
+Para construir um triângulo equilátero sobre o segmento AB, use a **abertura igual a AB**. Com centro em A, trace um arco. Com centro em B, trace outro. Onde cruzam, C. Os lados AC e BC valem AB, então os três lados são iguais.
+
+Como os ângulos do equilátero são iguais e somam 180°, cada um mede **60°**. Assim, o equilátero é a fábrica de **ângulos de 60°**.
+
+<ExemploResolvido titulo="Construindo um ângulo de 60°">
+  <Passo>Trace uma semirreta com vértice O. Com centro em O e abertura R, marque P sobre ela.</Passo>
+  <Passo>Com centro em P e **a mesma abertura R**, trace um arco que corte o primeiro em Q.</Passo>
+  <Passo>OPQ é equilátero (OP = OQ = PQ = R), então **o ângulo POQ mede 60°**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um triângulo equilátero tem lado de 7 cm. Qual é o perímetro, em cm?" resposta="21" dica="Três lados iguais." resolucao="3 · 7 = 21 cm." />
+
+## Ângulos notáveis: 90°, 45°, 30° e 15°
+
+Com a **bissetriz** e o **60°**, saem vários ângulos:
+
+- **90°**: a mediatriz de um segmento forma 90°. (Também dá para fazer a perpendicular por um ponto.)
+- **45°**: bissetriz do 90°.
+- **30°**: bissetriz do 60°.
+- **120°**: dois de 60° juntos.
+- **15°**: bissetriz do 30°.
+
+<AngulosComCompasso />
+
+<Brincando titulo="Ângulos notáveis: cortar a pizza">
+
+Pense numa pizza redonda. Um corte de lado a lado passando pelo centro dá **180°**. Um segundo corte no meio dá **90°**. Cortar cada fatia ao meio dá **45°**. O compasso faz o mesmo com ângulos: a bissetriz é o "cortar ao meio". Começando de 60° e cortando ao meio: **60°, 30°, 15°, 7,5°...**
+
+</Brincando>
+
+<Exercicio enunciado="Quantas bissetrizes seguidas, a partir de 60°, são necessárias para chegar a 7,5°?" resposta="3" dica="60, 30, 15, 7,5." resolucao="60° → 30° → 15° → 7,5°: são 3 bissetrizes." />
+
+<Exercicio enunciado="Quanto mede o ângulo formado juntando um ângulo de 90° e outro de 30°, em graus?" resposta="120" dica="Some." resolucao="90° + 30° = 120°." />
+
+## O hexágono regular
+
+Trace uma circunferência de raio R. Com o compasso aberto em R, marque um ponto A sobre ela e, a partir dele, marque os outros, **um de cada vez**, sempre a partir do último. Depois de **seis marcas**, você volta ao início.
+
+<HexagonoComCompasso />
+
+Por quê? O centro O e dois vértices vizinhos formam um triângulo **equilátero** (OA = OB = R e AB = R por construção). Então o ângulo central mede 60°, e 6 · 60° = 360°.
+
+<ExemploResolvido titulo="Perímetro do hexágono inscrito">
+  <Passo>A circunferência tem raio 5 cm.</Passo>
+  <Passo>O lado do hexágono regular inscrito é **igual ao raio**: 5 cm.</Passo>
+  <Passo>O hexágono tem 6 lados: perímetro = 6 · 5 = **30 cm**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um hexágono regular está inscrito numa circunferência de raio 8 cm. Qual é o perímetro, em cm?" resposta="48" dica="O lado é igual ao raio." resolucao="6 · 8 = 48 cm." />
+
+<Exercicio enunciado="Quanto mede cada ângulo central de um polígono regular de 9 lados, em graus?" resposta="40" dica="360° dividido pelo número de lados." resolucao="360° / 9 = 40°." />
+
+<Exercicio enunciado="Quanto mede cada ângulo interno de um hexágono regular, em graus?" resposta="120" dica="Cada ângulo interno é dois ângulos de 60° (dois triângulos equiláteros)." resolucao="Dois triângulos equiláteros se encontram em cada vértice: 60° + 60° = 120°." />
+
+## Um quadrado dentro do círculo
+
+Trace um diâmetro e a **mediatriz** dele (outro diâmetro, a 90°). As quatro pontas formam um **quadrado inscrito**, e as duas diagonais são os dois diâmetros.
+
+<Exercicio enunciado="Um quadrado está inscrito numa circunferência de raio 5 cm. Quanto mede a diagonal, em cm?" resposta="10" dica="A diagonal é um diâmetro." resolucao="A diagonal é um diâmetro: 2 · 5 = 10 cm." />
+
+## Construindo um triângulo com três lados
+
+Dados três segmentos a, b e c, trace a base AB = c. Com centro em A e abertura b, faça um arco. Com centro em B e abertura a, outro. Onde os arcos se cruzam, C. O triângulo ABC tem os três lados pedidos.
+
+<TrianguloComArcos />
+
+Se o maior lado for **maior ou igual à soma** dos outros dois, os arcos **não se cruzam**.
+
+<ExemploResolvido titulo="Dá para construir o triângulo?">
+  <Passo>Lados de 5, 6 e 7 cm. O maior é 7.</Passo>
+  <Passo>5 + 6 = 11, e 7 é menor que 11.</Passo>
+  <Passo>Os arcos se cruzam: **dá para construir** o triângulo.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Dá para construir um triângulo com lados de 5, 6 e 7 cm? Responda 1 para sim e 0 para não." resposta="1" dica="O maior lado precisa ser menor que a soma dos outros dois." resolucao="7 é menor que 5 + 6 = 11. Sim." />
+
+<Exercicio enunciado="Dá para construir um triângulo com lados de 3, 4 e 8 cm? Responda 1 para sim e 0 para não." resposta="0" dica="Compare 8 com 3 + 4." resolucao="3 + 4 = 7, que não alcança 8. Os arcos não se cruzam, então não dá." />
+
+## A perpendicular por um ponto
+
+Às vezes você quer uma reta a 90° de outra passando por um **ponto P** que já está nela. O truque é transformar P no **ponto médio** de um segmento: com centro em P e uma abertura qualquer, o compasso marca A e B na reta, um de cada lado, à mesma distância de P. Agora, a **mediatriz de AB** passa por P e forma 90° com a reta. Veja que uma construção nova nasce de uma que você já sabia.
+
+<Exercicio enunciado="Na perpendicular por P, o compasso marcou A e B na reta, com PA = 4 cm. Quanto mede AB, em cm?" resposta="8" dica="P é o ponto médio de AB." resolucao="PA = PB = 4 cm, então AB = 4 + 4 = 8 cm." />
+
+## Escolhendo o que construir
+
+Escolha as construções como **receitas** que se combinam:
+
+- precisa de um ponto médio? **Mediatriz**;
+- precisa de um ângulo de 45°? **Mediatriz + bissetriz**;
+- precisa de um ângulo de 30°? **Triângulo equilátero + bissetriz**;
+- precisa de um triângulo igual a outro? **Três lados** (caso LLL).
+
+<Aprofundar titulo="Os três problemas impossíveis">
+
+**Duplicar o cubo** exige construir um segmento de comprimento igual à raiz cúbica de 2, e essa raiz não pode ser obtida só com régua e compasso. **Trisseccionar um ângulo qualquer** também é impossível: alguns ângulos especiais (como 90°) podem ser trisseccionados, mas o 60°, por exemplo, não. **Quadrar o círculo** exigiria construir a raiz de pi, e o pi é um número transcendente. A impossibilidade não quer dizer que ninguém foi esperto o bastante: foi **demonstrada**.
+
+</Aprofundar>
+
+<Aprofundar titulo="Quais polígonos regulares dá para construir?">
+
+Gauss mostrou, aos 19 anos, que o polígono de 17 lados é construível, e depois descreveu exatamente quais são: os cujo número de lados é uma potência de 2 vezes uma lista de números primos especiais (os primos de Fermat: 3, 5, 17, 257, 65537). Assim, o polígono de 3, 4, 5, 6, 8, 10, 12, 15, 16 e 17 lados são construíveis, e os de 7, 9, 11 e 13 lados **não são**.
+
+</Aprofundar>
+
+<Aprofundar titulo="O compasso que se fecha">
+
+Euclides usava um compasso que "fecha" quando você o tira do papel: ele não guarda a distância para ser transportada. Mesmo assim, na proposição 2 do Livro I, ele mostra como **copiar um segmento** para qualquer lugar usando só os arcos. Por isso, o compasso "que se fecha" e o compasso "que guarda a distância" fazem exatamente as mesmas construções.
+
+</Aprofundar>
+
+## Para que serve isso
+
+- **Desenho técnico e arquitetura**: arcos, tangentes e divisões de ângulos continuam sendo desenhados desse jeito.
+- **Design e arte**: rosáceas, mandalas e vitrais usam hexágonos e círculos construídos com compasso.
+- **Computação gráfica**: programas de desenho técnico (CAD) têm ferramentas de mediatriz, bissetriz e tangente com a mesma ideia.
+- **Raciocínio**: provar que uma construção funciona é o primeiro contato com demonstrações em geometria.
+
+## Erros comuns
+
+- Mudar a **abertura do compasso** entre os dois arcos (as aberturas precisam ser iguais).
+- Escolher uma abertura **pequena demais**: os arcos não se cruzam.
+- Usar a régua para **medir** em vez de só traçar retas.
+- Esquecer que o lado do **hexágono é igual ao raio**.
+- Achar que, com só uma ou duas construções, qualquer ângulo sai. Alguns, como o de 20°, não saem.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que a régua das construções clássicas faz?',
+    opcoes: ['Só traça retas, sem medir', 'Mede distâncias em centímetros', 'Mede ângulos'],
+    correta: 0,
+    explicacao: 'A régua não tem números: só liga dois pontos.',
+  },
+  {
+    enunciado: 'Que figura o compasso traça?',
+    opcoes: ['Circunferências e arcos', 'Retas', 'Ângulos retos'],
+    correta: 0,
+    explicacao: 'Todos os pontos do arco ficam à mesma distância do centro.',
+  },
+  {
+    enunciado: 'Qual construção divide um segmento ao meio e forma 90° com ele?',
+    opcoes: ['Mediatriz', 'Bissetriz', 'Hexágono'],
+    correta: 0,
+    explicacao: 'A mediatriz passa pelo ponto médio e é perpendicular ao segmento.',
+  },
+  {
+    enunciado: 'Para traçar a mediatriz de AB, qual abertura do compasso serve?',
+    opcoes: ['Maior que a metade de AB', 'Menor que a metade de AB', 'Exatamente 90°'],
+    correta: 0,
+    explicacao: 'Menor que a metade, os arcos não se cruzam.',
+  },
+  {
+    enunciado: 'A bissetriz de um ângulo de 80° forma ângulos de...',
+    opcoes: ['40° e 40°', '80° e 80°', '20° e 60°'],
+    correta: 0,
+    explicacao: 'A bissetriz divide ao meio.',
+  },
+  {
+    enunciado: 'Por que a bissetriz construída com compasso funciona?',
+    opcoes: ['Os triângulos formados são congruentes (LLL)', 'Porque a régua mede o ângulo', 'Porque os arcos são sempre de 60°'],
+    correta: 0,
+    explicacao: 'OP = OQ, PM = QM e OM é comum: os ângulos em O são iguais.',
+  },
+  {
+    enunciado: 'Como construir um ângulo de 60°?',
+    opcoes: ['Arco de raio R e outro, igual, centrado em P', 'Dividir 90° em três partes', 'Dobrar 15° duas vezes'],
+    correta: 0,
+    explicacao: 'O triângulo OPQ é equilátero, então o ângulo em O mede 60°.',
+  },
+  {
+    enunciado: 'Como obter 30° só com régua e compasso?',
+    opcoes: ['Bissetriz de 60°', 'Dobro de 60°', 'Metade de 90°'],
+    correta: 0,
+    explicacao: '60° dividido por 2 é 30°. (A metade de 90° dá 45°.)',
+  },
+  {
+    enunciado: 'Qual é o lado do hexágono regular inscrito numa circunferência de raio 10 cm?',
+    opcoes: ['10 cm', '5 cm', '20 cm'],
+    correta: 0,
+    explicacao: 'O lado é igual ao raio: cada triângulo central é equilátero.',
+  },
+  {
+    enunciado: 'Quantas marcas com a abertura do raio fecham a volta da circunferência?',
+    opcoes: ['6', '4', '8'],
+    correta: 0,
+    explicacao: 'Cada marca ocupa 60° e 6 · 60° = 360°.',
+  },
+  {
+    enunciado: 'Dá para construir um triângulo com lados de 2, 3 e 6 cm?',
+    opcoes: ['Não, 2 + 3 é menor que 6', 'Sim, sempre', 'Sim, se tiver um ângulo reto'],
+    correta: 0,
+    explicacao: 'O maior lado precisa ser menor que a soma dos outros dois, e aqui não é.',
+  },
+  {
+    enunciado: 'Qual destes é um dos três problemas clássicos considerados impossíveis?',
+    opcoes: ['Trisseccionar um ângulo qualquer', 'Dividir um segmento ao meio', 'Desenhar um triângulo equilátero'],
+    correta: 0,
+    explicacao: 'Os três impossíveis: duplicar o cubo, trisseccionar um ângulo qualquer e quadrar o círculo.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Ferramentas:** régua sem marcas (só traça retas) e compasso (traça arcos e guarda distâncias).
+- **Mediatriz:** arcos de mesma abertura (maior que metade de AB) em A e B. Passa pelo ponto médio e forma 90° com AB.
+- **Bissetriz:** arco no vértice marca P e Q. Arcos iguais em P e Q se cruzam em M. OM divide o ângulo ao meio.
+- **Triângulo equilátero e 60°:** abertura igual ao lado, arcos em A e em B.
+- **Ângulos notáveis:** 90° (mediatriz), 45° (bissetriz de 90°), 30° (bissetriz de 60°), 15° e 120°.
+- **Hexágono:** o lado é igual ao raio; seis marcas fecham a volta.
+- **Triângulo com três lados:** dois arcos se cruzam em C, se o maior lado for menor que a soma dos outros.
+- **Impossíveis:** duplicar o cubo, trisseccionar um ângulo qualquer e quadrar o círculo.
+
+**Um pouco de história.** Euclides começou os *Elementos* com construções de régua e compasso. Gauss, aos 19 anos, construiu o polígono de 17 lados, e no século XIX Wantzel e Lindemann provaram que os três problemas clássicos não têm solução.
+
+</Resumo>
+
+Para ver onde tudo isso vai dar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

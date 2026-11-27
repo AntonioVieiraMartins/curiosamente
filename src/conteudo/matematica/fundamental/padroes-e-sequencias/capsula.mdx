@@ -1,0 +1,412 @@
+import ConstrutorDeSequencia from '../../../../components/simulacoes/ConstrutorDeSequencia'
+import PalitosEQuadrados from '../../../../components/simulacoes/PalitosEQuadrados'
+import SomaDeGauss from '../../../../components/simulacoes/SomaDeGauss'
+import FibonacciECoelhos from '../../../../components/simulacoes/FibonacciECoelhos'
+import PadraoQueEnganou from '../../../../components/simulacoes/PadraoQueEnganou'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Sequence, Arithmetic progression, Geometric progression, Fibonacci sequence, Triangular number, Carl Friedrich Gauss, Dividing a circle into areas, Collatz conjecture), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Você está montando uma fila de **quadrados com palitos de fósforo**. Um quadrado usa 4 palitos. Dois quadrados colados lado a lado usam 7. Três usam 10. Agora imagine uma fileira de **100 quadrados**. Dá para contar palito por palito? Dá, mas ninguém quer. O que se quer é **adivinhar o resultado sem montar tudo**.
+
+Isso é o coração desta cápsula: achar o **padrão**, escrever a **regra** e usar a regra para ir direto ao centésimo, ao milésimo ou ao milionésimo item da fila.
+
+<Palpite
+  chave="inicial"
+  pergunta="Uma fileira de quadrados de palitos usa 4, 7, 10, 13... palitos. Quantos palitos precisa uma fileira de 10 quadrados?"
+  opcoes={['40 palitos', '31 palitos', '34 palitos']}
+/>
+
+Uma **sequência** é uma lista de números (ou de figuras) **em ordem**. Cada item se chama **termo**. Descobrir como a lista cresce é um dos jogos mais antigos da matemática, e é a base de tudo o que você vai ver depois sobre **funções** e **progressões**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Padrões em fila apareceram muito cedo, e quase sempre ligados a **desenhos feitos com pedrinhas**.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Séc. VI a.C.', texto: 'Os pitagóricos organizam pedrinhas em triângulos e quadrados e estudam os números figurados.' },
+  { ano: '1202', texto: 'Fibonacci publica o Liber Abaci e propõe o problema dos coelhos, que gera a famosa sequência.' },
+  { ano: 'Cerca de 1787', texto: 'Conta-se que o menino Gauss soma de 1 a 100 em segundos, juntando os números em pares.' },
+  { ano: '1937', texto: 'Lothar Collatz propõe uma sequência simples cujo comportamento ninguém consegue provar até hoje.' },
+]} />
+
+## Pedrinhas na areia
+
+Na Grécia antiga, os **pitagóricos** gostavam de representar números com pedrinhas (a palavra *cálculo* vem do latim *calculus*, "pedrinha"). Arrumando 1, 3, 6, 10... pedrinhas em fileiras, elas formam **triângulos**. Com 1, 4, 9, 16..., formam **quadrados**. Para eles, essas formas mostravam que os números têm "personalidade". Daí vêm os nomes **números triangulares** e **números quadrados**, que usamos até hoje.
+
+## Os coelhos de Fibonacci
+
+Em 1202, o italiano **Leonardo de Pisa**, conhecido como **Fibonacci**, publicou um livro para ensinar os comerciantes europeus a usar os algarismos indo-arábicos. No meio dele, havia um problema curioso: começando com um casal de coelhos, quantos casais existem depois de um ano, se cada casal gera um novo casal por mês a partir do segundo mês de vida? A resposta forma a sequência **1, 1, 2, 3, 5, 8, 13...**, que hoje leva o nome dele. Na Índia, matemáticos já tinham estudado a mesma sequência séculos antes, ao contar jeitos de combinar sílabas curtas e longas em versos.
+
+## O menino e a soma de 1 a 100
+
+Diz a história que, por volta de 1787, um professor castigou a turma pedindo a soma de **1 até 100**. O pequeno **Carl Friedrich Gauss**, que se tornaria um dos maiores matemáticos de todos os tempos, entregou a resposta quase na hora: 5.050. Ele **juntou os números em pares**: 1 com 100, 2 com 99, 3 com 98... Todos os pares dão 101, e há 50 pares. Os historiadores acham que os detalhes foram embelezados com o tempo, mas o truque é real e vale ouro.
+
+## Uma sequência que desafia todo mundo
+
+Em 1937, o alemão **Lothar Collatz** propôs uma regra: pegue um número; se ele for par, divida por 2; se for ímpar, multiplique por 3 e some 1. Repita. Começando em 6, vem 6, 3, 10, 5, 16, 8, 4, 2, 1. Todo número testado até hoje chega ao 1, mas **ninguém provou** que isso vale para todos. Uma regra que uma criança entende, e um problema aberto.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Sequência: uma fila de números
+
+Uma sequência é como uma **fila de pessoas**: cada uma tem uma **posição** (1ª, 2ª, 3ª...) e um **valor**. Escrevemos os termos como a₁, a₂, a₃ e, em geral, **aₙ** para o termo da posição n. Em 2, 5, 8, 11..., temos a₁ = 2, a₂ = 5 e assim por diante.
+
+A pergunta central é sempre a mesma: **qual é a regra?** Existem dois tipos de resposta.
+
+- A regra de **ir de um termo ao próximo** (recursiva): "some 3 ao anterior".
+- A regra de **ir direto a qualquer posição** (termo geral): "o termo de posição n é 3n − 1".
+
+## 2. Soma ou multiplicação
+
+Quase todo padrão que você vai encontrar na escola é de um destes tipos:
+
+- **Soma constante**: 3, 7, 11, 15... soma-se 4 a cada passo. É a sequência **aritmética**, e o número somado é a **razão** r.
+- **Multiplicação constante**: 2, 6, 18, 54... multiplica-se por 3 a cada passo. É a sequência **geométrica**, e o número multiplicador é a **razão** q.
+
+A diferença é enorme. A primeira cresce **em linha reta**, como degraus de escada. A segunda **explode**, como um boato que se espalha.
+
+<Brincando titulo="Soma ou multiplica: escada e boato">
+
+Pense numa **escada**: cada degrau sobe a mesma altura (soma constante). Para chegar ao degrau 100, basta somar 99 alturas. Agora pense num **boato**: cada pessoa conta a outras 2, que contam a outras 2... A cada rodada, o número de pessoas que sabem **dobra** (multiplicação constante). Depois de 10 rodadas, já são mais de mil. A escada é calma. O boato é rápido.
+
+</Brincando>
+
+## 3. Veja crescendo
+
+Monte as duas, mudando o primeiro termo e a razão:
+
+<ConstrutorDeSequencia />
+
+Repare no 20º termo. Na soma, ele continua modesto. Na multiplicação, já virou um número enorme.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Uma fileira de quadrados de palitos usa 4, 7, 10, 13... palitos. Qual é a regra para n quadrados?"
+  opcoes={['3n + 1', '4n', 'n + 3']}
+  correta={0}
+  explicacao="O primeiro quadrado gasta 4 e cada novo gasta mais 3, então são 4 + 3(n − 1) = 3n + 1. Com n = 1 dá 4, com n = 2 dá 7."
+>
+
+Monte a fileira e veja a regra funcionar:
+
+<PalitosEQuadrados />
+
+E veja o truque do menino Gauss em bolinhas:
+
+<SomaDeGauss />
+
+Volte ao palpite do começo: quantos palitos para 10 quadrados?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['40 palitos', '31 palitos', '34 palitos']}
+  correta={1}
+  seAcertou="Certo: 3 · 10 + 1 = 31 palitos. Você achou a regra sem desenhar os dez quadrados."
+  seErrou="O certo é 31 palitos: a regra é 3n + 1, e 3 · 10 + 1 = 31. Cada quadrado novo gasta só 3, porque divide um lado com o anterior."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Reconhecendo padrões
+
+Para achar a regra, faça três perguntas, nesta ordem:
+
+1. **Quanto mudou** de um termo para o seguinte? (subtração)
+2. Mudou **sempre o mesmo valor**? Então é soma constante.
+3. Se não, **quantas vezes maior** ficou? (divisão) Se for sempre a mesma, é multiplicação constante.
+
+<ExemploResolvido titulo="Qual é o próximo termo de 4, 9, 14, 19, ...?">
+  <Passo>Veja as diferenças: 9 − 4 = 5, 14 − 9 = 5, 19 − 14 = 5.</Passo>
+  <Passo>A diferença é **sempre 5**, então a regra é "somar 5".</Passo>
+  <Passo>O próximo termo é 19 + 5 = **24**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual é o próximo termo de 6, 11, 16, 21, ...?" resposta="26" dica="Veja quanto muda de um termo para o outro." resolucao="A diferença é 5 em cada passo, então o próximo é 21 + 5 = 26." />
+
+<Exercicio enunciado="Qual é o próximo termo de 80, 72, 64, 56, ...?" resposta="48" dica="A sequência está diminuindo." resolucao="A diferença é −8 em cada passo. O próximo é 56 − 8 = 48." />
+
+## Sequências aritméticas e o termo geral
+
+Numa sequência aritmética de razão r, do 1º termo até o de posição n há **n − 1 passos**, cada um de tamanho r. Por isso:
+
+<Formula>
+  <Linha>aₙ = a₁ + (n − 1) · r</Linha>
+</Formula>
+
+Isso permite saber o **centésimo termo sem escrever os 99 anteriores**.
+
+<Brincando titulo="Termo geral: contar passos, não degraus">
+
+Imagine que você está no **1º degrau** de uma escada e quer chegar ao 10º. Quantas subidas você faz? Não são 10, são **9**, porque você já está no primeiro. É exatamente esse "n − 1" da fórmula: o número de **passos** é sempre um a menos que a posição. Se cada passo sobe r, o total é (n − 1) · r, a partir da altura em que você começou.
+
+</Brincando>
+
+<ExemploResolvido titulo="O 100º termo de 2, 5, 8, 11, ...">
+  <Passo>O primeiro termo é a₁ = 2 e a razão é r = 3.</Passo>
+  <Passo>Use aₙ = a₁ + (n − 1) · r com n = 100: a₁₀₀ = 2 + 99 · 3.</Passo>
+  <Passo>99 · 3 = 297. Somando, a₁₀₀ = **299**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Qual posição ocupa o número 100 na sequência 4, 10, 16, 22, ...?">
+  <Passo>a₁ = 4 e r = 6. Queremos aₙ = 100.</Passo>
+  <Passo>Monte a equação: 4 + (n − 1) · 6 = 100, ou seja, (n − 1) · 6 = 96.</Passo>
+  <Passo>Então n − 1 = 16 e n = **17**. O 100 é o 17º termo.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual é o 20º termo da sequência 7, 12, 17, 22, ...?" resposta="102" dica="a₁ = 7 e r = 5. Faça 7 + 19 · 5." resolucao="a₂₀ = 7 + 19 · 5 = 7 + 95 = 102." />
+
+<Exercicio enunciado="Em qual posição está o número 100 na sequência 4, 10, 16, 22, ...?" resposta="17" dica="Resolva 4 + (n − 1) · 6 = 100." resolucao="(n − 1) · 6 = 96, então n − 1 = 16 e n = 17." />
+
+<Exercicio enunciado="Uma pessoa guarda R$ 10 na primeira semana e, a cada semana, R$ 5 a mais que na anterior. Quanto guarda na 20ª semana?" resposta="105" dica="a₁ = 10 e r = 5. Faça 10 + 19 · 5." resolucao="a₂₀ = 10 + 19 · 5 = 10 + 95 = R$ 105." />
+
+<Exercicio enunciado="Quantos termos tem a sequência 10, 16, 22, ..., 100?" resposta="16" dica="Use 10 + (n − 1) · 6 = 100." resolucao="(n − 1) · 6 = 90, então n − 1 = 15 e n = 16." />
+
+## Sequências geométricas
+
+Quando se **multiplica** sempre pelo mesmo número q, o termo de posição n vem de n − 1 multiplicações:
+
+<Formula>
+  <Linha>aₙ = a₁ · qⁿ⁻¹</Linha>
+</Formula>
+
+<Brincando titulo="Sequência geométrica: dobrar a folha de papel">
+
+Dobre uma folha ao meio: ficam 2 camadas. Dobre de novo: 4. Depois 8, 16, 32... A cada dobra, o número de camadas **multiplica por 2**. Depois de 10 dobras (se fosse possível dobrar tanto), seriam 2¹⁰ = 1.024 camadas. É por isso que a multiplicação constante parece lenta no início e, de repente, **dispara**.
+
+</Brincando>
+
+<ExemploResolvido titulo="O 10º termo de 3, 6, 12, 24, ...">
+  <Passo>O primeiro termo é 3 e cada termo é o dobro do anterior, então q = 2.</Passo>
+  <Passo>Use aₙ = a₁ · qⁿ⁻¹ com n = 10: a₁₀ = 3 · 2⁹.</Passo>
+  <Passo>2⁹ = 512, então a₁₀ = 3 · 512 = **1.536**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual é o próximo termo de 5, 15, 45, ...?" resposta="135" dica="Quantas vezes 15 é maior que 5?" resolucao="Cada termo é o triplo do anterior. O próximo é 45 · 3 = 135." />
+
+<Exercicio enunciado="Qual é o 6º termo de 5, 15, 45, ...?" resposta="1215" dica="a₆ = 5 · 3⁵." resolucao="3⁵ = 243, então a₆ = 5 · 243 = 1.215." />
+
+<Exercicio enunciado="Qual é o próximo termo de 81, 27, 9, ...?" resposta="3" dica="A razão é uma fração: 27 ÷ 81 = 1/3." resolucao="Cada termo é um terço do anterior. O próximo é 9 ÷ 3 = 3." />
+
+<Exercicio enunciado="Uma colônia começa com 1 bactéria e dobra a cada hora. Quantas bactérias há depois de 10 horas?" resposta="1024" dica="Depois de 10 dobras: 2¹⁰." resolucao="Depois de 10 horas houve 10 dobras, então são 2¹⁰ = 1.024 bactérias." />
+
+## Padrões em figuras
+
+Muitas vezes o padrão vem desenhado, como a fileira de quadrados do começo. O método é **contar o que é novo a cada passo**.
+
+<ExemploResolvido titulo="Quantos palitos para n triângulos lado a lado?">
+  <Passo>Um triângulo usa **3 palitos**. Dois triângulos lado a lado usam 5. Três usam 7.</Passo>
+  <Passo>Cada triângulo novo adiciona só **2** palitos, porque divide um lado com o anterior.</Passo>
+  <Passo>A regra é 3 + 2 · (n − 1) = **2n + 1**. Para 10 triângulos, 2 · 10 + 1 = 21 palitos.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos palitos usam 10 triângulos lado a lado, se um usa 3, dois usam 5 e três usam 7?" resposta="21" dica="A regra é 2n + 1." resolucao="Cada triângulo novo acrescenta 2 palitos: 3 + 2 · 9 = 21." />
+
+## Recursivo ou direto
+
+Uma regra **recursiva** diz como ir de um termo ao seguinte. Exemplo: a₁ = 2 e **cada termo é o dobro do anterior mais 1**. Os termos saem assim: 2, 5, 11, 23, 47... Para saber o 100º, você teria de calcular **todos** os anteriores. Já uma regra do **termo geral** (como 3n + 1) pula direto.
+
+<Brincando titulo="Recursivo ou direto: a receita e o endereço">
+
+A regra recursiva é como dar o caminho **de casa em casa**: "da padaria, vire à direita". Para chegar ao fim da rua, você passa por todas as casas. A regra direta é como dar o **endereço**: "rua tal, número 100". O GPS vai direto. Nem toda sequência tem um "endereço" simples, mas, quando tem, ele poupa muito trabalho.
+
+</Brincando>
+
+<Exercicio enunciado="Uma sequência começa em a₁ = 2 e cada termo é o dobro do anterior mais 1. Qual é o 5º termo?" resposta="47" dica="2, 5, 11, 23, ..." resolucao="a₂ = 2 · 2 + 1 = 5, a₃ = 11, a₄ = 23 e a₅ = 2 · 23 + 1 = 47." />
+
+## Números figurados e a soma de Gauss
+
+Os **números triangulares** são as somas 1, 1 + 2, 1 + 2 + 3...: **1, 3, 6, 10, 15, 21**... Eles contam as pedrinhas dos triângulos dos pitagóricos. Para somar de 1 até n, o truque de Gauss é juntar **dois triângulos iguais** num retângulo de n por (n + 1), e ficar com a metade:
+
+<Formula>
+  <Linha>1 + 2 + 3 + … + n = n · (n + 1) / 2</Linha>
+</Formula>
+
+<Brincando titulo="Soma de Gauss: formar pares que dão o mesmo resultado">
+
+Escreva 1, 2, 3, ..., 100 numa linha. Embaixo, escreva a mesma lista **de trás para a frente**: 100, 99, ..., 1. Cada coluna soma **101**, e são 100 colunas, ou 10.100. Só que você somou a lista **duas vezes**, uma de frente e uma de trás. Então a resposta é metade: **5.050**.
+
+</Brincando>
+
+<ExemploResolvido titulo="Somando de 1 até 100">
+  <Passo>Use n(n + 1)/2 com n = 100.</Passo>
+  <Passo>100 · 101 = 10.100.</Passo>
+  <Passo>Dividindo por 2: **5.050**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é 1 + 2 + 3 + … + 10?" resposta="55" dica="10 · 11 / 2." resolucao="10 · 11 = 110 e 110 / 2 = 55." />
+
+<Exercicio enunciado="Quanto é 1 + 2 + 3 + … + 50?" resposta="1275" dica="50 · 51 / 2." resolucao="50 · 51 = 2.550 e a metade é 1.275." />
+
+<Exercicio enunciado="Quanto é a soma dos 10 primeiros números ímpares: 1 + 3 + 5 + … + 19?" resposta="100" dica="Junte em pares: 1 com 19, 3 com 17..." resolucao="Cada par soma 20 e há 5 pares, então 100. Também é o 10º quadrado: 10² = 100." />
+
+## Fibonacci
+
+Na sequência de Fibonacci, **cada termo é a soma dos dois anteriores**:
+
+<Formula>
+  <Linha>1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, …</Linha>
+</Formula>
+
+<FibonacciECoelhos />
+
+Se você dividir cada termo pelo anterior, as razões (1, 2, 1,5, 1,67, 1,6, 1,625...) vão se aproximando de **1,618...**, o chamado **número de ouro**.
+
+<Exercicio enunciado="Qual é o 12º termo da sequência de Fibonacci 1, 1, 2, 3, 5, 8, ...?" resposta="144" dica="Continue somando os dois últimos: 13, 21, 34, 55, 89..." resolucao="Os termos são 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89 e 144 (o 12º)." />
+
+<Aprofundar titulo="Por que a soma de 1 a n dá n(n + 1)/2?">
+
+Chame a soma de S: S = 1 + 2 + … + n. Escreva a mesma soma de trás para a frente: S = n + (n − 1) + … + 1. Somando as duas, cada coluna dá n + 1, e há n colunas: 2S = n · (n + 1). Logo, S = n(n + 1)/2. Funciona para qualquer n, e é a base da fórmula da soma de uma progressão aritmética inteira.
+
+</Aprofundar>
+
+<Aprofundar titulo="Fibonacci aparece na natureza?">
+
+Em parte. Alguns girassóis e pinhas têm espirais em quantidades de Fibonacci (21 e 34, por exemplo), por causa da forma como as sementes se acomodam. Mas a ideia de que o número de ouro está "em tudo" (corpo humano, obras de arte, conchas) é **exagero**: muitas conchas, por exemplo, não seguem esse padrão, e medidas de obras de arte costumam ser escolhidas depois para "bater". Trate essas afirmações com cuidado.
+
+</Aprofundar>
+
+<Aprofundar titulo="A sequência de Collatz">
+
+Pegue um número. Se for par, divida por 2. Se for ímpar, multiplique por 3 e some 1. Repita. Começando em 7, a sequência sobe até 52 e depois cai, até chegar a 1. Todos os números testados chegaram a 1, mas **ninguém provou** que isso vale sempre, e esse é um dos problemas abertos mais famosos da matemática.
+
+</Aprofundar>
+
+## Quando o padrão engana
+
+Três ou quatro termos **não bastam** para ter certeza. Pegue um círculo, marque n pontos na borda e ligue todos com retas. Em quantas regiões o círculo se divide? Com 1, 2, 3, 4 e 5 pontos saem **1, 2, 4, 8, 16**. Parece "dobra a cada ponto". Mas com 6 pontos saem **31**, não 32.
+
+<PadraoQueEnganou />
+
+Moral: um padrão visto em poucos casos é só uma **hipótese**. Para ter certeza, é preciso uma **regra** que explique o porquê, ou uma prova.
+
+## Para que serve isso
+
+- **Planejar**: poupar R$ 10 e aumentar R$ 5 por semana é uma sequência aritmética.
+- **Crescimento**: população, boatos, juros e vírus tendem a seguir sequências geométricas.
+- **Computação**: laços de repetição e fórmulas de custo são sequências escritas em código.
+- **Arte e música**: ritmos e mosaicos repetem padrões numéricos.
+
+<Exercicio enunciado="Um salário começa em R$ 2.000 e aumenta R$ 150 por mês. Quanto será o salário no 12º mês?" resposta="3650" dica="2.000 + 11 · 150." resolucao="a₁₂ = 2.000 + 11 · 150 = 2.000 + 1.650 = R$ 3.650." />
+
+## Erros comuns
+
+- Usar **n em vez de n − 1** no termo geral. Teste: com n = 1, a fórmula tem que dar o primeiro termo.
+- **Concluir pelo padrão** depois de ver só dois ou três termos.
+- Confundir **soma constante** com **multiplicação constante**.
+- Esquecer o **primeiro termo** ao escrever a regra: 3n + 1 é diferente de 3n.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual é o próximo termo de 3, 8, 13, 18, ...?',
+    opcoes: ['23', '24', '21'],
+    correta: 0,
+    explicacao: 'A diferença é 5 em cada passo: 18 + 5 = 23.',
+  },
+  {
+    enunciado: 'Qual é o termo geral de 4, 7, 10, 13, ...?',
+    opcoes: ['3n + 1', '4n', 'n + 3'],
+    correta: 0,
+    explicacao: 'Com n = 1 dá 4, com n = 2 dá 7: soma 3 por passo e começa em 4.',
+  },
+  {
+    enunciado: 'Qual é o 50º termo de 2, 4, 6, 8, ...?',
+    opcoes: ['100', '98', '102'],
+    correta: 0,
+    explicacao: 'a₅₀ = 2 + 49 · 2 = 100. É o dobro da posição.',
+  },
+  {
+    enunciado: 'Que tipo de sequência é 2, 6, 18, 54, ...?',
+    opcoes: ['Geométrica, de razão 3', 'Aritmética, de razão 4', 'Aritmética, de razão 3'],
+    correta: 0,
+    explicacao: 'Cada termo é o triplo do anterior: multiplicação constante.',
+  },
+  {
+    enunciado: 'Qual é o 5º termo de 3, 6, 12, ...?',
+    opcoes: ['48', '24', '96'],
+    correta: 0,
+    explicacao: 'a₅ = 3 · 2⁴ = 3 · 16 = 48.',
+  },
+  {
+    enunciado: 'Quanto é 1 + 2 + 3 + … + 100?',
+    opcoes: ['5.050', '5.000', '10.100'],
+    correta: 0,
+    explicacao: '100 · 101 / 2 = 5.050. Os 10.100 são a soma duas vezes.',
+  },
+  {
+    enunciado: 'Quantos palitos formam 20 quadrados lado a lado, se um usa 4, dois usam 7 e três usam 10?',
+    opcoes: ['61', '80', '64'],
+    correta: 0,
+    explicacao: 'A regra é 3n + 1: 3 · 20 + 1 = 61.',
+  },
+  {
+    enunciado: 'Qual é o número triangular de posição 6 (1, 3, 6, 10, 15, ...)?',
+    opcoes: ['21', '18', '36'],
+    correta: 0,
+    explicacao: '6 · 7 / 2 = 21. Também é 15 + 6.',
+  },
+  {
+    enunciado: 'Qual é o termo seguinte em 1, 1, 2, 3, 5, 8, ...?',
+    opcoes: ['13', '11', '16'],
+    correta: 0,
+    explicacao: 'Fibonacci: 5 + 8 = 13.',
+  },
+  {
+    enunciado: 'Um círculo com 1, 2, 3, 4 e 5 pontos ligados dá 1, 2, 4, 8 e 16 regiões. Com 6 pontos, quantas regiões dá?',
+    opcoes: ['31', '32', '30'],
+    correta: 0,
+    explicacao: 'O padrão "dobra" quebra: são 31 regiões. Poucos termos não provam um padrão.',
+  },
+  {
+    enunciado: 'Por que, no termo geral aₙ = a₁ + (n − 1) · r, aparece n − 1?',
+    opcoes: ['Do 1º ao n-ésimo termo há n − 1 passos', 'Porque o 1º termo é sempre zero', 'Porque r é sempre negativo'],
+    correta: 0,
+    explicacao: 'Você já está no 1º termo. Para chegar ao n-ésimo, faz n − 1 passos de tamanho r.',
+  },
+  {
+    enunciado: 'Qual é a posição do número 29 na sequência 5, 8, 11, 14, ...?',
+    opcoes: ['9ª', '8ª', '10ª'],
+    correta: 0,
+    explicacao: '5 + (n − 1) · 3 = 29, então (n − 1) · 3 = 24 e n = 9.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Sequência:** lista em ordem. Cada elemento é um termo, e a posição importa.
+- **Aritmética:** soma sempre r. Termo geral: aₙ = a₁ + (n − 1) · r.
+- **Geométrica:** multiplica sempre por q. Termo geral: aₙ = a₁ · qⁿ⁻¹.
+- **Palitos e figuras:** conte o que é novo a cada passo. Quadrados de palitos seguem 3n + 1.
+- **Soma de Gauss:** 1 + 2 + … + n = n(n + 1)/2.
+- **Fibonacci:** cada termo é a soma dos dois anteriores.
+- **Cuidado:** poucos termos não provam um padrão. Procure a regra.
+
+**Um pouco de história.** Os pitagóricos estudaram números figurados com pedrinhas, Fibonacci apresentou seus coelhos em 1202 e, segundo a história, o menino Gauss somou de 1 a 100 em segundos. Em 1937, Collatz propôs uma sequência que desafia a matemática até hoje.
+
+</Resumo>
+
+Para ver onde tudo isso vai dar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>
