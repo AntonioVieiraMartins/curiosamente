@@ -1,0 +1,443 @@
+import EstacionamentoEmDegraus from '../../../../components/simulacoes/EstacionamentoEmDegraus'
+import AvaliadorPorPartes from '../../../../components/simulacoes/AvaliadorPorPartes'
+import SaltoNoGrafico from '../../../../components/simulacoes/SaltoNoGrafico'
+import PartesDoModulo from '../../../../components/simulacoes/PartesDoModulo'
+import ContaDeLuzPorFaixas from '../../../../components/simulacoes/ContaDeLuzPorFaixas'
+import ImpostoPorFaixas from '../../../../components/simulacoes/ImpostoPorFaixas'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Floor and ceiling functions, Progressive tax, Income tax, Dirichlet), listadas no meta.ts. Os valores de tarifas e impostos das simulações são de exemplo. */}
+
+<Etapa id="gancho">
+
+Um estacionamento cobra **R$ 8** pela primeira hora e **R$ 4** por cada hora **iniciada** depois dela. Você deixa o carro por 1 hora e 1 minuto. A conta vem: R$ 12. "Mas eu só passei um minuto da primeira hora!", você reclama. Não adianta: bastou **começar** a segunda hora.
+
+O preço não é uma reta, nem uma curva. É uma função com **regras diferentes em cada pedaço**: uma regra para até 60 minutos, outra para entre 60 e 120, e assim por diante. Isso é uma <Termo cor="azul">função definida por partes</Termo>. A conta de luz, o frete, a tarifa de táxi, o Imposto de Renda e até um jogo de videogame (o personagem anda de um jeito no chão e de outro na água) funcionam assim.
+
+<Palpite
+  chave="inicial"
+  pergunta="O estacionamento cobra R$ 8 na primeira hora e R$ 4 por cada hora iniciada depois. Quanto custa ficar 61 minutos?"
+  opcoes={['R$ 8', 'R$ 12', 'R$ 8,07']}
+/>
+
+Nesta cápsula você vai aprender a ler e a calcular funções por partes, desenhar o gráfico delas, entender as bolinhas abertas e fechadas, descobrir quando o gráfico "dá um pulo" e ver como a conta de luz e o imposto por faixas são calculados.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Durante muito tempo, uma "função" era uma **fórmula única**: x ao quadrado, seno de x, uma reta. Mas o mundo real nem sempre obedece a uma fórmula só. O preço de um serviço muda de regra quando o consumo passa de certo limite. O caminho de uma bola muda de regra quando ela bate no chão.
+
+<LinhaDoTempo marcos={[
+  { ano: '1799', texto: 'Na Grã-Bretanha, o primeiro-ministro William Pitt cria um imposto de renda em que a taxa aumenta com a renda, para pagar as guerras contra Napoleão.' },
+  { ano: '1808', texto: 'Carl Friedrich Gauss usa os colchetes [x] para a "parte inteira" de um número, a ideia que gera funções em degraus.' },
+  { ano: '1837', texto: 'Peter Dirichlet defende que função é qualquer regra que liga cada x a um y, não importa se a regra é uma fórmula só ou várias.' },
+  { ano: '1962', texto: 'Kenneth Iverson batiza as funções "piso" e "teto" e cria os símbolos ⌊x⌋ e ⌈x⌉.' },
+  { ano: 'Hoje', texto: 'Tarifas, impostos, fretes, jogos e programas de computador usam funções por partes o tempo todo.' },
+]} />
+
+## O fim da fórmula única
+
+No século 19, matemáticos como **Dirichlet** perceberam que o importante numa função não é ter uma fórmula bonita, e sim ter uma **regra clara**: para cada x, um único y. A regra pode ser "se x for negativo faça isto, senão faça aquilo". Essa liberdade permitiu descrever fenômenos que antes não cabiam em fórmula alguma.
+
+## O imposto que sobe por degraus
+
+O imposto de renda moderno nasceu na Grã-Bretanha, em 1799, para financiar a guerra. A ideia que ficou: quem ganha mais deve pagar uma **fatia maior** do que ganha. Para isso, a taxa passou a depender da faixa de renda. Quase todo país hoje usa um imposto "progressivo", que é uma função por partes.
+
+## O programa que decide
+
+Num programa de computador, "se isso, então aquilo, senão aquilo outro" é a forma natural de escrever uma função por partes. Por isso o assunto é tão importante para quem programa: cada "if" é um pedaço do domínio.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Uma função, várias regras
+
+Pense numa **trilha de caminhada** dividida em três trechos: subida, planalto e descida. Em cada trecho o caminhante anda de um jeito. Para saber a altura num ponto, você precisa saber **em qual trecho** está e usar a regra daquele trecho. Uma função por partes é isso: um mapa com trechos, e uma regra para cada um.
+
+<Brincando titulo="Função por partes: o prédio de três andares">
+
+Imagine um prédio de três andares, e cada andar tem uma regra na porta: "no térreo, pague R$ 2 por hora; no primeiro andar, R$ 3; no segundo, R$ 5". Para saber quanto você paga, só precisa saber **em que andar** está. As regras não se misturam: no térreo vale a regra do térreo.
+
+Uma função por partes funciona do mesmo jeito. O **andar** é o pedaço do domínio (o intervalo de x), e a **regra da porta** é a fórmula. A primeira coisa a fazer é sempre olhar o andar.
+
+</Brincando>
+
+## 2. O gráfico vira um quebra-cabeça
+
+O gráfico é montado juntando pedaços: um pedaço de reta, um pedaço de parábola, um trecho horizontal. Cada pedaço só é desenhado **onde sua regra vale**. Quando um pedaço termina onde o seguinte começa, o desenho se emenda. Quando termina num lugar e o seguinte começa em outro, o gráfico **dá um pulo**.
+
+## 3. As bolinhas: o ponto pertence ou não?
+
+Na ponta de cada pedaço, a gente avisa se aquele ponto **entra** ou **não entra**:
+
+- **Bolinha cheia (●):** o ponto pertence ao pedaço (aparece "≤" ou "≥").
+- **Bolinha vazia (○):** o ponto fica de fora (aparece "&lt;" ou "&gt;").
+
+Assim, em cada x, **só uma** regra vale, e a função continua sendo função: um único valor para cada x.
+
+<Brincando titulo="Bolinha aberta e fechada: o fim da fila">
+
+Numa fila de balada, uma regra diz: "menores de 18 anos não entram". Outra diz: "de 18 em diante, entrada R$ 20". Quem tem **exatamente** 18 anos entra, porque a regra "de 18 em diante" é com "igual". A bolinha cheia está no 18 da segunda regra, e a bolinha vazia está no 18 da primeira.
+
+Moral: no ponto em que as regras trocam, é preciso decidir **de quem é aquele ponto**. A bolinha cheia fica com o dono, e a vazia avisa que ele não é dali.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="O estacionamento cobra R$ 8 na primeira hora e R$ 4 por cada hora iniciada depois. Quanto custa ficar 61 minutos?"
+  opcoes={['R$ 8', 'R$ 12', 'R$ 8,07']}
+  correta={1}
+  explicacao="61 minutos é mais que uma hora, então a segunda hora foi iniciada e o preço sobe um degrau: 8 + 4 = R$ 12. O preço não é proporcional ao tempo. Ele fica parado e dá um pulo cada vez que uma nova hora começa."
+>
+
+Arraste o tempo e veja os degraus do preço:
+
+<EstacionamentoEmDegraus />
+
+Perceba o detalhe das bolinhas: com 60 minutos exatos, o preço ainda é R$ 8 (bolinha cheia). Com 61 minutos, já é R$ 12. Repare também no teto: depois de certo tempo, o preço para de subir.
+
+Agora o palpite do começo. Quanto custa ficar 61 minutos?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['R$ 8', 'R$ 12', 'R$ 8,07']}
+  correta={1}
+  seAcertou="Isso: R$ 12. Passou de 60 minutos, a segunda hora foi iniciada e o preço deu um pulo."
+  seErrou="O certo é R$ 12. O preço não cresce minuto a minuto: ele fica parado e dá um pulo quando uma nova hora começa. Com 61 minutos, a segunda hora já começou: 8 + 4 = 12."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O que é e como se escreve
+
+Uma <Termo cor="azul">função definida por partes</Termo> tem uma regra diferente para cada pedaço do domínio. Escreve-se listando as regras, uma debaixo da outra, cada uma com a condição em que vale:
+
+<Formula>
+  <Linha>f(x) = 2x + 1, se x &lt; 3</Linha>
+  <Linha>f(x) = x², se x ≥ 3</Linha>
+</Formula>
+
+Cada linha é um "andar". Os pedaços não podem se sobrepor: um mesmo x só pode cair em **um** deles. Repare que o 3 pertence à segunda linha (por causa do "≥") e não à primeira.
+
+## Calculando valores
+
+Para achar f(a), faça duas perguntas, nesta ordem: **(1)** em qual pedaço o a cai? **(2)** qual é a regra desse pedaço? Só então faça a conta.
+
+<ExemploResolvido titulo="Calcule f(1), f(3) e f(−2) para f(x) = 2x + 1 (se x &lt; 3) e f(x) = x² (se x ≥ 3)">
+  <Passo>x = 1: 1 &lt; 3, então vale a primeira regra. f(1) = 2·1 + 1 = **3**.</Passo>
+  <Passo>x = 3: 3 não é menor que 3, mas é ≥ 3. Vale a segunda regra: f(3) = 3² = **9**.</Passo>
+  <Passo>x = −2: −2 &lt; 3, primeira regra. f(−2) = 2·(−2) + 1 = **−3**.</Passo>
+  <Passo>Repare: x = 3 deu 9, enquanto x = 2,9 daria 6,8. A função "pula" aí.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Para f(x) = 2x + 1 se x < 3 e f(x) = x² se x ≥ 3, calcule f(1)." resposta="3" dica="1 é menor que 3?" resolucao="1 < 3: vale 2x + 1. f(1) = 2·1 + 1 = 3." />
+
+<Exercicio enunciado="Com a mesma função, calcule f(3)." resposta="9" dica="O 3 pertence à segunda regra (x ≥ 3)." resolucao="3 ≥ 3: vale x². f(3) = 9." />
+
+<Exercicio enunciado="Com a mesma função, calcule f(4)." resposta="16" dica="4 ≥ 3." resolucao="4 ≥ 3: vale x². f(4) = 16." />
+
+<AvaliadorPorPartes />
+
+<Aprofundar titulo="A função só pode ter um valor por x">
+
+Se os pedaços se sobrepuserem, deixa de ser função. Por exemplo, "f(x) = x se x ≤ 2" e "f(x) = 5 se x ≥ 2" dão duas respostas diferentes em x = 2 (2 e 5), e isso é proibido: cada x deve ter **uma única** saída.
+
+Por isso, ao escrever as condições, o ponto de troca só pode ter um dono: ou "x &lt; 2" e "x ≥ 2", ou "x ≤ 2" e "x > 2".
+
+</Aprofundar>
+
+## O gráfico por partes
+
+Para desenhar, siga um pedaço de cada vez. No pedaço "2x + 1 para x &lt; 3", desenhe a reta só até x = 3, terminando em **bolinha vazia** no ponto (3; 7). No pedaço "x² para x ≥ 3", desenhe a parábola a partir de x = 3, começando em **bolinha cheia** no ponto (3; 9).
+
+Os dois pedaços terminam e começam em alturas diferentes (7 e 9). O gráfico dá um **pulo** de 2 unidades. Se fossem iguais, o gráfico se emendaria.
+
+<ExemploResolvido titulo="Esboce f(x) = x + 1 (se x &lt; 2) e f(x) = 5 − x (se x ≥ 2)">
+  <Passo>Primeiro pedaço: reta y = x + 1 para x &lt; 2. Em x = 2 daria 3, com bolinha **vazia** em (2; 3).</Passo>
+  <Passo>Segundo pedaço: reta y = 5 − x para x ≥ 2. Em x = 2 vale 3, com bolinha **cheia** em (2; 3).</Passo>
+  <Passo>Os dois pedaços chegam ao mesmo ponto (2; 3): o gráfico se emenda, sem pulo.</Passo>
+  <Passo>O desenho é um "Λ" (um telhadinho) com a ponta em (2; 3).</Passo>
+</ExemploResolvido>
+
+## Quando o gráfico não dá pulo
+
+Uma função por partes é **contínua** no ponto de troca quando os pedaços se encontram: o valor que se aproxima pela esquerda é igual ao valor que se aproxima pela direita e ao valor da função no ponto. Visualmente, dá para desenhar sem tirar o lápis do papel.
+
+<SaltoNoGrafico />
+
+Arraste o salto até 0 e veja a bolinha vazia e a cheia se encontrarem. Em exercícios, o jeito de **forçar** a continuidade é igualar os valores dos dois pedaços no ponto de troca e achar o valor desconhecido.
+
+<Brincando titulo="Continuidade: a ponte entre duas margens">
+
+Imagine um rio e uma estrada que chega à margem esquerda. Do outro lado, a estrada continua. Se a margem esquerda termina na altura 5 e a direita começa na altura 5, um carro atravessa a ponte sem problemas. Se a direita começar na altura 8, há um **degrau** de 3 metros e o carro não passa.
+
+Forçar a continuidade é construir a ponte: ajustar o valor de um lado para que os dois lados encontrem a mesma altura no ponto de troca.
+
+</Brincando>
+
+<ExemploResolvido titulo="Qual k torna contínua f(x) = 3x − 1 (se x &lt; 2) e f(x) = x + k (se x ≥ 2)?">
+  <Passo>No ponto de troca, x = 2. Pela esquerda, o valor se aproxima de 3·2 − 1 = 5.</Passo>
+  <Passo>Pela direita, a função vale 2 + k.</Passo>
+  <Passo>Para emendar: 2 + k = 5.</Passo>
+  <Passo>Então **k = 3**. Confira: com k = 3 os dois pedaços chegam a 5.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Para f(x) = 3x − 1 se x < 2 e f(x) = x + k se x ≥ 2, qual k deixa o gráfico sem pulo?" resposta="3" dica="Iguale 3·2 − 1 com 2 + k." resolucao="3·2 − 1 = 5 e 2 + k = 5 dá k = 3." />
+
+<Exercicio enunciado="Se f(x) = x + 1 para x < 2 e f(x) = 7 para x ≥ 2, quanto vale f(2)?" resposta="7" dica="O 2 pertence a qual pedaço?" resolucao="Como 2 ≥ 2, vale a segunda regra: f(2) = 7. (Pela esquerda o valor chegaria perto de 3: há um pulo.)" />
+
+<Aprofundar titulo="Por que a bolinha vazia não é um erro">
+
+A bolinha vazia significa: "a regra desse pedaço chega perto desse ponto, mas nesse ponto vale outra regra". Ela não é um buraco da função, é só um aviso de que o valor ali pertence ao outro pedaço.
+
+Isso é a porta de entrada para os **limites** do cálculo: perguntar "para onde a função se aproxima quando x chega perto do ponto de troca" é exatamente olhar a bolinha vazia.
+
+</Aprofundar>
+
+## O módulo é uma função por partes
+
+Na cápsula passada, o módulo apareceu como distância. Pela definição, ele é uma função por partes:
+
+<Formula>
+  <Linha>|x − a| = x − a, se x ≥ a</Linha>
+  <Linha>|x − a| = a − x, se x &lt; a</Linha>
+</Formula>
+
+À direita de a, o "dentro" é positivo e o módulo não faz nada. À esquerda, o "dentro" é negativo e o módulo troca o sinal. As duas retas têm inclinações 1 e −1 e se encontram em a, formando o V.
+
+<PartesDoModulo />
+
+<ExemploResolvido titulo="Reescreva |x − 3| por partes e calcule em x = −4">
+  <Passo>Para x ≥ 3: |x − 3| = x − 3.</Passo>
+  <Passo>Para x &lt; 3: |x − 3| = 3 − x.</Passo>
+  <Passo>x = −4 é menor que 3, então vale 3 − x = 3 − (−4) = **7**.</Passo>
+  <Passo>Confira: |−4 − 3| = |−7| = 7 ✓.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto vale |x − 3| quando x = −4?" resposta="7" dica="x é menor que 3: use 3 − x." resolucao="3 − (−4) = 7. Ou direto: |−4 − 3| = |−7| = 7." />
+
+## Tarifas por faixas: a conta de luz
+
+Agora o uso mais comum na vida: o preço **muda de faixa**. Um exemplo (valores de exemplo, não de uma companhia real): o quilowatt-hora custa R$ 0,60 até 100 kWh, R$ 0,80 de 100 a 220 e R$ 1,10 acima de 220. O ponto importante: cada preço vale **só para os kWh que caem na faixa dele**. Quem gasta 150 kWh paga R$ 0,60 pelos primeiros 100 e R$ 0,80 pelos 50 seguintes. A conta não é 150 × R$ 0,80.
+
+<Brincando titulo="Faixas de preço: a escada de três lances">
+
+Pense numa escada de três lances. No primeiro lance, cada degrau custa 60 centavos para subir. No segundo, 80. No terceiro, R$ 1,10. Ao subir 150 degraus, você paga o primeiro lance inteiro (100 degraus a 60 centavos) e **só 50 degraus** a 80 centavos. Você não paga 80 centavos pelos degraus do primeiro lance só porque chegou ao segundo.
+
+O preço mais caro só alcança o que está **acima** do limite da faixa.
+
+</Brincando>
+
+<ContaDeLuzPorFaixas />
+
+O gráfico é uma linha **quebrada**: três retas coladas, cada uma mais inclinada que a anterior. A inclinação de cada reta é o preço da faixa. Como não há pulo, a função é contínua.
+
+<ExemploResolvido titulo="Quanto custa a conta de 300 kWh?">
+  <Passo>Primeira faixa: 100 kWh × R$ 0,60 = R$ 60,00.</Passo>
+  <Passo>Segunda faixa: 120 kWh (de 100 a 220) × R$ 0,80 = R$ 96,00.</Passo>
+  <Passo>Terceira faixa: 80 kWh (de 220 a 300) × R$ 1,10 = R$ 88,00.</Passo>
+  <Passo>Total: 60 + 96 + 88 = **R$ 244,00**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na tarifa de exemplo, quanto custa (em reais) a conta de 150 kWh?" resposta="100" dica="100 kWh a 0,60 e 50 kWh a 0,80." resolucao="100 × 0,60 = 60 e 50 × 0,80 = 40. Total: R$ 100." />
+
+<Exercicio enunciado="Na tarifa de exemplo, quanto custa (em reais) a conta de 300 kWh?" resposta="244" dica="Some as três faixas: 100, 120 e 80 kWh." resolucao="60 + 96 + 88 = R$ 244." />
+
+## Imposto por faixas
+
+O Imposto de Renda funciona do mesmo jeito, só que com **porcentagens**. Num exemplo inventado: até R$ 2.000, isento; de 2.000 a 4.000, 10%; de 4.000 a 7.000, 20%; acima de 7.000, 30%. A taxa mais alta vale **só para a parte da renda que está na faixa**.
+
+<ImpostoPorFaixas />
+
+O erro mais comum é achar que quem ganha R$ 5.000 paga 20% de tudo (R$ 1.000). Na verdade, paga 0% nos primeiros 2.000, 10% nos 2.000 seguintes e 20% só no último 1.000: 0 + 200 + 200 = **R$ 400**, ou 8% da renda. Ganhar um real a mais **nunca** faz o imposto cair, e nunca faz você ficar com menos dinheiro que antes.
+
+<ExemploResolvido titulo="Imposto de quem ganha R$ 5.000 (tabela de exemplo)">
+  <Passo>Até 2.000: isento. Imposto: 0.</Passo>
+  <Passo>De 2.000 a 4.000 (2.000 reais) a 10%: R$ 200.</Passo>
+  <Passo>De 4.000 a 5.000 (1.000 reais) a 20%: R$ 200.</Passo>
+  <Passo>Total: 0 + 200 + 200 = **R$ 400**. Fatia da renda: 400 ÷ 5.000 = 8%.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na tabela de exemplo, qual o imposto (em reais) de quem ganha R$ 9.000?" resposta="1400" dica="Some: 2.000 a 10%, 3.000 a 20% e 2.000 a 30%." resolucao="Faixa 2.000 a 4.000: 200. Faixa 4.000 a 7.000: 600. Faixa acima de 7.000 (2.000 reais) a 30%: 600. Total: 1.400." />
+
+<Exercicio enunciado="Na tabela de exemplo, qual a porcentagem da renda paga como imposto por quem ganha R$ 4.000? (responda só o número)" resposta="5" dica="Imposto de 4.000 = 200. Divida por 4.000." resolucao="Imposto: 10% de 2.000 = 200. 200 ÷ 4.000 = 0,05, ou 5%." />
+
+<Aprofundar titulo="Por que não existe 'cair de faixa e ganhar menos'">
+
+Muita gente acha que, ao passar para uma faixa de imposto maior, vai ficar com menos dinheiro líquido. Isso só aconteceria se a taxa maior valesse para **a renda toda**. Como vale só para o **excedente**, a função "renda líquida = renda − imposto" é sempre crescente: cada real a mais rende, pelo menos, 70 centavos no exemplo (a maior alíquota é 30%).
+
+O gráfico do imposto não tem pulo. Cada trecho é uma reta que começa onde a anterior termina, só mais inclinada. A inclinação de cada trecho é a **alíquota** daquela faixa.
+
+</Aprofundar>
+
+## Funções em degraus
+
+Quando o preço não cresce continuamente, mas **em saltos**, o gráfico fica em degraus. O estacionamento é o exemplo: o preço fica constante durante uma hora e pula na hora seguinte. O "arredondar para cima" que aparece nessa conta é a função **teto**, ⌈x⌉, que dá o menor inteiro maior ou igual a x. O oposto é o **piso**, ⌊x⌋, o maior inteiro menor ou igual a x.
+
+- ⌈3,2⌉ = 4 e ⌊3,2⌋ = 3.
+- ⌈5⌉ = 5 e ⌊5⌋ = 5 (um inteiro não muda).
+- ⌊−2,5⌋ = **−3**, e não −2! O piso é o maior inteiro que **não passa** de −2,5, e −2 passa.
+
+<Brincando titulo="Piso e teto: o elevador">
+
+O piso é um elevador que **só desce**: se você está entre o 3º e o 4º andar, ele te leva ao 3º. O teto é um elevador que **só sobe**: te leva ao 4º. Se você já está num andar exato, ele fica parado.
+
+Para números negativos, "descer" quer dizer ir para o lado mais negativo: do −2,5, o elevador que desce leva ao −3.
+
+</Brincando>
+
+<ExemploResolvido titulo="Estacionamento: R$ 8 na 1ª hora, R$ 4 por hora iniciada depois, teto de R$ 28 no dia">
+  <Passo>Para t minutos, as horas iniciadas são ⌈t ÷ 60⌉.</Passo>
+  <Passo>O preço é 8 + 4·(⌈t ÷ 60⌉ − 1), limitado a 28.</Passo>
+  <Passo>Para t = 130: ⌈130 ÷ 60⌉ = ⌈2,17⌉ = 3 horas. Preço: 8 + 4·2 = **R$ 16**.</Passo>
+  <Passo>Para t = 480 (8 horas): 8 + 4·7 = 36, mas o teto é 28. Preço: **R$ 28**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No estacionamento (R$ 8 na 1ª hora e R$ 4 por hora iniciada depois, teto de R$ 28), qual o preço, em reais, de 130 minutos?" resposta="16" dica="130 minutos iniciam 3 horas." resolucao="3 horas: 8 + 4 + 4 = 16." />
+
+<Exercicio enunciado="Quanto vale ⌊−2,5⌋?" resposta="-3" dica="O piso é o maior inteiro que não passa de −2,5." resolucao="−2 é maior que −2,5, então não vale. O maior inteiro menor ou igual a −2,5 é −3." />
+
+## Montando a função a partir de um problema
+
+Muitas vezes o problema dá a história e você tem de **escrever** a função. Passos: (1) ache os limites entre as faixas; (2) escreva a regra de cada faixa; (3) confira se as faixas emendam.
+
+<ExemploResolvido titulo="Um táxi cobra bandeirada de R$ 6 mais R$ 3 por km até 10 km; acima de 10 km, cada km extra custa R$ 4">
+  <Passo>Faixa 1 (x até 10 km): C(x) = 6 + 3x. Em x = 10 vale 36.</Passo>
+  <Passo>Faixa 2 (x acima de 10): os primeiros 10 km custam 36, e cada km extra custa 4: C(x) = 36 + 4·(x − 10).</Passo>
+  <Passo>Para 14 km: 36 + 4·4 = **R$ 52**.</Passo>
+  <Passo>As duas faixas se emendam em 36 (6 + 30), então não há pulo no gráfico.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No táxi do exemplo (R$ 6 + R$ 3 por km até 10 km; acima disso R$ 4 por km extra), quanto custa uma corrida de 14 km, em reais?" resposta="52" dica="36 pelos 10 primeiros km, mais 4 km a R$ 4." resolucao="6 + 3·10 = 36. Os 4 km extras: 4 × 4 = 16. Total: 52." />
+
+## Resolvendo f(x) = b
+
+Para achar x quando f(x) vale um número dado, resolva a equação **em cada pedaço** e só **aceite** as respostas que cabem na condição daquele pedaço.
+
+<ExemploResolvido titulo="Resolva f(x) = 9 para f(x) = 2x + 1 (se x &lt; 3) e f(x) = x² (se x ≥ 3)">
+  <Passo>Primeiro pedaço: 2x + 1 = 9 dá x = 4. Mas esse pedaço só vale para x &lt; 3, e 4 não é menor que 3. **Descartada.**</Passo>
+  <Passo>Segundo pedaço: x² = 9 dá x = 3 ou x = −3. Esse pedaço vale para x ≥ 3: o 3 serve, o −3 não.</Passo>
+  <Passo>Solução: **x = 3**. Confira: f(3) = 9 ✓.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Para f(x) = 2x + 1 se x < 3 e f(x) = x² se x ≥ 3, qual x dá f(x) = 9?" resposta="3" dica="Resolva em cada pedaço e confira a condição." resolucao="2x + 1 = 9 dá x = 4 (descartado, pois 4 não é menor que 3). x² = 9 dá x = 3 (vale) ou −3 (descartado). Resposta: 3." />
+
+## Erros comuns
+
+- **Aplicar uma regra fora do seu pedaço.** Antes da conta, ache a "casa" do x.
+- **Dar a alíquota maior para a renda toda.** Ela só vale para a parte da faixa.
+- **Esquecer quem é dono do ponto de troca**, e errar a bolinha aberta ou fechada.
+- **Aceitar respostas que não cabem na condição** ao resolver f(x) = b.
+- **Achar que ⌊−2,5⌋ é −2.** O piso de um negativo desce para o inteiro mais negativo.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Para f(x) = x + 4 se x < 0 e f(x) = 2x se x ≥ 0, quanto vale f(−3)?',
+    opcoes: ['−6', '1', '−1'],
+    correta: 1,
+    explicacao: '−3 é menor que 0, então vale x + 4: −3 + 4 = 1.',
+  },
+  {
+    enunciado: 'Com a mesma função (x + 4 se x < 0; 2x se x ≥ 0), quanto vale f(0)?',
+    opcoes: ['0', '4', '2'],
+    correta: 0,
+    explicacao: 'O 0 pertence ao pedaço x ≥ 0, que vale 2x. f(0) = 0.',
+  },
+  {
+    enunciado: 'Num gráfico por partes, a bolinha vazia numa ponta significa que:',
+    opcoes: ['o ponto pertence ao pedaço', 'o ponto não pertence ao pedaço', 'a função não existe'],
+    correta: 1,
+    explicacao: 'A bolinha vazia avisa que aquele ponto fica de fora do pedaço (valor dele é dado por outra regra).',
+  },
+  {
+    enunciado: 'Qual k deixa contínua f(x) = 2x + 1 (se x < 3) e f(x) = x + k (se x ≥ 3)?',
+    opcoes: ['k = 1', 'k = 4', 'k = 7'],
+    correta: 1,
+    explicacao: 'Pela esquerda: 2·3 + 1 = 7. Pela direita: 3 + k. Para emendar, 3 + k = 7, então k = 4.',
+  },
+  {
+    enunciado: 'Como se escreve |x − 5| por partes?',
+    opcoes: ['x − 5 se x ≥ 5; 5 − x se x < 5', 'x − 5 sempre', '5 − x se x ≥ 5; x − 5 se x < 5'],
+    correta: 0,
+    explicacao: 'Quando x ≥ 5, o interior é positivo e fica como está. Quando x < 5, o interior é negativo e o módulo troca o sinal.',
+  },
+  {
+    enunciado: 'Na tarifa de exemplo (R$ 0,60 até 100 kWh; R$ 0,80 de 100 a 220; R$ 1,10 acima), quanto custa a conta de 220 kWh?',
+    opcoes: ['R$ 156', 'R$ 176', 'R$ 242'],
+    correta: 0,
+    explicacao: '100 × 0,60 = 60 e 120 × 0,80 = 96. Total: 156. (R$ 176 seria 220 × 0,80, que erra ao aplicar a taxa de uma faixa à conta toda.)',
+  },
+  {
+    enunciado: 'Num imposto por faixas, a alíquota de 30% da última faixa vale para:',
+    opcoes: ['a renda toda', 'só a parte da renda que passa do limite da faixa', 'só quem ganha menos'],
+    correta: 1,
+    explicacao: 'Cada alíquota só vale para a parte da renda que cai dentro da faixa dela.',
+  },
+  {
+    enunciado: 'O gráfico de uma conta de luz por faixas, sem taxa fixa, é:',
+    opcoes: ['uma linha quebrada, sem pulos', 'degraus com pulos', 'uma parábola'],
+    correta: 0,
+    explicacao: 'O custo cresce de forma contínua. A cada faixa só muda a inclinação (o preço do kWh).',
+  },
+  {
+    enunciado: 'O estacionamento cobra R$ 8 na 1ª hora e R$ 4 por hora iniciada depois. Quanto custa 2 h 10 min?',
+    opcoes: ['R$ 12', 'R$ 16', 'R$ 8,67'],
+    correta: 1,
+    explicacao: '2 h 10 min inicia a 3ª hora: 8 + 4 + 4 = R$ 16.',
+  },
+  {
+    enunciado: 'Quanto vale ⌈3,2⌉ + ⌊3,2⌋?',
+    opcoes: ['6', '7', '6,4'],
+    correta: 1,
+    explicacao: 'O teto de 3,2 é 4 e o piso é 3. Soma: 7.',
+  },
+  {
+    enunciado: 'Quanto vale ⌊−1,5⌋?',
+    opcoes: ['−1', '−2', '1'],
+    correta: 1,
+    explicacao: 'O piso é o maior inteiro que não passa de −1,5. Como −1 passa, o certo é −2.',
+  },
+  {
+    enunciado: 'Para f(x) = x² se x ≤ 1 e f(x) = 2x − 1 se x > 1, o que acontece em x = 1?',
+    opcoes: ['O gráfico tem um pulo', 'Os dois pedaços chegam a 1: o gráfico se emenda', 'f não está definida'],
+    correta: 1,
+    explicacao: 'Pelo primeiro pedaço, f(1) = 1² = 1. Pelo segundo, o valor se aproxima de 2·1 − 1 = 1. Os valores coincidem e não há pulo.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Função por partes:** várias regras, cada uma para um pedaço do domínio. Para calcular f(a), ache o pedaço do a e use só a regra dele.
+- **Gráfico:** bolinha cheia se o ponto pertence ao pedaço, vazia se não pertence. Os pedaços não podem se sobrepor.
+- **Continuidade:** não há pulo quando os pedaços se encontram no ponto de troca. Para forçar, iguale os valores e ache o desconhecido.
+- **Módulo:** |x − a| = x − a se x ≥ a e a − x se x &lt; a.
+- **Faixas (luz, imposto, táxi):** cada preço ou alíquota vale só para a parte que cai na faixa. O gráfico é uma linha quebrada, cada vez mais inclinada.
+- **Degraus:** funções de arredondamento (piso ⌊x⌋ e teto ⌈x⌉) dão saltos, como o estacionamento por hora iniciada.
+- **Equação f(x) = b:** resolva em cada pedaço e só aceite o que cabe na condição.
+
+**Um pouco de história.** Em 1799, a Grã-Bretanha criou um imposto de renda em que a taxa sobe com a renda, ancestral das tabelas por faixas de hoje. Em 1808, Gauss usou colchetes para a parte inteira. Em 1837, Dirichlet defendeu que uma função é qualquer regra que liga cada x a um único y, sem precisar de fórmula única. Os nomes "piso" e "teto" são de Kenneth Iverson, em 1962.
+
+</Resumo>
+
+Com funções por partes, você já consegue modelar quase qualquer preço do dia a dia. Quando o dinheiro cresce com o tempo, entram os juros e as progressões. Daqui dá para seguir por estas estações:
+
+<Conexoes />
+
+</Etapa>

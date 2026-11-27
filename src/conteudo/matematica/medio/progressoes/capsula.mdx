@@ -1,0 +1,490 @@
+import GaussSomando from '../../../../components/simulacoes/GaussSomando'
+import BarrasDaPA from '../../../../components/simulacoes/BarrasDaPA'
+import BarrasDaPG from '../../../../components/simulacoes/BarrasDaPG'
+import SomaSemFim from '../../../../components/simulacoes/SomaSemFim'
+import SalarioPAouPG from '../../../../components/simulacoes/SalarioPAouPG'
+import ArrozNasCasas from '../../../../components/simulacoes/ArrozNasCasas'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Arithmetic progression, Carl Friedrich Gauss, Wheat and chessboard problem, Rhind Mathematical Papyrus), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Conta-se que, numa escola da Alemanha, um professor quis deixar a turma ocupada por um bom tempo. Mandou os alunos somarem todos os números de **1 até 100**. Um menino de uns 9 ou 10 anos, chamado **Carl Friedrich Gauss**, levantou a mão em poucos segundos com a resposta certa. Enquanto os colegas somavam um por um, ele tinha notado um truque.
+
+Essa história é uma lenda contada de várias formas, e os detalhes exatos não são conhecidos. Mas o truque é de verdade, e é o coração de uma ideia que aparece em salários, prestações, juros, populações e até na lenda dos grãos de arroz num tabuleiro de xadrez: as <Termo cor="azul">progressões</Termo>.
+
+<Palpite
+  chave="inicial"
+  pergunta="Quanto dá 1 + 2 + 3 + ... + 100? Dica: pense em juntar o primeiro com o último."
+  opcoes={['5.050', '10.100', '5.000']}
+/>
+
+Nesta cápsula você vai aprender a reconhecer uma sequência, a distinguir a progressão aritmética (soma sempre o mesmo) da geométrica (multiplica sempre pelo mesmo), a achar qualquer termo sem escrever todos, a somar tudo de uma vez e até a somar **infinitos** termos e ter um número como resposta.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Contar, empilhar e repartir sempre geraram sequências: um dia depois do outro, um degrau depois do outro, uma geração depois da outra. A humanidade reparou muito cedo que algumas dessas sequências seguem um padrão que dá para calcular.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 1650 a.C.', texto: 'O papiro de Rhind, do Egito, traz problemas de repartir pães entre pessoas em partes que crescem de forma regular, ou seja, em progressão aritmética.' },
+  { ano: 'Cerca de 250 a.C.', texto: 'Arquimedes soma uma série geométrica ao calcular a área sob uma parábola.' },
+  { ano: 'Idade Média', texto: 'Versões da lenda do xadrez e dos grãos de arroz aparecem em textos árabes e se espalham pelo mundo.' },
+  { ano: 'Fim do século 18', texto: 'Segundo a lenda, o jovem Gauss soma de 1 a 100 em segundos, descobrindo o jeito de somar uma PA.' },
+  { ano: 'Hoje', texto: 'Progressões aparecem em financiamentos, crescimento de populações, ondas de rádio e algoritmos de computador.' },
+]} />
+
+## Pães no Egito
+
+O **papiro de Rhind** é um dos mais antigos documentos de matemática que sobreviveram: foi copiado por volta de 1650 a.C. por um escriba chamado Ahmes. Ele traz problemas práticos, como repartir pães entre cinco pessoas de modo que cada uma receba um pouco mais que a anterior, com a mesma diferença entre elas. É uma progressão aritmética, sem esse nome.
+
+## O menino e a soma
+
+A lenda de Gauss é a mais famosa da matemática escolar. O professor imaginava uma tarefa longa, e o aluno viu que 1 + 100 = 101, 2 + 99 = 101, 3 + 98 = 101, e assim por diante: formam-se **50 pares** de soma 101. Logo, 50 × 101 = 5.050. Gauss se tornou um dos maiores matemáticos da história, mas o truque em si já era conhecido de muita gente antes dele.
+
+## O tabuleiro e o arroz
+
+A lenda do xadrez conta de um inventor que pediu como prêmio um grão de arroz na primeira casa do tabuleiro, dois na segunda, quatro na terceira, e assim por diante, sempre dobrando. O rei achou pouco e concordou. Só depois viu que o total passava de toda a produção do reino. É a progressão geométrica em ação, e você vai ver os números reais mais adiante.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O que é uma sequência
+
+Uma <Termo cor="azul">sequência</Termo> é uma lista de números em ordem: o primeiro termo (a₁), o segundo (a₂), e assim por diante. O número pequeno embaixo é a **posição**. Algumas listas não têm regra nenhuma (os números sorteados na loteria). As listas interessantes aqui têm uma regra clara de como ir de um termo ao seguinte.
+
+## 2. Somar o mesmo ou multiplicar pelo mesmo
+
+Existem duas regras simples e muito úteis:
+
+- <Termo cor="azul">Progressão aritmética (PA):</Termo> de um termo ao seguinte, **soma-se sempre o mesmo número** (a razão r). Exemplo: 3, 7, 11, 15, ... (soma 4).
+- <Termo cor="coral">Progressão geométrica (PG):</Termo> de um termo ao seguinte, **multiplica-se sempre pelo mesmo número** (a razão q). Exemplo: 2, 6, 18, 54, ... (vezes 3).
+
+<Brincando titulo="PA e PG: a escada e o elevador que dobra">
+
+A PA é uma **escada comum**: cada degrau tem a mesma altura, e subir 10 degraus é só somar 10 alturas iguais. Sua altura cresce em linha reta.
+
+A PG é um **elevador maluco** que, a cada andar, multiplica a altura em que você está. No início parece lento, mas a cada passo o salto é maior que o anterior. Depois de poucos andares, ele está lá em cima. Por isso a PG cresce (ou diminui) muito mais rápido que a PA.
+
+</Brincando>
+
+## 3. Duas perguntas que sempre aparecem
+
+Em qualquer progressão, duas perguntas se repetem: **(1)** qual é o termo da posição 50, sem escrever os 49 anteriores? **(2)** quanto dá a soma dos 50 primeiros? Para a PA e para a PG há respostas fechadas, que você vai construir passo a passo.
+
+<Brincando titulo="Termo geral: o mapa do tesouro">
+
+O primeiro termo é o ponto de partida, e a razão é o tamanho do passo. Para chegar ao termo 50, você dá 49 passos a partir do primeiro (não 50, porque o primeiro termo já é o ponto de partida).
+
+Na PA, cada passo é uma **soma**: 49 vezes r. Na PG, cada passo é uma **multiplicação**: q multiplicado 49 vezes, ou seja, q elevado a 49.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Quanto dá 1 + 2 + 3 + ... + 100?"
+  opcoes={['5.050', '10.100', '5.000']}
+  correta={0}
+  explicacao="Juntando o primeiro com o último, 1 + 100 = 101, e o segundo com o penúltimo, 2 + 99 = 101, e assim por diante. São 50 pares de 101: 50 × 101 = 5.050. Se somasse a lista duas vezes (uma de trás para a frente), daria 100 × 101 = 10.100, o dobro da resposta."
+>
+
+Mexa no n e veja a escada formar um retângulo:
+
+<GaussSomando />
+
+A escada **coral** é a sua soma (1 + 2 + ... + n). A parte **azul** é uma escada igual, virada de cabeça para baixo. Juntas formam um retângulo de n por n + 1 quadradinhos. Como a escada coral é metade do retângulo, a soma é n·(n + 1) ÷ 2.
+
+Agora o palpite do começo. Quanto dá 1 + 2 + ... + 100?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['5.050', '10.100', '5.000']}
+  correta={0}
+  seAcertou="Certo: 5.050. São 50 pares de soma 101, ou o retângulo 100 por 101 cortado ao meio."
+  seErrou="O certo é 5.050. Os 10.100 seriam o retângulo inteiro (100 × 101), e a soma é só a metade dele. E 5.000 esquece que cada par vale 101, e não 100."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Sequências: a linguagem
+
+Escrevemos uma sequência como (a₁, a₂, a₃, ...). O termo da posição n é aₙ. Uma sequência pode ser **finita** (acaba) ou **infinita** (não acaba). Nas progressões, a regra liga cada termo ao anterior.
+
+## Progressão aritmética (PA)
+
+Numa <Termo cor="azul">PA</Termo>, a diferença entre um termo e o anterior é sempre a mesma, chamada **razão** r: r = a₂ − a₁ = a₃ − a₂ = ...
+
+- Se r > 0, a PA é **crescente** (3, 7, 11, 15, ...).
+- Se r &lt; 0, é **decrescente** (20, 17, 14, 11, ...).
+- Se r = 0, é **constante** (5, 5, 5, ...).
+
+<ExemploResolvido titulo="Ache a razão e os próximos termos de 3, 7, 11, ...">
+  <Passo>Razão: 7 − 3 = 4 e 11 − 7 = 4. É uma PA de razão r = 4.</Passo>
+  <Passo>Próximos termos: 11 + 4 = 15, depois 15 + 4 = 19.</Passo>
+  <Passo>A PA continua: 3, 7, 11, 15, 19, ...</Passo>
+</ExemploResolvido>
+
+### Termo geral da PA
+
+Para chegar ao n-ésimo termo, partimos do primeiro e damos **n − 1** passos de tamanho r:
+
+<Formula>
+  <Linha>aₙ = a₁ + (n − 1)·r</Linha>
+</Formula>
+
+<Brincando titulo="Termo geral da PA: o aluguel de bicicleta">
+
+Numa loja, a conta do aluguel de uma bicicleta é R$ 9 pela primeira hora, e cada hora seguinte soma R$ 4. A conta, hora a hora, vai de 9 em 9 + 4: 9, 13, 17, 21...
+
+Para saber a conta de 10 horas, você não precisa listar tudo: parte dos 9 da primeira hora e soma **9 vezes** o R$ 4 das horas seguintes. 9 + 9·4 = 45. O "n − 1" aparece porque a primeira hora **já está paga** no ponto de partida.
+
+</Brincando>
+
+<BarrasDaPA />
+
+<ExemploResolvido titulo="Qual o 10º termo da PA 3, 7, 11, ...?">
+  <Passo>a₁ = 3, r = 4 e n = 10.</Passo>
+  <Passo>aₙ = a₁ + (n − 1)·r = 3 + 9·4 = 3 + 36.</Passo>
+  <Passo>a₁₀ = **39**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o 10º termo da PA 3, 7, 11, ...?" resposta="39" dica="a₁ = 3, r = 4, n = 10." resolucao="3 + 9·4 = 39." />
+
+<Exercicio enunciado="Numa PA com a₁ = 5 e r = −2, qual o 8º termo?" resposta="-9" dica="5 + 7·(−2)." resolucao="a₈ = 5 + 7·(−2) = 5 − 14 = −9." />
+
+<ExemploResolvido titulo="Quantos termos tem a PA 4, 7, 10, ..., 100?">
+  <Passo>a₁ = 4, r = 3 e o último termo é 100.</Passo>
+  <Passo>Use aₙ = a₁ + (n − 1)·r: 100 = 4 + (n − 1)·3.</Passo>
+  <Passo>96 = (n − 1)·3, então n − 1 = 32.</Passo>
+  <Passo>n = **33** termos.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos termos tem a PA 4, 7, 10, ..., 100?" resposta="33" dica="100 = 4 + (n − 1)·3." resolucao="(100 − 4) ÷ 3 = 32 passos, e 32 + 1 = 33 termos." />
+
+<Exercicio enunciado="Quantos números de dois algarismos são múltiplos de 7?" resposta="13" dica="O primeiro é 14 e o último é 98, de 7 em 7." resolucao="98 = 14 + (n − 1)·7. 84 ÷ 7 = 12 passos e 13 termos." />
+
+### O termo do meio
+
+Numa PA, cada termo é a **média** dos vizinhos. Exemplo: em 3, 7, 11, o 7 é (3 + 11) ÷ 2. Isso funciona porque os dois vizinhos ficam à mesma distância r, um para cada lado. Serve para achar um termo que falta no meio.
+
+<Exercicio enunciado="Três números em PA têm extremos 6 e 20. Qual o número do meio?" resposta="13" dica="É a média dos extremos." resolucao="(6 + 20) ÷ 2 = 13. A PA é 6, 13, 20, com razão 7." />
+
+<ExemploResolvido titulo="Numa PA, a₃ = 11 e a₇ = 23. Ache a₁₀">
+  <Passo>De a₃ até a₇ há 4 passos de tamanho r: 23 − 11 = 12 = 4·r, então r = 3.</Passo>
+  <Passo>Voltando 2 passos de a₃ para a₁: a₁ = 11 − 2·3 = 5.</Passo>
+  <Passo>a₁₀ = 5 + 9·3 = 5 + 27 = **32**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa PA, a₃ = 11 e a₇ = 23. Quanto vale a₁₀?" resposta="32" dica="Descubra r: (23 − 11) ÷ 4." resolucao="r = 3, a₁ = 5, a₁₀ = 5 + 27 = 32." />
+
+### Soma dos termos da PA
+
+Aqui volta o truque de Gauss. Some a lista de trás para a frente e junte com a lista normal: **todo par soma a mesma coisa** (a₁ + aₙ). Como há n pares, a soma dobrada vale n·(a₁ + aₙ), e a soma simples é a metade:
+
+<Formula>
+  <Linha>Sₙ = n·(a₁ + aₙ) ÷ 2</Linha>
+</Formula>
+
+<Brincando titulo="Soma da PA: a fila de pares">
+
+Imagine uma fila de 100 pessoas, com alturas que crescem de modo uniforme. Se você casar a mais baixa com a mais alta, a segunda mais baixa com a segunda mais alta, e assim por diante, cada casal tem **a mesma altura somada**. Metade do trabalho: são só 50 casais.
+
+A soma total é o número de casais vezes a soma de um casal: 50 × 101. Ou, de outro jeito: **média do primeiro e do último, vezes a quantidade**. Foi isso o que o menino viu.
+
+</Brincando>
+
+<ExemploResolvido titulo="Some todos os múltiplos de 5 de 5 a 100">
+  <Passo>É a PA 5, 10, 15, ..., 100, com r = 5.</Passo>
+  <Passo>Número de termos: 100 = 5 + (n − 1)·5, então n − 1 = 19 e n = 20.</Passo>
+  <Passo>Soma: S = 20·(5 + 100) ÷ 2 = 20·105 ÷ 2.</Passo>
+  <Passo>S = **1.050**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto dá a soma de todos os múltiplos de 5 de 5 a 100?" resposta="1050" dica="20 termos: 20·(5 + 100) ÷ 2." resolucao="n = 20 e S = 20·105 ÷ 2 = 1.050." />
+
+<Exercicio enunciado="Quanto vale 1 + 2 + 3 + ... + 50?" resposta="1275" dica="n = 50, a₁ = 1, aₙ = 50." resolucao="S = 50·(1 + 50) ÷ 2 = 50·51 ÷ 2 = 1.275." />
+
+<Exercicio enunciado="Quanto vale 2 + 4 + 6 + ... + 20?" resposta="110" dica="São 10 termos." resolucao="S = 10·(2 + 20) ÷ 2 = 110." />
+
+<Aprofundar titulo="Por que a soma da PA funciona (demonstração)">
+
+Seja S = a₁ + a₂ + ... + aₙ. Escrevendo ao contrário, S = aₙ + aₙ₋₁ + ... + a₁. Somando as duas linhas, termo a termo, cada coluna fica a₁ + aₙ, a₂ + aₙ₋₁, e assim por diante.
+
+Como cada termo é o anterior mais r, uma coluna que "sobe" r no primeiro termo "desce" r no segundo: todas as colunas dão o mesmo valor (a₁ + aₙ). São n colunas, então 2S = n·(a₁ + aₙ). Logo S = n·(a₁ + aₙ) ÷ 2.
+
+Também dá para ver a soma como a **área de um trapézio** de altura n e bases a₁ e aₙ.
+
+</Aprofundar>
+
+### PA e função afim
+
+O termo aₙ = a₁ + (n − 1)·r é uma função do tipo "coeficiente mais inclinação vezes n": uma **função afim**, só que definida apenas para n = 1, 2, 3... Por isso os pontos de uma PA ficam todos alinhados numa reta, e a inclinação é a razão r.
+
+## Progressão geométrica (PG)
+
+Numa <Termo cor="coral">PG</Termo>, o quociente entre um termo e o anterior é sempre o mesmo, a **razão** q: q = a₂ ÷ a₁ = a₃ ÷ a₂ = ...
+
+- Se q > 1 (e a₁ > 0), a PG **cresce** cada vez mais rápido: 2, 6, 18, 54, ...
+- Se 0 &lt; q &lt; 1, ela **encolhe** em direção a zero: 80, 40, 20, 10, ...
+- Se q &lt; 0, os sinais **se alternam**: 3, −6, 12, −24, ...
+- Se q = 1, é constante.
+
+<ExemploResolvido titulo="Ache a razão e o 5º termo da PG 2, 6, 18, ...">
+  <Passo>Razão: 6 ÷ 2 = 3 e 18 ÷ 6 = 3. Então q = 3.</Passo>
+  <Passo>Termo geral: aₙ = a₁·qⁿ⁻¹ = 2·3ⁿ⁻¹.</Passo>
+  <Passo>a₅ = 2·3⁴ = 2·81 = **162**.</Passo>
+</ExemploResolvido>
+
+### Termo geral da PG
+
+Aqui cada passo é uma multiplicação por q. Para chegar ao n-ésimo termo, multiplicam-se **n − 1** vezes:
+
+<Formula>
+  <Linha>aₙ = a₁·qⁿ⁻¹</Linha>
+</Formula>
+
+<Brincando titulo="PG: a notícia que se espalha">
+
+Uma pessoa recebe uma notícia e a conta para 3 amigos em uma hora. Cada um desses conta para 3 outros na hora seguinte, e assim por diante. Depois de 1 hora: 3 pessoas novas. Depois de 2: 9. Depois de 3: 27. Depois de 10 horas: 3¹⁰ = 59.049.
+
+Aqui a razão é q = 3 e o total de gente nova em cada hora é uma PG. O termo geral dá o resultado de qualquer hora sem listar todas.
+
+</Brincando>
+
+<BarrasDaPG />
+
+<Exercicio enunciado="Qual o 6º termo da PG 5, 10, 20, ...?" resposta="160" dica="q = 2, a₆ = 5·2⁵." resolucao="a₆ = 5·32 = 160." />
+
+<Exercicio enunciado="Quanto vale a₅ na PG 2, 6, 18, ...?" resposta="162" dica="q = 3: 2·3⁴." resolucao="2·81 = 162." />
+
+<Exercicio enunciado="Uma folha de papel tem 0,1 mm de espessura. Dobrada ao meio 10 vezes, qual a espessura em milímetros?" resposta="102,4" dica="Cada dobra multiplica por 2: 0,1·2¹⁰." resolucao="2¹⁰ = 1.024 e 0,1 × 1.024 = 102,4 mm (mais de 10 centímetros)." />
+
+### O termo do meio da PG
+
+Numa PG de termos positivos, o termo do meio é a **média geométrica** dos vizinhos: aₙ² = aₙ₋₁·aₙ₊₁. Em 4, x, 9: x² = 4·9 = 36, então x = 6 (a PG é 4, 6, 9, de razão 3/2).
+
+<Exercicio enunciado="Três números positivos em PG: 4, x, 9. Quanto vale x?" resposta="6" dica="x² = 4·9." resolucao="x² = 36 e x = 6, pois só o positivo vale." />
+
+### Soma dos termos da PG
+
+Multiplique a soma por q e subtraia: quase tudo se cancela. Sobra a fórmula, para q diferente de 1:
+
+<Formula>
+  <Linha>Sₙ = a₁·(qⁿ − 1) ÷ (q − 1)</Linha>
+</Formula>
+
+<Brincando titulo="Soma da PG: a fila que se desloca">
+
+Escreva S = 1 + 2 + 4 + 8 + 16. Agora escreva 2S, que é cada termo dobrado: 2 + 4 + 8 + 16 + 32. Repare que os dois são quase iguais: só diferem no começo (o 1 que sumiu) e no fim (o 32 que apareceu).
+
+Subtraindo, 2S − S = 32 − 1, então S = 31. A PG se "come" quase inteira, e sobram só as pontas. É isso que a fórmula faz: sobra a₁·qⁿ no fim e a₁ no começo.
+
+</Brincando>
+
+<ExemploResolvido titulo="Some 1 + 2 + 4 + ... + 512 (10 termos)">
+  <Passo>É uma PG com a₁ = 1, q = 2 e n = 10.</Passo>
+  <Passo>S = a₁·(qⁿ − 1) ÷ (q − 1) = 1·(2¹⁰ − 1) ÷ (2 − 1).</Passo>
+  <Passo>2¹⁰ = 1.024, então S = 1.023 ÷ 1 = **1.023**.</Passo>
+  <Passo>Confira: a soma é sempre uma unidade a menos que o próximo termo (1.024).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto dá 1 + 2 + 4 + 8 + ... somando 10 termos?" resposta="1023" dica="2¹⁰ − 1." resolucao="S = (2¹⁰ − 1) ÷ (2 − 1) = 1.023." />
+
+<Exercicio enunciado="Quanto dá a soma dos 8 primeiros termos da PG 3, 6, 12, ...?" resposta="765" dica="a₁ = 3, q = 2, n = 8." resolucao="S = 3·(2⁸ − 1) ÷ (2 − 1) = 3·255 = 765." />
+
+### A soma sem fim
+
+Se a razão está entre −1 e 1, os termos ficam **cada vez menores**, e a soma de infinitos deles não explode: aproxima-se de um número fixo. Como qⁿ vai a zero, a fórmula vira:
+
+<Formula>
+  <Linha>S = a₁ ÷ (1 − q)   (quando −1 &lt; q &lt; 1)</Linha>
+</Formula>
+
+<Brincando titulo="Soma infinita: andar metade do caminho">
+
+Você está a 16 metros de uma parede. Anda metade (8 m), depois metade do que falta (4 m), depois 2 m, 1 m, 0,5 m... Você nunca "ultrapassa" a parede, e soma 8 + 4 + 2 + 1 + ... se aproximando de 16 m.
+
+Cada passo é metade do anterior: a PG tem q = 1/2. A soma sem fim é 8 ÷ (1 − 1/2) = 16. Infinitos passos, mas distância finita: quanto mais termos, mais perto de 16.
+
+</Brincando>
+
+<SomaSemFim />
+
+Se |q| ≥ 1, os termos **não** encolhem, e a soma sem fim não existe como número.
+
+<ExemploResolvido titulo="Quanto vale 8 + 4 + 2 + 1 + ... (sem fim)?">
+  <Passo>É uma PG com a₁ = 8 e q = 1/2. Como |q| &lt; 1, a soma existe.</Passo>
+  <Passo>S = a₁ ÷ (1 − q) = 8 ÷ (1 − 1/2).</Passo>
+  <Passo>1 − 1/2 = 1/2, então S = 8 ÷ (1/2) = **16**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto vale 8 + 4 + 2 + 1 + ... (sem fim)?" resposta="16" dica="a₁ = 8 e q = 1/2." resolucao="8 ÷ (1 − 1/2) = 16." />
+
+<Exercicio enunciado="A dízima 0,666... é a soma 0,6 + 0,06 + 0,006 + ... Qual fração ela representa?" resposta="2/3" dica="a₁ = 0,6 e q = 0,1." resolucao="S = 0,6 ÷ (1 − 0,1) = 0,6 ÷ 0,9 = 2/3." />
+
+<Exercicio enunciado="Quanto vale 1 − 1/2 + 1/4 − 1/8 + ... (sem fim)? Dê como fração." resposta="2/3" dica="a₁ = 1 e q = −1/2." resolucao="S = 1 ÷ (1 − (−1/2)) = 1 ÷ (3/2) = 2/3." />
+
+<Aprofundar titulo="Por que 0,999... é igual a 1">
+
+A dízima 0,999... é a soma 0,9 + 0,09 + 0,009 + ..., uma PG com a₁ = 0,9 e q = 0,1. A soma é 0,9 ÷ (1 − 0,1) = 0,9 ÷ 0,9 = 1. Então 0,999... **é** 1, e não "quase 1".
+
+Parece estranho porque a gente imagina o 0,999... "sempre faltando um tiquinho". Mas esse "tiquinho" encolhe sem parar e vira zero no limite. Os infinitos noves esgotam exatamente a distância até o 1. É a mesma ideia do limite, que você verá com o cálculo.
+
+</Aprofundar>
+
+### PG e função exponencial
+
+O termo aₙ = a₁·qⁿ⁻¹ é uma função **exponencial** (uma constante vezes uma potência de q), definida só para n inteiro. Por isso os pontos de uma PG ficam sobre uma curva exponencial, e por isso ela cresce ou encolhe tão depressa. A PA é para a função afim o que a PG é para a exponencial.
+
+## PA ou PG: qual vence?
+
+A PG, no longo prazo, sempre vence a PA, mesmo começando mais devagar. No começo a PA pode estar na frente, mas a PG acaba passando, e depois nunca mais é alcançada.
+
+<SalarioPAouPG />
+
+Compare dois planos de aumento a partir de R$ 1.000: somar R$ 100 por mês (PA) ou crescer 5% ao mês (PG). Nos primeiros meses os dois andam parecidos, mas depois a PG dispara. É essa a diferença entre juros simples e juros compostos, assunto da próxima cápsula.
+
+<ExemploResolvido titulo="R$ 1.000 a 10% ao mês, em 3 meses">
+  <Passo>Cada mês multiplica por 1,10. É uma PG com q = 1,1.</Passo>
+  <Passo>Depois de 3 meses: 1.000 · 1,1³.</Passo>
+  <Passo>1,1³ = 1,331.</Passo>
+  <Passo>Valor: 1.000 × 1,331 = **R$ 1.331**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="R$ 1.000 rendem 10% ao mês. Quantos reais há depois de 3 meses?" resposta="1331" dica="Multiplique por 1,1 três vezes." resolucao="1.000 · 1,1³ = 1.000 · 1,331 = 1.331." />
+
+<Exercicio enunciado="Um salário de R$ 2.000 sobe R$ 150 por ano a partir do 1º ano. Qual o salário no 10º ano, em reais?" resposta="3350" dica="PA com a₁ = 2.000 e r = 150." resolucao="a₁₀ = 2.000 + 9·150 = 2.000 + 1.350 = 3.350." />
+
+## A lenda do tabuleiro
+
+Voltando ao inventor do xadrez. Um grão na casa 1, 2 na casa 2, 4 na casa 3: é uma PG de razão 2. Na casa n há 2ⁿ⁻¹ grãos. Até a casa 64, a soma é 2⁶⁴ − 1, um número com 20 dígitos: mais de 18 quintilhões de grãos.
+
+<Brincando titulo="Lenda do xadrez: o rei e a conta">
+
+Parecia um pedido modesto. Nas primeiras casas, o rei via só um punhado de grãos. Na casa 10, 512 grãos: cabe numa mão. Na casa 20, meio milhão: um saco. Na casa 30, mais de 500 milhões: um armazém.
+
+A PG engana porque é lenta no início e explosiva no fim. Quando a conta aparece, já passa de toda a produção do reino, e do mundo.
+
+</Brincando>
+
+<ArrozNasCasas />
+
+<Exercicio enunciado="Quantos grãos de arroz há na casa 11 do tabuleiro (1 na casa 1, dobrando a cada casa)?" resposta="1024" dica="Casa n tem 2 elevado a n − 1." resolucao="2¹⁰ = 1.024 grãos." />
+
+## Erros comuns
+
+- **Usar n em vez de n − 1** no termo geral. Para o 10º termo, são 9 passos.
+- **Confundir razão da PA com a da PG:** a PA se obtém por **subtração** (r), e a PG por **divisão** (q).
+- **Usar a soma infinita quando |q| ≥ 1.** A fórmula a₁ ÷ (1 − q) só vale entre −1 e 1.
+- **Esquecer de dividir por 2** na soma da PA.
+- **Achar que PG cresce devagar.** No começo, sim; depois, passa qualquer PA.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual é a razão da PA 10, 7, 4, 1, ...?',
+    opcoes: ['3', '−3', '−7'],
+    correta: 1,
+    explicacao: '7 − 10 = −3, 4 − 7 = −3. A razão é −3 (a PA é decrescente).',
+  },
+  {
+    enunciado: 'Qual é o 20º termo da PA 2, 5, 8, ...?',
+    opcoes: ['57', '59', '62'],
+    correta: 1,
+    explicacao: 'a₂₀ = 2 + 19·3 = 2 + 57 = 59. (57 esquece de somar o primeiro termo.)',
+  },
+  {
+    enunciado: 'Quanto vale a soma 1 + 2 + 3 + ... + 20?',
+    opcoes: ['190', '210', '420'],
+    correta: 1,
+    explicacao: 'S = 20·(1 + 20) ÷ 2 = 20·21 ÷ 2 = 210. (420 é o retângulo inteiro, antes de dividir por 2.)',
+  },
+  {
+    enunciado: 'Numa PA, os três primeiros termos são 4, x e 16. Quanto vale x?',
+    opcoes: ['8', '10', '12'],
+    correta: 1,
+    explicacao: 'O termo do meio é a média dos vizinhos: (4 + 16) ÷ 2 = 10.',
+  },
+  {
+    enunciado: 'Qual é a razão da PG 3, 12, 48, ...?',
+    opcoes: ['4', '9', '15'],
+    correta: 0,
+    explicacao: '12 ÷ 3 = 4 e 48 ÷ 12 = 4. A razão é 4.',
+  },
+  {
+    enunciado: 'Qual é o 5º termo da PG 2, 4, 8, ...?',
+    opcoes: ['16', '32', '10'],
+    correta: 1,
+    explicacao: 'a₅ = 2·2⁴ = 2·16 = 32.',
+  },
+  {
+    enunciado: 'Numa PG de termos positivos, os três primeiros termos são 2, x e 50. Quanto vale x?',
+    opcoes: ['10', '26', '25'],
+    correta: 0,
+    explicacao: 'x² = 2·50 = 100, então x = 10. (26 seria a média aritmética, que vale na PA.)',
+  },
+  {
+    enunciado: 'Quanto vale a soma dos 6 primeiros termos da PG 1, 3, 9, ...?',
+    opcoes: ['364', '729', '243'],
+    correta: 0,
+    explicacao: 'S = 1·(3⁶ − 1) ÷ (3 − 1) = 728 ÷ 2 = 364. Conferindo: 1 + 3 + 9 + 27 + 81 + 243 = 364.',
+  },
+  {
+    enunciado: 'Para qual razão q a soma de infinitos termos de uma PG existe?',
+    opcoes: ['q > 1', 'qualquer q', '−1 < q < 1'],
+    correta: 2,
+    explicacao: 'Só se os termos encolhem até zero, o que acontece quando |q| < 1.',
+  },
+  {
+    enunciado: 'Quanto vale 12 + 6 + 3 + 1,5 + ... (sem fim)?',
+    opcoes: ['24', '18', 'Não tem soma'],
+    correta: 0,
+    explicacao: 'a₁ = 12 e q = 1/2: S = 12 ÷ (1 − 1/2) = 24.',
+  },
+  {
+    enunciado: 'O salário A cresce R$ 100 por mês e o B cresce 5% por mês, ambos começando em R$ 1.000. No longo prazo, qual fica maior?',
+    opcoes: ['A (a PA)', 'B (a PG)', 'Ficam sempre iguais'],
+    correta: 1,
+    explicacao: 'A PG, mesmo começando devagar, cresce cada vez mais rápido e acaba ultrapassando a PA para sempre.',
+  },
+  {
+    enunciado: 'No tabuleiro de xadrez com grãos dobrando a cada casa (1, 2, 4, ...), quantos grãos há na casa 8?',
+    opcoes: ['64', '128', '256'],
+    correta: 1,
+    explicacao: 'Na casa n há 2ⁿ⁻¹ grãos: casa 8 tem 2⁷ = 128.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Sequência:** lista ordenada de termos a₁, a₂, a₃, ...
+- **PA:** soma sempre r. aₙ = a₁ + (n − 1)·r. Soma: Sₙ = n·(a₁ + aₙ) ÷ 2. O termo do meio é a média dos vizinhos. Os pontos ficam numa reta (função afim).
+- **PG:** multiplica sempre por q. aₙ = a₁·qⁿ⁻¹. Soma: Sₙ = a₁·(qⁿ − 1) ÷ (q − 1). O termo do meio (positivos) é a média geométrica. Os pontos ficam numa curva exponencial.
+- **Soma sem fim:** só existe se −1 &lt; q &lt; 1, e vale a₁ ÷ (1 − q). Por exemplo, 0,666... = 2/3.
+- **PG vence PA** no longo prazo: é a diferença entre juros simples e compostos.
+
+**Um pouco de história.** O papiro de Rhind, de cerca de 1650 a.C., já tinha problemas de repartir pães em progressão aritmética. A lenda de Gauss somando de 1 a 100 ainda criança, no fim do século 18, tornou famoso o truque da soma da PA. A lenda do tabuleiro de xadrez, com seus grãos dobrando a cada casa, é a forma mais conhecida de mostrar a força da PG.
+
+</Resumo>
+
+As progressões são a base da matemática financeira: juros simples são uma PA, e juros compostos são uma PG. Daqui dá para seguir por estas estações:
+
+<Conexoes />
+
+</Etapa>

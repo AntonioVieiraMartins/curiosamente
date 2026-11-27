@@ -1,0 +1,472 @@
+import DistanciaNaReta from '../../../../components/simulacoes/DistanciaNaReta'
+import GraficoDoModulo from '../../../../components/simulacoes/GraficoDoModulo'
+import EquacaoModularNaReta from '../../../../components/simulacoes/EquacaoModularNaReta'
+import InequacaoModularNaReta from '../../../../components/simulacoes/InequacaoModularNaReta'
+import RebatendoOGrafico from '../../../../components/simulacoes/RebatendoOGrafico'
+import ToleranciaDaPeca from '../../../../components/simulacoes/ToleranciaDaPeca'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Absolute value, Karl Weierstrass, Jean-Robert Argand), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Você dirige por uma rodovia e passa pelo quilômetro 50. Uma placa avisa: "Posto de gasolina a 12 km". Só que a placa não diz **para que lado**. O posto pode estar à frente ou ter ficado para trás?
+
+Perceba o que a placa informa: uma **distância**, e distância não tem direção. É exatamente isso que o <Termo cor="azul">módulo</Termo> (ou valor absoluto) faz com um número: guarda só o "quanto" e joga fora o "para onde". Com ele dá para falar de erro de medida, de tolerância de uma peça, de temperatura que pode variar para mais ou para menos.
+
+<Palpite
+  chave="inicial"
+  pergunta="Você está no km 50 e o posto fica a 12 km de você, sem saber o lado. Em que quilômetro ele pode estar?"
+  opcoes={['Só no km 62', 'No km 38 ou no km 62', 'No km 12']}
+/>
+
+Nesta cápsula você vai aprender o que é o módulo, como calcular com ele, como resolver equações e inequações modulares, como desenhar o gráfico em forma de V e onde isso aparece na vida real.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Os números negativos demoraram a ser aceitos, e com eles veio uma pergunta incômoda: se −5 e 5 estão igualmente longe do zero, como falar só dessa "distância"? Durante séculos os matemáticos explicavam isso com palavras, escrevendo coisas como "o número sem o seu sinal".
+
+<LinhaDoTempo marcos={[
+  { ano: '1806', texto: 'O suíço Jean-Robert Argand usa a palavra "module" (em francês, "unidade de medida") para o tamanho de um número complexo.' },
+  { ano: '1841', texto: 'O alemão Karl Weierstrass escreve o valor absoluto com duas barras verticais, |x|, a notação que usamos até hoje.' },
+  { ano: 'Século 19', texto: 'Weierstrass e outros usam |x − a| para definir limites com rigor: "x está a menos de uma distância pequena de a".' },
+  { ano: 'Hoje', texto: 'O módulo aparece em tolerância de peças, margem de erro, distância em mapas e até em inteligência artificial.' },
+]} />
+
+## A palavra e o símbolo
+
+A palavra **módulo** nasceu para os números complexos, no começo do século 19, e depois passou para os números reais. Já as barras verticais são mais novas: **Karl Weierstrass** as introduziu em 1841. Ele foi um dos professores de matemática mais influentes do século e se preocupava em dar a tudo uma definição precisa, sem "mais ou menos".
+
+## Por que o símbolo pegou
+
+As barras têm uma vantagem: cabem em qualquer conta. Em vez de uma frase como "a distância entre x e 5", você escreve |x − 5|. Quando a análise matemática precisou dizer que "x chega perto de a", o símbolo |x − a| virou ferramenta de trabalho. Quase todo o cálculo moderno usa isso.
+
+## Hoje
+
+Uma fábrica de parafusos usa o módulo para aprovar ou reprovar peças. Um GPS usa para saber quanto você se desviou da rota. Uma pesquisa eleitoral diz "40% com margem de erro de 2 pontos para mais ou para menos". Tudo isso é a mesma ideia: |valor − referência| comparado com um limite.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O módulo é uma distância
+
+Pense na reta numérica como uma rua com o zero na praça central. O número 5 mora 5 quarteirões à direita da praça. O número −5 mora 5 quarteirões à esquerda. Estão em lados opostos, mas **igualmente longe** da praça. O módulo mede esse "quão longe", sem olhar o lado: |5| = 5 e |−5| = 5.
+
+<Brincando titulo="Módulo: o contador de passos">
+
+Imagine um contador de passos que só soma. Você anda 5 passos para a frente: o contador marca 5. Você anda 5 passos para trás: o contador marca 5 de novo, porque ele não sabe de direção, só de esforço.
+
+O módulo é esse contador. Ele responde "quantos passos?", nunca "para onde?". Por isso o resultado nunca é negativo: ninguém dá −3 passos no contador.
+
+</Brincando>
+
+## 2. Distância entre dois pontos quaisquer
+
+Podemos medir a distância a partir de **qualquer ponto**, não só do zero. A distância entre x e a é |x − a|. No exemplo da rodovia: você está em a = 50 e o posto está a 12 km, então |x − 50| = 12. Essa equação tem **duas respostas**, 38 e 62, uma de cada lado.
+
+<Brincando titulo="Dois lados: o toque de recolher">
+
+Numa cidade, uma regra diz: "ninguém pode ficar a mais de 3 quarteirões da praça". Quem mora a 3 quarteirões para a direita e quem mora a 3 para a esquerda estão no limite. Quem mora a 2 está tranquilo, e quem mora a 5 está fora da regra, de qualquer lado que seja.
+
+Uma desigualdade com módulo é sempre uma regra desse tipo: ela vale para um **grupo simétrico** em volta do centro, e não para um lado só.
+
+</Brincando>
+
+## 3. O gráfico é um V
+
+Se você calcular |x| para vários x, vê que a saída "dobra" no zero: à esquerda sobe conforme x diminui, à direita sobe conforme x aumenta. O desenho é um **V** com a ponta na origem. Mudando a conta, a ponta anda para o lado, sobe, desce, e o V abre mais ou fecha.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Você está no km 50 e o posto fica a 12 km, sem saber o lado. Em que quilômetro ele pode estar?"
+  opcoes={['Só no km 62', 'No km 38 ou no km 62', 'No km 12']}
+  correta={1}
+  explicacao="A distância é 12, e há dois pontos a 12 de distância do km 50: 50 − 12 = 38 e 50 + 12 = 62. Em símbolos, |x − 50| = 12 tem duas soluções."
+>
+
+Mexa em a e em x e veja a distância |x − a| mudar:
+
+<DistanciaNaReta />
+
+Ponha a = 5 e leve x para a esquerda e para a direita, cuidando para ficar sempre a 3 de distância. Há dois pontos que servem, e o módulo é 3 nos dois.
+
+Agora o palpite do começo. Onde pode estar o posto?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Só no km 62', 'No km 38 ou no km 62', 'No km 12']}
+  correta={1}
+  seAcertou="Isso mesmo: km 38 ou km 62. Distância não tem lado, então há duas respostas, uma de cada lado."
+  seErrou="O certo é km 38 ou km 62. A placa só diz a distância (12) e não o lado. Como 50 − 12 = 38 e 50 + 12 = 62, os dois lugares servem."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O que é o módulo
+
+O <Termo cor="azul">módulo</Termo> (ou valor absoluto) de um número real x, escrito |x|, é a distância dele até o zero. Em símbolos:
+
+<Formula>
+  <Linha>|x| = x, se x ≥ 0</Linha>
+  <Linha>|x| = −x, se x &lt; 0</Linha>
+</Formula>
+
+A segunda linha é a que assusta. O "−x" parece negativo, mas se x é negativo, o −x é **positivo**. Por exemplo, para x = −7, temos −x = −(−7) = 7. Então |−7| = 7.
+
+<Brincando titulo="Módulo: a máquina de tirar o sinal">
+
+Imagine uma máquina com uma esteira. Entram números e saem números. Se o número que entra já é positivo ou zero, a máquina deixa passar do jeito que está. Se é negativo, ela troca o sinal (vira o contrário).
+
+Por isso x = −7 vira 7, e x = 7 continua 7. A máquina nunca devolve um número negativo. Cuidado com a pegadinha: ela **não** tira o sinal de dentro de uma conta inteira antes de calcular, só do resultado final. |3 − 8| = |−5| = 5, e não 3 + 8.
+
+</Brincando>
+
+<ExemploResolvido titulo="Calcule |−4| + |2 − 9| − |6|">
+  <Passo>Primeiro cada módulo: |−4| = 4.</Passo>
+  <Passo>Dentro do segundo: 2 − 9 = −7, então |−7| = 7.</Passo>
+  <Passo>O terceiro: |6| = 6.</Passo>
+  <Passo>Juntando: 4 + 7 − 6 = **5**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Calcule |−9| + |4|." resposta="13" dica="Cada módulo vira positivo." resolucao="|−9| = 9 e |4| = 4, então 9 + 4 = 13." />
+
+<Exercicio enunciado="Calcule |3 − 8|." resposta="5" dica="Faça a conta de dentro primeiro." resolucao="3 − 8 = −5 e |−5| = 5." />
+
+## Propriedades que ajudam
+
+O módulo se comporta bem com a multiplicação e com a divisão, e mal com a soma. Veja:
+
+- |x| ≥ 0 sempre, e |x| = 0 só quando x = 0.
+- |a · b| = |a| · |b|. Ex.: |(−2) · 6| = 12 = 2 · 6.
+- |a ÷ b| = |a| ÷ |b| (com b diferente de zero).
+- |a − b| = |b − a|: a distância de a até b é a mesma de b até a.
+- |x|² = x², e a raiz de x² é |x| (e não x).
+- **Desigualdade triangular:** |a + b| ≤ |a| + |b|.
+
+A última é a que mais engana. Se a = 3 e b = −3, então |a + b| = |0| = 0, mas |a| + |b| = 3 + 3 = 6. O módulo da soma pode ser **menor** que a soma dos módulos, porque os sinais opostos se cancelam. Só é igual quando a e b têm o mesmo sinal.
+
+<Brincando titulo="Desigualdade triangular: o atalho">
+
+Você sai de casa (ponto A) e quer chegar à escola (ponto C). Pode ir direto ou passar antes na padaria (ponto B). Ir direto nunca é mais longo do que passar pela padaria: no pior caso, a padaria está no caminho e a distância é a mesma.
+
+Na reta, "passar por B" é somar |a| + |b|. "Ir direto" é |a + b|. O caminho direto é sempre menor ou igual. Só empata quando a padaria está exatamente no caminho.
+
+</Brincando>
+
+<Exercicio enunciado="Calcule |−2| · |−6|." resposta="12" dica="Multiplique os módulos." resolucao="|−2| = 2 e |−6| = 6, então 2 · 6 = 12." />
+
+<Exercicio enunciado="Quanto vale a raiz quadrada de (−5)²?" resposta="5" dica="A raiz quadrada de x² é |x|." resolucao="(−5)² = 25 e a raiz de 25 é 5. Confirma: a raiz de x² é |x| = |−5| = 5." />
+
+<Aprofundar titulo="Por que a desigualdade triangular vale">
+
+Todo número é menor ou igual ao seu módulo, e maior ou igual ao oposto do módulo: −|a| ≤ a ≤ |a|. O mesmo vale para b. Somando as duas desigualdades: −(|a| + |b|) ≤ a + b ≤ |a| + |b|.
+
+Isso quer dizer que a + b fica entre −(|a| + |b|) e |a| + |b|, ou seja, está a uma distância de no máximo |a| + |b| do zero. E "distância de a + b até o zero" é exatamente |a + b|. Logo, |a + b| ≤ |a| + |b|.
+
+O nome vem da geometria: num triângulo, um lado nunca é maior que a soma dos outros dois.
+
+</Aprofundar>
+
+## Distância entre dois pontos da reta
+
+A distância entre x e a é |x − a|. Se a = 50 e x = 62, a distância é |62 − 50| = 12. Se x = 38, é |38 − 50| = |−12| = 12. O módulo cuida do sinal para você.
+
+<ExemploResolvido titulo="Um prédio e dois pontos de ônibus">
+  <Passo>Uma rua é uma reta com o prédio no marco 40 (em metros). Os pontos de ônibus ficam nos marcos 15 e 90.</Passo>
+  <Passo>Distância até o primeiro: |15 − 40| = |−25| = 25 m.</Passo>
+  <Passo>Distância até o segundo: |90 − 40| = 50 m.</Passo>
+  <Passo>O ponto mais perto é o primeiro, a **25 m**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a distância, em metros, entre os marcos 17 e 60 de uma rua?" resposta="43" dica="Subtraia e use o módulo." resolucao="|60 − 17| = 43." />
+
+## Equações modulares
+
+Resolver |A| = b (com b maior ou igual a zero) é perguntar: "que valores de A estão a b de distância do zero?". São dois: A = b ou A = −b. A letra A pode ser uma expressão qualquer, como 2x − 5.
+
+<Brincando titulo="Equação modular: a dupla de gêmeos">
+
+Todo módulo positivo tem um **gêmeo oposto**: quem tem módulo 7 pode ser 7 ou −7. Resolver |A| = 7 é procurar os gêmeos: "A é 7, ou A é −7". Dois casos, duas equações comuns, e cada uma é uma conta simples que você já sabe fazer.
+
+No fim, confira as duas respostas na equação original.
+
+</Brincando>
+
+<EquacaoModularNaReta />
+
+Se b é zero, só existe uma solução (A = 0). Se b é negativo, **não existe solução**: nenhuma distância é negativa.
+
+<ExemploResolvido titulo="Resolva |2x − 5| = 7">
+  <Passo>Pelos dois gêmeos: 2x − 5 = 7 **ou** 2x − 5 = −7.</Passo>
+  <Passo>Primeiro caso: 2x = 12, então x = 6.</Passo>
+  <Passo>Segundo caso: 2x = −2, então x = −1.</Passo>
+  <Passo>Confira: |2·6 − 5| = |7| = 7 ✓ e |2·(−1) − 5| = |−7| = 7 ✓.</Passo>
+  <Passo>Solução: x = 6 ou x = −1.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a soma das soluções de |x − 4| = 6?" resposta="8" dica="Resolva x − 4 = 6 e x − 4 = −6." resolucao="x = 10 ou x = −2. Soma: 10 + (−2) = 8." />
+
+<Exercicio enunciado="Qual a maior solução de |2x + 1| = 9?" resposta="4" dica="2x + 1 = 9 ou 2x + 1 = −9." resolucao="2x + 1 = 9 dá x = 4; 2x + 1 = −9 dá x = −5. A maior é 4." />
+
+<Exercicio enunciado="Quantas soluções tem a equação |x| = −5?" resposta="0" dica="Distância pode ser negativa?" resolucao="Nenhuma. O módulo nunca é negativo, então |x| = −5 é impossível." />
+
+### Quando o lado direito também tem x
+
+Em |x + 1| = 2x − 2, o lado direito tem x. Como o módulo é sempre positivo ou zero, o lado direito **precisa ser maior ou igual a zero**. Isso vira uma condição: 2x − 2 ≥ 0, ou seja, x ≥ 1. Resolvem-se os dois casos e **descartam-se** as respostas que não cumprem a condição.
+
+<ExemploResolvido titulo="Resolva |x + 1| = 2x − 2">
+  <Passo>Condição: 2x − 2 ≥ 0, então x ≥ 1.</Passo>
+  <Passo>Caso 1: x + 1 = 2x − 2, então x = 3. Como 3 ≥ 1, vale.</Passo>
+  <Passo>Caso 2: x + 1 = −(2x − 2) = −2x + 2, então 3x = 1 e x = 1/3. Como 1/3 é menor que 1, **não vale**.</Passo>
+  <Passo>Confira x = 3: |3 + 1| = 4 e 2·3 − 2 = 4 ✓. Solução: **x = 3**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Resolva |x + 1| = 2x − 2 e responda o valor de x." resposta="3" dica="Lembre da condição: 2x − 2 não pode ser negativo." resolucao="Caso 1: x = 3 (vale). Caso 2: x = 1/3, que não cumpre x ≥ 1. A solução é x = 3." />
+
+<Aprofundar titulo="Equação com dois módulos">
+
+Quando aparece |A| = |B|, a distância de A até o zero é igual à de B, então A = B ou A = −B. Por exemplo, |x − 1| = |x − 5|: x − 1 = x − 5 é impossível (dá −1 = −5), e x − 1 = −(x − 5) dá 2x = 6, x = 3. Faz sentido: 3 é o ponto que está no meio entre 1 e 5, igualmente longe dos dois.
+
+Quando aparece uma **soma** de módulos, como |x − 1| + |x − 5| = 6, o jeito é dividir a reta em pedaços (antes do 1, entre 1 e 5, depois do 5) e tirar o módulo em cada pedaço. Aqui as soluções são x = 0 e x = 6: nesses dois pontos a soma das distâncias até 1 e até 5 dá 6.
+
+</Aprofundar>
+
+<Exercicio enunciado="Qual a maior solução de |x − 1| + |x − 5| = 6?" resposta="6" dica="Pense: soma das distâncias de x até 1 e até 5." resolucao="Fora do intervalo de 1 a 5, a soma das distâncias é 6 em x = 0 e x = 6. A maior solução é 6. Confira: |6 − 1| + |6 − 5| = 5 + 1 = 6." />
+
+## Inequações modulares
+
+Agora a pergunta é: "quais x ficam **perto** (ou **longe**) de a?". Há duas formas, e elas se confundem com facilidade:
+
+- **Perto:** |x − a| &lt; b quer dizer que x está a menos de b de a, ou seja, fica **entre** a − b e a + b. É um intervalo só.
+- **Longe:** |x − a| > b quer dizer que x está a mais de b de a, ou seja, x &lt; a − b **ou** x > a + b. São duas pontas.
+
+Quando o sinal tem "igual" (≤ ou ≥), os extremos entram. Sem "igual", ficam de fora (bolinha vazia).
+
+<Brincando titulo="Inequação modular: o raio de wi-fi">
+
+O roteador está no ponto a. O sinal alcança até b metros. "Ter sinal" é |x − a| ≤ b: todo mundo dentro de um **círculo** em volta do roteador (na reta, um segmento de a − b até a + b). "Estar sem sinal" é |x − a| > b: quem está fora, dos dois lados.
+
+Pense assim: "perto" fica no miolo, e "longe" fica nas duas pontas.
+
+</Brincando>
+
+<InequacaoModularNaReta />
+
+<ExemploResolvido titulo="Resolva |3x − 6| ≤ 9">
+  <Passo>É "perto": fica entre −9 e 9. Então −9 ≤ 3x − 6 ≤ 9.</Passo>
+  <Passo>Some 6 nos três lados: −3 ≤ 3x ≤ 15.</Passo>
+  <Passo>Divida por 3: −1 ≤ x ≤ 5.</Passo>
+  <Passo>Solução: o intervalo de −1 a 5, com as pontas incluídas.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Resolva |x − 2| > 3">
+  <Passo>É "longe": a mais de 3 de distância do 2.</Passo>
+  <Passo>Então x − 2 > 3, ou seja, x > 5.</Passo>
+  <Passo>Ou x − 2 &lt; −3, ou seja, x &lt; −1.</Passo>
+  <Passo>Solução: x &lt; −1 ou x > 5 (duas pontas, com o miolo de −1 a 5 de fora).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos números inteiros x satisfazem |x| ≤ 3?" resposta="7" dica="Liste os inteiros de −3 a 3." resolucao="−3, −2, −1, 0, 1, 2, 3: são 7 números." />
+
+<Exercicio enunciado="Quantos números inteiros x satisfazem |x − 2| ≤ 3?" resposta="7" dica="Fica entre 2 − 3 e 2 + 3." resolucao="−1 ≤ x ≤ 5: os inteiros são −1, 0, 1, 2, 3, 4 e 5. São 7." />
+
+<Exercicio enunciado="Dos inteiros de 0 a 10, quantos satisfazem |x − 5| > 2?" resposta="6" dica="Eles ficam longe de 5, a mais de 2." resolucao="x < 3 ou x > 7: são 0, 1, 2, 8, 9 e 10. Total: 6." />
+
+<Exercicio enunciado="Quantos inteiros satisfazem |x − 10| < 1?" resposta="1" dica="Fica entre 9 e 11, sem os extremos." resolucao="9 < x < 11, então só o 10 serve: 1 inteiro." />
+
+<Aprofundar titulo="Cuidado quando b é negativo">
+
+Se alguém pedir |x − a| &lt; −2, não existe x que sirva: nenhuma distância é menor que um número negativo. A solução é vazia. Já |x − a| > −2 vale para **todos** os números reais: toda distância é maior que −2.
+
+Também vale o contrário: se o módulo está do lado direito ("3 &lt; |x|"), é só ler de trás para a frente: |x| > 3.
+
+</Aprofundar>
+
+## O gráfico da função modular
+
+A função modular mais simples é f(x) = |x|. Calculando alguns pontos: f(−3) = 3, f(−1) = 1, f(0) = 0, f(1) = 1, f(3) = 3. O desenho é um **V** com a ponta na origem, simétrico em torno do eixo y (porque |−x| = |x|).
+
+Para a família y = k·|x − a| + c, cada letra mexe numa coisa:
+
+- **a** desloca o V para o lado (para a direita se a for positivo).
+- **c** sobe ou desce o V.
+- **k** abre ou fecha o V. Se k é negativo, o V vira de ponta-cabeça (Λ).
+
+A **ponta** (o vértice) fica em (a; c).
+
+<Brincando titulo="Gráfico em V: a dobradiça">
+
+Pegue uma folha com a reta y = x desenhada. Dobre a folha exatamente no eixo x ("rebatendo" a parte de baixo para cima). O que era a metade esquerda da reta, abaixo do eixo, agora aparece em cima. O desenho resultante é o V de |x|.
+
+Ou pense numa porta dobrável: duas folhas abertas em V, com a dobradiça na ponta. Mudar a posição da dobradiça (a e c) move o V, e mudar o ângulo (k) abre ou fecha a porta.
+
+</Brincando>
+
+<GraficoDoModulo />
+
+<ExemploResolvido titulo="Esboce y = |x − 2| − 1">
+  <Passo>Compare com k·|x − a| + c: k = 1, a = 2 e c = −1. Vértice em (2; −1).</Passo>
+  <Passo>Onde corta o eixo y? x = 0: |0 − 2| − 1 = 2 − 1 = 1. Ponto (0; 1).</Passo>
+  <Passo>Onde corta o eixo x? |x − 2| = 1, então x = 1 ou x = 3.</Passo>
+  <Passo>Desenhe o V com a ponta em (2; −1), passando por (1; 0), (3; 0) e (0; 1).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o valor de y = |x − 3| + 2 quando x = −1?" resposta="6" dica="|−1 − 3| = |−4|." resolucao="|−1 − 3| + 2 = 4 + 2 = 6." />
+
+<Exercicio enunciado="Qual a coordenada x do vértice de y = |x + 4| − 3?" resposta="-4" dica="x + 4 = x − (−4), então a = −4." resolucao="y = |x − (−4)| − 3, então a = −4 e c = −3. O vértice é (−4; −3), e a coordenada x é −4." />
+
+<Exercicio enunciado="Qual o menor valor que f(x) = |x − 6| + 1 pode assumir?" resposta="1" dica="O menor módulo possível é zero." resolucao="|x − 6| ≥ 0, e vale 0 em x = 6. Então o mínimo de f é 0 + 1 = 1." />
+
+### Módulo de uma função: rebatendo o gráfico
+
+Quando o módulo envolve uma função inteira, y = |f(x)|, o gráfico de f muda de um jeito simples: onde f já é positiva ou zero, nada muda; onde f é negativa, o gráfico é **rebatido** para cima do eixo x, como num espelho. Assim, |f(x)| nunca fica negativo.
+
+<RebatendoOGrafico />
+
+<Aprofundar titulo="Função modular como função por partes">
+
+Pela definição, |x − 3| tem duas "fórmulas" conforme o lado em que x está: x − 3 se x ≥ 3, e 3 − x se x &lt; 3. Cada pedaço é uma reta, e as duas se encontram na ponta do V. É um primeiro exemplo de **função definida por partes**, assunto da próxima cápsula.
+
+Isso também explica por que as equações modulares têm dois casos: cada caso corresponde a um pedaço da função.
+
+</Aprofundar>
+
+## Onde isso aparece na vida real
+
+**Tolerância de uma peça.** Um parafuso deve medir 50 mm, com tolerância de ±0,5 mm. A peça passa se |medida − 50| ≤ 0,5, o que dá medidas entre 49,5 e 50,5 mm. Fora disso, é descartada.
+
+<ToleranciaDaPeca />
+
+**Erro de medida e margem de erro.** Se uma balança diz 2,00 kg com erro de até 0,05 kg, a massa real m cumpre |m − 2| ≤ 0,05. Uma pesquisa com 40% e margem de 2 pontos diz que o valor verdadeiro p cumpre |p − 40| ≤ 2.
+
+**Desvio.** Quanto um carro se afastou da faixa central? |posição − centro|. Quanto sua temperatura se afastou dos 36,5 °C? |T − 36,5|.
+
+<ExemploResolvido titulo="Aprovação de uma peça">
+  <Passo>A peça deve ter 120 mm, com tolerância de 0,5 mm. A condição é |m − 120| ≤ 0,5.</Passo>
+  <Passo>Abrindo: −0,5 ≤ m − 120 ≤ 0,5.</Passo>
+  <Passo>Somando 120: 119,5 ≤ m ≤ 120,5.</Passo>
+  <Passo>Uma peça de 120,7 mm é reprovada: |120,7 − 120| = 0,7, que passa de 0,5.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma peça de 120 mm tem tolerância de 0,5 mm. Qual é a menor medida aceita, em mm?" resposta="119,5" dica="|m − 120| ≤ 0,5 vai de 120 − 0,5 até 120 + 0,5." resolucao="119,5 ≤ m ≤ 120,5. A menor medida aceita é 119,5 mm." />
+
+<Exercicio enunciado="A temperatura ideal de um forno é 180 °C, com variação máxima de 15 °C (|T − 180| ≤ 15). Qual a maior temperatura aceita, em °C?" resposta="195" dica="180 + 15." resolucao="165 ≤ T ≤ 195. A maior temperatura aceita é 195 °C." />
+
+## Erros comuns
+
+- **Achar que |a + b| = |a| + |b|.** Vale só quando a e b têm o mesmo sinal.
+- **Esquecer um dos dois casos** em |A| = b. Quase sempre há duas soluções.
+- **Não conferir** quando o lado direito tem x. Uma das respostas pode ser falsa.
+- **Trocar "perto" por "longe".** Menor que dá um intervalo só; maior que dá duas pontas.
+- **Dizer que a raiz de x² é x.** É |x|.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Quanto vale |−12| + |5|?',
+    opcoes: ['7', '17', '−7'],
+    correta: 1,
+    explicacao: '|−12| = 12 e |5| = 5, então 12 + 5 = 17. Cada módulo vira positivo antes de somar.',
+  },
+  {
+    enunciado: 'Qual a distância, na reta, entre os pontos −3 e 8?',
+    opcoes: ['5', '11', '−11'],
+    correta: 1,
+    explicacao: '|8 − (−3)| = |11| = 11. Distância nunca é negativa.',
+  },
+  {
+    enunciado: 'Quais as soluções de |x| = 9?',
+    opcoes: ['Só 9', '9 e −9', 'Nenhuma'],
+    correta: 1,
+    explicacao: 'Tanto 9 quanto −9 estão a 9 de distância do zero.',
+  },
+  {
+    enunciado: 'Quantas soluções reais tem |x − 4| = −2?',
+    opcoes: ['Nenhuma', 'Uma', 'Duas'],
+    correta: 0,
+    explicacao: 'O módulo nunca é negativo, então |x − 4| = −2 é impossível.',
+  },
+  {
+    enunciado: 'Qual a soma das soluções de |2x − 6| = 10?',
+    opcoes: ['6', '8', '−2'],
+    correta: 0,
+    explicacao: '2x − 6 = 10 dá x = 8, e 2x − 6 = −10 dá x = −2. Soma: 8 + (−2) = 6.',
+  },
+  {
+    enunciado: 'A solução de |x − 2| ≤ 3 é:',
+    opcoes: ['x ≤ −1 ou x ≥ 5', '−1 ≤ x ≤ 5', '−3 ≤ x ≤ 3'],
+    correta: 1,
+    explicacao: '"Perto de 2, a no máximo 3": fica entre 2 − 3 = −1 e 2 + 3 = 5, com os extremos incluídos.',
+  },
+  {
+    enunciado: 'A solução de |x| > 4 é:',
+    opcoes: ['−4 < x < 4', 'x < −4 ou x > 4', 'x > 4'],
+    correta: 1,
+    explicacao: '"Longe do zero, a mais de 4": são duas pontas, uma de cada lado.',
+  },
+  {
+    enunciado: 'Onde fica a ponta (vértice) do gráfico de y = |x − 5| + 2?',
+    opcoes: ['(−5; 2)', '(5; 2)', '(5; −2)'],
+    correta: 1,
+    explicacao: 'Em y = k|x − a| + c, a ponta é (a; c) = (5; 2).',
+  },
+  {
+    enunciado: 'O gráfico de y = −|x| é:',
+    opcoes: ['Um V de pé', 'Um V de cabeça para baixo', 'Uma reta'],
+    correta: 1,
+    explicacao: 'O sinal de menos vira o V: os valores ficam negativos ou zero, e a ponta no zero passa a ser o ponto mais alto.',
+  },
+  {
+    enunciado: 'Quanto vale a raiz quadrada de (−7)²?',
+    opcoes: ['−7', '7', '49'],
+    correta: 1,
+    explicacao: '(−7)² = 49 e a raiz de 49 é 7. Em geral, a raiz de x² é |x|.',
+  },
+  {
+    enunciado: 'Qual das afirmações é sempre verdadeira?',
+    opcoes: ['|a + b| = |a| + |b|', '|a + b| ≤ |a| + |b|', '|a + b| ≥ |a| + |b|'],
+    correta: 1,
+    explicacao: 'É a desigualdade triangular. Com sinais opostos, a soma "se cancela" e fica menor.',
+  },
+  {
+    enunciado: 'Uma peça de 80 mm tem tolerância de ±0,3 mm. Qual medida é aprovada?',
+    opcoes: ['80,4 mm', '79,8 mm', '79,6 mm'],
+    correta: 1,
+    explicacao: '|79,8 − 80| = 0,2, que é no máximo 0,3. Já 80,4 e 79,6 se afastam 0,4 do ideal, passando do limite.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Módulo:** |x| é a distância de x até o zero. Vale x se x ≥ 0 e −x se x &lt; 0. Nunca é negativo.
+- **Distância:** |x − a| é a distância entre x e a. |a − b| = |b − a|.
+- **Propriedades:** |ab| = |a||b|, a raiz de x² é |x|, e |a + b| ≤ |a| + |b| (desigualdade triangular).
+- **Equação:** |A| = b dá A = b ou A = −b (se b ≥ 0). Se b &lt; 0, sem solução. Com x dos dois lados, confira as respostas.
+- **Inequação:** perto, |x − a| &lt; b, dá o intervalo entre a − b e a + b. Longe, |x − a| > b, dá duas pontas.
+- **Gráfico:** y = k·|x − a| + c é um V com a ponta em (a; c). |f(x)| rebate para cima a parte negativa de f.
+
+**Um pouco de história.** A palavra "módulo" foi usada por Jean-Robert Argand em 1806 para números complexos e se espalhou pela análise do século 19. As barras verticais |x| foram introduzidas por Karl Weierstrass em 1841. Ele e outros usaram |x − a| para definir limites com precisão, fundamentando o cálculo.
+
+</Resumo>
+
+Com o módulo, a função muda de fórmula conforme o lado em que x está. Isso abre caminho para as funções definidas por partes, e para voltar a olhar o gráfico de uma parábola e de uma reta. Daqui dá para seguir por estas estações:
+
+<Conexoes />
+
+</Etapa>

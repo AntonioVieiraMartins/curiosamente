@@ -1,0 +1,413 @@
+import TotalDeJurosPago from '../../../../components/simulacoes/TotalDeJurosPago'
+import TabelaDoFinanciamento from '../../../../components/simulacoes/TabelaDoFinanciamento'
+import ParcelasPriceVsSac from '../../../../components/simulacoes/ParcelasPriceVsSac'
+import SaldoDevedorNoTempo from '../../../../components/simulacoes/SaldoDevedorNoTempo'
+import QuantoCustaOPrazo from '../../../../components/simulacoes/QuantoCustaOPrazo'
+import AmortizacaoExtra from '../../../../components/simulacoes/AmortizacaoExtra'
+
+{/* Fatos históricos conferidos na Wikipedia (Richard Price, Tabela Price, Sistema Financeiro da Habitação), listadas no meta.ts. As taxas das simulações são de exemplo, não de um banco real. */}
+
+<Etapa id="gancho">
+
+Você quer comprar um apartamento e o banco vai financiar o valor. Duas ofertas chegam, com a **mesma taxa de juros** e o **mesmo prazo**. Na primeira, a parcela é **igual todos os meses**. Na segunda, a primeira parcela é **mais alta**, mas ela vai **diminuindo** mês a mês. Qual das duas é a melhor? A resposta depende do que "melhor" significa, e a matemática mostra os dois lados.
+
+Esses dois jeitos de pagar uma dívida em parcelas se chamam <Termo cor="azul">sistemas de amortização</Termo>. Os dois mais usados no Brasil são a **Tabela Price** (parcela fixa) e o **SAC** (amortização constante). Entender cada um evita surpresas na hora de assinar um financiamento de carro, de casa ou de um empréstimo.
+
+<Palpite
+  chave="inicial"
+  pergunta="Mesma taxa e mesmo prazo. Qual paga menos juros no total: parcela fixa (Price) ou parcela que começa alta e diminui (SAC)?"
+  opcoes={['Price (parcela fixa)', 'SAC (parcela que diminui)', 'Os dois pagam igual']}
+/>
+
+Nesta cápsula você vai aprender de que é feita uma parcela, como montar a tabela de um financiamento, como funcionam o SAC e o Price, como compará-los, como o prazo mexe no custo e quanto vale pagar um valor extra no meio do caminho.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Emprestar dinheiro para ser pago aos poucos exigiu, desde cedo, uma pergunta de matemática: **como dividir a dívida em parcelas de modo justo**, para quem empresta e para quem pega emprestado?
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 1750 a.C.', texto: 'Na Babilônia, empréstimos já têm regras de juros escritas em lei.' },
+  { ano: '1771', texto: 'O galês Richard Price publica estudos sobre juros compostos e pagamentos regulares (anuidades), a base do que viria a se chamar Tabela Price.' },
+  { ano: '1964', texto: 'No Brasil, a lei cria o Sistema Financeiro da Habitação, que impulsiona o financiamento de imóveis e o uso de sistemas como o SAC.' },
+  { ano: 'Século 20', texto: 'Calculadoras e planilhas fazem tabelas de amortização que antes eram impressas em livros.' },
+  { ano: 'Hoje', texto: 'Aplicativos de banco mostram as duas opções lado a lado em segundos.' },
+]} />
+
+## Price e as anuidades
+
+**Richard Price** foi um pensador do século 18 que se interessou por seguros, pensões e juros compostos. Em 1771, escreveu sobre como calcular pagamentos que se repetem todo mês ou todo ano. A ideia de **parcelas iguais** que pagam uma dívida com juros compostos ficou associada ao nome dele. No Brasil, esse sistema é a "Tabela Price"; em outros países é chamado de "sistema francês".
+
+## O SAC e a casa própria
+
+O **SAC** (Sistema de Amortização Constante) é muito usado no financiamento de imóveis. A ideia é simples: a cada mês, abate-se da dívida uma **fatia igual**, e os juros são calculados sobre o que ainda falta. A parcela começa mais alta e vai caindo conforme os juros diminuem.
+
+## Hoje
+
+Qualquer financiamento tem uma tabela de amortização por trás, mês a mês. Saber lê-la mostra quanto da parcela vira juro, quanto vira dívida paga, e quanto ainda falta.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. De que é feita uma parcela
+
+Toda parcela de um financiamento tem **duas partes**:
+
+- <Termo cor="coral">Juros:</Termo> o preço do mês, calculado sobre o que você **ainda deve** (o saldo devedor).
+- <Termo cor="verde">Amortização:</Termo> a parte que realmente **abate a dívida**.
+
+<Brincando titulo="Parcela: a caixa-d'água furada">
+
+Imagine uma caixa-d'água cheia (a dívida) com um furo que vaza um pouco por mês (os juros). Você enche uma jarra por mês para ajudar a esvaziar a caixa (a parcela). Primeiro, a jarra tem de **cobrir o vazamento** do mês. O que sobrar é o que realmente esvazia a caixa.
+
+Se a jarra é pequena, só cobre o vazamento e a caixa não baixa. Uma parcela é isso: a parte dos juros é só o que "tapa o furo", e só a amortização baixa o nível.
+
+</Brincando>
+
+## 2. Os juros diminuem sozinhos
+
+Como os juros são calculados sobre o saldo, **quanto mais a dívida cai, menores ficam os juros**. No mês 1 você deve muito, então os juros são grandes. No último mês você deve pouco, então os juros são pequenos. É por isso que o formato da parcela muda entre os sistemas.
+
+## 3. Duas maneiras de montar as parcelas
+
+- No <Termo cor="coral">SAC</Termo>, você fixa a **amortização** (a fatia que abate a dívida). Como os juros caem, a parcela (juros mais amortização) **cai**.
+- No <Termo cor="azul">Price</Termo>, você fixa a **parcela**. Como os juros caem, a sobra para amortizar **cresce** a cada mês, de modo que a soma fique igual.
+
+<Brincando titulo="SAC e Price: duas maneiras de subir a escada">
+
+Você tem 10 degraus para subir, e cada degrau é um pedaço da dívida. No **SAC**, você sobe sempre **um degrau por mês** (mesma amortização), mas começa carregando uma mochila pesada (muitos juros), que vai ficando leve conforme você sobe.
+
+No **Price**, você carrega sempre a **mesma mochila** (mesma parcela), e por isso começa subindo **devagar** (muito da parcela vai para os juros) e depois acelera, conforme os juros diminuem e sobra mais para amortizar.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Mesma taxa e mesmo prazo. Qual paga menos juros no total: parcela fixa (Price) ou parcela que começa alta e diminui (SAC)?"
+  opcoes={['Price (parcela fixa)', 'SAC (parcela que diminui)', 'Os dois pagam igual']}
+  correta={1}
+  explicacao="O SAC paga menos juros no total, porque ele abate a dívida mais depressa desde o começo: os juros, calculados sobre o saldo, são menores a cada mês. Em troca, a primeira parcela do SAC é maior. O Price tem parcela menor no início, mas deixa a dívida alta por mais tempo."
+>
+
+Mude os valores e compare os dois totais de juros:
+
+<TotalDeJurosPago />
+
+Aumente o prazo para 240 meses e veja a diferença crescer. Com juros mais altos, o SAC economiza ainda mais. Mas lembre: a primeira parcela dele é maior.
+
+Agora o palpite do começo. Qual paga menos juros no total?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Price (parcela fixa)', 'SAC (parcela que diminui)', 'Os dois pagam igual']}
+  correta={1}
+  seAcertou="Isso: o SAC. Ele reduz a dívida mais rápido, e os juros, calculados sobre o saldo, ficam menores."
+  seErrou="O certo é o SAC. Ele abate uma fatia igual da dívida todo mês, e a dívida cai mais depressa que no Price, então os juros (sobre o saldo) são menores. O Price compensa com parcela menor no começo."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O vocabulário
+
+- **Valor financiado (V):** o que o banco empresta.
+- **Taxa (i):** juros por mês.
+- **Prazo (n):** número de parcelas.
+- **Saldo devedor:** quanto ainda falta pagar (sem os juros futuros).
+- **Juros do mês:** saldo do início do mês × i.
+- **Amortização:** a parte da parcela que abate o saldo.
+- **Parcela:** juros + amortização.
+
+Em cada mês, a conta é sempre a mesma: calcule os juros sobre o saldo, subtraia-os da parcela para achar a amortização e abata do saldo.
+
+<ExemploResolvido titulo="Primeiro mês de uma dívida de R$ 3.000, a 10% ao mês, com parcela de R$ 1.200">
+  <Passo>Juros do mês: 10% de 3.000 = R$ 300.</Passo>
+  <Passo>Amortização: parcela menos juros = 1.200 − 300 = R$ 900.</Passo>
+  <Passo>Novo saldo: 3.000 − 900 = **R$ 2.100**.</Passo>
+  <Passo>Repare: a dívida baixou 900, e não 1.200. Os 300 de juros foram embora.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Saldo devedor de R$ 2.000 e juros de 3% ao mês. Quantos reais de juros no mês?" resposta="60" dica="Juros = saldo × taxa." resolucao="2.000 × 0,03 = 60." />
+
+<Exercicio enunciado="Num mês, a parcela é R$ 1.150 e os juros são R$ 250. Quantos reais abatem a dívida?" resposta="900" dica="Amortização = parcela − juros." resolucao="1.150 − 250 = 900." />
+
+<Exercicio enunciado="Saldo de R$ 3.000, 10% ao mês e parcela de R$ 1.200. Qual o saldo depois do primeiro mês? (em reais)" resposta="2100" dica="Juros 300; amortização 900." resolucao="3.000 − 900 = 2.100." />
+
+## SAC: amortização constante
+
+No <Termo cor="coral">SAC</Termo>, a amortização é a **mesma todo mês**: A = V ÷ n. Os juros de cada mês são o saldo vezes a taxa. A parcela é a soma dos dois.
+
+<Formula>
+  <Linha>Amortização = V ÷ n</Linha>
+  <Linha>Parcela do mês k = V ÷ n + saldo × i</Linha>
+</Formula>
+
+Como o saldo cai V ÷ n por mês, os juros caem V·i ÷ n por mês, e a parcela também. As parcelas formam uma **progressão aritmética decrescente**, de razão −V·i ÷ n.
+
+<ExemploResolvido titulo="SAC: R$ 3.000, 10% ao mês, 3 parcelas">
+  <Passo>Amortização: 3.000 ÷ 3 = R$ 1.000 por mês.</Passo>
+  <Passo>Mês 1: juros 10% de 3.000 = 300. Parcela: 1.000 + 300 = **1.300**. Saldo: 2.000.</Passo>
+  <Passo>Mês 2: juros 10% de 2.000 = 200. Parcela: 1.200. Saldo: 1.000.</Passo>
+  <Passo>Mês 3: juros 10% de 1.000 = 100. Parcela: 1.100. Saldo: 0.</Passo>
+  <Passo>Total pago: 1.300 + 1.200 + 1.100 = **R$ 3.600**. Juros totais: R$ 600.</Passo>
+</ExemploResolvido>
+
+<Brincando titulo="SAC: pagar a mesma fatia de pizza">
+
+Você deve uma pizza de 12 fatias ao seu amigo, e combinam que você devolve 1 fatia por mês, mais uma "gorjeta" proporcional ao que ainda deve. No começo, você deve 12 fatias, então a gorjeta é grande. No fim, deve 1 fatia, então a gorjeta quase some.
+
+A parte fixa (1 fatia por mês) é a amortização. A gorjeta é o juro: cai porque a dívida cai. Por isso a parcela do SAC **diminui sempre**.
+
+</Brincando>
+
+<Exercicio enunciado="No SAC de R$ 12.000 em 12 meses, quantos reais de amortização por mês?" resposta="1000" dica="V ÷ n." resolucao="12.000 ÷ 12 = 1.000." />
+
+<Exercicio enunciado="No SAC de R$ 3.000, a 10% ao mês e 3 meses, qual o valor da 1ª parcela, em reais?" resposta="1300" dica="Amortização 1.000 mais juros de 10% de 3.000." resolucao="1.000 + 300 = 1.300." />
+
+<Exercicio enunciado="No mesmo SAC (R$ 3.000, 10% ao mês, 3 meses), qual o valor da 3ª parcela, em reais?" resposta="1100" dica="Saldo antes da 3ª parcela: 1.000." resolucao="Juros: 10% de 1.000 = 100. Parcela: 1.000 + 100 = 1.100." />
+
+<Exercicio enunciado="No SAC de R$ 12.000, a 2% ao mês e 12 meses, quantos reais a parcela diminui de um mês para o seguinte?" resposta="20" dica="V·i ÷ n." resolucao="12.000 × 0,02 ÷ 12 = 20." />
+
+### O total de juros no SAC
+
+Os juros de cada mês formam uma PA: o primeiro é V·i, e o último é (V ÷ n)·i. A soma dessa PA dá uma fórmula direta, **sem montar a tabela**:
+
+<Formula>
+  <Linha>Juros totais (SAC) = i · V · (n + 1) ÷ 2</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Juros totais do SAC de R$ 12.000, 2% ao mês, 12 meses">
+  <Passo>J = i·V·(n + 1) ÷ 2 = 0,02 × 12.000 × 13 ÷ 2.</Passo>
+  <Passo>0,02 × 12.000 = 240; 240 × 13 = 3.120; 3.120 ÷ 2 = **1.560**.</Passo>
+  <Passo>Confira com a PA: juros de 240, 220, ..., 20. Soma = 12·(240 + 20) ÷ 2 = 1.560 ✓.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o total de juros do SAC de R$ 12.000, a 2% ao mês, em 12 meses? (em reais)" resposta="1560" dica="i·V·(n + 1) ÷ 2." resolucao="0,02 × 12.000 × 13 ÷ 2 = 1.560." />
+
+<Exercicio enunciado="No SAC de R$ 3.000, 10% ao mês, 3 meses, quanto se paga no total? (em reais)" resposta="3600" dica="Some as parcelas 1.300, 1.200 e 1.100." resolucao="1.300 + 1.200 + 1.100 = 3.600." />
+
+<Aprofundar titulo="De onde vem a fórmula dos juros do SAC">
+
+Os juros do mês 1 são V·i. O saldo cai V ÷ n por mês, então os juros do mês k são i·(V − (k − 1)·V ÷ n). São uma PA com n termos, primeiro V·i e último V·i ÷ n.
+
+A soma de uma PA é n·(primeiro + último) ÷ 2: n·(V·i + V·i ÷ n) ÷ 2 = V·i·(n + 1) ÷ 2. É a mesma conta do Gauss, aplicada aos juros.
+
+</Aprofundar>
+
+## Price: parcela fixa
+
+No <Termo cor="azul">Price</Termo>, as n parcelas são **iguais**. A conta para achar P vem de uma ideia: o valor financiado é a soma de todas as parcelas, cada uma trazida para o presente (dividida por (1 + i) tantas vezes quanto os meses de espera). Isso forma uma PG, e a soma dela dá a fórmula:
+
+<Formula>
+  <Linha>P = V · i ÷ (1 − (1 + i)⁻ⁿ)</Linha>
+</Formula>
+
+O expoente negativo quer dizer "um dividido por (1 + i) elevado a n". Num financiamento, a parcela é constante, mas a composição muda: os **juros diminuem** e a **amortização cresce**, multiplicada por (1 + i) a cada mês.
+
+<ExemploResolvido titulo="Price: R$ 3.000, 10% ao mês, 3 parcelas">
+  <Passo>1,1⁻³ = 1 ÷ 1,331 ≈ 0,7513. Então 1 − 0,7513 = 0,2487.</Passo>
+  <Passo>Parcela: P = 3.000 × 0,10 ÷ 0,2487 ≈ **R$ 1.206,34**.</Passo>
+  <Passo>Mês 1: juros 300; amortiza 906,34; saldo 2.093,66.</Passo>
+  <Passo>Mês 2: juros 209,37; amortiza 996,98 (906,34 × 1,1); saldo 1.096,68.</Passo>
+  <Passo>Mês 3: juros 109,67; amortiza 1.096,68; saldo 0. Total pago ≈ R$ 3.619,03.</Passo>
+</ExemploResolvido>
+
+<Brincando titulo="Price: o passo igual na subida">
+
+Imagine caminhar numa subida cuja inclinação diminui aos poucos. Se você quer dar passos de **comprimento igual** (parcela fixa), no começo, com a subida íngreme (juros altos), quase todo o esforço é "vencer o terreno" e pouco avança o destino. Conforme a subida suaviza (juros menores), o mesmo passo avança mais.
+
+Por isso, no Price, a parcela é igual, mas **o quanto ela efetivamente amortiza cresce** com o tempo.
+
+</Brincando>
+
+<Exercicio enunciado="No Price, a 10% ao mês, a amortização do 1º mês foi R$ 1.000. Qual será a do 2º mês, em reais?" resposta="1100" dica="A amortização cresce multiplicada por 1,1." resolucao="1.000 × 1,1 = 1.100." />
+
+<Exercicio enunciado="No Price, a parcela de um mês é R$ 1.200 e o saldo é R$ 2.000, a 10% ao mês. Quantos reais abatem a dívida? (a amortização)" resposta="1000" dica="Juros: 10% de 2.000." resolucao="Juros: 200. Amortização: 1.200 − 200 = 1.000." />
+
+## Lendo a tabela de um financiamento
+
+Mexa nos controles e perceba a diferença entre as duas tabelas:
+
+<TabelaDoFinanciamento />
+
+No Price, veja que a coluna "Juros" **diminui** devagar e a "Abate" **cresce**. No SAC, a coluna "Abate" é fixa, e a "Parcela" cai.
+
+## Comparando Price e SAC
+
+Três diferenças que importam:
+
+- **Parcela inicial:** SAC é maior; Price é menor.
+- **Saldo devedor:** no SAC cai em linha reta; no Price cai devagar no começo.
+- **Juros totais:** o SAC paga menos.
+
+<ParcelasPriceVsSac />
+
+<SaldoDevedorNoTempo />
+
+<ExemploResolvido titulo="Quanto de juros cada sistema cobra: R$ 12.000, 2% ao mês, 12 meses">
+  <Passo>SAC: juros totais = 0,02 × 12.000 × 13 ÷ 2 = R$ 1.560.</Passo>
+  <Passo>Price: parcela ≈ R$ 1.134,72, total ≈ 12 × 1.134,72 = R$ 13.616,58. Juros ≈ R$ 1.616,58.</Passo>
+  <Passo>A diferença é de cerca de R$ 57 a favor do SAC.</Passo>
+  <Passo>Mas a 1ª parcela do SAC é R$ 1.240, contra R$ 1.134,72 do Price.</Passo>
+</ExemploResolvido>
+
+<Brincando titulo="Qual escolher: o fôlego e a conta final">
+
+O Price é como correr uma maratona com **ritmo constante**: dá mais fôlego no começo, mas você demora mais para "diminuir a distância" e termina gastando mais energia no total. O SAC é como **largar forte** e ir aliviando: é mais pesado no início, mas você termina antes e gasta menos.
+
+Se seu orçamento aguenta a parcela inicial do SAC, ele sai mais barato. Se a parcela inicial precisa ser menor, o Price pode ser a saída, sabendo que o custo total será um pouco maior.
+
+</Brincando>
+
+## O prazo muda o custo
+
+Estender o prazo **diminui a parcela**, e isso é tentador. Mas o dinheiro fica emprestado por mais tempo, gerando juros por mais meses. Um prazo que dobra faz a parcela cair menos que a metade, e o total pago subir bastante.
+
+<QuantoCustaOPrazo />
+
+<Exercicio enunciado="Um financiamento sem juros de R$ 10.000 em 20 parcelas iguais. Quanto vale cada parcela, em reais?" resposta="500" dica="Sem juros: V ÷ n." resolucao="10.000 ÷ 20 = 500." />
+
+<Aprofundar titulo="CET: o custo efetivo total">
+
+Além dos juros, financiamentos têm seguros, taxas e tarifas. O **CET** (Custo Efetivo Total) reúne tudo numa taxa só, e por isso é a melhor forma de comparar ofertas. Duas propostas com a mesma taxa de juros podem ter CETs bem diferentes.
+
+Na prática, peça sempre o CET, e compare as ofertas por ele, e não só pela taxa anunciada.
+
+</Aprofundar>
+
+## Pagando um extra no meio do caminho
+
+Quando sobra dinheiro (um 13º, uma restituição), dá para **amortizar** um valor extra. Esse valor abate o saldo de uma vez, e os juros dos meses seguintes, calculados sobre um saldo menor, caem. Quanto **mais cedo** o extra entra, maior a economia.
+
+<AmortizacaoExtra />
+
+<ExemploResolvido titulo="Efeito de um extra de R$ 1.000 num saldo de R$ 5.000, a 2% ao mês">
+  <Passo>Sem extra, os juros do mês seguinte seriam 2% de 5.000 = R$ 100.</Passo>
+  <Passo>Com o extra, o saldo cai para 4.000, e os juros seriam 2% de 4.000 = R$ 80.</Passo>
+  <Passo>Economia de **R$ 20 por mês**, e esse efeito continua nos meses seguintes.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Após pagar um extra, o saldo devedor cai para R$ 4.000. Quantos reais de juros no mês seguinte, a 2% ao mês?" resposta="80" dica="Juros = saldo × taxa." resolucao="4.000 × 0,02 = 80." />
+
+<Exercicio enunciado="No SAC de R$ 3.000, a 10% ao mês e 3 meses, quantos reais de juros na 2ª parcela?" resposta="200" dica="Saldo depois do 1º mês: 2.000." resolucao="10% de 2.000 = 200." />
+
+<Exercicio enunciado="No SAC, a amortização é R$ 800 por mês. Em quantos meses se quita uma dívida de R$ 24.000?" resposta="30" dica="Divida a dívida pela amortização." resolucao="24.000 ÷ 800 = 30 meses." />
+
+## Erros comuns
+
+- **Achar que a parcela inteira abate a dívida.** Só a amortização abate; o resto são juros.
+- **Calcular os juros sobre o valor inicial** em todos os meses. É sobre o **saldo** do mês.
+- **Escolher só pela parcela do primeiro mês.** Compare o total pago e o CET.
+- **Esticar o prazo sem ver o custo.** A parcela cai, mas o total sobe.
+- **Esquecer seguros e taxas,** que entram no CET e não aparecem na taxa de juros.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'A parcela de um financiamento é formada por:',
+    opcoes: ['só juros', 'juros + amortização', 'só amortização'],
+    correta: 1,
+    explicacao: 'Parcela = juros do mês + amortização. Só a amortização abate a dívida em si.',
+  },
+  {
+    enunciado: 'Num financiamento, o saldo devedor é de R$ 5.000 e a taxa é 2% ao mês. Quanto de juros no mês?',
+    opcoes: ['R$ 10', 'R$ 100', 'R$ 1.000'],
+    correta: 1,
+    explicacao: '5.000 × 0,02 = 100.',
+  },
+  {
+    enunciado: 'No SAC de R$ 6.000 em 12 meses, qual a amortização mensal?',
+    opcoes: ['R$ 500', 'R$ 600', 'R$ 72.000'],
+    correta: 0,
+    explicacao: '6.000 ÷ 12 = 500, a mesma todo mês.',
+  },
+  {
+    enunciado: 'No SAC, como evolui a parcela?',
+    opcoes: ['Cresce', 'Fica igual', 'Diminui'],
+    correta: 2,
+    explicacao: 'A amortização é fixa, mas os juros caem junto com o saldo, então a parcela cai (em PA).',
+  },
+  {
+    enunciado: 'No Price, como evolui a amortização de um mês para o outro?',
+    opcoes: ['Diminui', 'Cresce', 'Fica igual'],
+    correta: 1,
+    explicacao: 'A parcela é fixa e os juros caem, então a amortização (parcela − juros) cresce.',
+  },
+  {
+    enunciado: 'Qual sistema tem a menor parcela no primeiro mês (mesmos juros e prazo)?',
+    opcoes: ['Price', 'SAC', 'Iguais'],
+    correta: 0,
+    explicacao: 'O Price começa com parcela menor. O SAC começa mais pesado, mas cai.',
+  },
+  {
+    enunciado: 'Qual sistema costuma pagar menos juros no total (mesmos juros e prazo)?',
+    opcoes: ['Price', 'SAC', 'Iguais'],
+    correta: 1,
+    explicacao: 'O SAC reduz o saldo mais depressa, então os juros (sobre o saldo) ficam menores.',
+  },
+  {
+    enunciado: 'No SAC de R$ 3.000, 10% ao mês e 3 meses, qual é a 2ª parcela?',
+    opcoes: ['R$ 1.200', 'R$ 1.300', 'R$ 1.100'],
+    correta: 0,
+    explicacao: 'Amortização 1.000 mais juros de 10% sobre o saldo de 2.000 (200): 1.200.',
+  },
+  {
+    enunciado: 'Por que esticar o prazo de um financiamento pode sair caro?',
+    opcoes: ['A parcela sobe', 'O dinheiro fica emprestado por mais tempo, gerando mais juros', 'O banco muda a taxa sozinho'],
+    correta: 1,
+    explicacao: 'A parcela cai, mas há mais meses de juros, e o total pago sobe bastante.',
+  },
+  {
+    enunciado: 'Para economizar mais ao pagar um valor extra, é melhor fazer isso:',
+    opcoes: ['no começo do financiamento', 'no fim', 'tanto faz'],
+    correta: 0,
+    explicacao: 'Quanto mais cedo o extra reduz o saldo, por mais meses os juros são menores.',
+  },
+  {
+    enunciado: 'O que o CET reúne?',
+    opcoes: ['só os juros', 'juros, seguros, taxas e tarifas', 'só o valor da parcela'],
+    correta: 1,
+    explicacao: 'O Custo Efetivo Total junta todos os custos numa taxa só, o que facilita comparar ofertas.',
+  },
+  {
+    enunciado: 'No SAC de R$ 3.000, 10% ao mês e 3 meses, quanto se paga de juros no total?',
+    opcoes: ['R$ 300', 'R$ 600', 'R$ 900'],
+    correta: 1,
+    explicacao: 'i·V·(n + 1) ÷ 2 = 0,1 × 3.000 × 4 ÷ 2 = 600. (Também: 300 + 200 + 100.)',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Parcela** = juros + amortização. Juros = saldo × taxa. Novo saldo = saldo − amortização.
+- **SAC:** amortização fixa (V ÷ n). A parcela começa maior e cai, formando uma PA. Juros totais: i·V·(n + 1) ÷ 2.
+- **Price:** parcela fixa, P = V·i ÷ (1 − (1 + i)⁻ⁿ). No começo quase tudo é juro; a amortização cresce ×(1 + i) a cada mês.
+- **Comparação:** o Price tem parcela inicial menor; o SAC paga menos juros no total.
+- **Prazo maior:** parcela menor, mas total pago bem maior.
+- **Extra no meio:** reduz o saldo, e a economia é maior quanto mais cedo.
+- **CET:** compare ofertas pelo custo efetivo total, e não só pela taxa.
+
+**Um pouco de história.** Em 1771, o galês Richard Price escreveu sobre juros compostos e pagamentos regulares, e seu nome ficou ligado ao sistema de parcelas fixas. No Brasil, o Sistema Financeiro da Habitação, criado em 1964, ajudou a difundir os financiamentos de imóveis, nos quais o SAC é muito usado.
+
+</Resumo>
+
+Daqui em diante, sempre que alguém oferecer um financiamento, você sabe perguntar: qual o sistema, qual o prazo, qual o total pago e qual o CET. Daqui dá para seguir por estas estações:
+
+<Conexoes />
+
+</Etapa>

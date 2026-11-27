@@ -1,0 +1,453 @@
+import JurosSimplesECompostos from '../../../../components/simulacoes/JurosSimplesECompostos'
+import TaxaMensalEAnual from '../../../../components/simulacoes/TaxaMensalEAnual'
+import TaxaEscondidaNoParcelado from '../../../../components/simulacoes/TaxaEscondidaNoParcelado'
+import RotativoDoCartao from '../../../../components/simulacoes/RotativoDoCartao'
+import PoupandoTodoMes from '../../../../components/simulacoes/PoupandoTodoMes'
+import InflacaoCorroi from '../../../../components/simulacoes/InflacaoCorroi'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Interest, Compound interest, Code of Hammurabi, Jacob Bernoulli), listadas no meta.ts. As taxas das simulações são de exemplo, não de um banco real. */}
+
+<Etapa id="gancho">
+
+Você precisa de R$ 1.000 e pede emprestado a um amigo, que cobra **10% ao mês**. Você não consegue pagar no primeiro mês nem no segundo. No fim de dois meses, quanto você deve? A conta mais "natural" é 10% mais 10%, ou seja, 20% de juros, R$ 1.200. Mas em dívidas reais não é assim que acontece, e muita gente se enrola por causa disso.
+
+Dinheiro tem **preço**: o preço de usá-lo por um tempo se chama <Termo cor="azul">juros</Termo>. A matemática financeira ensina a calcular esse preço, para você decidir se compensa parcelar ou pagar à vista, se vale a pena usar o cartão, como guardar dinheiro para um objetivo e por que a inflação "come" o que está parado.
+
+<Palpite
+  chave="inicial"
+  pergunta="Você deve R$ 1.000 a 10% ao mês, com juros sobre juros, e fica 2 meses sem pagar. Quanto deve?"
+  opcoes={['R$ 1.200', 'R$ 1.210', 'R$ 1.100']}
+/>
+
+Nesta cápsula você vai aprender o que são juros, a diferença entre simples e compostos, como acumular taxas, como descobrir o juro escondido de um parcelamento, como funciona a dívida do cartão, como poupar todo mês e como a inflação mexe com tudo.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Emprestar com juros é quase tão antigo quanto a escrita. Quando surgiram as primeiras cidades, quem tinha sacos de cevada ou barras de prata emprestava a quem precisava, e cobrava algo a mais pela espera.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 1750 a.C.', texto: 'O Código de Hamurabi, na Babilônia, já fixa limites para os juros dos empréstimos.' },
+  { ano: 'Idade Média', texto: 'Mercadores italianos e árabes desenvolvem as contas de juros e de câmbio, e a Igreja debate a cobrança de juros.' },
+  { ano: '1683', texto: 'Jacob Bernoulli estuda juros compostos e, perguntando o que acontece com capitalização cada vez mais frequente, encontra o número e.' },
+  { ano: 'Século 20', texto: 'Bancos centrais e inflação entram no cotidiano: o dinheiro parado perde poder de compra.' },
+  { ano: 'Hoje', texto: 'Cartões, financiamentos e investimentos usam juros compostos em todo lugar.' },
+]} />
+
+## Tabuletas e empréstimos
+
+Os babilônios escreviam em tabuletas de argila quanto cada pessoa devia e a que taxa. O Código de Hamurabi, uma coleção de leis de cerca de 1750 a.C., tentava impedir que os juros se tornassem abusivos. Desde sempre, juro foi assunto de matemática **e** de justiça.
+
+## O número e e os juros
+
+Em 1683, o suíço **Jacob Bernoulli** se perguntou: se um banco pagasse 100% de juros ao ano, mas dividisse o ano em mais e mais pedaços (capitalizando mês a mês, dia a dia, hora a hora), o dinheiro cresceria sem limite? Descobriu que não: o valor se aproximava de um número fixo, cerca de 2,718. Era o primeiro olhar para o número **e**, que hoje aparece em quase toda a ciência.
+
+## Hoje
+
+Você usa matemática financeira o tempo todo, mesmo sem notar: ao comparar um preço parcelado com um à vista, ao ver a fatura do cartão, ao escolher uma poupança, ao reclamar de um aumento de preços.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Juros: o aluguel do dinheiro
+
+Quando você aluga uma bicicleta, paga pelo tempo de uso. Quando você "aluga" dinheiro, também: o <Termo cor="azul">juro</Termo> é o preço pelo uso do dinheiro durante um tempo. Quem empresta ganha juros, e quem pega emprestado paga.
+
+Quatro palavras aparecem sempre:
+
+- <Termo cor="azul">Capital (C):</Termo> o dinheiro do começo.
+- <Termo cor="coral">Taxa (i):</Termo> a porcentagem do aluguel, **sempre ligada a um período** ("10% ao mês", "12% ao ano").
+- <Termo cor="verde">Tempo (n):</Termo> quantos períodos passam.
+- <Termo cor="amarelo">Montante (M):</Termo> o que se deve no fim: capital mais juros.
+
+## 2. Simples ou compostos?
+
+Nos **juros simples**, o aluguel é sempre calculado sobre o capital **inicial**. Nos **juros compostos**, os juros de cada período entram no capital e passam a render também: é o "juros sobre juros". Quase todo mundo, na vida real (bancos, cartões, financiamentos, investimentos), usa o composto.
+
+<Brincando titulo="Juros compostos: a bola de neve">
+
+Imagine uma bola de neve rolando morro abaixo. Ela começa pequena. A cada volta, junta neve e fica maior. Na volta seguinte, como já é maior, junta **mais** neve do que na anterior. Cada volta acrescenta uma porcentagem do que a bola já é.
+
+Juros compostos são isso: o juro de cada mês é calculado sobre tudo o que já se acumulou, inclusive os juros anteriores. Já nos simples, a bola de neve é substituída por uma esteira que joga a **mesma quantidade** de neve em cada volta, não importa o tamanho.
+
+</Brincando>
+
+## 3. Dinheiro tem hora marcada
+
+R$ 100 hoje e R$ 100 daqui a um ano **não valem o mesmo**. Hoje, você pode aplicar o dinheiro e ele rende. E no ano que vem, com a inflação, os mesmos R$ 100 compram menos. Por isso, nunca se comparam valores de datas diferentes sem levar os juros em conta.
+
+<Brincando titulo="Valor no tempo: a laranja que apodrece">
+
+Se alguém promete te dar uma laranja agora ou uma laranja daqui a um mês, você prefere agora: dá para comer, plantar ou trocar. O dinheiro é parecido, só que melhor: não apodrece, e pode **render** enquanto espera.
+
+Dizer "R$ 1.000 hoje valem R$ 1.100 daqui a um mês" (a 10% ao mês) é só uma forma de dizer que a **espera tem preço**. Esse preço é a taxa de juros.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Você deve R$ 1.000 a 10% ao mês, com juros sobre juros, e fica 2 meses sem pagar. Quanto deve?"
+  opcoes={['R$ 1.200', 'R$ 1.210', 'R$ 1.100']}
+  correta={1}
+  explicacao="No 1º mês a dívida vira 1.000 × 1,10 = 1.100. No 2º mês, os 10% incidem sobre 1.100 (e não sobre 1.000): 1.100 × 1,10 = 1.210. Os 10 reais a mais que R$ 1.200 são os 'juros sobre juros': 10% de 100."
+>
+
+Compare a reta azul (simples) com a curva coral (composto):
+
+<JurosSimplesECompostos />
+
+Com 1.000 reais a 5% ao mês, perceba que nos primeiros meses as linhas quase se confundem, mas depois a curva se afasta cada vez mais. Aumente o tempo para 60 meses e veja o tamanho da diferença.
+
+Agora o palpite do começo. Quanto você deve depois de 2 meses?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['R$ 1.200', 'R$ 1.210', 'R$ 1.100']}
+  correta={1}
+  seAcertou="Certo: R$ 1.210. O segundo mês rende 10% sobre 1.100, e não sobre 1.000."
+  seErrou="O certo é R$ 1.210. Os R$ 1.200 seriam juros simples (10% de 1.000 duas vezes). Com juros compostos, no 2º mês os 10% incidem sobre 1.100, que dá 110, e não 100."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Porcentagem e fator: a base de tudo
+
+Quase tudo em matemática financeira vira **multiplicação por um fator**. Um aumento de p% multiplica por 1 + p/100. Um desconto de p% multiplica por 1 − p/100.
+
+- Aumento de 10%: × 1,10.
+- Aumento de 25%: × 1,25.
+- Desconto de 20%: × 0,80.
+- Desconto de 8%: × 0,92.
+
+Para acumular várias variações seguidas, **multiplique os fatores**. Subir 20% e depois cair 20% dá 1,2 × 0,8 = 0,96. O preço fica 4% **abaixo** do início, porque a queda de 20% é sobre um valor maior.
+
+<Brincando titulo="Fator: a regra de três do dinheiro">
+
+Pense no fator como um **multiplicador de sorte**. Se um preço de R$ 200 sobe 10%, o fator é 1,10, e 200 × 1,10 = 220. Você não precisa calcular "10% de 200" e depois somar: multiplicar por 1,10 já faz as duas coisas.
+
+E para descontos, o fator é menor que 1: pagar "só 80%" do preço é multiplicar por 0,80. Variações seguidas viram multiplicações seguidas, sem somar porcentagens.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um produto de R$ 250 tem 8% de desconto à vista. Qual o preço final?">
+  <Passo>Desconto de 8% é pagar 92% do preço: fator 0,92.</Passo>
+  <Passo>250 × 0,92 = 230.</Passo>
+  <Passo>Preço final: **R$ 230**. O desconto foi de R$ 20.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um produto de R$ 250 tem 8% de desconto. Qual o preço final, em reais?" resposta="230" dica="Multiplique por 0,92." resolucao="250 × 0,92 = 230." />
+
+<Exercicio enunciado="Um preço sobe 20% e depois cai 20%. Qual a variação final, em porcentagem? (use sinal de menos se for queda)" resposta="-4" dica="Multiplique os fatores 1,2 e 0,8." resolucao="1,2 × 0,8 = 0,96, uma queda de 4%." />
+
+## Juros simples
+
+Nos <Termo cor="azul">juros simples</Termo>, o juro de cada período é sempre o mesmo, calculado sobre o capital inicial:
+
+<Formula>
+  <Linha>J = C · i · n</Linha>
+  <Linha>M = C · (1 + i·n)</Linha>
+</Formula>
+
+O montante forma uma **progressão aritmética**: a cada período soma-se o mesmo valor C·i. O gráfico é uma **reta**.
+
+<ExemploResolvido titulo="R$ 2.000 a 3% ao mês, juros simples, por 5 meses">
+  <Passo>Juro de cada mês: 2.000 × 0,03 = R$ 60.</Passo>
+  <Passo>Em 5 meses: 5 × 60 = R$ 300 de juros.</Passo>
+  <Passo>Montante: 2.000 + 300 = **R$ 2.300**.</Passo>
+  <Passo>Pela fórmula: 2.000 × (1 + 0,03·5) = 2.000 × 1,15 = 2.300 ✓.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto rendem de juros simples R$ 2.000 a 3% ao mês, durante 5 meses? (em reais)" resposta="300" dica="J = C·i·n." resolucao="2.000 × 0,03 × 5 = 300." />
+
+<Exercicio enunciado="Quantos meses leva para dobrar um capital a juros simples de 5% ao mês?" resposta="20" dica="Dobrar é render 100% do capital: 5% × n = 100%." resolucao="0,05·n = 1, então n = 20 meses." />
+
+## Juros compostos
+
+Nos <Termo cor="coral">juros compostos</Termo>, o montante de cada período é o anterior multiplicado por (1 + i). Isso é uma **progressão geométrica** de razão 1 + i, e o montante é:
+
+<Formula>
+  <Linha>M = C · (1 + i)ⁿ</Linha>
+</Formula>
+
+O gráfico é uma **curva exponencial**. No começo, é parecida com a reta dos juros simples (no primeiro período são iguais). Com o tempo, a curva se afasta cada vez mais, porque os juros vão rendendo juros.
+
+<Brincando titulo="Montante composto: a fila de multiplicações">
+
+Pense num elevador que só multiplica. Você entra com R$ 1.000 e, a cada mês, ele multiplica seu dinheiro por 1,10. No 1º andar: 1.100. No 2º: 1.210. No 3º: 1.331. Cada andar usa o resultado do anterior.
+
+Em vez de apertar o botão n vezes, a fórmula M = C·(1 + i)ⁿ faz tudo de uma vez: multiplica C por 1,10 elevado a n.
+
+</Brincando>
+
+<ExemploResolvido titulo="R$ 2.000 a 5% ao mês, juros compostos, por 2 meses">
+  <Passo>Fator mensal: 1 + 0,05 = 1,05.</Passo>
+  <Passo>Em 2 meses: 1,05² = 1,1025.</Passo>
+  <Passo>Montante: 2.000 × 1,1025 = **R$ 2.205**.</Passo>
+  <Passo>Juros: 205. Com juros simples, seriam 200: os 5 reais a mais são "juros sobre juros".</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="R$ 1.000 a 10% ao mês, juros compostos, por 2 meses. Quanto vira, em reais?" resposta="1210" dica="1.000 × 1,1²." resolucao="1,1² = 1,21 e 1.000 × 1,21 = 1.210." />
+
+<Exercicio enunciado="R$ 2.000 a 5% ao mês, juros compostos, por 2 meses. Quanto vira, em reais?" resposta="2205" dica="2.000 × 1,05²." resolucao="1,05² = 1,1025 e 2.000 × 1,1025 = 2.205." />
+
+<Exercicio enunciado="Em quantos meses R$ 100 viram R$ 121 a 10% ao mês, com juros compostos?" resposta="2" dica="100 × 1,1ⁿ = 121." resolucao="1,1² = 1,21, então n = 2 meses." />
+
+<Aprofundar titulo="A regra dos 72">
+
+Quanto tempo leva para um dinheiro **dobrar** a juros compostos? Uma aproximação muito usada: divida 72 pela taxa (em porcentagem por período). A 6% ao ano, dobra em cerca de 72 ÷ 6 = 12 anos. A 12% ao mês, em cerca de 6 meses.
+
+Isso funciona porque, para taxas pequenas, o logaritmo de (1 + i) é parecido com i, e ln 2 ≈ 0,693. O 72 é escolhido porque tem muitos divisores (2, 3, 4, 6, 8, 9, 12...), então a conta de cabeça sai fácil. Para taxas próximas de 8%, é bem precisa. Para taxas muito altas, perde precisão.
+
+</Aprofundar>
+
+## Acumulando taxas
+
+Uma taxa por um período **não** vira outra por um período maior só multiplicando. Se algo sobe 10% ao mês durante 3 meses, o fator acumulado é 1,1 × 1,1 × 1,1 = 1,331, ou seja, **33,1%**, e não 30%. Em geral:
+
+<Formula>
+  <Linha>taxa acumulada de k períodos = (1 + i)ᵏ − 1</Linha>
+</Formula>
+
+Para comparar uma taxa mensal com uma anual, é preciso traduzir: 1% ao mês acumula (1,01)¹² − 1 ≈ 12,7% ao ano, e 2% ao mês acumula cerca de 26,8% ao ano. Dizer "24% ao ano" só multiplicando por 12 **subestima** a taxa real.
+
+<TaxaMensalEAnual />
+
+<Brincando titulo="Taxa acumulada: o aumento em degraus">
+
+Numa escada rolante, cada degrau sobe 10% da altura em que você está. Depois de 3 degraus, você não subiu 30% da altura inicial: subiu 33,1%, porque cada degrau parte de uma altura maior que o anterior.
+
+Por isso, taxas ao longo do tempo se multiplicam, não se somam. Somar só dá certo para taxas muito pequenas, onde a diferença some.
+
+</Brincando>
+
+<ExemploResolvido titulo="Qual a taxa acumulada de 10% ao mês em 3 meses?">
+  <Passo>Fator de um mês: 1,10.</Passo>
+  <Passo>Fator de 3 meses: 1,10³ = 1,331.</Passo>
+  <Passo>Taxa acumulada: 1,331 − 1 = 0,331, ou **33,1%**.</Passo>
+  <Passo>Não são 30%: os 3,1 pontos a mais vêm dos juros sobre juros.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a taxa acumulada, em porcentagem, de 10% ao mês durante 3 meses?" resposta="33,1" dica="1,1³ − 1." resolucao="1,1³ = 1,331, então a taxa é 33,1%." />
+
+<Exercicio enunciado="Um preço sobe 10% ao ano durante 2 anos. Qual a taxa acumulada, em porcentagem?" resposta="21" dica="1,1² − 1." resolucao="1,1² = 1,21, ou seja, 21%." />
+
+## Parcelado ou à vista?
+
+Comprar parcelado sem entender os juros custa caro. Pense assim: ao parcelar, você está **tomando um empréstimo** do vendedor, e as parcelas pagam esse empréstimo com juros. Para saber o preço do empréstimo, descubra a **taxa escondida** nas parcelas.
+
+Exemplo: um produto custa R$ 1.000 à vista. A loja oferece R$ 400 de entrada e R$ 660 em 30 dias. Na prática, você pega R$ 600 emprestados (1.000 − 400) e devolve R$ 660 um mês depois. O juro é 60 sobre 600: **10% ao mês**.
+
+<TaxaEscondidaNoParcelado />
+
+<Brincando titulo="Taxa escondida: o empréstimo disfarçado">
+
+Seu amigo compra um jogo de R$ 100 à vista. Você oferece "pagar depois": R$ 110 no mês seguinte. Para ele, isso é como te emprestar R$ 100 e receber R$ 110 de volta. Ele cobrou 10% sem usar a palavra "juros".
+
+O parcelamento faz o mesmo, só que com vários pagamentos pequenos. A pergunta é sempre: **quanto você deve de verdade e quanto vai devolver**?
+
+</Brincando>
+
+Um aviso: "sem juros" quase sempre não é de graça. O preço à vista pode ter um **desconto** que some no parcelado, e esse desconto perdido é o juro escondido.
+
+<ExemploResolvido titulo="À vista R$ 900 ou 12 × R$ 90 'sem juros'">
+  <Passo>Total parcelado: 12 × 90 = R$ 1.080.</Passo>
+  <Passo>Diferença para o à vista: 1.080 − 900 = R$ 180.</Passo>
+  <Passo>Proporção: 180 ÷ 900 = 0,20, ou **20% a mais** só por parcelar.</Passo>
+  <Passo>Mesmo "sem juros", há um custo: o desconto do à vista que você deixou de ganhar.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um produto custa R$ 1.000 à vista. No parcelado: R$ 400 de entrada e R$ 660 em 30 dias. Qual a taxa de juros mensal escondida, em porcentagem?" resposta="10" dica="Financiado: 1.000 − 400 = 600. Devolve 660." resolucao="Juro de 60 sobre 600: 60 ÷ 600 = 0,10, ou 10% ao mês." />
+
+<Exercicio enunciado="Um produto custa R$ 900 à vista ou 12 parcelas de R$ 90. Quantos por cento o parcelado custa a mais?" resposta="20" dica="Total parcelado: 12 × 90 = 1.080." resolucao="1.080 ÷ 900 = 1,2, ou seja, 20% a mais." />
+
+## O rotativo do cartão
+
+Quando você paga só **parte** da fatura do cartão, o resto vira dívida no **rotativo**, com a taxa mais alta do mercado. Para ter ideia, uma taxa de 14% ao mês parece pequena, mas acumula (1,14)¹² − 1 ≈ 380% ao ano. A dívida cresce como uma PG.
+
+<RotativoDoCartao />
+
+Experimente: com dívida de R$ 1.000 e juros de 12% ao mês, pagar R$ 100 por mês não zera a dívida, pois os juros do primeiro mês já são R$ 120. A dívida só diminui quando o pagamento **passa dos juros do mês**.
+
+<ExemploResolvido titulo="Fatura de R$ 1.000 que não é paga por 3 meses, a 10% ao mês">
+  <Passo>Fator mensal: 1,10. Em 3 meses: 1,10³ = 1,331.</Passo>
+  <Passo>Dívida: 1.000 × 1,331 = **R$ 1.331**.</Passo>
+  <Passo>Os juros foram R$ 331, mais do que os R$ 300 que somar 10% três vezes sugere.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma dívida de R$ 1.000 cresce 10% ao mês, sem ser paga, por 3 meses. Quanto vira, em reais?" resposta="1331" dica="1.000 × 1,1³." resolucao="1,1³ = 1,331, e 1.000 × 1,331 = 1.331." />
+
+<Aprofundar titulo="Por que o juro do cartão é tão alto">
+
+O rotativo é um empréstimo **sem garantia** e sem análise caso a caso: o banco não sabe se vai receber, então cobra caro para compensar quem não paga. Além disso, ele se acumula depressa: taxas de mais de 10% ao mês são normais, e juros compostos a essa taxa multiplicam a dívida por mais de 3 em um ano.
+
+A regra de ouro: pagar a fatura **inteira** evita o rotativo. Se for inevitável parcelar a dívida, usar uma modalidade com taxa menor (como um empréstimo pessoal) quase sempre custa bem menos.
+
+</Aprofundar>
+
+## Guardar um pouco todo mês
+
+E se, em vez de dever, você **guardar** R$ 100 por mês? Cada depósito rende a partir do mês em que foi feito. O primeiro rende por mais tempo que o último. O montante final é a soma de uma **progressão geométrica**:
+
+<Formula>
+  <Linha>M = A · ((1 + i)ⁿ − 1) ÷ i</Linha>
+</Formula>
+
+onde A é o valor guardado a cada mês (no fim do mês), i a taxa mensal e n o número de meses.
+
+<PoupandoTodoMes />
+
+<Brincando titulo="Guardar todo mês: o pé-de-meia que cresce">
+
+Você planta uma semente por mês num canteiro. A semente plantada no 1º mês cresce por muito tempo e vira uma árvore grande. A plantada no último mês mal brotou. A colheita final é a soma de árvores de tamanhos diferentes, cada uma crescendo pelos juros do tempo que teve.
+
+A fórmula só soma essas "árvores", uma PG: a primeira vale A·(1+i)ⁿ⁻¹, a segunda A·(1+i)ⁿ⁻², e assim até A.
+
+</Brincando>
+
+<ExemploResolvido titulo="Guardar R$ 100 no fim de cada um de 3 meses, a 10% ao mês">
+  <Passo>O depósito do 1º mês rende 2 meses: 100 × 1,1² = 121.</Passo>
+  <Passo>O do 2º mês rende 1 mês: 100 × 1,1 = 110.</Passo>
+  <Passo>O do 3º mês é só entregue: 100.</Passo>
+  <Passo>Soma: 121 + 110 + 100 = **R$ 331**. Pela fórmula: 100·(1,1³ − 1) ÷ 0,1 = 100·0,331 ÷ 0,1 = 331 ✓.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Guardando R$ 100 no fim de cada mês, a 10% ao mês, quanto há depois de 3 meses? (em reais)" resposta="331" dica="Some 121, 110 e 100." resolucao="100·1,21 + 100·1,1 + 100 = 331." />
+
+## A inflação
+
+A <Termo cor="coral">inflação</Termo> é o aumento geral dos preços. Se ela é de 6% ao ano, uma cesta que custa R$ 100 hoje custará R$ 106 no ano que vem, R$ 112,36 no seguinte, e assim (uma PG). O dinheiro parado vai comprando cada vez menos: R$ 100 guardados valem, em poder de compra, 100 ÷ 1,06 ≈ R$ 94,34 daqui a um ano.
+
+<InflacaoCorroi />
+
+Por isso se fala em rendimento **real**: o que sobra depois de descontar a inflação. Um investimento que rende 8% ao ano com inflação de 6% rende, de verdade, cerca de 1,08 ÷ 1,06 − 1 ≈ 1,9% ao ano.
+
+<ExemploResolvido titulo="Inflação de 5% ao ano durante 2 anos">
+  <Passo>Fator anual: 1,05. Em 2 anos: 1,05² = 1,1025.</Passo>
+  <Passo>O que custa R$ 100 hoje custará 100 × 1,1025 = **R$ 110,25**.</Passo>
+  <Passo>A inflação acumulada foi de 10,25%, e não 10%.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com inflação de 5% ao ano, quanto passa a custar em 2 anos o que hoje custa R$ 100? (em reais)" resposta="110,25" dica="100 × 1,05²." resolucao="1,05² = 1,1025, e 100 × 1,1025 = 110,25." />
+
+<Exercicio enunciado="Com inflação de 10% ao ano, quanto passa a custar em 1 ano o que hoje custa R$ 50? (em reais)" resposta="55" dica="Multiplique por 1,1." resolucao="50 × 1,1 = 55." />
+
+## Erros comuns
+
+- **Somar porcentagens** de períodos seguidos. As taxas se multiplicam: 10% três vezes dá 33,1%.
+- **Misturar períodos:** usar taxa ao mês com tempo em anos. Taxa e tempo precisam estar na mesma unidade.
+- **Achar que "sem juros" é de graça.** Compare sempre com o preço à vista.
+- **Esquecer a inflação** ao comparar valores de épocas diferentes.
+- **Pagar só o mínimo da fatura**, deixando o rotativo crescer como PG.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual o montante de R$ 1.000 a juros simples de 2% ao mês, em 10 meses?',
+    opcoes: ['R$ 1.200', 'R$ 1.219', 'R$ 1.020'],
+    correta: 0,
+    explicacao: 'J = 1.000 × 0,02 × 10 = 200, e M = 1.200. (R$ 1.219 seria o composto.)',
+  },
+  {
+    enunciado: 'Qual o montante de R$ 1.000 a juros compostos de 10% ao mês, em 2 meses?',
+    opcoes: ['R$ 1.200', 'R$ 1.210', 'R$ 1.100'],
+    correta: 1,
+    explicacao: 'M = 1.000 × 1,1² = 1.000 × 1,21 = R$ 1.210.',
+  },
+  {
+    enunciado: 'Os juros simples formam que tipo de sequência de montantes?',
+    opcoes: ['Progressão aritmética', 'Progressão geométrica', 'Nenhuma'],
+    correta: 0,
+    explicacao: 'Soma-se o mesmo juro (C·i) a cada período: é uma PA, de gráfico reto.',
+  },
+  {
+    enunciado: 'Qual a taxa acumulada de 20% ao mês durante 2 meses?',
+    opcoes: ['40%', '44%', '22%'],
+    correta: 1,
+    explicacao: '1,2² = 1,44, ou seja, 44%. (40% é a soma errada das taxas.)',
+  },
+  {
+    enunciado: 'Um preço de R$ 200 sobe 10%. Qual o novo preço?',
+    opcoes: ['R$ 210', 'R$ 220', 'R$ 202'],
+    correta: 1,
+    explicacao: '200 × 1,10 = 220.',
+  },
+  {
+    enunciado: 'Um preço sobe 50% e depois cai 50%. O resultado é:',
+    opcoes: ['igual ao inicial', '25% abaixo do inicial', '25% acima do inicial'],
+    correta: 1,
+    explicacao: '1,5 × 0,5 = 0,75, ou seja, 25% abaixo do preço inicial.',
+  },
+  {
+    enunciado: 'Qual a taxa anual equivalente, aproximada, a 2% ao mês com juros compostos?',
+    opcoes: ['24%', '26,8%', '30%'],
+    correta: 1,
+    explicacao: '1,02¹² ≈ 1,268, ou seja, cerca de 26,8% ao ano. Multiplicar por 12 (24%) subestima.',
+  },
+  {
+    enunciado: 'Um produto custa R$ 500 à vista, ou R$ 100 de entrada mais R$ 440 em 30 dias. Qual a taxa de juros mensal escondida?',
+    opcoes: ['10%', '8%', '40%'],
+    correta: 0,
+    explicacao: 'Financia-se 500 − 100 = 400 e devolve-se 440. O juro é 40 sobre 400, ou 10% ao mês.',
+  },
+  {
+    enunciado: 'Numa dívida do cartão, os juros do mês são R$ 120 e você paga R$ 100. O que acontece com a dívida?',
+    opcoes: ['Diminui', 'Cresce, pois o pagamento é menor que os juros', 'Fica igual'],
+    correta: 1,
+    explicacao: 'Se o pagamento não cobre nem os juros do mês, o que sobra de juros é somado à dívida.',
+  },
+  {
+    enunciado: 'Guardando R$ 100 no fim de cada mês a 10% ao mês, quanto você tem após 3 meses?',
+    opcoes: ['R$ 300', 'R$ 331', 'R$ 363'],
+    correta: 1,
+    explicacao: '121 + 110 + 100 = 331. Cada depósito rende pelo tempo que ficou guardado.',
+  },
+  {
+    enunciado: 'Com inflação de 8% ao ano, o que custa R$ 100 hoje custará em 2 anos:',
+    opcoes: ['R$ 116', 'R$ 116,64', 'R$ 108'],
+    correta: 1,
+    explicacao: '100 × 1,08² = 100 × 1,1664 = R$ 116,64.',
+  },
+  {
+    enunciado: 'Qual a ideia central dos juros compostos?',
+    opcoes: ['Os juros são sempre iguais', 'Os juros rendem juros', 'Só o capital rende'],
+    correta: 1,
+    explicacao: 'Os juros de cada período entram no capital e passam a render também (juros sobre juros).',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Juros** são o aluguel do dinheiro. Capital C, taxa i (sempre por período), tempo n, montante M = C + J.
+- **Fator:** aumento de p% multiplica por 1 + p/100; desconto por 1 − p/100. Variações seguidas se multiplicam.
+- **Simples:** J = C·i·n e M = C·(1 + i·n). É uma PA (reta).
+- **Compostos:** M = C·(1 + i)ⁿ. É uma PG (curva exponencial), com juros sobre juros.
+- **Taxa acumulada:** (1 + i)ᵏ − 1. Ex.: 10% ao mês por 3 meses = 33,1%; 2% ao mês ≈ 26,8% ao ano.
+- **Parcelado × à vista:** ache a taxa escondida. "Sem juros" quase sempre tem custo.
+- **Rotativo:** juros muito altos; só diminui a dívida o pagamento acima dos juros do mês.
+- **Guardar todo mês:** M = A·((1 + i)ⁿ − 1) ÷ i, soma de uma PG. **Inflação** corrói o dinheiro parado.
+
+**Um pouco de história.** O Código de Hamurabi, de cerca de 1750 a.C., já fixava limites para os juros. Em 1683, Jacob Bernoulli estudou os juros compostos e deu o primeiro passo para o número e. Hoje, os juros compostos movem cartões, financiamentos e investimentos no mundo todo.
+
+</Resumo>
+
+Quem financia um carro ou uma casa paga em parcelas, e há mais de um jeito de dividir a dívida: é o assunto dos sistemas de amortização, como Price e SAC. Daqui dá para seguir por estas estações:
+
+<Conexoes />
+
+</Etapa>
