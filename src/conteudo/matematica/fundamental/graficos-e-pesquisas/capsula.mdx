@@ -1,0 +1,433 @@
+import AmostraEnviesada from '../../../../components/simulacoes/AmostraEnviesada'
+import MargemDaPesquisa from '../../../../components/simulacoes/MargemDaPesquisa'
+import CortarOEixo from '../../../../components/simulacoes/CortarOEixo'
+import QualGrafico from '../../../../components/simulacoes/QualGrafico'
+import FaixasDoHistograma from '../../../../components/simulacoes/FaixasDoHistograma'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Sampling (statistics), Margin of error, William Playfair, Histogram, The Literary Digest, Misleading graph), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Em 1936, uma revista americana fez uma pesquisa eleitoral **gigantesca**: recebeu **2,4 milhões de respostas**. Mesmo assim, previu o vencedor **errado**. No mesmo ano, um jovem pesquisador, com **muito menos gente** (algumas dezenas de milhares), acertou. Como um número tão grande de respostas pode falhar?
+
+A resposta está em **quem foi perguntado**. Uma pesquisa não vale pelo tamanho, mas por **como a amostra foi escolhida**. Hoje somos bombardeados por **pesquisas, gráficos e estatísticas** (de eleições, de saúde, de consumo), e saber ler cada um com olhar crítico é uma habilidade essencial para **não ser enganado**.
+
+<Palpite
+  chave="inicial"
+  pergunta="Uma pesquisa de rua foi feita só na porta de uma academia sobre o hábito de se exercitar. O resultado vale para toda a cidade?"
+  opcoes={['Sim, desde que tenham perguntado a muita gente', 'Não, a amostra é enviesada', 'Só vale se o gráfico for de pizza']}
+/>
+
+Nesta cápsula você aprende a **planejar uma pesquisa**, a escolher **população e amostra**, a entender a **margem de erro**, a **escolher o gráfico certo** e a **identificar gráficos que enganam**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A estatística nasceu para contar gente e acabou virando a linguagem das decisões.
+
+<LinhaDoTempo marcos={[
+  { ano: '1786', texto: 'William Playfair inventa o gráfico de linhas e o de barras para mostrar economia.' },
+  { ano: '1801', texto: 'Playfair cria o gráfico de pizza.' },
+  { ano: '1858', texto: 'Florence Nightingale usa um gráfico circular colorido para convencer o governo a melhorar hospitais.' },
+  { ano: '1891', texto: 'Karl Pearson dá o nome de histograma a um gráfico de faixas.' },
+  { ano: '1936', texto: 'A pesquisa eleitoral da revista Literary Digest erra feio, apesar de 2,4 milhões de respostas.' },
+]} />
+
+## Playfair e os primeiros gráficos
+
+Até o final do século XVIII, os números ficavam só em tabelas. O escocês **William Playfair** (1759 a 1823) percebeu que um **desenho** deixava o padrão visível de uma vez. Em **1786**, publicou um atlas comercial com os primeiros **gráficos de linhas e de barras**, e em **1801** apresentou o **gráfico de pizza**. A estatística ganhou olhos.
+
+## Florence Nightingale e o diagrama das rosas
+
+Na guerra da Crimeia (1853 a 1856), a enfermeira inglesa **Florence Nightingale** descobriu que **mais soldados morriam de doenças e falta de higiene** do que de ferimentos. Para convencer governantes, desenhou um **gráfico circular** com fatias coloridas, em **1858**, que mostrava o problema de forma impossível de ignorar. As reformas sanitárias que se seguiram **salvaram muitas vidas**.
+
+## O fiasco de 1936
+
+Em 1936, a revista **Literary Digest** mandou milhões de cartas para prever a eleição presidencial dos Estados Unidos, usando listas de **assinantes de revistas, donos de carros e de telefones**. Naquele tempo, esse grupo era **mais rico** que a média, e a previsão errou o vencedor. **George Gallup**, com uma amostra bem menor, mas **mais representativa**, acertou. A lição ficou: **como escolher quem entra pesa mais do que quantas pessoas entram**.
+
+## O histograma
+
+O nome **histograma** foi dado pelo estatístico britânico **Karl Pearson** em **1891**, para um gráfico em que as barras **se tocam** e cada uma conta quantos dados caem numa **faixa de valores**.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. População e amostra
+
+Quando queremos conhecer um grupo grande (todos os alunos do Brasil, todos os eleitores de uma cidade), **perguntar a todos** costuma ser impossível ou caro demais. Então perguntamos a **uma parte**:
+
+- **População**: o grupo inteiro que queremos conhecer.
+- **Amostra**: a parte da população que é realmente consultada.
+
+Um **censo** pergunta a todos (como o Censo do IBGE). Uma **pesquisa por amostragem** pergunta a uma parte.
+
+## 2. A amostra precisa parecer a população
+
+Uma amostra boa é uma **versão pequena** da população, com **as mesmas proporções**: de idades, de regiões, de rendas. Quando isso falha, o resultado é **enviesado**.
+
+<Brincando titulo="Amostra: a colher de sopa">
+
+Para saber se a sopa está salgada, você **mexe a panela** e prova **uma colher**. Se não mexer e pegar só o que está **no fundo**, o resultado engana, porque o sal ficou lá. A colher é a **amostra**, a panela é a **população**. Mexer a panela é **sortear** de forma justa: todos os pedaços têm a mesma chance de cair na colher.
+
+</Brincando>
+
+## 3. Quanto mais gente, menos erro, mas só se for sorteado
+
+Uma amostra **sorteada** e **maior** fica mais perto da verdade. A diferença possível entre a amostra e a população tem um nome: **margem de erro**. Mas uma amostra **enorme e enviesada** continua errada.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Numa escola, os alunos que ficam perto da porta preferem mais a opção A do que os do fundo. Perguntar só a quem está perto da porta dá um resultado..."
+  opcoes={['igual à escola inteira', 'maior que o real para A (enviesado)', 'menor que o real para A']}
+  correta={1}
+  explicacao="Quem está perto da porta prefere mais a opção A, então esse grupo exagera a preferência. Sorteando entre todos, o resultado fica perto do real."
+>
+
+Compare uma amostra sorteada com uma amostra de conveniência:
+
+<AmostraEnviesada />
+
+Agora veja como o tamanho da amostra controla a margem de erro:
+
+<MargemDaPesquisa />
+
+Volte ao palpite do começo: a pesquisa na porta da academia vale para toda a cidade?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Sim, desde que tenham perguntado a muita gente', 'Não, a amostra é enviesada', 'Só vale se o gráfico for de pizza']}
+  correta={1}
+  seAcertou="Certo: quem está na academia já se exercita mais que a média. Perguntar a mais gente do mesmo lugar não conserta o viés."
+  seErrou="O certo é que a amostra é enviesada: quem frequenta academia já se exercita mais que a média da cidade. Perguntar a mais gente do mesmo lugar só repete o erro."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Planejando uma pesquisa
+
+Toda pesquisa bem feita passa por **etapas**:
+
+1. **Pergunta**: o que quero descobrir?
+2. **População**: de quem quero falar?
+3. **Amostra**: quantos e como sortear?
+4. **Questionário**: perguntas **neutras** e claras.
+5. **Coleta**: anotar as respostas com cuidado.
+6. **Organização**: tabelas e gráficos.
+7. **Análise e conclusão**: o que os dados dizem (e o que **não** dizem).
+
+<ExemploResolvido titulo="Escolhendo população e amostra">
+  <Passo>Uma escola quer saber se os alunos aprovam o novo horário. Ela tem 600 alunos.</Passo>
+  <Passo>A **população** são os 600 alunos. A **amostra** poderia ser 60 alunos sorteados.</Passo>
+  <Passo>Fração da amostra: 60 ÷ 600 = **10%** da população.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma cidade tem 5.000 eleitores e a pesquisa consulta 500. Que porcentagem da população foi consultada?" resposta="10" dica="500 ÷ 5.000." resolucao="500 ÷ 5.000 = 0,10 = 10%." />
+
+## Tipos de amostragem
+
+Há várias maneiras de escolher a amostra:
+
+- **Aleatória simples**: sorteio entre todos, cada pessoa com a mesma chance.
+- **Estratificada**: divide-se a população em grupos (os **estratos**: homens e mulheres, regiões, idades) e sorteia-se em cada grupo **na mesma proporção** em que ele aparece.
+- **Por conveniência**: pergunta-se a quem está **mais fácil**. É rápida, mas costuma ser **enviesada**.
+- **Voluntária**: respondem só os que **querem**, como enquetes na internet. Também costuma ser enviesada, porque quem se anima a responder tem opiniões mais fortes.
+
+<Brincando titulo="Estratificada: a vitamina com a mesma proporção">
+
+Você quer fazer uma vitamina que tenha o gosto da feira inteira, que tem 60% de bananas e 40% de morangos. Se pegar frutas **ao acaso** num monte, pode sair só banana por azar. Mais seguro é **pegar 6 bananas e 4 morangos**, mantendo as proporções. Amostra estratificada é isso: **garantir a mesma proporção** de cada grupo da população.
+
+</Brincando>
+
+<ExemploResolvido titulo="Amostra estratificada">
+  <Passo>Uma escola tem 600 alunas e 400 alunos (1.000 no total) e vai consultar uma amostra de 100.</Passo>
+  <Passo>As alunas são 600 ÷ 1.000 = 60% e os alunos são 40%.</Passo>
+  <Passo>Na amostra: 60% de 100 = **60 alunas** e **40 alunos**, sorteados dentro de cada grupo.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma escola tem 600 alunas e 400 alunos. Numa amostra estratificada de 100 estudantes, quantas devem ser alunas?" resposta="60" dica="Mantenha a proporção de 60%." resolucao="60% de 100 = 60 alunas." />
+
+## Viés: quando a pesquisa engana sem querer
+
+O **viés** é um erro que empurra sempre o resultado para um lado. Alguns exemplos:
+
+- **Viés de seleção**: a amostra não representa a população (a academia, o ponto de ônibus, a internet).
+- **Pergunta induzida**: "Você não concorda que o preço está absurdo?" já sugere a resposta.
+- **Não resposta**: quem não responde pode ter opinião diferente de quem responde.
+- **Memória e vergonha**: pessoas mentem em perguntas sensíveis ou esquecem detalhes.
+
+<Exercicio enunciado="Quando uma pesquisa é feita só entre quem frequenta uma academia, ela tem que tipo de viés? Responda: 1 se for viés de seleção, 2 se for pergunta induzida." resposta="1" dica="O problema está em quem foi escolhido." resolucao="É viés de seleção: a amostra não representa a população." />
+
+## Margem de erro
+
+Mesmo uma amostra bem sorteada **não é exatamente igual** à população. A **margem de erro** diz o quanto o resultado pode se afastar do real. Uma regra prática, com 95% de confiança, é:
+
+<Formula>
+  <Linha>margem de erro ≈ 1 ÷ √n</Linha>
+</Formula>
+
+em que n é o número de pessoas da amostra. Por exemplo, com **400 pessoas**, a margem é 1 ÷ 20 = 0,05, ou **5 pontos percentuais**. Com **2.500**, 1 ÷ 50 = 0,02, ou **2 pontos**.
+
+<Brincando titulo="Margem de erro: o jogo de atirar no alvo">
+
+Imagine atirar dardos num alvo. Com **poucos dardos** (amostra pequena), a média dos tiros fica meio espalhada em volta do centro. Com **muitos dardos**, a média se aproxima cada vez mais do centro. A margem de erro mede **o tamanho dessa nuvem de erros**. Para reduzir a nuvem pela metade, são necessários **quatro vezes mais dardos**, porque o erro diminui com a **raiz** do número de dardos.
+
+</Brincando>
+
+<ExemploResolvido titulo="Lendo uma pesquisa eleitoral">
+  <Passo>Uma pesquisa com 2.500 pessoas dá o candidato A com 42% e o B com 40%. A margem de erro é de cerca de 2 pontos.</Passo>
+  <Passo>O resultado de A pode estar entre 40% e 44%, e o de B entre 38% e 42%.</Passo>
+  <Passo>As faixas **se sobrepõem** (40% a 42%), então não dá para dizer com segurança quem está na frente: é um **empate técnico**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual é a margem de erro aproximada, em pontos percentuais, de uma pesquisa com 400 pessoas?" resposta="5" dica="1 ÷ √400 = 1 ÷ 20." resolucao="1 ÷ 20 = 0,05, ou 5 pontos." />
+
+<Exercicio enunciado="Qual é a margem de erro aproximada, em pontos, de uma pesquisa com 2.500 pessoas?" resposta="2" dica="√2.500 = 50." resolucao="1 ÷ 50 = 0,02, ou 2 pontos." />
+
+<Exercicio enunciado="Quantas pessoas são necessárias para uma margem de erro de cerca de 5 pontos?" resposta="400" dica="1 ÷ √n = 0,05, então √n = 20." resolucao="√n = 20, logo n = 400." />
+
+## Tipos de dado e de gráfico
+
+Os dados podem ser:
+
+- **Qualitativos** (categorias): cor favorita, marca, cidade.
+- **Quantitativos discretos** (contagens): número de irmãos, de gols.
+- **Quantitativos contínuos** (medidas): altura, peso, tempo.
+
+Cada tipo de pergunta pede um gráfico:
+
+- **Linha**: como algo muda **ao longo do tempo**.
+- **Barras**: **comparar categorias**. Cada barra é uma categoria separada.
+- **Pizza**: **partes de um todo**, com poucas fatias. A soma é 100%.
+- **Histograma**: como **dados numéricos** se distribuem em **faixas**. As barras se tocam.
+- **Dispersão**: a **relação** entre duas variáveis numéricas (cada ponto é uma pessoa).
+
+<QualGrafico />
+
+<ExemploResolvido titulo="Ângulo de uma fatia da pizza">
+  <Passo>Num gráfico de pizza, 25% das pessoas escolheram a opção A. A pizza toda tem 360°.</Passo>
+  <Passo>Calcule 25% de 360°: 0,25 · 360 = 90.</Passo>
+  <Passo>A fatia de A tem **90°**, um quarto do círculo.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num gráfico de pizza, que ângulo, em graus, tem a fatia de 20%?" resposta="72" dica="20% de 360." resolucao="0,2 · 360 = 72°." />
+
+<Exercicio enunciado="Em uma pesquisa com 1.000 pessoas, 620 preferiram a opção A. Que porcentagem é essa?" resposta="62" dica="620 ÷ 1.000." resolucao="620 ÷ 1.000 = 0,62 = 62%." />
+
+## Histograma e faixas
+
+Para dados numéricos (como idades), o **histograma** agrupa os valores em **faixas** e conta quantos caem em cada uma. A **largura da faixa** muda a aparência do gráfico: faixas muito finas deixam o desenho **serrilhado**, e muito largas **escondem a forma**.
+
+<Brincando titulo="Histograma: caixas de ovos">
+
+Pense em separar ovos por tamanho em caixas. Cada caixa guarda ovos de uma **faixa de peso**: de 50 a 55 g, de 55 a 60 g, e assim por diante. Contando quantos ovos há em cada caixa, você vê **onde estão a maioria**. Se as caixas forem **estreitas demais**, ficam quase todas vazias; se forem **largas demais**, tudo cai na mesma caixa e você perde a informação.
+
+</Brincando>
+
+<FaixasDoHistograma />
+
+<ExemploResolvido titulo="Montando as frequências">
+  <Passo>Uma pesquisa registrou o número de irmãos de 20 alunos: 0 (3 alunos), 1 (8 alunos), 2 (6 alunos), 3 (3 alunos).</Passo>
+  <Passo>A **frequência** é a contagem em cada valor: 3, 8, 6 e 3. A soma é 20.</Passo>
+  <Passo>A **frequência relativa** do valor 1 é 8 ÷ 20 = **40%**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em uma sala de 40 alunos, 12 gostam de futebol. Qual é a frequência relativa dos que gostam de futebol, em porcentagem?" resposta="30" dica="12 ÷ 40." resolucao="12 ÷ 40 = 0,30 = 30%." />
+
+## Gráficos que enganam
+
+Um gráfico pode **mentir sem errar nenhum número**. Os truques mais comuns:
+
+- **Eixo cortado**: o eixo vertical começa num valor alto, e diferenças pequenas parecem enormes.
+- **Escala esquisita**: trechos com tamanhos diferentes.
+- **Desenhos em 3D** ou **áreas** que exageram o tamanho.
+- **Pizza com fatias demais** ou que não somam 100%.
+- **Recorte seletivo** do período, escolhendo só a parte que convém.
+
+<Brincando titulo="Eixo cortado: a lupa que só olha o topo">
+
+Imagine olhar duas torres de 52 m e 55 m **só pelas pontas**, escondendo a parte de baixo atrás de um muro de 50 m. Você enxergaria uma torre de **2 m** e outra de **5 m**: parecem uma **2,5 vezes** maior que a outra, mas na verdade a diferença é de apenas **6%**. Cortar o eixo é esconder a base da torre: **a diferença parece maior do que é**.
+
+</Brincando>
+
+<CortarOEixo />
+
+<ExemploResolvido titulo="Quanto maior é, de verdade?">
+  <Passo>Um gráfico com eixo cortado mostra uma barra de 55 e outra de 52, e a primeira parece muito maior.</Passo>
+  <Passo>A diferença real é 55 − 52 = 3.</Passo>
+  <Passo>3 ÷ 52 ≈ 0,058, ou cerca de **6%**: bem pequena, comparada ao que o desenho sugere.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos por cento, aproximadamente, 55 é maior que 52? (Arredonde para o inteiro.)" resposta="6" dica="(55 − 52) ÷ 52." resolucao="3 ÷ 52 ≈ 0,058, ou cerca de 6%." />
+
+## Medidas que resumem os dados
+
+Ao ler uma pesquisa, olhe também os **resumos** dos números:
+
+- **Média**: soma de todos dividida pela quantidade.
+- **Mediana**: o valor do meio, quando os dados estão em ordem.
+- **Moda**: o valor que mais aparece.
+- **Amplitude**: a diferença entre o maior e o menor.
+
+<ExemploResolvido titulo="Calculando as medidas">
+  <Passo>Os dados são 3, 5, 9, 12 e 20.</Passo>
+  <Passo>Média: (3 + 5 + 9 + 12 + 20) ÷ 5 = 49 ÷ 5 = **9,8**. Mediana (valor do meio): **9**.</Passo>
+  <Passo>Amplitude: 20 − 3 = **17**. Não há moda, porque nenhum valor se repete.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual é a média de 4, 6, 8 e 10?" resposta="7" dica="Some e divida por 4." resolucao="28 ÷ 4 = 7." />
+
+<Exercicio enunciado="Qual é a mediana de 3, 5, 9, 12 e 20?" resposta="9" dica="O valor do meio, com os dados em ordem." resolucao="O terceiro valor é 9." />
+
+<Exercicio enunciado="Qual é a amplitude de 7, 15, 22 e 40?" resposta="33" dica="Maior menos menor." resolucao="40 − 7 = 33." />
+
+<Aprofundar titulo="Por que a margem de erro cai com a raiz de n">
+
+Cada pessoa nova na amostra traz informação, mas **cada vez menos** em relação ao que já temos. A variação de uma média de n valores é a variação de um valor dividida por √n. Por isso, para **dividir o erro por 2**, é preciso **quadruplicar** a amostra, e para dividir por 10, **multiplicar por 100**. É também por isso que pesquisas nacionais usam ~2.000 pessoas: ir para 20.000 custaria dez vezes mais para reduzir o erro só um pouco.
+
+</Aprofundar>
+
+<Aprofundar titulo="Correlação não é causa">
+
+Dois gráficos que sobem juntos **não provam** que um causa o outro. O número de sorvetes vendidos e o de afogamentos sobem juntos no verão, mas o sorvete não afoga ninguém: o **calor** explica os dois. Antes de concluir "A causa B", pergunte se há uma **terceira coisa** (o calor, no exemplo) que afeta as duas.
+
+</Aprofundar>
+
+<Aprofundar titulo="O gráfico de Nightingale">
+
+O gráfico circular de Florence Nightingale dividia cada mês em uma fatia, com **áreas coloridas** para mortes por doença, por ferimentos e por outras causas. O azul (doenças evitáveis) era **enorme** perto do vermelho (ferimentos). Ela comparou o desenho a uma **linguagem para quem não lê tabelas**: políticos que nunca leriam um relatório de 100 páginas entenderam em segundos. É um dos primeiros usos de gráfico para **convencer e mudar políticas**.
+
+</Aprofundar>
+
+<Aprofundar titulo="Pesquisas eleitorais: o que o número diz e não diz">
+
+Uma pesquisa mostra uma **foto** do momento, e não uma previsão do futuro: os eleitores podem mudar de ideia. O número vem com **margem de erro** e com um **nível de confiança** (em geral 95%: em cada 20 pesquisas, uma pode cair fora da margem por azar). Uma pesquisa também pode errar por **não sortear bem** ou por **não alcançar** certos grupos. Lembre-se: **a margem só mede o erro do sorteio**, não o de uma amostra enviesada.
+
+</Aprofundar>
+
+## Para que serve isso
+
+- **Notícias e redes sociais**: avaliar se um gráfico ou uma pesquisa merece confiança.
+- **Eleições e mercado**: entender pesquisas de intenção de voto e de consumo.
+- **Saúde**: testes de remédios e vacinas usam amostras bem planejadas.
+- **Escola e trabalho**: montar uma pesquisa e apresentar dados de forma clara.
+- **Ciência de dados**: toda análise começa pela pergunta: de onde vêm esses dados?
+
+## Erros comuns
+
+- Achar que **amostra grande** é sempre melhor, mesmo enviesada.
+- Esquecer a **margem de erro** e tratar empate técnico como vitória.
+- Escolher o gráfico **pelo visual**, e não pelo tipo de dado.
+- Aceitar um gráfico com **eixo cortado** sem olhar os números.
+- Concluir que **correlação é causa**.
+- Fazer **perguntas induzidas** num questionário.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é a população numa pesquisa?',
+    opcoes: ['O grupo inteiro que se quer conhecer', 'As pessoas que responderam', 'O número de perguntas'],
+    correta: 0,
+    explicacao: 'A amostra é só uma parte dela.',
+  },
+  {
+    enunciado: 'Uma boa amostra deve ser...',
+    opcoes: ['representativa da população', 'a maior possível, qualquer que seja', 'feita só entre amigos'],
+    correta: 0,
+    explicacao: 'Ela precisa parecer uma versão pequena da população.',
+  },
+  {
+    enunciado: 'A amostra feita só na porta de uma academia sobre exercício físico é...',
+    opcoes: ['enviesada', 'estratificada', 'um censo'],
+    correta: 0,
+    explicacao: 'Quem está na academia não representa a cidade inteira.',
+  },
+  {
+    enunciado: 'Qual é a margem de erro aproximada de uma pesquisa com 100 pessoas?',
+    opcoes: ['10 pontos', '1 ponto', '50 pontos'],
+    correta: 0,
+    explicacao: '1 ÷ √100 = 0,1, ou 10 pontos.',
+  },
+  {
+    enunciado: 'Para reduzir a margem de erro à metade, é preciso...',
+    opcoes: ['4 vezes mais pessoas', '2 vezes mais pessoas', '10 vezes mais pessoas'],
+    correta: 0,
+    explicacao: 'O erro diminui com a raiz de n; quadruplicar n divide o erro por 2.',
+  },
+  {
+    enunciado: 'Candidato A com 42% e candidato B com 40%, margem de 2 pontos. O que se pode dizer?',
+    opcoes: ['Há empate técnico', 'A venceu com certeza', 'B venceu com certeza'],
+    correta: 0,
+    explicacao: 'As faixas de erro se sobrepõem.',
+  },
+  {
+    enunciado: 'Qual gráfico é o melhor para mostrar uma evolução no tempo?',
+    opcoes: ['Linha', 'Pizza', 'Dispersão'],
+    correta: 0,
+    explicacao: 'A linha liga os pontos e mostra subidas e descidas.',
+  },
+  {
+    enunciado: 'Qual gráfico mostra partes de um todo?',
+    opcoes: ['Pizza', 'Linha', 'Dispersão'],
+    correta: 0,
+    explicacao: 'As fatias somam 100% do todo.',
+  },
+  {
+    enunciado: 'O que há de errado em um gráfico de barras com eixo começando em 50?',
+    opcoes: ['A diferença parece maior do que é', 'Ele fica mais bonito', 'Nada, é mais honesto'],
+    correta: 0,
+    explicacao: 'O tamanho das barras deixa de ser proporcional aos valores.',
+  },
+  {
+    enunciado: 'Qual é o ângulo da fatia de 50% de uma pizza?',
+    opcoes: ['180°', '90°', '50°'],
+    correta: 0,
+    explicacao: '0,5 · 360° = 180°.',
+  },
+  {
+    enunciado: 'A pergunta "Você não concorda que o ônibus está péssimo?" é...',
+    opcoes: ['induzida', 'neutra', 'estratificada'],
+    correta: 0,
+    explicacao: 'Ela já sugere a resposta.',
+  },
+  {
+    enunciado: 'O que a pesquisa da Literary Digest de 1936 ensinou?',
+    opcoes: ['Uma amostra enviesada erra, mesmo sendo enorme', 'Quanto maior a amostra, sempre melhor', 'Pesquisas nunca funcionam'],
+    correta: 0,
+    explicacao: 'Com 2,4 milhões de respostas, errou porque a amostra era mais rica que a média.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **População e amostra:** a amostra é uma parte da população e precisa ser representativa.
+- **Sorteio:** amostra aleatória ou estratificada reduz o viés; conveniência e voluntária costumam enganar.
+- **Margem de erro:** cerca de 1 ÷ √n; para metade do erro, 4 vezes mais gente.
+- **Gráficos:** linha para tempo, barras para categorias, pizza para partes de um todo, histograma para faixas, dispersão para duas variáveis.
+- **Cuidado:** eixo cortado, pergunta induzida e viés de seleção enganam.
+- **Resumos:** média, mediana, moda e amplitude descrevem os dados.
+
+**Um pouco de história.** Playfair criou as barras, as linhas e a pizza por volta de 1786 e 1801. Florence Nightingale usou um gráfico para mudar hospitais, Pearson batizou o histograma em 1891, e o erro de 1936 mostrou que quem é perguntado importa mais que quantos são.
+
+</Resumo>
+
+Para ver onde tudo isso vai dar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

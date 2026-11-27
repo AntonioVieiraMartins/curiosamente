@@ -1,0 +1,446 @@
+import ClassificaNumeroReal from '../../../../components/simulacoes/ClassificaNumeroReal'
+import GeratrizDaDizima from '../../../../components/simulacoes/GeratrizDaDizima'
+import RaizDeDoisNaReta from '../../../../components/simulacoes/RaizDeDoisNaReta'
+import EntreDoisNumeros from '../../../../components/simulacoes/EntreDoisNumeros'
+import IntervaloNaReta from '../../../../components/simulacoes/IntervaloNaReta'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Irrational number, Hippasus, Square root of 2, Real number, Repeating decimal, Interval (mathematics)), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Pegue um quadrado de **lado 1** e trace a diagonal. Qual é o comprimento dela? Pelo Teorema de Pitágoras, é **√2**. Agora tente escrever esse número como uma fração, ou como um decimal exato. Você vai começar assim: 1,41421356… e **nunca vai terminar**. Pior: os algarismos **nunca entram num padrão** que se repete.
+
+Esse número é **real** (existe, tem um ponto exato na reta numérica), mas **não é uma fração**. Os gregos antigos ficaram **chocados** com essa descoberta, porque achavam que todo comprimento seria uma razão de números inteiros. Os números que fogem disso são chamados de **irracionais**.
+
+<Palpite
+  chave="inicial"
+  pergunta="O número 0,999… (com infinitos noves) é menor que 1, igual a 1 ou maior que 1?"
+  opcoes={['Menor que 1', 'Igual a 1', 'Maior que 1']}
+/>
+
+Nesta cápsula você aprende a **classificar os números**, a transformar **dízimas em frações**, a entender **por que √2 é irracional** e a usar **intervalos** para descrever conjuntos de números reais.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A descoberta dos irracionais abalou a matemática mais do que qualquer outra na Antiguidade.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Séc. V a.C.', texto: 'Na Grécia, os pitagóricos descobrem que a diagonal do quadrado não é uma fração do lado. A autoria é atribuída a Hipaso.' },
+  { ano: 'Cerca de 300 a.C.', texto: 'Os Elementos de Euclides tratam das grandezas incomensuráveis.' },
+  { ano: '1761', texto: 'Johann Lambert mostra que π é irracional.' },
+  { ano: '1872', texto: 'Dedekind define os números reais com rigor, a partir dos racionais.' },
+]} />
+
+## O segredo dos pitagóricos
+
+Os seguidores de **Pitágoras** acreditavam que "tudo é número", e por número queriam dizer **inteiros e frações**. Para eles, dois comprimentos quaisquer sempre poderiam ser medidos com uma **régua em comum**, sendo um múltiplo inteiro dessa régua. Isso se chama serem **comensuráveis**.
+
+Mas, ao estudar a diagonal do quadrado, eles descobriram que **não existe** régua que meça ao mesmo tempo o lado e a diagonal: são **incomensuráveis**. A descoberta costuma ser atribuída a **Hipaso de Metaponto**, no século V a.C. Uma história popular diz que ele foi jogado ao mar por revelar o segredo, mas os historiadores consideram isso **lenda**: não há prova.
+
+## Euclides e a prova
+
+Séculos depois, a prova de que √2 é irracional ficou famosa por um argumento **por contradição**: supõe-se que √2 seja uma fração e chega-se a um absurdo. Essa prova, de uma elegância enorme, aparece na tradição grega e ainda é ensinada hoje.
+
+## O mistério do π
+
+Por muito tempo, matemáticos tentaram escrever π como fração. Só em **1761** o suíço **Johann Lambert** provou que **π é irracional**. Mais tarde, em **1882**, Lindemann mostrou que π é ainda mais estranho (transcendente), o que encerrou o antigo problema de "quadrar o círculo".
+
+## Dedekind e a reta sem buracos
+
+No século XIX, o alemão **Richard Dedekind** (1872) deu uma definição precisa dos números reais, imaginando que **cada ponto da reta** corresponde a um número. Os racionais deixam "buracos" na reta, e os irracionais preenchem todos eles.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Os conjuntos de números
+
+Você já conhece vários tipos de número:
+
+- **Naturais** (ℕ): 0, 1, 2, 3, ... usados para contar.
+- **Inteiros** (ℤ): os naturais e seus opostos (..., −2, −1, 0, 1, 2, ...).
+- **Racionais** (ℚ): todos que podem virar **fração** de inteiros, como 1/2, −3/4 e 0,25.
+- **Irracionais**: os que **não** viram fração, como √2 e π.
+- **Reais** (ℝ): todos eles juntos.
+
+Esses conjuntos se **encaixam**: todo natural é inteiro, todo inteiro é racional (7 = 7/1), e todo racional é real.
+
+## 2. O decimal revela o tipo
+
+Basta olhar o **decimal** do número:
+
+- **Finito**: 0,5 ou 0,125. É racional.
+- **Infinito e periódico** (repete um bloco): 0,333… ou 0,142857142857…. É racional também (a "dízima periódica").
+- **Infinito e sem período**: 1,41421356… e 3,14159265…. É **irracional**.
+
+<Brincando titulo="Irracional: a música que nunca repete">
+
+Um número racional é como uma **música com refrão**: ou ela acaba, ou o mesmo trecho volta de novo e de novo. Um número **irracional** é uma música **sem fim e sem refrão**: ela continua para sempre, sempre com notas novas, e nunca repete um trecho. O decimal de √2 é assim: tem infinitos algarismos e nenhum bloco que se repete.
+
+</Brincando>
+
+## 3. A reta numérica sem buracos
+
+Se você marcar na reta **todos os racionais**, ainda restam pontos sem número: √2 está no meio do caminho entre 1,4 e 1,5, e ele não é uma fração. Quando juntamos racionais e irracionais, a reta fica **completa**, sem nenhum buraco. Esse é o conjunto dos **números reais**.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Em qual conjunto o número √2 = 1,41421356… se encaixa?"
+  opcoes={['Racionais', 'Irracionais', 'Inteiros']}
+  correta={1}
+  explicacao="O decimal de √2 é infinito e não tem período, então ele não vira fração: é irracional."
+>
+
+Clique nos números e veja em quais conjuntos eles moram:
+
+<ClassificaNumeroReal />
+
+Agora veja a raiz de 2 sendo cercada por números cada vez mais próximos:
+
+<RaizDeDoisNaReta />
+
+Volte ao palpite do começo: 0,999… é menor, igual ou maior que 1?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Menor que 1', 'Igual a 1', 'Maior que 1']}
+  correta={1}
+  seAcertou="Certo: 0,999… é exatamente 1. Você vai ver a conta daqui a pouco."
+  seErrou="O certo é igual a 1. Não é que chega perto: os dois nomes são do mesmo número. A conta aparece adiante."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Os símbolos dos conjuntos
+
+Os matemáticos usam letras especiais para os conjuntos: **ℕ** (naturais), **ℤ** (inteiros), **ℚ** (racionais) e **ℝ** (reais). O símbolo **⊂** significa "está contido em": ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ. O símbolo **∈** significa "pertence a": 3 ∈ ℕ, −2 ∈ ℤ, 1/2 ∈ ℚ e √2 ∈ ℝ. Já o símbolo **∉** significa "não pertence": √2 ∉ ℚ, ou seja, a raiz de 2 **não** é racional.
+
+Os irracionais não têm uma letra oficial única: eles são "os reais que não são racionais". O que importa é a ideia: **um número real é racional ou irracional, nunca os dois ao mesmo tempo**.
+
+<ExemploResolvido titulo="Usando os símbolos">
+  <Passo>Considere os números −4, 0, 3/5, √7 e 12.</Passo>
+  <Passo>−4 ∈ ℤ, 0 ∈ ℕ, 3/5 ∈ ℚ, √7 ∉ ℚ (é irracional) e 12 ∈ ℕ.</Passo>
+  <Passo>Todos eles pertencem a ℝ. Entre eles, **só √7 é irracional**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Entre os números −4, 0, 3/5, √7 e 12, quantos são racionais?" resposta="4" dica="Só √7 não vira fração." resolucao="−4, 0, 3/5 e 12 são racionais: 4 números." />
+
+## Racionais: tudo o que vira fração
+
+Um número é **racional** quando pode ser escrito como **a/b**, com a e b inteiros e b diferente de zero. Isso inclui:
+
+- inteiros (5 = 5/1),
+- decimais finitos (0,75 = 3/4),
+- dízimas periódicas (0,333… = 1/3).
+
+<ExemploResolvido titulo="Decimal finito em fração">
+  <Passo>Escreva 0,75 como fração.</Passo>
+  <Passo>0,75 = 75/100, pois são 75 centésimos.</Passo>
+  <Passo>Simplifique por 25: 75/100 = **3/4**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Escreva 0,5 como fração irredutível." resposta="1/2" dica="0,5 é 5 décimos." resolucao="0,5 = 5/10 = 1/2." />
+
+<Exercicio enunciado="Escreva 3/8 como decimal." resposta="0,375" dica="Divida 3 por 8." resolucao="3 ÷ 8 = 0,375." />
+
+## Dízimas periódicas e a fração geratriz
+
+Algumas frações têm decimal **infinito**: 1/3 = 0,333…, 1/7 = 0,142857142857…. O bloco que se repete é o **período**. A fração que dá origem à dízima é a **geratriz**.
+
+Para achar a geratriz, use um truque com **multiplicar por potência de 10 e subtrair**, para os infinitos algarismos se cancelarem.
+
+<Brincando titulo="Geratriz: apagando a cauda infinita">
+
+Você quer escrever 0,333… como fração, mas a cauda de 3s nunca acaba. O truque é **fazer duas cópias** do número, uma deslocada, e **subtrair** uma da outra: as caudas são **idênticas**, então se cancelam completamente. Sobra uma conta simples sem infinito. Pense em duas fitas iguais, uma deslocada para a esquerda: ao sobrepor e tirar, o trecho comum some e sobra só a ponta.
+
+</Brincando>
+
+<GeratrizDaDizima />
+
+<ExemploResolvido titulo="Geratriz de 0,666…">
+  <Passo>Chame o número de x: **x = 0,666…**.</Passo>
+  <Passo>Multiplique por 10: **10x = 6,666…**.</Passo>
+  <Passo>Subtraia: 10x − x = 6,666… − 0,666…, ou seja, **9x = 6**.</Passo>
+  <Passo>x = 6/9 = **2/3**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Geratriz de 0,4545…">
+  <Passo>O período tem 2 algarismos, então multiplique por 100: **x = 0,4545…** e **100x = 45,4545…**.</Passo>
+  <Passo>Subtraia: 100x − x = 45, ou seja, **99x = 45**.</Passo>
+  <Passo>x = 45/99 = **5/11** (dividindo por 9).</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Por que 0,999… é igual a 1">
+  <Passo>Chame o número de x: **x = 0,999…**. Então **10x = 9,999…**.</Passo>
+  <Passo>Subtraia: 10x − x = 9, ou seja, **9x = 9**.</Passo>
+  <Passo>x = **1**. Então 0,999… e 1 são o mesmo número.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Escreva 0,666… como fração irredutível." resposta="2/3" dica="x = 0,666…, 10x = 6,666…; subtraia." resolucao="9x = 6, então x = 6/9 = 2/3." />
+
+<Exercicio enunciado="Escreva 0,4545… como fração irredutível." resposta="5/11" dica="Multiplique por 100." resolucao="99x = 45, então x = 45/99 = 5/11." />
+
+<Exercicio enunciado="Escreva 0,1212… como fração irredutível." resposta="4/33" dica="O período tem 2 algarismos: 100x − x = 12." resolucao="99x = 12, então x = 12/99 = 4/33." />
+
+<Exercicio enunciado="Quanto vale 0,999…?" resposta="1" dica="Use x = 0,999… e 10x = 9,999…." resolucao="9x = 9, então x = 1." />
+
+<Exercicio enunciado="Quantos algarismos tem o período da dízima 1/7 = 0,142857142857…?" resposta="6" dica="O bloco que se repete é 142857." resolucao="O período é 142857, com 6 algarismos." />
+
+## Irracionais: o que não vira fração
+
+Um número é **irracional** quando **não** pode ser escrito como fração de inteiros. Seu decimal é **infinito e sem período**. Os exemplos mais famosos:
+
+- **√2 = 1,41421356…**
+- **π = 3,14159265…**
+- **e = 2,71828182…** (o número de Euler)
+- Toda **raiz não exata** de um número natural, como √3, √5, √7 (mas **√9 = 3** é racional!).
+
+Atenção: **22/7** e **3,14** são só **aproximações** de π. O π de verdade é irracional.
+
+<ExemploResolvido titulo="Racional ou irracional?">
+  <Passo>Classifique √16, √20, 0,121212… e 2,5.</Passo>
+  <Passo>√16 = 4, que é inteiro, então é **racional**. √20 não é raiz exata, então é **irracional**.</Passo>
+  <Passo>0,121212… é uma dízima periódica, então é **racional** (12/99). 2,5 é decimal finito, **racional** (5/2).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Entre os números 3, −2, 1/2, √2, π e √9, quantos são irracionais?" resposta="2" dica="Só √2 e π não viram fração. Cuidado com √9." resolucao="√9 = 3, que é racional. Os irracionais são √2 e π: 2 números." />
+
+<Exercicio enunciado="Qual é o inteiro mais próximo de √50?" resposta="7" dica="7² = 49 e 8² = 64." resolucao="√50 está muito perto de 7 (49 é o quadrado de 7), então o mais próximo é 7." />
+
+<Exercicio enunciado="Qual é maior: √10 ou 3,2? Escreva o maior." resposta="3,2" dica="Compare os quadrados: 3,2² = 10,24." resolucao="√10 ≈ 3,16, e 3,2² = 10,24, maior que 10. Então 3,2 é maior." />
+
+## Por que √2 é irracional
+
+A prova clássica é **por contradição**. Suponha que √2 seja uma fração irredutível a/b. Então 2 = a²/b², ou **a² = 2b²**. Isso mostra que a² é par, logo **a** é par: a = 2k. Substituindo, 4k² = 2b², ou b² = 2k², e **b** também é par. Mas então **a e b são pares**, e a fração a/b não era irredutível. **Absurdo!** Logo, √2 não é fração.
+
+<Brincando titulo="A prova de √2: o jogo do absurdo">
+
+Imagine que alguém diga: "tenho uma fração irredutível, já simplificada ao máximo, que vale √2". Você faz as contas e descobre que o número de cima e o de baixo são **os dois pares**, ou seja, **ainda dá para simplificar por 2**. Mas a pessoa tinha dito que **já tinha simplificado tudo**! Ela se contradisse. Então essa fração **não pode existir**.
+
+</Brincando>
+
+## Números reais e a reta
+
+O conjunto dos **números reais** é a união dos racionais e dos irracionais. Cada número real tem **um ponto na reta numérica**, e cada ponto da reta é um número real. Não há buracos.
+
+<RaizDeDoisNaReta />
+
+Duas propriedades importantes:
+
+- Entre **dois números reais** quaisquer, por mais próximos que estejam, há **infinitos** outros.
+- Não existe "o próximo" número real depois de outro. Por isso, em vez de contar, **descrevemos** os conjuntos de reais por intervalos.
+
+<EntreDoisNumeros />
+
+<Exercicio enunciado="Qual número está bem no meio entre 1 e 2?" resposta="1,5" dica="Some e divida por 2." resolucao="(1 + 2) ÷ 2 = 1,5." />
+
+## Comparando e ordenando reais
+
+Para comparar dois reais, olhe o **decimal**: compare algarismo por algarismo, da esquerda para a direita. Para comparar raízes, **compare os números dentro** (√7 é menor que √10 porque 7 é menor que 10), ou **eleve ao quadrado**.
+
+Para **localizar √n na reta**, procure entre quais quadrados perfeitos o n está. Por exemplo, 7 fica entre 4 e 9, então √7 fica entre 2 e 3. Como 7 está um pouco mais perto de 9, √7 fica mais perto de 3: aproximadamente 2,65.
+
+<Brincando titulo="Localizando raízes: o elevador que para entre andares">
+
+Os quadrados perfeitos (1, 4, 9, 16...) são os **andares** de um prédio: √1 = 1, √4 = 2, √9 = 3. Para um número como 7, que fica **entre** os andares 4 e 9, a raiz é um número **entre os andares 2 e 3**, como um elevador que parou no meio do caminho. Quanto mais perto o 7 estiver do 9, mais perto do 3 o elevador está.
+
+</Brincando>
+
+<ExemploResolvido titulo="Entre quais inteiros está √30?">
+  <Passo>Procure os quadrados perfeitos em volta de 30: 25 = 5² e 36 = 6².</Passo>
+  <Passo>Como 25 é menor que 30 e 30 é menor que 36, temos 5 menor que √30 e √30 menor que 6.</Passo>
+  <Passo>Então √30 está **entre 5 e 6**. Como 30 está mais perto de 25 do que de 36, √30 fica mais perto de 5 que de 6 (o valor é 5,477…).</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Ordenando reais">
+  <Passo>Ordene do menor para o maior: √5, 2, 2,3 e 9/4.</Passo>
+  <Passo>√5 ≈ 2,236; 2 = 2,000; 2,3 = 2,300; 9/4 = 2,250.</Passo>
+  <Passo>Em ordem: **2, √5, 9/4, 2,3**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Entre quais dois inteiros consecutivos está √30? Responda com o menor deles." resposta="5" dica="25 e 36 são os quadrados em volta de 30." resolucao="5² = 25 e 6² = 36. Então √30 está entre 5 e 6, e o menor é 5." />
+
+<Exercicio enunciado="Quanto vale 2,2 · 2,2? (Compare com 5 para decidir se √5 é maior que 2,2.)" resposta="4,84" dica="22 · 22 = 484." resolucao="2,2² = 4,84, menor que 5. Então √5 é maior que 2,2." />
+
+## Operando com irracionais
+
+Os irracionais podem ser **somados e multiplicados** como quaisquer números reais. Algumas regras ajudam: **√a · √b = √(a · b)** e **√a ÷ √b = √(a ÷ b)**. Assim, √2 · √8 = √16 = 4 (um resultado racional!), e √12 = √(4 · 3) = 2√3.
+
+<Exercicio enunciado="Quanto vale √2 · √8?" resposta="4" dica="Multiplique os números dentro: 2 · 8 = 16." resolucao="√2 · √8 = √16 = 4." />
+
+## Intervalos
+
+Para falar de "todos os reais entre 2 e 5", usamos **intervalos**:
+
+- **[a, b]**: de a até b, **incluindo** os dois extremos (intervalo fechado). Em desigualdade: a ≤ x ≤ b.
+- **(a, b)**: de a até b, **sem** os extremos (intervalo aberto). Em desigualdade: a &lt; x &lt; b.
+- **[a, b)** e **(a, b]**: um extremo entra e o outro não (semiabertos).
+- **[a, +∞)**: de a para sempre. O símbolo ∞ nunca entra, por isso fica com parêntese.
+
+Na reta, a **bolinha cheia** inclui o extremo e a **bolinha vazia** não inclui.
+
+<Brincando titulo="Intervalos: a fila do brinquedo">
+
+Num parque, o brinquedo pede altura **de 1,20 m até 1,90 m**. Se a regra diz "**de 1,20 m (inclusive)**", quem tem exatamente 1,20 m **entra**: bolinha cheia. Se diz "**mais que 1,20 m**", quem tem exatamente 1,20 m **não entra**: bolinha vazia. Os colchetes e parênteses dizem **quem está exatamente no limite**.
+
+</Brincando>
+
+<IntervaloNaReta />
+
+<ExemploResolvido titulo="Lendo e escrevendo intervalos">
+  <Passo>O conjunto "reais x tais que 2 ≤ x &lt; 5" inclui o 2 e exclui o 5.</Passo>
+  <Passo>Em intervalo: **[2, 5)**.</Passo>
+  <Passo>Os inteiros que pertencem a ele são **2, 3 e 4**: são 3 inteiros.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos números inteiros pertencem ao intervalo [−2, 3]?" resposta="6" dica="Liste: −2, −1, 0, 1, 2, 3." resolucao="São −2, −1, 0, 1, 2 e 3: 6 inteiros." />
+
+<Exercicio enunciado="Quantos números inteiros pertencem ao intervalo aberto (−2, 3)?" resposta="4" dica="Os extremos não entram." resolucao="São −1, 0, 1 e 2: 4 inteiros." />
+
+<ClassificaNumeroReal />
+
+<Aprofundar titulo="Há mais irracionais do que racionais?">
+
+Sim, de um modo muito preciso. Em 1874, **Georg Cantor** mostrou que os racionais podem ser **listados** (como uma fila infinita), mas os reais **não**: há "mais" reais do que naturais, mesmo que os dois sejam infinitos. Como os racionais são "poucos", **quase todos os números reais são irracionais**. Eles são a regra, e os racionais são a exceção.
+
+</Aprofundar>
+
+<Aprofundar titulo="Operações com irracionais">
+
+A soma ou o produto de dois irracionais **pode ser racional ou irracional**: √2 · √2 = 2 (racional), mas √2 · √3 = √6 (irracional). Já a soma de um racional com um irracional é **sempre irracional**: 1 + √2 é irracional. E o produto de um racional **não nulo** por um irracional também é irracional: 3√2 é irracional.
+
+</Aprofundar>
+
+<Aprofundar titulo="Aproximar não é igualar">
+
+Usar 3,14 no lugar de π é uma **aproximação** que serve para a maioria das contas do dia a dia: o erro é de cerca de 0,05%. Mas, em engenharia e ciência, às vezes se usam dezenas de casas de π. Em 2019, a conta passou de **31 trilhões de algarismos** de π. Mesmo assim, jamais se chegará ao fim: π não acaba e não se repete.
+
+</Aprofundar>
+
+## Para que serve isso
+
+- **Geometria**: diagonais, círculos e triângulos usam √ e π o tempo todo.
+- **Engenharia e física**: tudo que é medido é um número real.
+- **Computação**: computadores guardam reais como aproximações, o que pode gerar pequenos erros.
+- **Música e arte**: a proporção entre notas e a razão áurea usam irracionais.
+- **Intervalos**: usados para descrever limites de segurança, faixas de preço e domínios de funções.
+
+## Erros comuns
+
+- Achar que toda raiz é irracional (√9 = 3 é racional).
+- Achar que **22/7** ou **3,14** são o valor exato de π.
+- Achar que **0,999…** é menor que 1.
+- Confundir **colchete** (inclui) com **parêntese** (não inclui).
+- Achar que irracionais são "números errados" ou "mal definidos": eles existem e têm lugar exato na reta.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual destes números é irracional?',
+    opcoes: ['√2', '0,25', '1/3'],
+    correta: 0,
+    explicacao: '√2 não vira fração; seu decimal é infinito e sem período.',
+  },
+  {
+    enunciado: 'Qual é a fração geratriz de 0,333…?',
+    opcoes: ['1/3', '3/10', '33/100'],
+    correta: 0,
+    explicacao: 'x = 0,333…, 10x − x = 3, então 9x = 3 e x = 1/3.',
+  },
+  {
+    enunciado: 'O número √16 é...',
+    opcoes: ['racional (é 4)', 'irracional', 'negativo'],
+    correta: 0,
+    explicacao: '√16 = 4, que é inteiro e portanto racional.',
+  },
+  {
+    enunciado: 'O decimal de um número irracional é...',
+    opcoes: ['infinito e sem período', 'finito', 'infinito e periódico'],
+    correta: 0,
+    explicacao: 'Se tivesse período ou fim, viraria fração.',
+  },
+  {
+    enunciado: 'Quanto vale 0,999…?',
+    opcoes: ['1', 'Um pouco menos que 1', '0,9'],
+    correta: 0,
+    explicacao: '10x − x = 9, então 9x = 9 e x = 1.',
+  },
+  {
+    enunciado: 'O conjunto dos números reais é...',
+    opcoes: ['a união dos racionais com os irracionais', 'só os inteiros', 'só os irracionais'],
+    correta: 0,
+    explicacao: 'Os reais preenchem toda a reta numérica.',
+  },
+  {
+    enunciado: 'Qual destes é uma aproximação (e não o valor exato) de π?',
+    opcoes: ['22/7', '√2', '0'],
+    correta: 0,
+    explicacao: '22/7 ≈ 3,1428…, bem próximo, mas π é irracional e não é fração.',
+  },
+  {
+    enunciado: 'O intervalo [2, 5) contém o número...',
+    opcoes: ['2', '5', '6'],
+    correta: 0,
+    explicacao: 'O colchete em 2 inclui o 2; o parêntese em 5 exclui o 5.',
+  },
+  {
+    enunciado: 'Quantos números reais existem entre 1 e 2?',
+    opcoes: ['Infinitos', 'Nenhum', 'Só 1,5'],
+    correta: 0,
+    explicacao: 'Sempre dá para achar outro no meio, e outro, e outro...',
+  },
+  {
+    enunciado: 'Quem é conhecido por ter descoberto que a diagonal do quadrado é incomensurável com o lado?',
+    opcoes: ['Hipaso, um pitagórico', 'Newton', 'Descartes'],
+    correta: 0,
+    explicacao: 'A descoberta é atribuída a Hipaso, no século V a.C.',
+  },
+  {
+    enunciado: 'A geratriz de 0,4545… é...',
+    opcoes: ['5/11', '45/100', '4/5'],
+    correta: 0,
+    explicacao: '100x − x = 45 dá 99x = 45, e 45/99 = 5/11.',
+  },
+  {
+    enunciado: 'Quantos inteiros pertencem ao intervalo aberto (0, 5)?',
+    opcoes: ['4 (1, 2, 3 e 4)', '5', '6'],
+    correta: 0,
+    explicacao: 'Os extremos 0 e 5 não entram, então sobram 1, 2, 3 e 4.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Conjuntos:** naturais ⊂ inteiros ⊂ racionais ⊂ reais; os irracionais também são reais.
+- **Racionais:** viram fração; o decimal é finito ou periódico.
+- **Irracionais:** não viram fração; o decimal é infinito e sem período (√2, π).
+- **Geratriz:** multiplique por potência de 10 e subtraia para cancelar a cauda.
+- **0,999… = 1**: são o mesmo número.
+- **Reais:** preenchem a reta sem buracos; entre dois quaisquer há infinitos.
+- **Intervalos:** colchete inclui o extremo e parêntese exclui.
+
+**Um pouco de história.** Os pitagóricos descobriram os irracionais ao medir a diagonal do quadrado, no século V a.C., e a descoberta abalou a Grécia. Lambert provou em 1761 que π é irracional, e Dedekind deu aos reais uma definição rigorosa em 1872.
+
+</Resumo>
+
+Para ver onde tudo isso vai dar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

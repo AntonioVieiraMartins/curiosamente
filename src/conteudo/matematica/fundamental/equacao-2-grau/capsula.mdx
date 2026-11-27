@@ -1,0 +1,456 @@
+import CompletandoOQuadrado from '../../../../components/simulacoes/CompletandoOQuadrado'
+import RaizesDaParabola from '../../../../components/simulacoes/RaizesDaParabola'
+import SomaEProdutoDasRaizes from '../../../../components/simulacoes/SomaEProdutoDasRaizes'
+import BhaskaraPasso from '../../../../components/simulacoes/BhaskaraPasso'
+import TerrenoQuadratico from '../../../../components/simulacoes/TerrenoQuadratico'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Quadratic equation, Completing the square, Quadratic formula, Vieta's formulas, al-Khwarizmi, Brahmagupta), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Um terreno retangular tem a **frente 3 metros maior que a lateral** e uma **área de 40 m²**. Quanto medem os lados? Chame a lateral de **x**: a frente é **x + 3**, e a área é x · (x + 3) = 40. Ao abrir a conta, aparece um **x ao quadrado**: x² + 3x = 40. A equação de primeiro grau que você já conhece não resolve isso, porque o x aparece **elevado ao quadrado**.
+
+Esse tipo de equação aparece em **áreas**, em **trajetórias de bolas e foguetes**, em **lucros de empresas** e em **qualquer situação em que algo é multiplicado por ele mesmo**. A solução tem mais de 4.000 anos e **uma fórmula famosa** que você vai entender, e não só decorar.
+
+<Palpite
+  chave="inicial"
+  pergunta="Um terreno tem lados x e x + 3 e área de 40 m². Quanto vale x, a lateral menor?"
+  opcoes={['4 metros', '5 metros', '8 metros']}
+/>
+
+Nesta cápsula você aprende a **resolver equações do 2º grau** de quatro jeitos: **raiz direta**, **fatoração**, **completar o quadrado** e **fórmula de Bhaskara**. Também vê como **soma e produto das raízes** ajudam a conferir e a resolver rápido.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Resolver "um número vezes ele mesmo" foi uma das primeiras grandes conquistas da álgebra.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 1800 a.C.', texto: 'Tabletes babilônicos trazem problemas de áreas que equivalem a equações do 2º grau e as resolvem.' },
+  { ano: '628', texto: 'O indiano Brahmagupta dá uma regra geral para resolver a equação do 2º grau.' },
+  { ano: 'Cerca de 820', texto: 'Al-Khwarizmi, em Bagdá, escreve o livro Al-jabr, com o método geométrico de completar o quadrado.' },
+  { ano: 'Séc. XII', texto: 'Bhaskara II, na Índia, escreve sobre equações do 2º grau com grande clareza.' },
+  { ano: 'Séc. XVI', texto: 'François Viète usa letras para os coeficientes e descreve as relações entre raízes e coeficientes.' },
+]} />
+
+## Os babilônios e a argila
+
+Há quase 4.000 anos, escribas da Babilônia gravaram problemas como: "Somei a área do meu quadrado ao lado dele e deu 45 minutos. Quanto mede o lado?". Eles não usavam letras nem a fórmula, mas seguiam uma **receita geométrica**: pegavam metade do número do lado, formavam um quadrado com ele, somavam, tiravam a raiz e subtraíam. Essa receita é, no fundo, **completar o quadrado**.
+
+## Brahmagupta e as raízes negativas
+
+Em **628**, o indiano **Brahmagupta** escreveu uma regra geral para equações do 2º grau, aceitando **números negativos** e **zero**. É um dos primeiros textos a tratar a equação em geral, e não só problemas particulares.
+
+## Al-Khwarizmi e o método do quadrado
+
+Por volta de **820**, o sábio persa **Muhammad al-Khwarizmi**, em Bagdá, escreveu *Al-jabr*, o livro que deu nome à **álgebra**. Ele classificou os tipos de equação do 2º grau e resolveu cada um com **desenhos de quadrados e retângulos**, o método de completar o quadrado. Seu nome deu origem também à palavra **algoritmo**.
+
+## Por que "Bhaskara"?
+
+No Brasil, a fórmula da equação do 2º grau leva o nome de **Bhaskara II**, matemático indiano do século XII. Mas essa **é uma tradição brasileira**: ele **não inventou** a fórmula (ela é muito mais antiga), e em outros países ela é chamada apenas de **fórmula quadrática**. O nome ficou, e hoje todo estudante brasileiro sabe de quem se trata.
+
+## Viète e as relações
+
+No século XVI, o francês **François Viète** passou a usar **letras para os números conhecidos** também, não só para as incógnitas. Com isso, descobriu as **relações entre as raízes e os coeficientes**, que hoje chamamos de soma e produto das raízes.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O que é uma equação do 2º grau
+
+Quando o x aparece **elevado ao quadrado** (e nenhuma potência maior), temos uma **equação do 2º grau**. A forma geral é:
+
+<Formula>
+  <Linha>ax² + bx + c = 0</Linha>
+</Formula>
+
+Os números **a**, **b** e **c** são os **coeficientes**, e **a não pode ser zero** (senão o termo ao quadrado some e vira equação do 1º grau). Os valores de x que tornam a equação verdadeira são as **raízes**.
+
+## 2. Por que costuma haver duas raízes
+
+Na equação x² = 9, tanto x = 3 quanto x = −3 funcionam, porque 3 · 3 = 9 e (−3) · (−3) = 9. Por isso, as equações do 2º grau têm **até duas raízes**. Algumas têm só uma, e outras nenhuma raiz real.
+
+## 3. A ideia do quadrado
+
+Imagine uma área x² + 6x = 16. Desenhe um quadrado de lado x. Junte **duas tiras** de largura 3 (e comprimento x), que somam 6x. Falta **um quadradinho de 3 por 3** no canto para completar um quadrado maior, de lado x + 3. Essa é a ideia de **completar o quadrado**.
+
+<Brincando titulo="Equação do 2º grau: o quebra-cabeça do quadrado">
+
+Você tem peças de um quebra-cabeça: um quadrado grande de lado x, e duas tiras retangulares. Colocadas juntas, elas formam uma figura de L, com um **canto faltando**. A matemática dos babilônios é descobrir **qual peça pequena** completa o canto, formando um quadrado perfeito. Com o quadrado perfeito pronto, é fácil descobrir o lado: é só tirar a raiz.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Na equação x² + 6x = 16, que quadradinho falta no canto para formar um quadrado perfeito?"
+  opcoes={['Um quadradinho de área 3', 'Um quadradinho de área 9', 'Um quadradinho de área 36']}
+  correta={1}
+  explicacao="As duas tiras têm largura 3 (metade de 6). O canto faltante é um quadrado de 3 por 3, com área 9. Somando: 16 + 9 = 25 = 5², então x + 3 = 5 e x = 2."
+>
+
+Complete o quadrado e veja a solução aparecer:
+
+<CompletandoOQuadrado />
+
+Agora mexa nos coeficientes e veja quantas vezes a parábola toca o eixo:
+
+<RaizesDaParabola />
+
+Volte ao palpite do começo: quanto mede a lateral menor do terreno?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['4 metros', '5 metros', '8 metros']}
+  correta={1}
+  seAcertou="Certo: 5 · 8 = 40. A lateral mede 5 m e a frente mede 8 m."
+  seErrou="O certo é 5 metros: com x = 5, a frente mede 8, e 5 · 8 = 40. Com x = 4, a área seria só 4 · 7 = 28."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Primeiros passos: quando é raiz direta
+
+A equação mais simples é a do tipo **ax² + c = 0**, sem o termo em x. Basta **isolar o x²** e **tirar a raiz**, lembrando dos **dois sinais**.
+
+<ExemploResolvido titulo="Resolvendo x² − 49 = 0">
+  <Passo>Isole o x²: **x² = 49**.</Passo>
+  <Passo>Tire a raiz: x = √49 ou x = −√49.</Passo>
+  <Passo>Então **x = 7** ou **x = −7**. Conferindo: 7² = 49 e (−7)² = 49.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Resolvendo 2x² − 8 = 0">
+  <Passo>Isole: 2x² = 8, então **x² = 4**.</Passo>
+  <Passo>x = 2 ou x = −2.</Passo>
+  <Passo>Conferindo: 2 · 4 − 8 = 0.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Quando não há raiz real">
+  <Passo>Considere x² + 9 = 0, ou seja, x² = −9.</Passo>
+  <Passo>Nenhum número real elevado ao quadrado dá resultado negativo.</Passo>
+  <Passo>Então a equação **não tem raiz real**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual é a raiz positiva de x² − 9 = 0?" resposta="3" dica="x² = 9." resolucao="x = 3 ou x = −3. A positiva é 3." />
+
+<Exercicio enunciado="Qual é a raiz positiva de 2x² − 8 = 0?" resposta="2" dica="Divida os dois lados por 2." resolucao="x² = 4, então x = 2 (ou −2)." />
+
+## Quando falta o termo c: fatorar
+
+Na equação do tipo **ax² + bx = 0**, não tem termo livre. Coloque o **x em evidência**:
+
+<Formula>
+  <Linha>x(ax + b) = 0</Linha>
+</Formula>
+
+Um produto é zero quando **um dos fatores é zero**. Então **x = 0** ou **ax + b = 0**, o que dá x = −b/a.
+
+<Brincando titulo="Produto zero: a porta que se abre com qualquer chave">
+
+Imagine duas portas em fila: para atravessar, as duas precisam estar abertas. Se **uma delas está trancada** (vale zero), ninguém passa, **não importa** como a outra esteja. Um produto de dois números é zero só quando **pelo menos um deles é zero**. É por isso que, de x(x − 4) = 0, só podemos tirar x = 0 **ou** x − 4 = 0.
+
+</Brincando>
+
+<ExemploResolvido titulo="Resolvendo x² − 4x = 0">
+  <Passo>Coloque o x em evidência: **x(x − 4) = 0**.</Passo>
+  <Passo>Então x = 0 ou x − 4 = 0.</Passo>
+  <Passo>As raízes são **x = 0** e **x = 4**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual é a raiz diferente de zero de x² − 4x = 0?" resposta="4" dica="x(x − 4) = 0." resolucao="x = 0 ou x = 4. A diferente de zero é 4." />
+
+<Exercicio enunciado="Qual é a raiz diferente de zero de 3x² − 12x = 0?" resposta="4" dica="3x(x − 4) = 0." resolucao="x = 0 ou x = 4." />
+
+Um erro comum: em x² = 5x, **não divida** os dois lados por x, porque você perde a raiz x = 0. Passe tudo para um lado (x² − 5x = 0) e fatore: x(x − 5) = 0, então x = 0 ou x = 5.
+
+## Completando o quadrado
+
+Para a equação completa **x² + bx = c**, a ideia dos babilônios e de al-Khwarizmi é transformar o lado esquerdo num **quadrado perfeito**, somando **(b/2)²** nos dois lados:
+
+<Formula>
+  <Linha>x² + bx + (b/2)² = (x + b/2)²</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Resolvendo x² + 6x = 16 por completar o quadrado">
+  <Passo>b = 6, então (b/2)² = 3² = **9**. Some 9 nos dois lados: x² + 6x + 9 = 16 + 9.</Passo>
+  <Passo>O lado esquerdo vira um quadrado perfeito: **(x + 3)² = 25**.</Passo>
+  <Passo>Tire a raiz: x + 3 = 5 ou x + 3 = −5.</Passo>
+  <Passo>**x = 2** ou **x = −8**. Conferindo x = 2: 4 + 12 = 16.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Para completar o quadrado em x² + 10x, qual número se soma? (É (10/2)².)" resposta="25" dica="Metade de 10 é 5." resolucao="5² = 25, e x² + 10x + 25 = (x + 5)²." />
+
+<Exercicio enunciado="Resolva x² + 6x + 9 = 0. Qual é a única raiz?" resposta="-3" dica="É um quadrado perfeito: (x + 3)² = 0." resolucao="(x + 3)² = 0, então x = −3." />
+
+## A fórmula de Bhaskara
+
+Se você aplicar o completar o quadrado à equação geral ax² + bx + c = 0, chega a uma fórmula que **resolve qualquer equação do 2º grau**. Primeiro, o **discriminante**:
+
+<Formula>
+  <Linha>Δ = b² − 4ac</Linha>
+</Formula>
+
+E depois:
+
+<Formula>
+  <Linha>x = (−b ± √Δ) ÷ 2a</Linha>
+</Formula>
+
+O símbolo **±** quer dizer "mais ou menos": uma raiz usa **+**, e a outra usa **−**.
+
+<Brincando titulo="Bhaskara: a máquina de resolver">
+
+Pense na fórmula como uma **máquina**: você coloca os três coeficientes (a, b e c) e ela devolve as raízes. A máquina tem duas etapas: primeiro calcula **Δ** (que diz se há raízes), e depois usa a raiz de Δ para dar as respostas. Você não precisa saber a prova para usar a máquina, mas precisa saber **colocar os números nos lugares certos**, com atenção aos sinais.
+
+</Brincando>
+
+<BhaskaraPasso />
+
+<ExemploResolvido titulo="Resolvendo x² − 5x + 6 = 0">
+  <Passo>Os coeficientes são a = 1, b = −5 e c = 6.</Passo>
+  <Passo>Δ = (−5)² − 4 · 1 · 6 = 25 − 24 = **1**.</Passo>
+  <Passo>x = (5 ± 1) ÷ 2, ou seja, x = 6/2 = **3** ou x = 4/2 = **2**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Resolvendo 2x² − 3x − 2 = 0">
+  <Passo>a = 2, b = −3 e c = −2.</Passo>
+  <Passo>Δ = (−3)² − 4 · 2 · (−2) = 9 + 16 = **25**, e √25 = 5.</Passo>
+  <Passo>x = (3 ± 5) ÷ 4: x = 8/4 = **2** ou x = −2/4 = **−0,5**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual é o discriminante de x² − 6x + 5 = 0?" resposta="16" dica="(−6)² − 4 · 1 · 5." resolucao="36 − 20 = 16." />
+
+<Exercicio enunciado="Qual é a maior raiz de x² − 6x + 5 = 0?" resposta="5" dica="x = (6 ± 4) ÷ 2." resolucao="Δ = 16, √Δ = 4. x = 10/2 = 5 ou x = 2/2 = 1." />
+
+<Exercicio enunciado="Qual é a raiz positiva de x² − 3x − 10 = 0?" resposta="5" dica="Δ = 9 + 40 = 49." resolucao="x = (3 ± 7) ÷ 2: x = 5 ou x = −2." />
+
+## O discriminante
+
+O valor de **Δ = b² − 4ac** diz **quantas raízes reais** a equação tem:
+
+- **Δ positivo**: duas raízes reais diferentes.
+- **Δ = 0**: uma raiz real (as duas coincidem).
+- **Δ negativo**: nenhuma raiz real, porque não existe raiz quadrada real de número negativo.
+
+Na parábola, isso é o número de vezes que ela **cruza o eixo x**: duas, uma (só encosta) ou nenhuma.
+
+<Brincando titulo="Discriminante: a bola chega à parede?">
+
+Chutando uma bola em direção a uma parede, a bola pode **passar por cima**, **encostar na quina** ou **bater no meio**. O discriminante é como a pergunta "a bola alcança a altura da parede?": se Δ é positivo, ela **cruza** o chão em dois pontos; se Δ é zero, **encosta** em um ponto; e se Δ é negativo, ela **nunca chega** lá.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quantas raízes tem x² + 2x + 5 = 0?">
+  <Passo>a = 1, b = 2 e c = 5.</Passo>
+  <Passo>Δ = 2² − 4 · 1 · 5 = 4 − 20 = **−16**.</Passo>
+  <Passo>Δ é negativo, então **não há raiz real**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual é o discriminante de x² + 2x + 5 = 0?" resposta="-16" dica="2² − 4 · 1 · 5." resolucao="4 − 20 = −16." />
+
+## Soma e produto das raízes
+
+Se x₁ e x₂ são as raízes de ax² + bx + c = 0, valem duas relações lindas:
+
+<Formula>
+  <Linha>S = x₁ + x₂ = −b/a</Linha>
+  <Linha>P = x₁ · x₂ = c/a</Linha>
+</Formula>
+
+Isso permite **resolver de cabeça** equações simples: procure dois números com **soma** −b/a e **produto** c/a. Por exemplo, em x² − 5x + 6 = 0, a soma é 5 e o produto é 6: os números são **2 e 3**.
+
+<SomaEProdutoDasRaizes />
+
+<ExemploResolvido titulo="Achando as raízes de x² − 7x + 10 = 0 de cabeça">
+  <Passo>A soma das raízes é 7 e o produto é 10.</Passo>
+  <Passo>Que dois números somam 7 e multiplicam 10? Teste: 2 e 5 (2 + 5 = 7 e 2 · 5 = 10).</Passo>
+  <Passo>As raízes são **2 e 5**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual é a soma das raízes de x² − 6x + 5 = 0?" resposta="6" dica="S = −b/a." resolucao="S = −(−6)/1 = 6." />
+
+<Exercicio enunciado="Qual é o produto das raízes de x² − 7x + 10 = 0?" resposta="10" dica="P = c/a." resolucao="P = 10/1 = 10." />
+
+<Exercicio enunciado="Qual é a soma das raízes de 2x² − 10x + 8 = 0?" resposta="5" dica="S = −b/a = 10/2." resolucao="S = 10/2 = 5." />
+
+## Problemas com equação do 2º grau
+
+Os passos são sempre: **dê um nome ao desconhecido (x)**, **traduza** o texto numa equação, **resolva** e **descarte** raízes que não fazem sentido (como medida negativa).
+
+<TerrenoQuadratico />
+
+<ExemploResolvido titulo="O terreno do começo">
+  <Passo>A lateral mede x e a frente mede x + 3. A área é 40: **x(x + 3) = 40**.</Passo>
+  <Passo>Abra e passe tudo para um lado: **x² + 3x − 40 = 0**.</Passo>
+  <Passo>Δ = 9 + 160 = 169, √169 = 13. x = (−3 ± 13) ÷ 2: **x = 5** ou x = −8.</Passo>
+  <Passo>Medida não pode ser negativa, então **x = 5**: a lateral mede 5 m e a frente mede 8 m.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Dois números consecutivos">
+  <Passo>O produto de dois números inteiros consecutivos é 56. Chame o menor de x: **x(x + 1) = 56**.</Passo>
+  <Passo>x² + x − 56 = 0, e Δ = 1 + 224 = 225, √225 = 15. x = (−1 ± 15) ÷ 2: x = 7 ou x = −8.</Passo>
+  <Passo>As duas soluções servem: **7 e 8**, ou **−8 e −7**. Conferindo: 7 · 8 = 56 e (−8) · (−7) = 56.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um terreno tem lados x e x + 3 e área 40 m². Quanto vale x, em metros?" resposta="5" dica="x² + 3x − 40 = 0." resolucao="x = 5 (a outra raiz, −8, não serve)." />
+
+<Exercicio enunciado="O produto de dois números inteiros positivos consecutivos é 56. Qual é o menor deles?" resposta="7" dica="x(x + 1) = 56." resolucao="x² + x − 56 = 0 tem raízes 7 e −8. O menor positivo é 7." />
+
+<Exercicio enunciado="Se o lado de um quadrado aumenta 2 cm, a nova área é 49 cm². Quanto media o lado original, em cm?" resposta="5" dica="(x + 2)² = 49." resolucao="x + 2 = 7, então x = 5." />
+
+<Exercicio enunciado="Um retângulo tem perímetro 20 cm e área 21 cm². Quanto mede o maior lado, em cm?" resposta="7" dica="Os lados são x e 10 − x. A área é x(10 − x) = 21." resolucao="x² − 10x + 21 = 0 tem raízes 3 e 7. O maior lado é 7." />
+
+<Exercicio enunciado="Uma bola é lançada e sua altura é h = −t² + 4t (em metros, t em segundos). Em que instante ela volta ao chão (h = 0), depois do lançamento?" resposta="4" dica="−t(t − 4) = 0." resolucao="As raízes são t = 0 e t = 4. Ela volta ao chão em 4 segundos." />
+
+<Aprofundar titulo="De onde vem a fórmula de Bhaskara">
+
+Parta de ax² + bx + c = 0, divida por a e passe c/a para o outro lado: x² + (b/a)x = −c/a. Complete o quadrado somando (b/2a)² dos dois lados: (x + b/2a)² = (b² − 4ac) ÷ 4a². Tirando a raiz, x + b/2a = ±√Δ ÷ 2a, e então **x = (−b ± √Δ) ÷ 2a**. A fórmula é, portanto, apenas o método de completar o quadrado feito **uma vez para todos os casos**.
+
+</Aprofundar>
+
+<Aprofundar titulo="Por que a soma é −b/a e o produto é c/a">
+
+Se as raízes são x₁ e x₂, a equação pode ser escrita como a(x − x₁)(x − x₂) = 0. Desenvolvendo, ela vira a·x² − a(x₁ + x₂)·x + a·x₁x₂ = 0. Comparando com ax² + bx + c = 0, temos b = −a(x₁ + x₂) e c = a·x₁x₂. Daí saem S = −b/a e P = c/a. Essas são as **relações de Viète**, e funcionam para equações de qualquer grau, com mais termos.
+
+</Aprofundar>
+
+<Aprofundar titulo="Raízes que não são reais">
+
+Quando Δ é negativo, não existe raiz real, mas os matemáticos do século XVI criaram os **números complexos** para dar sentido a essas raízes. Eles usam o número i, tal que i² = −1. Com os complexos, **toda** equação do 2º grau tem duas raízes. Você os verá no Ensino Médio, e eles são essenciais para a eletricidade, a física quântica e o processamento de sinais.
+
+</Aprofundar>
+
+<Aprofundar titulo="A parábola e o vértice">
+
+O gráfico de y = ax² + bx + c é uma **parábola**. As raízes são onde ela cruza o eixo x, e o ponto mais alto ou mais baixo (o **vértice**) fica exatamente no meio das raízes, em x = −b/2a. Se a é positivo, a parábola abre para cima; se é negativo, para baixo. Esse é o tema da **função quadrática**, que usa tudo o que você aprendeu aqui.
+
+</Aprofundar>
+
+## Para que serve isso
+
+- **Áreas e construção**: achar medidas de terrenos, salas e telas a partir da área.
+- **Esportes e física**: calcular quando uma bola ou um foguete chega ao chão.
+- **Negócios**: achar o preço que dá lucro máximo ou ponto de equilíbrio.
+- **Engenharia**: pontes em arco e antenas parabólicas seguem equações do 2º grau.
+- **Computação**: jogos usam essas contas para trajetórias e colisões.
+
+## Erros comuns
+
+- Esquecer o **sinal** de b (usar 5 em vez de −5 em −b).
+- Esquecer o **termo −4ac** com sinais trocados quando c é negativo.
+- Dividir por x e **perder a raiz x = 0**.
+- Esquecer o segundo sinal e dar **só uma raiz**.
+- Não **descartar** a raiz negativa em problemas de medidas.
+- Calcular **(−b)²** errado: lembre que (−5)² = 25, e não −25.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual das equações é do 2º grau?',
+    opcoes: ['x² − 5x + 6 = 0', '2x + 3 = 0', 'x³ = 8'],
+    correta: 0,
+    explicacao: 'O maior expoente de x deve ser 2.',
+  },
+  {
+    enunciado: 'Quais são as raízes de x² = 25?',
+    opcoes: ['5 e −5', 'Só 5', 'Só −5'],
+    correta: 0,
+    explicacao: 'Tanto 5² quanto (−5)² dão 25.',
+  },
+  {
+    enunciado: 'Quais são as raízes de x² − 4x = 0?',
+    opcoes: ['0 e 4', 'Só 4', '2 e −2'],
+    correta: 0,
+    explicacao: 'x(x − 4) = 0: x = 0 ou x = 4.',
+  },
+  {
+    enunciado: 'Qual é o discriminante de x² − 6x + 5 = 0?',
+    opcoes: ['16', '56', '−16'],
+    correta: 0,
+    explicacao: '(−6)² − 4 · 1 · 5 = 36 − 20 = 16.',
+  },
+  {
+    enunciado: 'Se Δ é negativo, a equação...',
+    opcoes: ['não tem raiz real', 'tem duas raízes', 'tem uma raiz'],
+    correta: 0,
+    explicacao: 'Não existe raiz quadrada real de número negativo.',
+  },
+  {
+    enunciado: 'Se Δ = 0, a equação...',
+    opcoes: ['tem uma raiz real', 'tem duas raízes diferentes', 'não tem raiz'],
+    correta: 0,
+    explicacao: 'As duas raízes coincidem: x = −b/2a.',
+  },
+  {
+    enunciado: 'Quais são as raízes de x² − 5x + 6 = 0?',
+    opcoes: ['2 e 3', '1 e 6', '−2 e −3'],
+    correta: 0,
+    explicacao: 'Soma 5 e produto 6: são 2 e 3.',
+  },
+  {
+    enunciado: 'Na equação 2x² − 10x + 8 = 0, qual é a soma das raízes?',
+    opcoes: ['5', '−5', '4'],
+    correta: 0,
+    explicacao: 'S = −b/a = 10/2 = 5.',
+  },
+  {
+    enunciado: 'Na equação x² − 7x + 10 = 0, qual é o produto das raízes?',
+    opcoes: ['10', '7', '−10'],
+    correta: 0,
+    explicacao: 'P = c/a = 10.',
+  },
+  {
+    enunciado: 'Para completar o quadrado em x² + 8x, qual número se soma?',
+    opcoes: ['16', '8', '64'],
+    correta: 0,
+    explicacao: '(8/2)² = 4² = 16, e x² + 8x + 16 = (x + 4)².',
+  },
+  {
+    enunciado: 'Um terreno tem lados x e x + 3, com área 40 m². Quanto vale x?',
+    opcoes: ['5 m', '8 m', '−8 m'],
+    correta: 0,
+    explicacao: 'x² + 3x − 40 = 0 tem raízes 5 e −8; a medida precisa ser positiva.',
+  },
+  {
+    enunciado: 'Por que não se deve dividir x² = 5x por x?',
+    opcoes: ['Perde-se a raiz x = 0', 'A equação ficaria impossível', 'Fica sem solução real'],
+    correta: 0,
+    explicacao: 'Passe tudo para um lado e fatore: x(x − 5) = 0, com raízes 0 e 5.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Forma geral:** ax² + bx + c = 0, com a diferente de zero.
+- **Raiz direta:** em ax² + c = 0, isole x² e tire a raiz (dois sinais).
+- **Fatoração:** em ax² + bx = 0, x(ax + b) = 0 dá x = 0 ou x = −b/a.
+- **Completar o quadrado:** some (b/2)² dos dois lados e tire a raiz.
+- **Bhaskara:** Δ = b² − 4ac e x = (−b ± √Δ) ÷ 2a.
+- **Discriminante:** Δ positivo, duas raízes; Δ = 0, uma raiz; Δ negativo, nenhuma real.
+- **Soma e produto:** S = −b/a e P = c/a.
+- **Problemas:** descarte raízes sem sentido (medida negativa).
+
+**Um pouco de história.** Os babilônios já completavam o quadrado há 4.000 anos. Brahmagupta deu a regra geral em 628, al-Khwarizmi a mostrou com desenhos por volta de 820, e Viète descobriu soma e produto no século XVI. O nome "Bhaskara" é uma tradição brasileira.
+
+</Resumo>
+
+Para ver onde tudo isso vai dar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

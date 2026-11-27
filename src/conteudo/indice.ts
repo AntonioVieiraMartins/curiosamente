@@ -116,14 +116,14 @@ export const capsulas: ResumoCapsula[] = [
   m('fundamental', 'construcoes-geometricas', 'Construções com régua e compasso', 'Desenhar um hexágono perfeito só com um compasso.', { grupo: '8º ano', estado: 'pronta', duracaoMin: 50, conexoes: ['poligonos'] }),
   m('fundamental', 'sistemas-de-equacoes', 'Sistemas de equações', 'Dois planos de celular: qual compensa?', { grupo: '8º ano', estado: 'pronta', duracaoMin: 50 }),
   m('fundamental', 'areas-e-perimetros', 'Áreas e perímetros', 'Com a mesma cerca, qual terreno é o maior?', { grupo: '8º ano', estado: 'pronta', duracaoMin: 40, conexoes: ['volume'] }),
-  m('fundamental', 'volume', 'Volume', 'Quantos litros cabem nessa caixa d’água?', { grupo: '8º ano', conexoes: ['geometria-espacial'] }),
-  m('fundamental', 'contagem', 'Contagem', '3 camisas e 2 calças: quantas roupas diferentes?', { grupo: '8º ano', conexoes: ['combinatoria'] }),
+  m('fundamental', 'volume', 'Volume', 'Quantos litros cabem nessa caixa d’água?', { grupo: '8º ano', estado: 'pronta', duracaoMin: 50, conexoes: ['geometria-espacial'] }),
+  m('fundamental', 'contagem', 'Contagem', '3 camisas e 2 calças: quantas roupas diferentes?', { grupo: '8º ano', estado: 'pronta', duracaoMin: 50, conexoes: ['combinatoria'] }),
 
-  m('fundamental', 'numeros-reais', 'Números reais e irracionais', 'Um número que nunca termina e nunca se repete.', { grupo: '9º ano' }),
-  m('fundamental', 'equacao-2-grau', 'Equação do 2º grau', 'O quadrado que os babilônios completavam.', { grupo: '9º ano', conexoes: ['funcao-quadratica'] }),
-  m('fundamental', 'semelhanca', 'Semelhança e Teorema de Tales', 'Medir uma pirâmide pela sombra.', { grupo: '9º ano', conexoes: ['trigonometria'] }),
+  m('fundamental', 'numeros-reais', 'Números reais e irracionais', 'Um número que nunca termina e nunca se repete.', { grupo: '9º ano', estado: 'pronta', duracaoMin: 50 }),
+  m('fundamental', 'equacao-2-grau', 'Equação do 2º grau', 'O quadrado que os babilônios completavam.', { grupo: '9º ano', estado: 'pronta', duracaoMin: 55, conexoes: ['funcao-quadratica'] }),
+  m('fundamental', 'semelhanca', 'Semelhança e Teorema de Tales', 'Medir uma pirâmide pela sombra.', { grupo: '9º ano', estado: 'pronta', duracaoMin: 55, conexoes: ['trigonometria'] }),
   m('fundamental', 'pitagoras', 'Teorema de Pitágoras', 'Uma prova que se faz arrastando quadrados.', { grupo: '9º ano', estado: 'pronta', duracaoMin: 40, conexoes: ['plano-cartesiano', 'angulos'] }),
-  m('fundamental', 'graficos-e-pesquisas', 'Gráficos e pesquisas', 'Como montar uma pesquisa que não engana.', { grupo: '9º ano', conexoes: ['estatistica'] }),
+  m('fundamental', 'graficos-e-pesquisas', 'Gráficos e pesquisas', 'Como montar uma pesquisa que não engana.', { grupo: '9º ano', estado: 'pronta', duracaoMin: 50, conexoes: ['estatistica'] }),
 
   // Médio: a BNCC não fixa o ano de cada assunto, então os grupos são por tema
   m('medio', 'funcoes', 'Funções', 'Uma máquina que transforma números.', { grupo: 'Funções', estado: 'pronta', duracaoMin: 40 }),

@@ -1,0 +1,437 @@
+import BlocosDaCaixa from '../../../../components/simulacoes/BlocosDaCaixa'
+import PrismaEmCamadas from '../../../../components/simulacoes/PrismaEmCamadas'
+import ConversaoDeVolumes from '../../../../components/simulacoes/ConversaoDeVolumes'
+import CilindroDeMoedas from '../../../../components/simulacoes/CilindroDeMoedas'
+import TempoParaEncher from '../../../../components/simulacoes/TempoParaEncher'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Volume, Cavalieri's principle, On the Sphere and Cylinder, Moscow Mathematical Papyrus, Litre), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Uma caixa d'água tem **2 metros de comprimento, 1,5 metro de largura e 1 metro de altura**. Quantos litros cabem nela? Parece que faltam informações: afinal, as medidas estão em metros e a resposta é pedida em litros. Mesmo assim, com uma multiplicação e uma conversão, você descobre **quanta água** ela guarda.
+
+**Volume** é a medida do **espaço que um sólido ocupa**. Ele aparece em tudo o que enche, guarda ou carrega: o tanque do carro, a mala de viagem, a piscina, a lata de refrigerante, o caminhão de areia. Saber calcular volume é saber responder "**cabe ou não cabe?**" e "**quanto custa encher?**".
+
+<Palpite
+  chave="inicial"
+  pergunta="Uma caixa d'água mede 2 m por 1,5 m por 1 m. Quantos litros ela guarda?"
+  opcoes={['Cerca de 300 litros', 'Cerca de 3.000 litros', 'Cerca de 30.000 litros']}
+/>
+
+Nesta cápsula você aprende a **medir o volume** de blocos, prismas e cilindros, a **converter** entre centímetros cúbicos, litros e metros cúbicos, e a resolver problemas do dia a dia, como o **tempo para encher** um tanque.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Medir o que cabe dentro das coisas é uma necessidade tão antiga quanto o armazenamento de grãos.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 1850 a.C.', texto: 'O Papiro de Moscou, do Egito, traz o cálculo do volume de um tronco de pirâmide.' },
+  { ano: 'Séc. III a.C.', texto: 'Arquimedes descobre que o volume de uma esfera é dois terços do volume do cilindro que a contém.' },
+  { ano: '1635', texto: 'Cavalieri publica o princípio das fatias, que compara volumes fatia por fatia.' },
+  { ano: 'Fim do séc. XVIII', texto: 'O sistema métrico liga o litro a um cubo de 1 decímetro de aresta.' },
+]} />
+
+## O Egito e os celeiros
+
+Os egípcios precisavam saber quanto grão cabia nos celeiros, porque impostos e rações eram pagos em grãos. Por isso a matemática deles era tão voltada ao volume. O **Papiro de Moscou** (de cerca de 1850 a.C.) traz um problema famoso: calcular o volume de um **tronco de pirâmide**, a pirâmide com o topo cortado. A conta do escriba está **correta**, o que mostra um conhecimento notável para a época.
+
+## Arquimedes e o túmulo
+
+**Arquimedes de Siracusa** (século III a.C.) provou que uma esfera ocupa exatamente **dois terços** do cilindro que a envolve. Ele ficou tão orgulhoso dessa descoberta que, segundo contam os historiadores antigos, pediu que **uma esfera dentro de um cilindro** fosse gravada em seu túmulo.
+
+## Cavalieri e as fatias de pão
+
+No século XVII, o italiano **Bonaventura Cavalieri** teve uma ideia simples e poderosa: imagine cada sólido como uma **pilha de fatias muito finas**, como um pão de forma. Se dois sólidos têm, a cada altura, fatias com a **mesma área**, então têm o **mesmo volume**. Esse é o **princípio de Cavalieri**, publicado em 1635. Ele explica por que uma pilha de moedas torta tem o mesmo volume de uma pilha reta.
+
+## O litro entra em cena
+
+O **litro** nasceu com o **sistema métrico**, na França do fim do século XVIII. A ideia genial foi ligar a unidade de volume à de comprimento: um **cubo de 1 decímetro de aresta** (10 cm) tem **1 litro**. Assim, medir líquidos e medir caixas passaram a falar a mesma língua.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Volume é contar cubinhos
+
+Para medir uma **área**, contamos quadradinhos. Para medir um **volume**, contamos **cubinhos** do mesmo tamanho. Se um bloco de lego cabe 24 cubinhos, o volume dele é 24 **unidades cúbicas**.
+
+A unidade mais simples é o **centímetro cúbico (cm³)**: um cubo de 1 cm de aresta. O **metro cúbico (m³)** é um cubo de 1 m de aresta, bem maior, do tamanho de uma caixa de geladeira grande.
+
+## 2. Camada sobre camada
+
+Imagine uma caixa de **4 por 3** na base. A primeira camada de cubinhos tem 4 × 3 = **12 cubinhos**. Se a caixa tem **2 camadas** de altura, são 12 + 12 = **24 cubinhos**. Em vez de somar camada por camada, **multiplicamos**: 12 cubinhos da base vezes 2 de altura.
+
+<Brincando titulo="Volume: construindo um prédio andar por andar">
+
+Pense num prédio onde **todos os andares são iguais**. Se cada andar tem 12 salas e o prédio tem 5 andares, são 12 × 5 = **60 salas**. O volume de uma caixa é isso: a **área da base** conta os cubinhos de um "andar", e a **altura** diz quantos andares empilhamos. Quanto mais andares, mais volume. Se o prédio é inteiro **reto e sem recuos**, basta multiplicar andares por salas.
+
+</Brincando>
+
+## 3. Quanto cresce quando dobro?
+
+Se eu dobrar **uma** medida da caixa (só a altura, por exemplo), o volume **dobra**. Mas, se dobrar **todas** as medidas, o volume não dobra: fica **8 vezes maior**. Isso surpreende muita gente, e você vai ver o porquê adiante.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Uma caixa tem base de 4 por 3 cubinhos e 2 camadas de altura. Quantos cubinhos cabem nela?"
+  opcoes={['9 cubinhos', '24 cubinhos', '12 cubinhos']}
+  correta={1}
+  explicacao="A base tem 4 · 3 = 12 cubinhos, e há 2 camadas: 12 · 2 = 24. Multiplicar as três medidas dá o volume."
+>
+
+Mexa nas três medidas e veja os cubinhos:
+
+<BlocosDaCaixa />
+
+E agora com outras bases (triângulo, trapézio...), sempre empilhando camadas iguais:
+
+<PrismaEmCamadas />
+
+Volte ao palpite do começo: quantos litros cabem na caixa de 2 m por 1,5 m por 1 m?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Cerca de 300 litros', 'Cerca de 3.000 litros', 'Cerca de 30.000 litros']}
+  correta={1}
+  seAcertou="Certo: 2 · 1,5 · 1 = 3 m³, e cada m³ tem 1.000 litros, então são 3.000 litros."
+  seErrou="O certo é cerca de 3.000 litros: o volume é 2 · 1,5 · 1 = 3 m³, e cada metro cúbico tem 1.000 litros."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Volume do bloco retangular
+
+O bloco retangular (o "tijolo" ou paralelepípedo) tem **comprimento c**, **largura l** e **altura a**. Seu volume é:
+
+<Formula>
+  <Linha>V = c · l · a</Linha>
+</Formula>
+
+Como c · l é a **área da base**, a fórmula também é **V = área da base × altura**.
+
+<Brincando titulo="Volume do bloco: o bolo em camadas">
+
+Um bolo retangular de 30 cm por 20 cm tem uma base de 600 cm². Se ele tem 5 cm de altura, é como **5 camadas de 1 cm**, cada uma com 600 cm³ de bolo. Juntas: 600 · 5 = **3.000 cm³**. A fórmula só diz isto: **uma camada vezes o número de camadas**.
+
+</Brincando>
+
+<ExemploResolvido titulo="Volume de uma caixa de sapatos">
+  <Passo>A caixa mede 30 cm de comprimento, 20 cm de largura e 12 cm de altura.</Passo>
+  <Passo>Aplique V = c · l · a: V = 30 · 20 · 12.</Passo>
+  <Passo>30 · 20 = 600, e 600 · 12 = 7.200. O volume é **7.200 cm³**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um bloco mede 5 cm, 4 cm e 3 cm. Qual é o volume, em cm³?" resposta="60" dica="Multiplique as três medidas." resolucao="5 · 4 · 3 = 60 cm³." />
+
+<Exercicio enunciado="Um cubo tem aresta de 5 cm. Qual é o volume, em cm³?" resposta="125" dica="No cubo as três medidas são iguais: 5 · 5 · 5." resolucao="5 · 5 · 5 = 125 cm³." />
+
+<Exercicio enunciado="Um aquário mede 50 cm de comprimento, 30 cm de largura e 40 cm de altura. Qual é o volume, em cm³?" resposta="60000" dica="50 · 30 · 40." resolucao="50 · 30 = 1.500, e 1.500 · 40 = 60.000 cm³." />
+
+## Volume do cubo
+
+No cubo, as três medidas são iguais (a). Então V = a · a · a, que se escreve **V = a³**. É por isso que se diz "elevado ao **cubo**". Já na área do quadrado, usamos a², "ao **quadrado**".
+
+<ExemploResolvido titulo="O cubo que dobra">
+  <Passo>Um cubo tem aresta 2 cm: V = 2³ = **8 cm³**.</Passo>
+  <Passo>Dobre a aresta para 4 cm: V = 4³ = **64 cm³**.</Passo>
+  <Passo>64 ÷ 8 = 8. Ao dobrar a aresta, o volume fica **8 vezes** maior, e não 2.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se a aresta de um cubo triplica, o volume fica quantas vezes maior?" resposta="27" dica="3 · 3 · 3." resolucao="O volume cresce com o cubo da aresta: 3³ = 27 vezes." />
+
+## Volume de qualquer prisma
+
+Um **prisma** é um sólido com duas bases iguais e paralelas, unidas por faces retas. A base pode ser um retângulo, um triângulo, um trapézio, um hexágono... A regra não muda:
+
+<Formula>
+  <Linha>V = área da base × altura</Linha>
+</Formula>
+
+Pense numa **pilha de fatias idênticas**, todas com a forma da base. O volume é a área de uma fatia vezes o número de fatias (a altura).
+
+<Brincando titulo="Prisma: uma pilha de biscoitos recheados">
+
+Cada biscoito tem a forma da base (um triângulo, um hexágono, tanto faz). Se você empilha 10 biscoitos idênticos, o volume da pilha é **10 vezes o volume de um biscoito**. Se um biscoito tem a área da base e uma espessura fininha, a pilha toda tem **área da base × altura**.
+
+</Brincando>
+
+<ExemploResolvido titulo="Prisma triangular">
+  <Passo>A base é um triângulo de base 6 cm e altura 5 cm. Sua área é 6 · 5 ÷ 2 = **15 cm²**.</Passo>
+  <Passo>O prisma tem 4 cm de altura (comprimento do prisma).</Passo>
+  <Passo>V = 15 · 4 = **60 cm³**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um prisma tem como base um triângulo de área 15 cm² e altura de 8 cm. Qual é o volume, em cm³?" resposta="120" dica="Área da base vezes altura." resolucao="15 · 8 = 120 cm³." />
+
+<Exercicio enunciado="Um prisma tem base em forma de trapézio de área 20 cm² e altura 7 cm. Qual é o volume, em cm³?" resposta="140" dica="20 · 7." resolucao="20 · 7 = 140 cm³." />
+
+## Volume do cilindro
+
+O cilindro é como um prisma com **base redonda**. A base é um círculo de área **π · r²**. Então:
+
+<Formula>
+  <Linha>V = π · r² · h</Linha>
+</Formula>
+
+Aqui r é o **raio** da base e h é a **altura**. Use π ≈ 3,14.
+
+<Brincando titulo="Cilindro: a pilha de moedas">
+
+Uma pilha de moedas é um cilindro. Cada moeda é um discozinho de área **π · r²**. Se a pilha tem h moedas (supondo cada uma com 1 de espessura), o volume é **π · r² · h**. E, se você empurrar a pilha de lado, deixando-a torta, o volume **continua o mesmo**, porque as moedas são as mesmas. É o princípio de Cavalieri.
+
+</Brincando>
+
+<CilindroDeMoedas />
+
+<ExemploResolvido titulo="Volume de uma lata">
+  <Passo>Uma lata tem raio da base de 3 cm e altura de 10 cm. Use π ≈ 3,14.</Passo>
+  <Passo>A área da base é 3,14 · 3² = 3,14 · 9 = **28,26 cm²**.</Passo>
+  <Passo>V = 28,26 · 10 = **282,6 cm³**, quase 0,3 litro.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um cilindro tem raio 5 cm e altura 4 cm. Qual é o volume, em cm³? Use π = 3,14." resposta="314" dica="3,14 · 25 · 4." resolucao="3,14 · 25 · 4 = 3,14 · 100 = 314 cm³." />
+
+<Exercicio enunciado="Se o raio de um cilindro dobra e a altura não muda, o volume fica quantas vezes maior?" resposta="4" dica="O raio aparece ao quadrado." resolucao="Dobrar r multiplica r² por 4. Então o volume fica 4 vezes maior." />
+
+## Unidades de volume
+
+As unidades vêm do cubo. Como 1 m = 100 cm, um cubo de 1 m de aresta tem 100 · 100 · 100 = **1.000.000 cm³**. Veja as principais relações:
+
+- **1 m³ = 1.000 dm³ = 1.000.000 cm³**
+- **1 dm³ = 1 litro = 1.000 cm³**
+- **1 litro = 1.000 mL**, e então **1 mL = 1 cm³**
+- **1 m³ = 1.000 litros**
+
+<Brincando titulo="Unidades: a escada dos mil">
+
+Para a área, cada degrau da escada de unidades vale 100 (porque as medidas aparecem **ao quadrado**: 10 · 10). Para o volume, cada degrau vale **1.000** (10 · 10 · 10). É por isso que 1 dm³ são 1.000 cm³ e que 1 m³ são 1.000 dm³. Subir um degrau é dividir por 1.000, e descer é multiplicar por 1.000.
+
+</Brincando>
+
+<ConversaoDeVolumes />
+
+<ExemploResolvido titulo="A caixa d'água do começo">
+  <Passo>A caixa mede 2 m por 1,5 m por 1 m.</Passo>
+  <Passo>V = 2 · 1,5 · 1 = **3 m³**.</Passo>
+  <Passo>Como 1 m³ = 1.000 litros, são 3 · 1.000 = **3.000 litros**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Quantos litros tem o aquário?">
+  <Passo>O aquário mede 50 cm por 30 cm por 40 cm: V = 60.000 cm³.</Passo>
+  <Passo>1 litro = 1.000 cm³, então divida por 1.000.</Passo>
+  <Passo>60.000 ÷ 1.000 = **60 litros**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos litros tem 4 m³?" resposta="4000" dica="1 m³ = 1.000 litros." resolucao="4 · 1.000 = 4.000 litros." />
+
+<Exercicio enunciado="Quantos cm³ tem 2,5 litros?" resposta="2500" dica="1 litro = 1.000 cm³." resolucao="2,5 · 1.000 = 2.500 cm³." />
+
+<Exercicio enunciado="Um recipiente de 3.500 cm³ guarda quantos litros?" resposta="3,5" dica="Divida por 1.000." resolucao="3.500 ÷ 1.000 = 3,5 litros." />
+
+## Problemas de encher e esvaziar
+
+Se uma torneira despeja **uma vazão** (em litros por minuto), o tempo para encher é:
+
+<Formula>
+  <Linha>tempo = volume ÷ vazão</Linha>
+</Formula>
+
+<TempoParaEncher />
+
+<ExemploResolvido titulo="Tempo para encher uma piscina">
+  <Passo>A piscina mede 10 m por 5 m por 2 m de profundidade: V = 10 · 5 · 2 = **100 m³**.</Passo>
+  <Passo>Em litros: 100 · 1.000 = **100.000 litros**.</Passo>
+  <Passo>Com 500 litros por minuto: 100.000 ÷ 500 = **200 minutos**, ou 3 horas e 20 minutos.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma caixa d'água de 3.000 litros é enchida por uma torneira de 50 litros por minuto. Quantos minutos até encher?" resposta="60" dica="3.000 ÷ 50." resolucao="3.000 ÷ 50 = 60 minutos." />
+
+<Exercicio enunciado="Uma piscina de 10 m por 5 m por 2 m guarda quantos litros?" resposta="100000" dica="Calcule em m³ e converta." resolucao="V = 100 m³ = 100.000 litros." />
+
+<Exercicio enunciado="Um tanque cilíndrico tem raio de 1 m e altura de 1 m. Quantos litros ele guarda? Use π = 3,14." resposta="3140" dica="V = 3,14 · 1² · 1 em m³." resolucao="V = 3,14 m³ = 3.140 litros." />
+
+## Sólidos compostos e vazios
+
+Muitos objetos reais são **juntas de blocos**: uma casa com puxadinho, uma escada, uma peça com furo. A estratégia é a mesma da área: **separe em partes simples**, calcule o volume de cada uma e **some** (ou **subtraia**, se houver um buraco).
+
+<Brincando titulo="Sólidos compostos: o castelo de blocos">
+
+Você monta um castelo de brinquedo com um bloco grande embaixo e um menor em cima. Para saber quantos cubinhos usou, **conte cada bloco separadamente** e some. Se depois tirar um pedaço para fazer a porta, **desconte** os cubinhos tirados. O volume segue a ideia de sempre: separar, calcular, juntar.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma peça em forma de L">
+  <Passo>Uma peça é formada por um bloco de 10 cm por 4 cm por 3 cm e, em cima dele, um bloco de 4 cm por 4 cm por 3 cm.</Passo>
+  <Passo>Primeiro bloco: 10 · 4 · 3 = **120 cm³**. Segundo bloco: 4 · 4 · 3 = **48 cm³**.</Passo>
+  <Passo>Volume total: 120 + 48 = **168 cm³**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Um bloco com um furo">
+  <Passo>Um bloco de concreto mede 20 cm por 10 cm por 10 cm. Ele tem um furo quadrado de 4 cm por 4 cm que atravessa os 20 cm de comprimento.</Passo>
+  <Passo>Bloco inteiro: 20 · 10 · 10 = **2.000 cm³**. Furo: 4 · 4 · 20 = **320 cm³**.</Passo>
+  <Passo>Volume de concreto: 2.000 − 320 = **1.680 cm³**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma peça junta um bloco de 10 cm por 4 cm por 3 cm com outro de 4 cm por 4 cm por 3 cm. Qual é o volume total, em cm³?" resposta="168" dica="Calcule cada bloco e some." resolucao="120 + 48 = 168 cm³." />
+
+<Exercicio enunciado="Um bloco de 20 cm por 10 cm por 10 cm tem um furo de 4 cm por 4 cm por 20 cm. Quantos cm³ de material restam?" resposta="1680" dica="Volume total menos o volume do furo." resolucao="2.000 − 320 = 1.680 cm³." />
+
+## Capacidade e volume são amigos
+
+Usamos **volume** para a "quantidade de espaço" de um sólido e **capacidade** para quanto um recipiente consegue guardar. Em geral, a capacidade é o volume **interno** do recipiente. Por isso, ao calcular a capacidade de uma caixa de paredes grossas, use as **medidas de dentro**, e não as de fora.
+
+Uma dica para estimar: uma **caixa de leite** tem 1 litro, e uma **colher de sopa** tem cerca de 15 mL. Um **balde** comum guarda uns 10 litros, uma **banheira** cerca de 150 litros e uma **piscina pequena** vários milhares de litros.
+
+<Exercicio enunciado="Uma caixa de leite tem base de 7 cm por 7 cm. Que altura, em cm, ela precisa ter para guardar um litro? Arredonde para o inteiro mais próximo." resposta="20" dica="1 litro = 1.000 cm³. Divida 1.000 por 49." resolucao="1.000 ÷ 49 ≈ 20,4, ou seja, cerca de 20 cm." />
+
+<Aprofundar titulo="Por que dobrar tudo multiplica o volume por 8">
+
+Se você multiplica **cada** medida de um bloco por k, o volume fica multiplicado por k · k · k = **k³**. Dobrar (k = 2) dá 8, triplicar (k = 3) dá 27. A área, por outro lado, cresce com **k²**. É por isso que um animal gigante teria problemas: seu peso (que depende do volume) cresceria muito mais rápido que a resistência dos ossos (que depende da área da secção).
+
+</Aprofundar>
+
+<Aprofundar titulo="A pirâmide cabe três vezes no prisma">
+
+Uma pirâmide e um prisma com a **mesma base e a mesma altura** têm volumes diferentes: o volume da pirâmide é **um terço** do prisma. Assim, V = (área da base × altura) ÷ 3. Para uma pirâmide de base quadrada 6 por 6 e altura 5: V = 36 · 5 ÷ 3 = 60. O mesmo vale para o cone em relação ao cilindro. Esse resultado já aparece, em casos particulares, no Papiro de Moscou.
+
+</Aprofundar>
+
+<Aprofundar titulo="O princípio de Cavalieri">
+
+Se dois sólidos têm a mesma altura e, **em cada altura**, fatias de **mesma área**, então eles têm o **mesmo volume**. Por isso uma pilha de moedas torta tem o mesmo volume da pilha reta, e um prisma "inclinado" tem o mesmo volume do prisma reto de mesma base e mesma altura. Cavalieri publicou essa ideia em 1635, e ela abriu caminho para o cálculo integral.
+
+</Aprofundar>
+
+<Aprofundar titulo="A esfera de Arquimedes">
+
+Arquimedes provou que o volume de uma esfera de raio r é **dois terços** do volume do cilindro que a envolve (de raio r e altura 2r). O cilindro tem volume π · r² · 2r = 2πr³, então a esfera tem **(2/3) · 2πr³ = (4/3) · π · r³**. É a fórmula que você usa para calcular o volume de uma bola.
+
+</Aprofundar>
+
+## Para que serve isso
+
+- **Casa e obras**: concreto de uma laje, areia de um piso, água de uma caixa.
+- **Cozinha**: litros de leite, colheres e xícaras, assadeiras.
+- **Logística**: quanto cabe num caminhão, num contêiner, numa mala.
+- **Saúde**: dose de um remédio líquido em mL (1 mL = 1 cm³).
+- **Indústria**: tamanho de latas, garrafas e embalagens para gastar menos material.
+
+## Erros comuns
+
+- Misturar as **unidades** (cm com m) na mesma conta.
+- Usar a fórmula da **área** em vez da do volume (e esquecer a altura).
+- Esquecer de **elevar o raio ao quadrado** no cilindro.
+- Achar que 1 m³ são **100 litros** (são **1.000**).
+- Achar que **dobrar a aresta dobra o volume** (ele fica 8 vezes maior).
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual é o volume de um bloco de 6 cm por 5 cm por 2 cm?',
+    opcoes: ['60 cm³', '13 cm³', '30 cm³'],
+    correta: 0,
+    explicacao: 'V = 6 · 5 · 2 = 60 cm³.',
+  },
+  {
+    enunciado: 'Qual é o volume de um cubo de aresta 4 cm?',
+    opcoes: ['64 cm³', '16 cm³', '12 cm³'],
+    correta: 0,
+    explicacao: '4³ = 4 · 4 · 4 = 64 cm³.',
+  },
+  {
+    enunciado: 'A base de um prisma tem área 12 cm² e a altura é 5 cm. Qual é o volume?',
+    opcoes: ['60 cm³', '17 cm³', '30 cm³'],
+    correta: 0,
+    explicacao: 'V = área da base · altura = 12 · 5 = 60 cm³.',
+  },
+  {
+    enunciado: 'Qual é a fórmula do volume do cilindro?',
+    opcoes: ['π · r² · h', '2 · π · r', 'π · r · h'],
+    correta: 0,
+    explicacao: 'É a área do círculo (π · r²) vezes a altura.',
+  },
+  {
+    enunciado: 'Quantos litros tem 1 dm³?',
+    opcoes: ['1 litro', '10 litros', '1.000 litros'],
+    correta: 0,
+    explicacao: 'O litro foi definido como o volume de um cubo de 1 dm de aresta.',
+  },
+  {
+    enunciado: 'Quantos litros tem 1 m³?',
+    opcoes: ['1.000 litros', '100 litros', '10.000 litros'],
+    correta: 0,
+    explicacao: '1 m³ = 1.000 dm³ = 1.000 litros.',
+  },
+  {
+    enunciado: 'Quantos cm³ tem 1 litro?',
+    opcoes: ['1.000 cm³', '100 cm³', '10 cm³'],
+    correta: 0,
+    explicacao: '1 litro = 1 dm³ = 10 · 10 · 10 = 1.000 cm³.',
+  },
+  {
+    enunciado: 'Se a aresta de um cubo dobra, o volume...',
+    opcoes: ['fica 8 vezes maior', 'dobra', 'fica 4 vezes maior'],
+    correta: 0,
+    explicacao: 'O volume depende de a³, e 2³ = 8.',
+  },
+  {
+    enunciado: 'Se o raio de um cilindro triplica (mesma altura), o volume...',
+    opcoes: ['fica 9 vezes maior', 'triplica', 'fica 27 vezes maior'],
+    correta: 0,
+    explicacao: 'O raio entra ao quadrado, e 3² = 9.',
+  },
+  {
+    enunciado: 'Uma caixa d\'água tem 2 m³. Quantos litros ela guarda?',
+    opcoes: ['2.000 litros', '200 litros', '20 litros'],
+    correta: 0,
+    explicacao: '2 · 1.000 = 2.000 litros.',
+  },
+  {
+    enunciado: 'Uma torneira despeja 20 litros por minuto. Em quanto tempo enche 600 litros?',
+    opcoes: ['30 minutos', '12 minutos', '120 minutos'],
+    correta: 0,
+    explicacao: '600 ÷ 20 = 30 minutos.',
+  },
+  {
+    enunciado: 'Um cilindro tem raio 2 cm e altura 10 cm. Qual é o volume aproximado (π = 3,14)?',
+    opcoes: ['125,6 cm³', '62,8 cm³', '40 cm³'],
+    correta: 0,
+    explicacao: '3,14 · 2² · 10 = 3,14 · 40 = 125,6 cm³.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Volume:** o espaço que um sólido ocupa, medido em unidades cúbicas.
+- **Bloco:** V = c · l · a. **Cubo:** V = a³.
+- **Prisma:** V = área da base × altura, para qualquer base.
+- **Cilindro:** V = π · r² · h.
+- **Unidades:** 1 dm³ = 1 litro = 1.000 cm³ e 1 m³ = 1.000 litros. 1 mL = 1 cm³.
+- **Escala:** dobrar a aresta multiplica o volume por 8.
+- **Encher:** tempo = volume ÷ vazão.
+
+**Um pouco de história.** Os egípcios já calculavam volumes de celeiros e de troncos de pirâmide. Arquimedes ligou a esfera ao cilindro, Cavalieri criou o princípio das fatias em 1635, e o sistema métrico amarrou o litro ao cubo de 1 decímetro.
+
+</Resumo>
+
+Para ver onde tudo isso vai dar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

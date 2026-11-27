@@ -1,0 +1,431 @@
+import AmpliarFigura from '../../../../components/simulacoes/AmpliarFigura'
+import AlturaPelaSombra from '../../../../components/simulacoes/AlturaPelaSombra'
+import FeixeDeParalelas from '../../../../components/simulacoes/FeixeDeParalelas'
+import AAParaSemelhanca from '../../../../components/simulacoes/AAParaSemelhanca'
+import AreaEVolumeNaEscala from '../../../../components/simulacoes/AreaEVolumeNaEscala'
+
+{/* Fatos históricos conferidos na Wikipedia em inglês (Similarity (geometry), Intercept theorem, Thales of Miletus, Eratosthenes, Triangulation (surveying), Square-cube law), listadas no meta.ts. */}
+
+<Etapa id="gancho">
+
+Como medir a **altura de uma pirâmide** sem subir nela e sem nenhuma fita métrica gigante? A tradição conta que o sábio grego **Tales de Mileto** resolveu isso com **uma vara e a sombra**. Quando a sombra da vara ficava **do mesmo tamanho que a vara**, a sombra da pirâmide também tinha **o mesmo tamanho que a pirâmide**. Bastava medir a sombra no chão.
+
+O que está por trás desse truque é a ideia de **semelhança**: duas figuras com a **mesma forma**, mas de **tamanhos diferentes**, como uma foto e a ampliação dela. Com ela dá para medir prédios, rios, montanhas e até o planeta, **sem sair do lugar**.
+
+<Palpite
+  chave="inicial"
+  pergunta="Uma pessoa de 1,8 m projeta sombra de 2,4 m. No mesmo instante, uma árvore projeta sombra de 8 m. Qual é a altura da árvore?"
+  opcoes={['4,5 metros', '6 metros', '10 metros']}
+/>
+
+Nesta cápsula você aprende o que é **semelhança**, como a **razão** controla perímetro, área e volume, os **casos de semelhança de triângulos**, o **Teorema de Tales** e a resolver problemas de **sombras, mapas e maquetes**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A semelhança nasceu da curiosidade de medir o que não dá para alcançar.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 600 a.C.', texto: 'Tales de Mileto, na Grécia, teria medido a altura de uma pirâmide pela sombra.' },
+  { ano: 'Cerca de 300 a.C.', texto: 'Euclides organiza a teoria das figuras semelhantes e das proporções no Livro VI dos Elementos.' },
+  { ano: 'Cerca de 240 a.C.', texto: 'Eratóstenes mede a circunferência da Terra usando sombras e ângulos.' },
+  { ano: '1533', texto: 'Gemma Frisius propõe a triangulação para fazer mapas.' },
+  { ano: '1638', texto: 'Galileu mostra que animais gigantes não poderiam ser uma simples ampliação dos pequenos.' },
+]} />
+
+## Tales e a pirâmide
+
+**Tales de Mileto** (cerca de 624 a 546 a.C.) é considerado um dos primeiros matemáticos e filósofos da Grécia. Autores antigos contam que, ao visitar o Egito, ele **medeu a altura da Grande Pirâmide**: esperou a hora em que a sombra de uma vara fincada no chão era igual à própria vara e, nesse instante, mediu a sombra da pirâmide. Os relatos chegaram até nós **séculos depois**, então é prudente tratá-los como tradição. Mas o raciocínio, comparar triângulos de mesma forma, é **correto**.
+
+## Euclides e as proporções
+
+Em seus *Elementos*, por volta de 300 a.C., **Euclides** dedicou o **Livro VI** às figuras semelhantes e à proporção. O resultado que hoje chamamos de **Teorema de Tales** (sobre retas paralelas cortando transversais) aparece lá, de forma geométrica.
+
+## Eratóstenes e a Terra
+
+Cerca de 240 a.C., **Eratóstenes** de Cirene comparou as sombras ao meio-dia em duas cidades do Egito e usou a **semelhança** entre ângulos e arcos para estimar o tamanho da **Terra inteira**. Seu resultado ficou surpreendentemente próximo do valor correto, usando só um pau, um ângulo e uma proporção.
+
+## Mapas e triangulação
+
+Em **1533**, o matemático **Gemma Frisius** propôs a **triangulação**: medir uma só distância no chão (a base) e vários **ângulos**, e então calcular todo o resto por triângulos semelhantes. Foi o método usado durante séculos para mapear países inteiros.
+
+## Galileu e os gigantes
+
+Em **1638**, **Galileu Galilei** observou que, se você ampliar um animal mantendo a forma, o **peso** (que depende do volume) cresce muito mais que a **força dos ossos** (que depende da área). Por isso gigantes simplesmente ampliados quebrariam as pernas. É uma consequência direta de como área e volume crescem numa semelhança, e você vai entender o porquê.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Mesma forma, tamanho diferente
+
+Uma foto e a ampliação dela são **semelhantes**: a forma é a mesma, só o tamanho muda. Um mapa e o terreno, uma maquete e o prédio, uma logomarca no cartão e no outdoor: tudo semelhante.
+
+Duas figuras são **semelhantes** quando:
+
+- todos os **ângulos correspondentes** são iguais, e
+- todos os **lados correspondentes** são **proporcionais**.
+
+O número pelo qual os lados são multiplicados é a **razão de semelhança**, k.
+
+## 2. Semelhante não é congruente
+
+Duas figuras **congruentes** são idênticas (mesmo tamanho). Elas são um caso especial de semelhantes, com **k = 1**. Dois quadrados quaisquer são sempre semelhantes, mas só são congruentes se tiverem o mesmo lado.
+
+<Brincando titulo="Semelhança: o zoom da foto">
+
+Pense no zoom do celular: ao ampliar uma foto, tudo cresce **na mesma proporção**. Os ângulos continuam iguais (a cara não entorta), e cada comprimento fica multiplicado pelo mesmo número. Se você esticar só **de um lado**, a foto fica distorcida e **deixa de ser semelhante**. Semelhança é o zoom que **não deforma**.
+
+</Brincando>
+
+## 3. O que cresce com k
+
+Se uma figura é ampliada com razão **k**:
+
+- os **comprimentos** (lados, perímetro, alturas) ficam multiplicados por **k**;
+- a **área** fica multiplicada por **k²**;
+- o **volume** (nos sólidos) fica multiplicado por **k³**.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Um retângulo de 3 por 2 (área 6) é ampliado com razão 2. Qual é a nova área?"
+  opcoes={['12', '18', '24']}
+  correta={2}
+  explicacao="Os lados viram 6 e 4, e a área vira 6 · 4 = 24. É 6 · 2² = 24: a área é multiplicada por k², e não por k."
+>
+
+Mude a razão e veja lados, perímetro e área:
+
+<AmpliarFigura />
+
+E agora veja um cubo ampliado, com o volume crescendo ainda mais depressa:
+
+<AreaEVolumeNaEscala />
+
+Volte ao palpite do começo: quanto mede a árvore?
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['4,5 metros', '6 metros', '10 metros']}
+  correta={1}
+  seAcertou="Certo: H ÷ 8 = 1,8 ÷ 2,4, então H = 6 m. A sombra da árvore é 8 m, e a da pessoa é 2,4 m: a razão é 8 ÷ 2,4, cerca de 3,33."
+  seErrou="O certo é 6 metros: H ÷ 8 = 1,8 ÷ 2,4, e então H = 1,8 · 8 ÷ 2,4 = 6. Os triângulos formados pelo sol são semelhantes."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Figuras semelhantes e a razão k
+
+Para achar a **razão de semelhança**, divida **um lado da cópia pelo lado correspondente do original**. Se o retângulo de 3 por 2 vira um de 6 por 4, k = 6 ÷ 3 = 2 (e 4 ÷ 2 = 2 também: tem de dar o mesmo!).
+
+<ExemploResolvido titulo="Achando a razão">
+  <Passo>O retângulo A mede 4 por 6 e o retângulo B mede 6 por 9.</Passo>
+  <Passo>Divida lados correspondentes: 6 ÷ 4 = 1,5 e 9 ÷ 6 = 1,5.</Passo>
+  <Passo>A razão é a mesma, então eles são semelhantes, com **k = 1,5**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual é a razão de semelhança entre os retângulos de 4 por 6 e de 6 por 9?" resposta="1,5" dica="Divida 6 por 4." resolucao="6 ÷ 4 = 1,5, e 9 ÷ 6 = 1,5." />
+
+<Exercicio enunciado="Dois triângulos têm lados 3, 4 e 5, e 6, 8 e 10. Qual é o perímetro do maior?" resposta="24" dica="A razão é 2. O perímetro do menor é 12." resolucao="6 + 8 + 10 = 24, que é 12 · 2." />
+
+## Só ângulos iguais não bastam (nos polígonos)
+
+Num **triângulo**, ter os ângulos iguais já garante a semelhança. Mas, em polígonos com **mais lados**, isso **não basta**. Um quadrado de lado 2 e um retângulo de 2 por 6 têm os quatro ângulos retos, mas **não são semelhantes**: os lados não são proporcionais (2 ÷ 2 = 1, mas 2 ÷ 6 é diferente). É como esticar uma foto só na horizontal: os ângulos continuam retos, mas a imagem deforma.
+
+Por isso, a definição de semelhança exige **as duas coisas**: ângulos iguais **e** lados proporcionais. Só nos triângulos uma das duas condições leva à outra.
+
+<ExemploResolvido titulo="Quadrado e retângulo semelhantes?">
+  <Passo>Compare um retângulo de 2 por 4 com outro de 3 por 6.</Passo>
+  <Passo>As razões dos lados correspondentes são 3 ÷ 2 = 1,5 e 6 ÷ 4 = 1,5.</Passo>
+  <Passo>São iguais, e os ângulos são todos retos: os retângulos são **semelhantes**, com k = 1,5.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um retângulo de 2 por 4 é semelhante a outro de 3 por x. Quanto vale x?" resposta="6" dica="A razão é 3 ÷ 2 = 1,5." resolucao="x = 4 · 1,5 = 6." />
+
+## Perímetro, área e volume
+
+A razão **k** age diferente em cada grandeza:
+
+<Formula>
+  <Linha>perímetro × k</Linha>
+  <Linha>área × k²</Linha>
+  <Linha>volume × k³</Linha>
+</Formula>
+
+<Brincando titulo="Área e volume: ladrilhos e cubinhos">
+
+Dobre os lados de um quadrado de 1 por 1. Agora cabem **4 quadradinhos** (2 por 2) no lugar de 1: a área ficou 4 vezes maior. Se fizer o mesmo com um cubo, cabem **8 cubinhos** (2 por 2 por 2) onde antes havia 1. A ideia é contar **ladrilhos** no chão e **cubinhos** no espaço: multiplicamos o crescimento **em cada direção**, e a área tem 2 direções, o volume tem 3.
+
+</Brincando>
+
+<ExemploResolvido titulo="Ampliando uma figura">
+  <Passo>Um triângulo tem área 10 cm² e será ampliado com razão **k = 3**.</Passo>
+  <Passo>A área é multiplicada por k² = 9.</Passo>
+  <Passo>A nova área é 10 · 9 = **90 cm²**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="O volume da maquete">
+  <Passo>Uma caixa grande tem 27 litros de volume. Uma caixa semelhante tem **metade** da aresta (k = 1/2).</Passo>
+  <Passo>O volume é multiplicado por k³ = 1/8.</Passo>
+  <Passo>O volume da caixa menor é 27 ÷ 8 = **3,375 litros**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um triângulo de área 10 cm² é ampliado com razão 2. Qual é a nova área, em cm²?" resposta="40" dica="Multiplique por k² = 4." resolucao="10 · 4 = 40 cm²." />
+
+<Exercicio enunciado="Uma maquete tem a escala 1:10 do tamanho real. Uma sala tem 20 m² de área. Qual é a área na maquete, em cm²? (1 m² = 10.000 cm².)" resposta="2000" dica="A área é multiplicada por (1/10)² = 1/100." resolucao="20 m² ÷ 100 = 0,2 m² = 2.000 cm²." />
+
+<Exercicio enunciado="Se a aresta de um cubo triplica, o volume fica quantas vezes maior?" resposta="27" dica="k³." resolucao="3³ = 27." />
+
+## Casos de semelhança de triângulos
+
+Para saber se dois **triângulos** são semelhantes, não é preciso comparar tudo. Bastam **três** casos:
+
+- **AA** (ângulo, ângulo): dois ângulos iguais. O terceiro também será igual, porque a soma é 180°.
+- **LLL** (lado, lado, lado): os três lados são proporcionais.
+- **LAL** (lado, ângulo, lado): dois lados proporcionais e o **ângulo entre eles** igual.
+
+O caso **AA** é o mais usado: com ele, basta comparar dois ângulos.
+
+<AAParaSemelhanca />
+
+<ExemploResolvido titulo="Semelhantes por AA">
+  <Passo>O triângulo T1 tem ângulos de 50° e 60°. O triângulo T2 tem ângulos de 60° e 70°.</Passo>
+  <Passo>O terceiro ângulo de T1 é 180 − 50 − 60 = **70°**. T2 tem 60°, 70° e o terceiro é **50°**.</Passo>
+  <Passo>Os dois têm ângulos 50°, 60° e 70°. Pelo caso **AA**, são semelhantes.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Semelhantes por LLL">
+  <Passo>O triângulo A tem lados 6, 8 e 10. O triângulo B tem lados 9, 12 e 15.</Passo>
+  <Passo>As razões são 9 ÷ 6 = 1,5; 12 ÷ 8 = 1,5; 15 ÷ 10 = 1,5.</Passo>
+  <Passo>São iguais, então os triângulos são semelhantes, com **k = 1,5**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um triângulo tem ângulos de 50° e 70°. Qual é o terceiro ângulo, em graus?" resposta="60" dica="A soma dos ângulos é 180°." resolucao="180 − 50 − 70 = 60°." />
+
+<Exercicio enunciado="Triângulos semelhantes: o primeiro tem lados 6, 8 e 10. O segundo tem lados 9, 12 e x. Quanto vale x?" resposta="15" dica="A razão é 9 ÷ 6 = 1,5." resolucao="x = 10 · 1,5 = 15." />
+
+## Usando semelhança para achar medidas
+
+O segredo para resolver problemas é **montar a proporção entre lados correspondentes**. Cuidado: confira qual lado de um triângulo corresponde a qual lado do outro (o menor com o menor, o maior com o maior).
+
+<Brincando titulo="Sombras: os raios do sol são paralelos">
+
+Os raios do sol chegam quase **paralelos** à Terra (o sol está muito longe). Assim, **tudo que está de pé** projeta uma sombra com o **mesmo ângulo**. A pessoa e a árvore formam triângulos com o mesmo ângulo no chão e o mesmo ângulo reto: dois ângulos iguais, e portanto **semelhantes** (caso AA). Se a árvore é 3 vezes maior que você, a sombra dela também é 3 vezes maior.
+
+</Brincando>
+
+<AlturaPelaSombra />
+
+<ExemploResolvido titulo="A altura da árvore">
+  <Passo>Uma pessoa de 1,8 m tem sombra de 2,4 m. No mesmo instante, a árvore tem sombra de 8 m.</Passo>
+  <Passo>Triângulos semelhantes: H ÷ 8 = 1,8 ÷ 2,4.</Passo>
+  <Passo>H = 1,8 · 8 ÷ 2,4 = 14,4 ÷ 2,4 = **6 m**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um poste de 5 m tem sombra de 4 m. No mesmo instante, um prédio tem sombra de 36 m. Qual é a altura do prédio, em metros?" resposta="45" dica="H ÷ 36 = 5 ÷ 4." resolucao="H = 5 · 36 ÷ 4 = 45 m." />
+
+<Exercicio enunciado="Uma foto de 10 cm por 15 cm será ampliada para ter 20 cm de largura, sem distorcer. Qual será a altura, em cm?" resposta="30" dica="Razão 20 ÷ 10 = 2." resolucao="15 · 2 = 30 cm." />
+
+## O Teorema de Tales
+
+Quando **retas paralelas** são cortadas por **duas retas transversais**, os segmentos formados são **proporcionais**:
+
+<Formula>
+  <Linha>a/b = c/d</Linha>
+</Formula>
+
+em que a e b são os segmentos numa transversal e c e d, os correspondentes na outra.
+
+<Brincando titulo="Tales: a escada e os degraus">
+
+Imagine uma escada encostada na parede, com degraus paralelos ao chão. Em qualquer lado da escada, **os degraus são igualmente espaçados** na proporção do comprimento da escada. Se um degrau está a 1/4 do caminho de subida num lado, ele está a 1/4 do caminho no outro. Retas paralelas **fatiam as duas transversais do mesmo jeito**, como se uma fatiadora cortasse dois pães de uma vez.
+
+</Brincando>
+
+<FeixeDeParalelas />
+
+<ExemploResolvido titulo="Aplicando o Teorema de Tales">
+  <Passo>Três retas paralelas cortam duas transversais. Em uma, os segmentos medem 2 e 3. Na outra, o primeiro mede 4 e o segundo é x.</Passo>
+  <Passo>A proporção: 2/3 = 4/x.</Passo>
+  <Passo>Multiplicando em cruz: 2x = 12, então **x = 6**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Paralela à base de um triângulo">
+  <Passo>No triângulo ABC, a reta DE é paralela à base BC, com D em AB e E em AC. Sabemos AD = 4, DB = 6 e AE = 6. Qual é EC?</Passo>
+  <Passo>Pelo Teorema de Tales: AD/DB = AE/EC, ou seja, 4/6 = 6/EC.</Passo>
+  <Passo>Multiplicando em cruz: 4 · EC = 36, então **EC = 9**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Retas paralelas cortam duas transversais. Numa, os segmentos medem 2 e 3. Na outra, o primeiro mede 4 e o segundo é x. Quanto vale x?" resposta="6" dica="2/3 = 4/x." resolucao="2x = 12, então x = 6." />
+
+<Exercicio enunciado="Se 4/6 = 10/x, quanto vale x?" resposta="15" dica="4x = 60." resolucao="x = 60 ÷ 4 = 15." />
+
+<Exercicio enunciado="No triângulo ABC, DE é paralela a BC. Com AD = 4, DB = 6 e AE = 6, quanto mede EC?" resposta="9" dica="4/6 = 6/EC." resolucao="4 · EC = 36, então EC = 9." />
+
+## Escalas em mapas e maquetes
+
+Uma **escala** é uma razão de semelhança. A escala **1:50.000** de um mapa quer dizer que **1 cm** no mapa representa **50.000 cm** na realidade (500 m).
+
+<ExemploResolvido titulo="Distância num mapa">
+  <Passo>Num mapa de escala 1:50.000, duas cidades estão a 3 cm.</Passo>
+  <Passo>A distância real é 3 · 50.000 = 150.000 cm.</Passo>
+  <Passo>Como 100.000 cm = 1 km, são **1,5 km**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num mapa de escala 1:50.000, duas cidades estão a 3 cm. Qual é a distância real, em km?" resposta="1,5" dica="3 · 50.000 cm; 100.000 cm = 1 km." resolucao="150.000 cm = 1,5 km." />
+
+<Exercicio enunciado="Um prédio tem 25 m de altura. Uma maquete na escala 1:100 mede quantos cm de altura?" resposta="25" dica="25 m = 2.500 cm; divida por 100." resolucao="2.500 ÷ 100 = 25 cm." />
+
+## Triângulos retângulos semelhantes
+
+Quando um triângulo retângulo é dividido pela **altura** relativa à hipotenusa, aparecem **três triângulos semelhantes**: o grande e os dois pedaços. Essa observação leva a relações importantes e até a uma **prova** do Teorema de Pitágoras. Esse tipo de semelhança é a base da **trigonometria**, que você verá no Ensino Médio.
+
+<Aprofundar titulo="Por que a área cresce com k²">
+
+Um retângulo de lados a e b tem área a · b. Se multiplicar cada lado por k, os lados viram ka e kb, e a área vira (ka)(kb) = k² · ab. O fator k aparece **duas vezes**, uma para cada dimensão. Num sólido, há **três** dimensões, e o fator aparece três vezes: k³. Isso vale para figuras de qualquer forma, porque qualquer figura pode ser aproximada por muitos pequenos retângulos ou cubinhos.
+
+</Aprofundar>
+
+<Aprofundar titulo="Por que gigantes não existem (Galileu)">
+
+Se um animal fosse ampliado 10 vezes em todas as direções, o **peso** (volume) seria multiplicado por 1.000, mas a **seção dos ossos** (área) só por 100. Cada centímetro quadrado de osso carregaria 10 vezes mais peso. Por isso, animais grandes têm patas **proporcionalmente mais grossas** (o elefante em comparação com o gato), e insetos gigantes de filmes seriam impossíveis. É a chamada **lei do quadrado-cubo**, que Galileu percebeu em 1638.
+
+</Aprofundar>
+
+<Aprofundar titulo="Eratóstenes mede a Terra">
+
+Eratóstenes soube que, ao meio-dia do solstício, em Siena o sol batia na vertical (sem sombra num poço), enquanto em Alexandria a sombra de uma haste fazia um ângulo de cerca de **7,2°**, que é 1/50 de uma volta. Então a distância entre as cidades (cerca de 5.000 estádios) deveria ser 1/50 da circunferência da Terra: **250.000 estádios**. Mesmo com incertezas sobre o valor exato do estádio, o resultado ficou muito perto do real. É semelhança e proporção, aplicadas ao planeta.
+
+</Aprofundar>
+
+<Aprofundar titulo="Mais um truque: o espelho no chão">
+
+Para medir uma altura sem sol, ponha um **espelho no chão** e afaste-se até **ver o topo do objeto refletido**. Pela lei da reflexão, o ângulo de chegada é igual ao de saída, e forma-se um par de triângulos retângulos com ângulos iguais (AA). Se seus olhos estão a 1,6 m do chão, você está a 2 m do espelho, e o espelho está a 20 m da árvore, a altura é 1,6 · 20 ÷ 2 = **16 m**.
+
+</Aprofundar>
+
+## Para que serve isso
+
+- **Mapas e plantas**: toda escala é uma razão de semelhança.
+- **Engenharia e arquitetura**: maquetes e projetos em escala reduzida.
+- **Fotografia, cinema e telas**: ampliar e reduzir sem distorcer.
+- **Topografia**: medir distâncias grandes por triangulação.
+- **Medicina e biologia**: entender por que o tamanho do corpo muda a forma dos seres vivos.
+
+## Erros comuns
+
+- Achar que **dobrar os lados dobra a área** (ela fica 4 vezes maior).
+- Comparar **lados que não correspondem** (maior com menor).
+- Esquecer de converter **unidades** antes de usar a escala.
+- Montar a proporção **invertida** em uma das frações.
+- Achar que triângulos com **um ângulo igual** já são semelhantes (precisam de dois).
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que duas figuras semelhantes têm sempre em comum?',
+    opcoes: ['Os ângulos iguais e os lados proporcionais', 'Os lados com o mesmo tamanho', 'A mesma área'],
+    correta: 0,
+    explicacao: 'Semelhantes têm a mesma forma, e o tamanho pode ser diferente.',
+  },
+  {
+    enunciado: 'Uma figura é ampliada com razão 3. Seu perímetro...',
+    opcoes: ['fica 3 vezes maior', 'fica 9 vezes maior', 'fica 6 vezes maior'],
+    correta: 0,
+    explicacao: 'Comprimentos são multiplicados por k.',
+  },
+  {
+    enunciado: 'Com razão 3, a área fica...',
+    opcoes: ['9 vezes maior', '3 vezes maior', '6 vezes maior'],
+    correta: 0,
+    explicacao: 'A área é multiplicada por k², e 3² = 9.',
+  },
+  {
+    enunciado: 'Com razão 2, o volume fica...',
+    opcoes: ['8 vezes maior', '4 vezes maior', '2 vezes maior'],
+    correta: 0,
+    explicacao: 'O volume é multiplicado por k³, e 2³ = 8.',
+  },
+  {
+    enunciado: 'No caso AA de semelhança de triângulos, basta que...',
+    opcoes: ['dois ângulos sejam iguais', 'um lado seja igual', 'a área seja igual'],
+    correta: 0,
+    explicacao: 'Com dois ângulos iguais, o terceiro também é igual (soma 180°).',
+  },
+  {
+    enunciado: 'O Teorema de Tales trata de...',
+    opcoes: ['retas paralelas cortadas por transversais, com segmentos proporcionais', 'triângulos retângulos e hipotenusa', 'a soma dos ângulos'],
+    correta: 0,
+    explicacao: 'Paralelas determinam segmentos proporcionais nas transversais.',
+  },
+  {
+    enunciado: 'Se 2/3 = 4/x, quanto vale x?',
+    opcoes: ['6', '8', '3'],
+    correta: 0,
+    explicacao: '2x = 12, então x = 6.',
+  },
+  {
+    enunciado: 'Uma pessoa de 1,5 m tem sombra de 2 m. Uma árvore tem sombra de 12 m. Qual é a altura da árvore?',
+    opcoes: ['9 m', '8 m', '18 m'],
+    correta: 0,
+    explicacao: 'H ÷ 12 = 1,5 ÷ 2, então H = 9.',
+  },
+  {
+    enunciado: 'Num mapa de escala 1:100.000, 2 cm representam quantos km?',
+    opcoes: ['2 km', '20 km', '0,2 km'],
+    correta: 0,
+    explicacao: '2 · 100.000 cm = 200.000 cm = 2 km.',
+  },
+  {
+    enunciado: 'Qual caso garante a semelhança de triângulos com 3 pares de lados proporcionais?',
+    opcoes: ['LLL', 'AA', 'LAL'],
+    correta: 0,
+    explicacao: 'LLL significa lado, lado, lado.',
+  },
+  {
+    enunciado: 'Por que os raios do sol formam triângulos semelhantes com os objetos?',
+    opcoes: ['Porque os raios são quase paralelos e os ângulos se repetem', 'Porque o sol é pequeno', 'Porque as sombras têm o mesmo tamanho'],
+    correta: 0,
+    explicacao: 'O ângulo dos raios com o chão é o mesmo, e há ângulo reto: AA.',
+  },
+  {
+    enunciado: 'Um cubo com aresta 2 cm e outro com aresta 6 cm: quantas vezes o volume do maior é o do menor?',
+    opcoes: ['27 vezes', '9 vezes', '3 vezes'],
+    correta: 0,
+    explicacao: 'A razão é 3, e o volume cresce com k³ = 27.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Semelhantes:** mesmos ângulos e lados proporcionais; k é a razão de semelhança.
+- **Congruentes:** semelhantes com k = 1.
+- **Efeito de k:** comprimentos × k, áreas × k², volumes × k³.
+- **Casos:** AA, LLL e LAL para triângulos.
+- **Tales:** paralelas cortam transversais em segmentos proporcionais.
+- **Sombras e escalas:** são semelhanças; monte a proporção entre lados correspondentes.
+
+**Um pouco de história.** Tales teria medido a pirâmide pela sombra, Euclides organizou a teoria no Livro VI, Eratóstenes mediu a Terra, Frisius criou a triangulação em 1533 e Galileu usou o quadrado-cubo para explicar por que gigantes não existem.
+
+</Resumo>
+
+Para ver onde tudo isso vai dar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>
