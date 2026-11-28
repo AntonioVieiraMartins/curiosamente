@@ -18,6 +18,11 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'problema', frente: 'Corrida com bandeirada de R$ 6 e R$ 2,50 por km: escreva a função e calcule 10 km.', verso: 'p(x) = 6 + 2,5x. Para 10 km: p(10) = 6 + 25 = R$ 31. Variável independente: km; dependente: preço.' },
   { tipo: 'história', frente: 'Quem usou pela primeira vez a notação f(x) e quando?', verso: 'Leonhard Euler, em 1734.' },
   { tipo: 'história', frente: 'Como nasceu a ideia de função?', verso: 'Astrônomos tabelavam a posição dos planetas dia a dia (uma grandeza dependendo do tempo). No século 17, Newton e Leibniz criaram o cálculo; no fim do século 19, a definição ganhou forma em termos de conjuntos.' },
+  { tipo: 'definição', frente: 'Função par e função ímpar?', verso: 'Par: f(−x) = f(x), espelho no eixo y (ex.: x²). Ímpar: f(−x) = −f(x), simetria pela origem (ex.: x³).' },
+  { tipo: 'definição', frente: 'Injetora, sobrejetora, bijetora?', verso: 'Injetora: entradas diferentes dão saídas diferentes. Sobrejetora: imagem = contradomínio. Bijetora: as duas coisas.' },
+  { tipo: 'regra', frente: 'Como achar a inversa de uma função?', verso: 'Escreva y = f(x), troque x por y e isole y. Os gráficos de f e f⁻¹ são espelhos na reta y = x.' },
+  { tipo: 'regra', frente: 'Teste da reta horizontal?', verso: 'Se alguma reta horizontal corta o gráfico em 2 ou mais pontos, a função não é injetora (e não tem inversa nesse domínio).' },
+  { tipo: 'pegadinha', frente: 'f⁻¹(x) é o mesmo que 1/f(x)?', verso: 'Não. f⁻¹ desfaz f; 1/f é o inverso da saída. Para f(x) = 2x + 3: f⁻¹(x) = (x − 3)/2, mas 1/f(x) = 1/(2x + 3).' },
 ]
 
 export default cartoes

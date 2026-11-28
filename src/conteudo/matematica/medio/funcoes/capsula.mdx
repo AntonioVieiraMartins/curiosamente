@@ -4,6 +4,8 @@ import EFuncaoOuNao from '../../../../components/simulacoes/EFuncaoOuNao'
 import DominioDaFuncao from '../../../../components/simulacoes/DominioDaFuncao'
 import LerNoGrafico from '../../../../components/simulacoes/LerNoGrafico'
 import ComporMaquinas from '../../../../components/simulacoes/ComporMaquinas'
+import ParOuImpar from '../../../../components/simulacoes/ParOuImpar'
+import TesteDaRetaHorizontal from '../../../../components/simulacoes/TesteDaRetaHorizontal'
 
 {/* Fatos conferidos na Wikipedia em inglês (Function (mathematics)), listada no meta.ts. A ideia de dependência entre grandezas, os exemplos do dia a dia e a leitura de gráficos são conteúdo geral da BNCC, conferidos por cálculo. */}
 
@@ -228,7 +230,7 @@ O **domínio** é o conjunto das entradas que a máquina aceita. Para achá-lo, 
 <Exercicio enunciado="Qual é o menor valor que f(x) = x² pode assumir (a imagem começa em quanto)? (número)" resposta="0" dica="Um quadrado nunca é negativo." resolucao="0, quando x = 0." />
 
 ### Domínio, contradomínio e imagem juntos
-Pense em f(x) = x², com domínio os reais e contradomínio os reais. Cada x tem uma saída, então é função. Mas **nem todo real** aparece como saída: o -4, por exemplo, nunca é o quadrado de nada. O conjunto das saídas que realmente aparecem é a **imagem**: os reais maiores ou iguais a 0. A imagem é o conjunto de todas as saídas dos elementos do domínio. Quando a imagem é **igual** ao contradomínio, a função se chama **sobrejetora**; quando entradas diferentes sempre dão saídas diferentes, ela é **injetora**, conceito importante. Funções que são as duas coisas têm **inversa**, assunto do logaritmo mais adiante.
+Pense em f(x) = x², com domínio os reais e contradomínio os reais. Cada x tem uma saída, então é função. Mas **nem todo real** aparece como saída: o -4, por exemplo, nunca é o quadrado de nada. O conjunto das saídas que realmente aparecem é a **imagem**: os reais maiores ou iguais a 0. A imagem é o conjunto de todas as saídas dos elementos do domínio. A comparação entre imagem e contradomínio vai ser importante mais adiante, quando falarmos de funções **sobrejetoras** e de **função inversa**.
 
 ## Lendo valores no gráfico
 
@@ -274,8 +276,178 @@ Para calcular, comece pelo que está **mais dentro dos parênteses** e vá saind
 
 <Exercicio enunciado="Com f(x) = 2x e g(x) = x + 3, quanto vale f(g(2))? (número)" resposta="10" dica="Primeiro g(2) = 5." resolucao="f(5) = 10." />
 
+### A fórmula da composta
+
+Dá para montar a fórmula da composta de uma vez, sem calcular número por número: **troque o x da função de fora pela fórmula inteira da função de dentro**.
+
+<ExemploResolvido titulo="Montando g(f(x)) e f(g(x))">
+  <Passo>Sejam f(x) = x² e g(x) = x + 1.</Passo>
+  <Passo>**g(f(x))**: a função de fora é g, que "soma 1". Ela recebe x²: g(f(x)) = **x² + 1**.</Passo>
+  <Passo>**f(g(x))**: a função de fora é f, que "eleva ao quadrado". Ela recebe x + 1: f(g(x)) = **(x + 1)² = x² + 2x + 1**.</Passo>
+  <Passo>Teste com x = 3: g(f(3)) = 9 + 1 = 10 e f(g(3)) = 4² = 16. Fórmulas diferentes, resultados diferentes.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com f(x) = x² e g(x) = x + 1, quanto vale f(g(4))?" resposta="25" dica="Primeiro g(4)." resolucao="g(4) = 5 e f(5) = 25." />
+
+<Exercicio enunciado="Com f(x) = 3x − 1 e g(x) = 2x, a composta f(g(x)) é 6x − 1. Quanto vale f(g(2))?" resposta="11" dica="Use a fórmula 6x − 1." resolucao="6 · 2 − 1 = 11. Conferindo: g(2) = 4 e f(4) = 11." />
+
+<Exercicio enunciado="Com f(x) = x + 5 e g(x) = x², para qual x positivo temos g(f(x)) = 49?" resposta="2" dica="(x + 5)² = 49." resolucao="x + 5 = 7 (o positivo), então x = 2." />
+
 <Aprofundar titulo="Composição no dia a dia">
 Você usa composição o tempo todo. Converter **graus Celsius em Fahrenheit** e depois em **Kelvin** é compor duas conversões. O preço final de uma compra também pode ser uma composição: primeiro um **desconto**, depois uma **taxa de entrega**. A ordem importa quando as contas são de tipos diferentes. Veja um exemplo: um produto de R$ 100, com "tirar R$ 10" (função f(x) = x - 10) e "dobrar" (g(x) = 2x). Fazendo f e depois g: g(f(100)) = 2 · 90 = 180. Fazendo g e depois f: f(g(100)) = 200 - 10 = 190. Mesmos passos, ordem trocada, resultados diferentes. Por isso, ao compor, **sempre confira a ordem**.
+</Aprofundar>
+
+## Crescente, decrescente e o sinal da função
+
+Ler um gráfico da esquerda para a direita conta uma história. Num trecho em que a curva **sobe**, a função é <Termo cor="verde">crescente</Termo>: aumentando x, f(x) aumenta. Onde ela **desce**, é <Termo cor="coral">decrescente</Termo>. Onde fica na mesma altura, é **constante**.
+
+Os pontos em que a função troca de comportamento são especiais: onde para de subir e começa a descer, há um **máximo**; onde para de descer e começa a subir, um **mínimo**.
+
+Outra pergunta útil: **onde a função é positiva e onde é negativa?** Os pontos em que o gráfico cruza o eixo x são os <Termo cor="amarelo">zeros</Termo> (ou raízes), onde f(x) = 0. Entre um zero e outro, o sinal não muda. Descrever isso se chama **estudo do sinal**.
+
+<Brincando titulo="Crescer e decrescer: uma trilha de bicicleta">
+
+Imagine o gráfico como uma trilha de montanha vista de lado, percorrida **sempre da esquerda para a direita**. Onde você precisa pedalar forte, a trilha sobe: função crescente. Onde dá para descer sem pedalar, ela desce: decrescente.
+
+O topo de um morro é um **máximo**, o fundo de um vale é um **mínimo**. E o eixo x é o **nível do mar**: acima dele a função é positiva, abaixo é negativa, e os pontos em que a trilha cruza o nível do mar são os zeros.
+
+</Brincando>
+
+<ExemploResolvido titulo="Estudando f(x) = x² − 4">
+  <Passo>**Zeros:** x² − 4 = 0 dá x = −2 e x = 2.</Passo>
+  <Passo>**Sinal:** teste um número em cada trecho. f(−3) = 5 (positivo), f(0) = −4 (negativo), f(3) = 5 (positivo). Então f é **positiva** para x &lt; −2 ou x &gt; 2, e **negativa** entre −2 e 2.</Passo>
+  <Passo>**Crescimento:** a parábola desce até x = 0 e depois sobe. f é **decrescente** para x &lt; 0 e **crescente** para x &gt; 0.</Passo>
+  <Passo>**Mínimo:** em x = 0, com valor f(0) = **−4**. A imagem é y ≥ −4.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos zeros tem f(x) = x² − 9?" resposta="2" dica="x² = 9." resolucao="x = 3 e x = −3: dois zeros." />
+
+<Exercicio enunciado="Para f(x) = −2x + 8, a partir de qual valor de x a função fica negativa?" resposta="4" dica="Ache o zero: −2x + 8 = 0." resolucao="O zero é x = 4. Como a função desce (coeficiente −2), ela é negativa para x &gt; 4." />
+
+<Exercicio enunciado="Qual o valor mínimo de f(x) = x² + 6?" resposta="6" dica="x² nunca é negativo." resolucao="O menor valor de x² é 0 (em x = 0), então o mínimo de f é 6." />
+
+## Funções pares e ímpares
+
+Algumas funções têm uma **simetria** que economiza trabalho:
+
+- **Par:** f(−x) = f(x) para todo x. Entradas opostas dão a mesma saída. O gráfico é um **espelho** em relação ao eixo y. Exemplos: x², x⁴, |x|.
+- **Ímpar:** f(−x) = −f(x). Entradas opostas dão saídas opostas. O gráfico fica igual depois de **meia volta em torno da origem**. Exemplos: x, x³, 1/x.
+
+A maioria das funções **não é nem par nem ímpar**, como x + 1. Teste:
+
+<ParOuImpar />
+
+<Brincando titulo="Par e ímpar: a borboleta e o cata-vento">
+
+Uma **borboleta** de asas abertas é igual dos dois lados: dobre a foto no meio (o eixo y) e as asas se encaixam. Essa é a função **par**.
+
+Um **cata-vento** de duas pás não se encaixa dobrando, mas, se você **girar a foto de cabeça para baixo** (meia volta em torno do centro), ele fica idêntico. Essa é a função **ímpar**. Um sapato não tem nenhuma das duas simetrias: é a função que não é nem par nem ímpar.
+
+</Brincando>
+
+<ExemploResolvido titulo="Testando com f(−x)">
+  <Passo>**f(x) = x⁴ + 2x²**: f(−x) = (−x)⁴ + 2(−x)² = x⁴ + 2x² = f(x). É **par**.</Passo>
+  <Passo>**g(x) = x³ + x**: g(−x) = −x³ − x = −(x³ + x) = −g(x). É **ímpar**.</Passo>
+  <Passo>**h(x) = x² + x**: h(−x) = x² − x, que não é h(x) nem −h(x). **Nem par nem ímpar**.</Passo>
+  <Passo>Dica: potências pares de x se comportam como "par", e ímpares como "ímpar". Misturar as duas quebra a simetria.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="f é par e f(3) = 7. Quanto vale f(−3)?" resposta="7" dica="Numa função par, entradas opostas dão a mesma saída." resolucao="f(−3) = f(3) = 7." />
+
+<Exercicio enunciado="g é ímpar e g(2) = 5. Quanto vale g(−2)?" resposta="-5" dica="Numa função ímpar, entradas opostas dão saídas opostas." resolucao="g(−2) = −g(2) = −5." />
+
+<Exercicio enunciado="Uma função ímpar está definida em x = 0. Quanto vale f(0)?" resposta="0" dica="f(−0) = −f(0), mas −0 = 0." resolucao="f(0) = −f(0) só é possível se f(0) = 0." />
+
+## Injetora, sobrejetora e bijetora
+
+Três nomes classificam como uma função liga entradas e saídas:
+
+- **Injetora:** entradas diferentes sempre dão saídas diferentes. Nenhuma saída é "repetida".
+- **Sobrejetora:** toda saída possível do contradomínio é alcançada. A imagem é **igual** ao contradomínio.
+- **Bijetora:** injetora e sobrejetora ao mesmo tempo. Cada saída vem de **exatamente uma** entrada.
+
+Para testar se uma função é injetora pelo gráfico, use o <Termo cor="azul">teste da reta horizontal</Termo>: se alguma reta horizontal corta o gráfico em **dois ou mais** pontos, há duas entradas com a mesma saída, e a função **não** é injetora.
+
+<TesteDaRetaHorizontal />
+
+<Brincando titulo="Injetora, sobrejetora, bijetora: pessoas e cadeiras no cinema">
+
+As pessoas são as **entradas** e as cadeiras, as **saídas**; a função diz onde cada um senta.
+
+- **Injetora:** ninguém divide cadeira. Pode até sobrar cadeira vazia.
+- **Sobrejetora:** nenhuma cadeira fica vazia. Pode ter gente dividindo cadeira.
+- **Bijetora:** cada pessoa numa cadeira, e nenhuma cadeira vazia. Sessão lotada e organizada: dá para "voltar" de cada cadeira para a pessoa sentada nela.
+
+</Brincando>
+
+<ExemploResolvido titulo="Classificando funções dos reais nos reais">
+  <Passo>**f(x) = 2x + 1**: entradas diferentes dão saídas diferentes (injetora), e qualquer y é alcançado com x = (y − 1)/2 (sobrejetora). É **bijetora**.</Passo>
+  <Passo>**g(x) = x²**: g(2) = g(−2) = 4, então **não é injetora**. E nenhum x dá −1, então também **não é sobrejetora** nos reais.</Passo>
+  <Passo>**h(x) = 2ˣ**: é injetora (sempre sobe), mas nunca dá zero nem negativo: **não é sobrejetora** nos reais.</Passo>
+  <Passo>Mas se o contradomínio de h for só os **reais positivos**, ela vira sobrejetora, e portanto **bijetora**. A classificação depende do contradomínio escolhido.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Para g(x) = x², quantas entradas dão a saída 9?" resposta="2" dica="Quais números ao quadrado dão 9?" resolucao="x = 3 e x = −3: duas entradas. Por isso g não é injetora." />
+
+<Exercicio enunciado="Uma função liga 5 alunos a 3 notas possíveis (A, B, C). Ela pode ser injetora? Responda 1 para sim e 0 para não." resposta="0" dica="Cinco pessoas em três cadeiras." resolucao="Com 5 entradas e só 3 saídas, pelo menos duas entradas terão a mesma saída. Não pode ser injetora." />
+
+## Função inversa
+
+Uma função **bijetora** pode ser "desfeita": a <Termo cor="azul">função inversa</Termo>, escrita **f⁻¹**, recebe a saída de f e devolve a entrada que a produziu. Se f(3) = 7, então f⁻¹(7) = 3.
+
+Para achar a fórmula da inversa:
+
+1. Escreva **y = f(x)**.
+2. **Troque** x por y e y por x.
+3. Isole o **y**. Esse y é a f⁻¹(x).
+
+Os gráficos de f e de f⁻¹ são **espelhos em relação à reta y = x**, porque trocar x e y é exatamente refletir nessa reta. Você já viu isso entre a exponencial e o logaritmo.
+
+<Brincando titulo="Função inversa: desfazer a receita na ordem contrária">
+
+De manhã você calça a **meia** e depois o **sapato**. À noite, para desfazer, a ordem é a contrária: primeiro tira o sapato, depois a meia.
+
+A inversa funciona igual. Se f "multiplica por 2 e depois soma 3", a inversa **subtrai 3 e depois divide por 2**: desfaz cada passo, do último para o primeiro. E só dá para desfazer se nenhuma saída vier de duas entradas diferentes. Se duas meias diferentes dessem o mesmo pé calçado, você não saberia qual devolver.
+
+</Brincando>
+
+<ExemploResolvido titulo="Inversa de f(x) = 2x + 3">
+  <Passo>Escreva y = 2x + 3.</Passo>
+  <Passo>Troque as letras: x = 2y + 3.</Passo>
+  <Passo>Isole y: 2y = x − 3, então **f⁻¹(x) = (x − 3)/2**.</Passo>
+  <Passo>Teste: f(4) = 11, e f⁻¹(11) = (11 − 3)/2 = 4. ✓ A inversa devolveu a entrada.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="De Celsius para Fahrenheit e de volta">
+  <Passo>A conversão é F(c) = 1,8c + 32 (c em graus Celsius).</Passo>
+  <Passo>Para a inversa: y = 1,8x + 32 vira x = 1,8y + 32, e y = (x − 32)/1,8.</Passo>
+  <Passo>Então **C(f) = (f − 32)/1,8** leva de Fahrenheit para Celsius.</Passo>
+  <Passo>Teste: 100 °C → 1,8 · 100 + 32 = 212 °F, e (212 − 32)/1,8 = 100 °C. ✓</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Quando é preciso cortar o domínio">
+  <Passo>f(x) = x² **não tem inversa** nos reais: 3 e −3 dão 9, e a "volta" de 9 ficaria indecisa.</Passo>
+  <Passo>Solução: usar só metade do gráfico. Com domínio **x ≥ 0**, f passa a ser injetora.</Passo>
+  <Passo>Nesse domínio, a inversa é **f⁻¹(x) = √x**, que sempre devolve o valor positivo.</Passo>
+  <Passo>É por isso que √9 = 3, e não −3: a raiz quadrada é a inversa da "metade direita" de x².</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se f(x) = 3x − 6, quanto vale f⁻¹(9)?" resposta="5" dica="Resolva 3x − 6 = 9, ou ache a fórmula da inversa." resolucao="f⁻¹(x) = (x + 6)/3, então f⁻¹(9) = 15/3 = 5." />
+
+<Exercicio enunciado="Se f(x) = x/4 + 2, quanto vale f⁻¹(5)?" resposta="12" dica="Para qual x temos x/4 + 2 = 5?" resolucao="x/4 = 3, então x = 12." />
+
+<Exercicio enunciado="Uma temperatura de 77 °F corresponde a quantos graus Celsius?" resposta="25" dica="Use C = (F − 32)/1,8." resolucao="(77 − 32)/1,8 = 45/1,8 = 25 °C." />
+
+<Exercicio enunciado="f é bijetora e f(2) = 10. Quanto vale f(f⁻¹(10))?" resposta="10" dica="f e f⁻¹ se desfazem." resolucao="f⁻¹(10) = 2 e f(2) = 10. Em geral, f(f⁻¹(x)) = x." />
+
+<Aprofundar titulo="Por que f e f⁻¹ são espelhos em y = x">
+
+Se o ponto (a, b) está no gráfico de f, então f(a) = b, e portanto f⁻¹(b) = a. Isso quer dizer que o ponto (b, a) está no gráfico de f⁻¹.
+
+Os pontos (a, b) e (b, a) são simétricos em relação à reta y = x: ela é a mediatriz do segmento que os liga. Como isso vale para todo ponto do gráfico, o gráfico inteiro de f⁻¹ é o reflexo do de f.
+
+Repare também que **f⁻¹ não é 1/f**. O "−1" no alto é só um nome. Para f(x) = 2x + 3, 1/f(x) = 1/(2x + 3), que é outra função.
+
 </Aprofundar>
 
 ## Funções do dia a dia
@@ -294,6 +466,15 @@ A matemática usa funções para **modelar** o mundo: o preço do táxi em funç
 <Exercicio enunciado="Se f(x) = 3x - 2, quanto vale f(5)? (número)" resposta="13" dica="3 · 5 - 2." resolucao="15 - 2 = 13." />
 
 <Exercicio enunciado="Se f(x) = 2x + 3, para qual x temos f(x) = 11? (número)" resposta="4" dica="Resolva 2x + 3 = 11." resolucao="2x = 8, então x = 4." />
+
+## Erros comuns
+
+- **Achar que f(a + b) = f(a) + f(b).** Só vale para algumas funções. Com f(x) = x², f(1 + 2) = 9, mas f(1) + f(2) = 5.
+- **Trocar a ordem na composição.** g(f(x)) e f(g(x)) quase sempre são diferentes: comece pelo parêntese de dentro.
+- **Confundir f⁻¹ com 1/f.** A inversa desfaz a função; 1/f é só "um dividido pela saída".
+- **Esquecer o domínio.** √(x − 2) só existe para x ≥ 2; 1/(x − 3) não existe em x = 3.
+- **Achar que imagem e contradomínio são a mesma coisa.** O contradomínio é onde as saídas *podem* cair; a imagem é onde elas *de fato* caem.
+- **Ler o gráfico da direita para a esquerda** ao decidir se a função cresce ou decresce. A leitura é sempre no sentido em que x aumenta.
 
 </Etapa>
 
@@ -371,6 +552,30 @@ A matemática usa funções para **modelar** o mundo: o preço do táxi em funç
     opcoes: ['Os quilômetros rodados (x)', 'O preço', 'A bandeirada'],
     correta: 0,
     explicacao: 'x (km) é a entrada; o preço depende dele.',
+  },
+  {
+    enunciado: 'Qual é a inversa de f(x) = 2x + 3?',
+    opcoes: ['f⁻¹(x) = 1/(2x + 3)', 'f⁻¹(x) = (x − 3)/2', 'f⁻¹(x) = 2x − 3'],
+    correta: 1,
+    explicacao: 'Troque x e y em y = 2x + 3 e isole y: y = (x − 3)/2. A inversa desfaz os passos na ordem contrária.',
+  },
+  {
+    enunciado: 'f(x) = x² é injetora nos reais?',
+    opcoes: ['Sim', 'Não, porque f(2) = f(−2)', 'Não, porque f(0) = 0'],
+    correta: 1,
+    explicacao: 'Duas entradas diferentes (2 e −2) dão a mesma saída. No gráfico, a reta y = 4 corta a parábola duas vezes.',
+  },
+  {
+    enunciado: 'f é ímpar e f(4) = −3. Quanto vale f(−4)?',
+    opcoes: ['−3', '3', '0'],
+    correta: 1,
+    explicacao: 'Numa função ímpar, f(−x) = −f(x): f(−4) = −(−3) = 3.',
+  },
+  {
+    enunciado: 'Com f(x) = x² e g(x) = x − 1, quanto é f(g(x))?',
+    opcoes: ['x² − 1', '(x − 1)²', 'x² − x'],
+    correta: 1,
+    explicacao: 'A função de fora é f, que eleva ao quadrado o que recebe. Ela recebe x − 1: (x − 1)².',
   },
 ]} />
 
