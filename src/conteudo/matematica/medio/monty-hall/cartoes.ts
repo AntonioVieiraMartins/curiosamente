@@ -16,6 +16,13 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'história', frente: 'Que paradoxo parecido Bertrand publicou em 1889?', verso: 'O paradoxo da caixa: três caixas (duas moedas de ouro, duas de prata, uma mista). A resposta intuitiva é 1/2; a certa é 2/3.' },
   { tipo: 'história', frente: 'De onde vem o nome Monty Hall?', verso: 'Do apresentador do programa Let\'s Make a Deal (EUA, 1963). Steve Selvin publicou o problema com o nome dele em 1975.' },
   { tipo: 'história', frente: 'O que aconteceu com Marilyn vos Savant em 1990?', verso: 'Respondeu na revista Parade "troque de porta" e milhares de leitores escreveram dizendo que ela errou. Até Paul Erdős só se convenceu depois de ver uma simulação.' },
+  { tipo: 'regra', frente: 'Como se calcula P(A | B)?', verso: 'P(A | B) = P(A e B) ÷ P(B). Com casos igualmente prováveis: casos com A e B ÷ casos com B.' },
+  { tipo: 'conta', frente: 'Dado: sabendo que saiu par, qual a chance de ser 6?', verso: 'Sobram 2, 4 e 6: chance 1/3.' },
+  { tipo: 'regra', frente: 'O que diz o Teorema de Bayes?', verso: 'P(H | E) = P(E | H) × P(H) ÷ P(E): a chance da hipótese depois da pista depende da chance de antes e de quanto a pista combina com ela.' },
+  { tipo: 'pegadinha', frente: 'Caixa de Bertrand: tirou ouro. Chance de a outra moeda ser de ouro?', verso: '2/3. Conte moedas, não caixas: das 3 moedas de ouro, 2 estão na caixa ouro-ouro.' },
+  { tipo: 'pegadinha', frente: 'Dois filhos, pelo menos um é menino. Chance de dois meninos?', verso: '1/3 (sobram MM, MF, FM). Se a pista for "o mais velho é menino", 1/2.' },
+  { tipo: 'definição', frente: 'O que é a falácia do promotor?', verso: 'Confundir P(prova | inocente) com P(inocente | prova). Uma prova rara em inocentes não torna o réu culpado sozinha.' },
+  { tipo: 'conta', frente: 'Doença em 2%, exame acerta 90% dos doentes e dá 5% de falso positivo. Deu positivo: chance de doença?', verso: 'Em 10.000: 180 doentes positivos e 490 falsos positivos. 180/670 ≈ 27%.' },
 ]
 
 export default cartoes

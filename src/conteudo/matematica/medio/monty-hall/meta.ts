@@ -6,10 +6,11 @@ const meta: MetaCapsula = {
   area: 'matematica',
   trilha: 'medio',
   resumo: 'Trocar de porta dobra suas chances. Por quê?',
-  duracaoMin: 20,
+  duracaoMin: 45,
+  serie: '2º ano EM',
   xp: 100,
   prerequisitos: [],
-  conexoes: ['probabilidade-simples', 'combinatoria'],
+  conexoes: ['probabilidade', 'probabilidade-simples', 'combinatoria'],
   videoUrl: null,
   fontes: [
     {
@@ -29,6 +30,11 @@ const meta: MetaCapsula = {
     { titulo: 'Three Prisoners problem (Martin Gardner, 1959), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Three_Prisoners_problem' },
     { titulo: 'Base rate fallacy (exames e falsos positivos), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Base_rate_fallacy' },
     { titulo: 'Naive Bayes spam filtering (filtros de spam), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Naive_Bayes_spam_filtering' },
+    { titulo: 'Boy or girl paradox (o problema dos dois filhos), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Boy_or_girl_paradox' },
+    { titulo: "Prosecutor's fallacy (falácia do promotor), Wikipedia em inglês", url: 'https://en.wikipedia.org/wiki/Prosecutor%27s_fallacy' },
+    { titulo: 'Sally Clark, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Sally_Clark' },
+    { titulo: 'Sensibilidade e especificidade, Wikipédia em português', url: 'https://pt.wikipedia.org/wiki/Sensibilidade_e_especificidade' },
+    { titulo: 'Probabilidade condicional, Wikipédia em português', url: 'https://pt.wikipedia.org/wiki/Probabilidade_condicionada' },
   ],
 }
 

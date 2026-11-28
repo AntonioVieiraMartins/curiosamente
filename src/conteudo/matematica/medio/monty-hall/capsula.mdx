@@ -5,6 +5,9 @@ import MontyHall from '../../../../components/simulacoes/MontyHall'
 import ExameMedico from '../../../../components/simulacoes/ExameMedico'
 import ArvoreMontyHall from '../../../../components/simulacoes/ArvoreMontyHall'
 import ApresentadorComPreferencia from '../../../../components/simulacoes/ApresentadorComPreferencia'
+import ApresentadorDistraido from '../../../../components/simulacoes/ApresentadorDistraido'
+import CaixaDeBertrand from '../../../../components/simulacoes/CaixaDeBertrand'
+import DoisFilhos from '../../../../components/simulacoes/DoisFilhos'
 
 {/* Fatos históricos conferidos nas fontes do meta.ts (NYT 1991 e Wikipédia). */}
 
@@ -36,6 +39,32 @@ Um quebra-cabeça de programa de auditório que fez muita gente boa errar, inclu
   { ano: '1990', texto: 'A colunista Marilyn vos Savant responde na revista Parade: troque de porta. Milhares de leitores escrevem dizendo que ela errou.' },
   { ano: 'Depois', texto: 'Até Paul Erdős, um dos matemáticos mais produtivos da história, só se convenceu depois de ver uma simulação no computador.' },
 ]} />
+
+## A carta de um estatístico
+
+Em 1975, o estatístico americano **Steve Selvin** mandou uma carta curta à revista *The American Statistician*. Ele propôs um problema inspirado no programa de Monty Hall e o resolveu do jeito mais simples possível: **listando todos os casos**, um por um.
+
+A lista mostrava que trocar ganhava em 6 de 9 situações. Alguns leitores responderam dizendo que ele tinha errado, e Selvin escreveu uma segunda carta, agora com uma conta mais formal e já chamando o enigma de "problema de Monty Hall". O nome pegou.
+
+## A coluna que parou o país
+
+Quinze anos depois, em setembro de 1990, um leitor mandou o problema para **Marilyn vos Savant**, que respondia perguntas numa coluna da revista *Parade*, lida por milhões de pessoas. Ela respondeu em poucas linhas: **troque de porta**, porque a chance passa de 1/3 para 2/3.
+
+Chegaram cerca de **10 mil cartas**, perto de mil delas assinadas por pessoas com doutorado, muitas dizendo que ela tinha errado e algumas sendo bem grosseiras. Ela não recuou. Explicou de novo, com uma tabela de casos e com a ideia das cem portas, e propôs que professores fizessem o experimento em sala de aula.
+
+As turmas jogaram com copos e cartas, contaram as vitórias e mandaram os resultados: trocar ganhava em cerca de 2 de cada 3 rodadas. Os números deram razão a ela.
+
+## Erdős e o computador
+
+**Paul Erdős** foi um dos matemáticos mais produtivos da história, com cerca de 1.500 artigos. Quando um colega, Andrew Vázsonyi, contou a ele o problema, Erdős respondeu que trocar não fazia diferença.
+
+Vázsonyi mostrou a árvore de casos, e ele não se convenceu. Só mudou de ideia depois de ver um **programa de computador** jogar milhares de rodadas, a mesma coisa que você vai fazer na etapa de simulação. A história é contada na biografia de Erdős escrita pelo jornalista Paul Hoffman.
+
+## E no programa de verdade?
+
+Em 1991, o jornalista **John Tierney**, do *New York Times*, foi à casa do próprio Monty Hall jogar o problema com ele. Monty fez questão de mostrar um detalhe: no programa, **ele não era obrigado** a abrir uma porta nem a oferecer a troca.
+
+Se o apresentador só oferece a troca quando você acertou de primeira, trocar faz você perder sempre. Por isso a resposta "trocar ganha 2/3" vale para as **regras do enigma**: o apresentador sabe onde está o carro, **sempre** abre uma porta com cabra e **sempre** oferece a troca. Mudou a regra, muda a conta. Essa ideia vai voltar várias vezes nesta cápsula.
 
 ## Por que quase todo mundo fica?
 
@@ -108,6 +137,125 @@ A lição vai além do jogo: **uma pista dada por quem sabe a resposta não é n
 
 O nome disso é <Termo cor="azul">probabilidade condicional</Termo>: a chance de algo **sabendo** de uma pista. E ela engana em situações bem mais sérias que um programa de TV.
 
+Nesta etapa você vai ver o assunto inteiro, do jeito mais simples ao mais completo:
+
+- listar todos os jogos possíveis;
+- entender a definição de probabilidade condicional e a tabela de dupla entrada;
+- usar a árvore e o Teorema de Bayes;
+- ver como a regra do apresentador muda a resposta;
+- conhecer os "primos" do Monty Hall: a caixa de Bertrand, os três prisioneiros e os dois filhos;
+- aplicar tudo em exames médicos, tribunais e no valor de um prêmio.
+
+## Listando todos os jogos
+
+O jeito mais seguro de resolver um problema de chance é o de Selvin: **escrever todos os casos** e contar. O carro pode estar em 3 portas e você pode escolher 3 portas. São 3 × 3 = **9 jogos**, todos com a mesma chance.
+
+| Carro está na | Você escolhe | O apresentador abre | Ficar | Trocar |
+|---|---|---|---|---|
+| 1 | 1 | 2 ou 3 | ganha | perde |
+| 1 | 2 | 3 | perde | ganha |
+| 1 | 3 | 2 | perde | ganha |
+| 2 | 1 | 3 | perde | ganha |
+| 2 | 2 | 1 ou 3 | ganha | perde |
+| 2 | 3 | 1 | perde | ganha |
+| 3 | 1 | 2 | perde | ganha |
+| 3 | 2 | 1 | perde | ganha |
+| 3 | 3 | 1 ou 2 | ganha | perde |
+
+Conte as colunas: **ficar ganha em 3 dos 9 jogos** (1/3) e **trocar ganha em 6 dos 9** (2/3). Repare no padrão: trocar perde exatamente quando você acertou de primeira, e isso só acontece nas 3 linhas em que a sua porta é a do carro.
+
+<Brincando titulo="Listar casos: o detetive que não pula suspeitos">
+
+Um bom detetive não decide pelo "jeitão" do suspeito: ele faz a lista de **todo mundo** que estava na casa e risca um por um. Problemas de chance são iguais. A intuição "sobraram duas portas" pula suspeitos.
+
+Quando você escreve as 9 linhas da tabela, nenhum caso fica de fora, e a resposta aparece contando. Sempre que um problema de probabilidade parecer estranho, faça a lista: é lenta, mas não mente.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quem sempre fica, quem sempre troca e quem joga moeda">
+  <Passo>Pela tabela, quem **sempre fica** ganha em 3 de 9 jogos: 1/3.</Passo>
+  <Passo>Quem **sempre troca** ganha em 6 de 9 jogos: 2/3.</Passo>
+  <Passo>Quem decide no **cara ou coroa** fica em metade das vezes (ganhando 1/3) e troca na outra metade (ganhando 2/3).</Passo>
+  <Passo>Média: ½ × ⅓ + ½ × ⅔ = ⅙ + ⅓ = **½**. O famoso "50%" é a chance de quem decide sem pensar.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na tabela dos 9 jogos, em quantos jogos ficar com a porta perde?" resposta="6" dica="Ficar só ganha quando você escolheu a porta do carro." resolucao="Ficar ganha em 3 jogos (carro e escolha na mesma porta), então perde nos outros 9 − 3 = 6." />
+
+<Exercicio enunciado="Uma pessoa decide trocar com chance 3/4 e ficar com chance 1/4. Qual a chance de ela ganhar o carro? Responda em fração." resposta="7/12" dica="Some (chance de trocar × 2/3) com (chance de ficar × 1/3)." resolucao="3/4 × 2/3 + 1/4 × 1/3 = 6/12 + 1/12 = 7/12." />
+
+## Probabilidade condicional: a definição
+
+Quando chega uma pista, o mundo das possibilidades **encolhe**: alguns casos ficam impossíveis e saem da conta. A probabilidade condicional é a chance calculada **só dentro do que sobrou**.
+
+Se A e B são eventos, escrevemos **P(A | B)** e lemos "probabilidade de A sabendo que B aconteceu". A conta é:
+
+<Formula>
+  <Linha>P(A | B) = <Fracao cima="P(A e B)" baixo="P(B)" /></Linha>
+</Formula>
+
+Em palavras: dos casos em que B acontece, que fração também tem A? Quando todos os casos têm a mesma chance, dá para contar direto: **casos com A e B ÷ casos com B**.
+
+<Brincando titulo="Probabilidade condicional: o holofote no palco">
+
+Imagine um palco escuro com 36 pessoas, cada uma segurando um resultado de dois dados. Alguém diz: "a soma deu 8". Um **holofote** acende só sobre as pessoas com soma 8; o resto some no escuro.
+
+Agora a pergunta "qual a chance de ter saído um 6?" é respondida **só olhando para quem está na luz**: 5 pessoas com soma 8, e 2 delas têm um 6. Chance 2/5. A pista não muda os dados, muda **para quem você está olhando**.
+
+</Brincando>
+
+<ExemploResolvido titulo="Dado par: qual a chance de ser 6?">
+  <Passo>Joga-se um dado. A pista: **saiu número par**. Os casos que sobram são 2, 4 e 6.</Passo>
+  <Passo>Desses 3 casos, só **1** é o 6.</Passo>
+  <Passo>P(6 | par) = **1/3**. Sem a pista, seria 1/6: a informação dobrou a chance.</Passo>
+  <Passo>Pela fórmula: P(6 e par) = 1/6 e P(par) = 1/2. Então (1/6) ÷ (1/2) = **1/3**. Mesma resposta.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Soma 8 com dois dados: saiu algum 6?">
+  <Passo>Os 36 resultados de dois dados são igualmente prováveis. Os que somam 8: (2, 6), (3, 5), (4, 4), (5, 3), (6, 2). São **5**.</Passo>
+  <Passo>Desses, têm um 6: (2, 6) e (6, 2). São **2**.</Passo>
+  <Passo>P(algum 6 | soma 8) = **2/5** = 40%.</Passo>
+  <Passo>Sem a pista, P(algum 6) = 11/36 ≈ 30,6%. A pista "soma 8" aumentou a chance.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Joga-se um dado. Sabendo que saiu um número maior que 2, qual a chance de ter saído 5?" resposta="1/4" dica="Os casos que sobram são 3, 4, 5 e 6." resolucao="Sobram 4 casos e só um é o 5: 1/4." />
+
+<Exercicio enunciado="Dois dados são lançados e a soma deu 7. Qual a probabilidade de um dos dados ter mostrado 1?" resposta="1/3" dica="Liste os 6 pares com soma 7." resolucao="Soma 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). Têm 1: (1,6) e (6,1). São 2 de 6 = 1/3." />
+
+<Exercicio enunciado="Num baralho de 52 cartas, tira-se uma carta e ela é de copas. Qual a chance de ser uma figura (valete, dama ou rei)?" resposta="3/13" dica="Copas tem 13 cartas." resolucao="Das 13 cartas de copas, 3 são figuras: 3/13." />
+
+## A tabela de dupla entrada
+
+Quando os dados vêm de pessoas reais, a melhor ferramenta é a **tabela de dupla entrada**: uma característica nas linhas, outra nas colunas e os totais nas bordas. Para achar uma probabilidade condicional, você escolhe a linha (ou coluna) da pista e olha **só para ela**.
+
+Exemplo: numa escola, 200 alunos responderam se praticam esporte e se usam óculos.
+
+| | Usa óculos | Não usa | Total |
+|---|---|---|---|
+| Pratica esporte | 30 | 90 | 120 |
+| Não pratica | 30 | 50 | 80 |
+| Total | 60 | 140 | 200 |
+
+<ExemploResolvido titulo="Lendo a tabela dos 200 alunos">
+  <Passo>Sorteando um aluno qualquer, P(usa óculos) = 60/200 = **30%**.</Passo>
+  <Passo>Sabendo que ele **pratica esporte**, olhe só a linha de 120: P(óculos | esporte) = 30/120 = **25%**.</Passo>
+  <Passo>Sabendo que ele **não pratica**: P(óculos | não pratica) = 30/80 = **37,5%**.</Passo>
+  <Passo>Agora ao contrário: sabendo que ele **usa óculos**, olhe a coluna de 60: P(esporte | óculos) = 30/60 = **50%**. Repare: P(óculos | esporte) e P(esporte | óculos) são **diferentes**. Trocar a ordem da barra muda a pergunta.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na tabela dos 200 alunos, sabendo que o aluno não usa óculos, qual a probabilidade de ele praticar esporte? Responda em fração simplificada." resposta="9/14" dica="Use a coluna 'Não usa', que tem 140 alunos." resolucao="90 dos 140 que não usam óculos praticam esporte: 90/140 = 9/14 ≈ 64%." />
+
+<Exercicio enunciado="Na tabela dos 200 alunos, sabendo que o aluno usa óculos, qual a probabilidade de ele NÃO praticar esporte? Responda em porcentagem (só o número)." resposta="50" dica="Coluna 'Usa óculos': 60 alunos." resolucao="30 dos 60 não praticam: 30/60 = 50%." />
+
+<Aprofundar titulo="Eventos independentes: quando a pista não muda nada">
+
+Dois eventos são **independentes** quando saber de um não muda a chance do outro: P(A | B) = P(A). Juntando com a definição, isso é o mesmo que P(A e B) = P(A) × P(B).
+
+Na tabela dos alunos, P(óculos) = 30%, mas P(óculos | esporte) = 25%. Como mudou, usar óculos e praticar esporte **não** são independentes nessa escola.
+
+No Monty Hall, a porta que o apresentador abre **não** é independente de onde está o carro. É justamente por isso que ela é uma pista. Se ele abrisse uma porta sem saber de nada, como o apresentador distraído que você vai ver adiante, a escolha da porta seria independente do carro; só o que aparece atrás dela traria informação.
+
+</Aprofundar>
+
 ## Dando nome às coisas
 Você escolheu a porta 1. Chame de **C₁**, **C₂** e **C₃** os eventos "o carro está na porta 1", "na 2" e "na 3". Antes de qualquer pista, cada um tem chance ⅓.
 
@@ -154,6 +302,27 @@ Agora o **Teorema de Bayes**, que "inverte" a pergunta. Em vez de "se o carro es
 
 Confira: ⅓ + ⅔ = 1. E P(C₃ | A₃) = 0, porque a porta 3 já está aberta, com uma cabra.
 
+O Teorema de Bayes, em geral, diz que para "inverter" uma probabilidade condicional você multiplica a chance da pista naquele caso pela chance do caso antes da pista, e divide pela chance total da pista:
+
+<Formula>
+  <Linha>P(H | E) = <Fracao cima="P(E | H) × P(H)" baixo="P(E)" /></Linha>
+</Formula>
+
+Aqui **H** é a hipótese (o carro está na porta 2) e **E** é a evidência (ele abriu a 3). P(H) é a chance **antes** da pista, chamada de *probabilidade a priori*; P(H | E) é a chance **depois**, a *probabilidade a posteriori*.
+
+<ExemploResolvido titulo="Quatro portas, ele abre uma">
+  <Passo>Agora há **4 portas** e um carro. Você escolhe a porta 1. O apresentador, que sabe tudo, abre **uma** porta com cabra. Sobram a sua e mais duas fechadas.</Passo>
+  <Passo>A sua porta continua com a chance de antes: **1/4**. As outras três, juntas, tinham **3/4**.</Passo>
+  <Passo>Uma delas foi aberta (era cabra), então os 3/4 se espalham pelas **duas** que sobraram: 3/4 ÷ 2 = **3/8** para cada uma.</Passo>
+  <Passo>Trocar para uma delas dá 3/8 = 37,5%, contra 25% de ficar. Confira: 1/4 + 3/8 + 3/8 = 2/8 + 6/8 = 1.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com 4 portas, você escolhe uma e o apresentador (que sabe tudo) abre DUAS portas com cabra. Qual a chance de ganhar trocando para a última porta fechada?" resposta="3/4" dica="A sua porta continua com 1/4." resolucao="Os 3/4 das outras portas se concentram na única que sobrou: 3/4." />
+
+<Exercicio enunciado="Com 5 portas, você escolhe uma e o apresentador abre UMA porta com cabra. Trocando para uma das 3 que sobraram, qual a chance de ganhar?" resposta="4/15" dica="Use (n − 1)/n × 1/(portas que sobram para trocar)." resolucao="4/5 × 1/3 = 4/15 ≈ 26,7%, um pouco melhor que ficar (1/5 = 20%)." />
+
+<Exercicio enunciado="No jogo clássico de 3 portas, qual é P(A₃), a chance de o apresentador abrir a porta 3, quando você escolheu a porta 1? Responda em fração." resposta="1/2" dica="Some os três caminhos da árvore." resolucao="½ × ⅓ + 1 × ⅓ + 0 × ⅓ = ⅙ + ⅓ = ½." />
+
 
 <Brincando titulo="Por que não é 50%: imagine cem portas">
 
@@ -170,6 +339,85 @@ O raciocínio "sobraram duas portas, então 50% cada" supõe que as duas portas 
 
 A sua foi escolhida antes de qualquer pista. A outra foi filtrada por alguém que **evitou o carro de propósito**. Em probabilidade, não importa só quantas opções sobram: importa **como** se chegou até elas.
 
+## A regra do apresentador muda tudo
+
+Agora o teste decisivo. Imagine um apresentador **distraído**: ele não sabe onde está o carro e abre uma das outras duas portas ao acaso. Às vezes, azar, aparece o carro, e a rodada não vale. Nas rodadas em que aparece uma cabra, a cena na tela é **idêntica** à do jogo clássico.
+
+Mesmo assim, a resposta muda. Compare os dois apresentadores:
+
+<ApresentadorDistraido />
+
+Com o apresentador que sabe, trocar ganha cerca de 2/3. Com o distraído, cerca de 1/3 das rodadas é anulada (ele mostrou o carro), e nas que sobram trocar ganha só **metade**.
+
+<Brincando titulo="Regra do apresentador: o guia e o turista perdido">
+
+Você está numa trilha com três caminhos e só um leva à cachoeira. Você aponta um. Um **guia** que conhece a mata fecha um dos outros dizendo "esse não". Ele nunca fecharia o certo: o caminho que ele deixou aberto foi **escolhido** por quem sabe.
+
+Agora troque o guia por um **turista perdido** que fecha um caminho qualquer e, por sorte, não era o da cachoeira. Ele não sabia de nada, então o caminho que sobrou não foi escolhido por ninguém. A cena é a mesma, mas a pista do turista vale bem menos que a do guia.
+
+</Brincando>
+
+<ExemploResolvido titulo="O apresentador distraído, contando casos">
+  <Passo>Você escolhe a porta 1. O carro pode estar em 1, 2 ou 3 (chance 1/3 cada), e ele abre a 2 ou a 3 ao acaso (1/2 cada). São **6 histórias** de chance 1/6.</Passo>
+  <Passo>Carro na 1: ele abre a 2 (cabra) ou a 3 (cabra). Trocar **perde** nas duas.</Passo>
+  <Passo>Carro na 2: ele abre a 2 (mostra o carro, **anula**) ou a 3 (cabra, trocar **ganha**).</Passo>
+  <Passo>Carro na 3: ele abre a 2 (cabra, trocar **ganha**) ou a 3 (mostra o carro, **anula**).</Passo>
+  <Passo>Sobram 4 histórias válidas; trocar ganha em 2. Resultado: **2/4 = 1/2**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com o apresentador distraído e 3 portas, qual fração das rodadas é anulada porque ele mostrou o carro?" resposta="1/3" dica="Das 6 histórias igualmente prováveis, conte as que mostram o carro." resolucao="2 das 6 histórias mostram o carro: 2/6 = 1/3." />
+
+## Os primos do Monty Hall
+
+O Monty Hall faz parte de uma família de enigmas com a mesma armadilha: **uma pista parece deixar duas opções iguais, mas a forma como ela foi obtida pesa mais num lado**. Conhecer os primos ajuda a reconhecer a armadilha quando ela aparece com outra roupa.
+
+### A caixa de Bertrand
+
+Em 1889, Joseph Bertrand propôs: há três caixas. Uma tem **duas moedas de ouro**, outra **duas de prata** e a terceira **uma de cada**. Você sorteia uma caixa, tira uma moeda sem olhar o resto, e ela é **de ouro**. Qual a chance de a outra moeda da mesma caixa também ser de ouro?
+
+A resposta intuitiva é 1/2: "ou é a caixa ouro-ouro, ou a mista". Teste:
+
+<CaixaDeBertrand />
+
+<ExemploResolvido titulo="Contando moedas, não caixas">
+  <Passo>O truque é contar **moedas de ouro**, não caixas. Há 3 moedas de ouro, e cada uma tem a mesma chance de ser a que você tirou.</Passo>
+  <Passo>Duas delas estão na caixa ouro-ouro: se você tirou qualquer uma das duas, a outra é de ouro.</Passo>
+  <Passo>Só uma está na caixa mista: aí a outra é de prata.</Passo>
+  <Passo>Então a chance é **2/3**, não 1/2. A caixa ouro-ouro "tem dois jeitos" de te dar uma moeda de ouro; a mista, só um.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na caixa de Bertrand, a moeda tirada foi de PRATA. Qual a chance de a outra também ser de prata?" resposta="2/3" dica="Conte as moedas de prata: quantas estão na caixa prata-prata?" resolucao="Há 3 moedas de prata, 2 na caixa prata-prata. Chance 2/3, pela mesma lógica." />
+
+### Os três prisioneiros
+
+Em 1959, Martin Gardner publicou outro primo. Três prisioneiros, A, B e C, sabem que **um** deles, sorteado, será perdoado. O guarda sabe qual. A pede: "diga o nome de um dos outros dois que **não** será perdoado". O guarda diz: "**B** não será perdoado".
+
+A fica feliz: "agora é entre mim e C, minha chance subiu para 1/2". Será? O guarda **sempre** consegue dizer um nome que não é o de A, seja qual for o sorteado. Exatamente como o apresentador que sempre consegue abrir uma cabra.
+
+<ExemploResolvido titulo="A chance de A e a de C">
+  <Passo>Antes da pista, cada um tem chance 1/3 de ser perdoado.</Passo>
+  <Passo>Se A é o perdoado (1/3), o guarda sorteia entre B e C. Diz "B" com chance 1/2: caminho de chance 1/6.</Passo>
+  <Passo>Se C é o perdoado (1/3), o guarda é obrigado a dizer "B": caminho de chance 1/3. Se B é o perdoado, ele nunca diria "B".</Passo>
+  <Passo>Dado que disse "B": P(A) = (1/6) ÷ (1/6 + 1/3) = **1/3** e P(C) = (1/3) ÷ (1/2) = **2/3**. A chance de A não mudou; a de C dobrou. É o Monty Hall com prisioneiros no lugar de portas.</Passo>
+</ExemploResolvido>
+
+### Os dois filhos
+
+Mais um de Gardner. Uma família tem **dois filhos**. Você fica sabendo que **pelo menos um é menino**. Qual a chance de os dois serem meninos? E se a pista fosse "**o mais velho** é menino"?
+
+<DoisFilhos />
+
+<ExemploResolvido titulo="Duas pistas parecidas, duas respostas">
+  <Passo>Do mais velho para o mais novo, as famílias podem ser MM, MF, FM e FF, cada uma com chance 1/4 (supondo menino e menina igualmente prováveis).</Passo>
+  <Passo>Pista "**pelo menos um é menino**": sai só FF. Sobram MM, MF e FM. Dois meninos em 1 de 3: **1/3**.</Passo>
+  <Passo>Pista "**o mais velho é menino**": saem FM e FF. Sobram MM e MF. Dois meninos em 1 de 2: **1/2**.</Passo>
+  <Passo>As frases soam quase iguais, mas eliminam casos diferentes. Na vida real, a resposta depende até de **como** a pessoa resolveu contar a pista, o mesmo ponto do apresentador.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma família tem dois filhos e pelo menos um é menina. Qual a probabilidade de terem um casal (um menino e uma menina)?" resposta="2/3" dica="Sobram MF, FM e FF." resolucao="Dos 3 casos que sobram (MF, FM, FF), 2 são casais: 2/3." />
+
+<Exercicio enunciado="Uma família tem três filhos e pelo menos um é menino. Qual a probabilidade de os três serem meninos?" resposta="1/7" dica="São 8 famílias possíveis; a pista elimina só FFF." resolucao="Sobram 7 casos igualmente prováveis e só MMM tem três meninos: 1/7." />
+
 
 ## Exames médicos
 
@@ -179,13 +427,84 @@ Imagine um exame que acerta 99% das vezes. Deu positivo. Qual a chance de você 
 
 Com a doença em 1% das pessoas, metade dos positivos são alarmes falsos. É a mesma estrutura do Monty Hall: a pista (o resultado) precisa ser pesada junto com o que se sabia antes. Por isso é comum repetir o exame ou pedir outro para confirmar.
 
+### Pensando em pessoas, não em porcentagens
+
+O jeito mais fácil de fazer essas contas é trocar as porcentagens por **pessoas imaginárias**: as *frequências naturais*. Imagine 10.000 pessoas e distribua cada uma num quadradinho de uma tabela. Pesquisas com médicos mostram que muita gente erra a conta em porcentagens e acerta quando pensa em pessoas.
+
+Dois nomes ajudam:
+
+- **Sensibilidade**: a chance de o exame dar positivo **em quem está doente**.
+- **Especificidade**: a chance de dar negativo **em quem está saudável**. O que falta para 100% é a taxa de falso positivo.
+
+<Brincando titulo="Falsos positivos: o alarme de incêndio da cozinha">
+
+Um alarme de fumaça quase sempre toca quando há incêndio. Mas ele também toca, às vezes, quando alguém queima a torrada. Incêndio de verdade é **raro**; torrada queimada é **comum**.
+
+Então, quando o alarme toca numa casa qualquer, o mais provável é que seja torrada, não fogo. Um exame para uma doença rara funciona igual: os poucos doentes de verdade se misturam com muitos "alarmes de torrada" entre os saudáveis.
+
+</Brincando>
+
+<ExemploResolvido titulo="Doença em 2 de cada 100 pessoas">
+  <Passo>Uma doença atinge **2%** das pessoas. O exame tem sensibilidade de **90%** e dá falso positivo em **5%** dos saudáveis. Pense em 10.000 pessoas.</Passo>
+  <Passo>Doentes: 2% de 10.000 = **200**. Desses, 90% dão positivo: **180**.</Passo>
+  <Passo>Saudáveis: 9.800. Falsos positivos: 5% de 9.800 = **490**.</Passo>
+  <Passo>Positivos no total: 180 + 490 = **670**. Dos positivos, estão doentes 180/670 ≈ **26,9%**.</Passo>
+  <Passo>Mesmo com um exame "bom", quase 3 em cada 4 positivos são alarmes falsos, porque a doença é rara.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Repetir o exame">
+  <Passo>Volte ao exame do simulador: doença em 1%, acerta 99% dos doentes e dá 1% de falso positivo. Depois do **primeiro** positivo, a chance de estar doente é cerca de **50%**.</Passo>
+  <Passo>Essa passa a ser a nova chance "de antes". Imagine 200 pessoas que deram positivo: **100 doentes** e **100 saudáveis**.</Passo>
+  <Passo>No segundo exame (feito de forma independente), dão positivo 99% dos doentes, **99**, e 1% dos saudáveis, **1**.</Passo>
+  <Passo>Dos 100 que deram positivo duas vezes, **99 estão doentes**: 99%. O segundo exame confirma, porque agora parte de uma chance a priori bem maior.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma doença atinge 10% das pessoas. O exame acerta 80% dos doentes e dá falso positivo em 10% dos saudáveis. Deu positivo: qual a chance de estar doente? Responda em fração simplificada." resposta="8/17" dica="Pense em 1.000 pessoas: 100 doentes e 900 saudáveis." resolucao="Positivos doentes: 80% de 100 = 80. Falsos positivos: 10% de 900 = 90. Chance: 80/(80 + 90) = 80/170 = 8/17 ≈ 47%." />
+
+<Exercicio enunciado="Com 10.000 pessoas, uma doença atinge 1% e o exame dá falso positivo em 2% dos saudáveis. Quantos falsos positivos aparecem?" resposta="198" dica="Primeiro ache quantos são saudáveis." resolucao="Saudáveis: 9.900. Falsos positivos: 2% de 9.900 = 198." />
+
+<Exercicio enunciado="Uma doença atinge 1% das pessoas; o exame acerta 100% dos doentes e dá falso positivo em 1% dos saudáveis. Deu negativo: qual a chance de estar doente? (Responda com um número.)" resposta="0" dica="Quantos doentes podem dar negativo se o exame acerta todos eles?" resolucao="Nenhum doente dá negativo, então a chance é 0. Uma sensibilidade de 100% torna o negativo totalmente confiável; o positivo continua precisando de confirmação." />
+
+## Probabilidade no tribunal
+
+Confundir P(A | B) com P(B | A) já mandou gente inocente para a prisão. O erro tem até nome: **falácia do promotor**. Ela acontece quando se diz "a chance de essa prova aparecer num inocente é minúscula, então a chance de o réu ser inocente é minúscula". São perguntas diferentes, como P(óculos | esporte) e P(esporte | óculos) na tabela dos alunos.
+
+O caso mais famoso foi o da advogada britânica **Sally Clark**, condenada em 1999 pela morte de dois filhos bebês. Um médico disse ao júri que a chance de duas mortes súbitas naturais na mesma família era de 1 em 73 milhões.
+
+O número tinha dois problemas. Primeiro, ele multiplicou as chances como se as duas mortes fossem **independentes**, ignorando causas genéticas e ambientais que atingem irmãos. Segundo, o júri precisava comparar duas explicações raras (duas mortes naturais contra dois assassinatos), e não olhar uma delas sozinha. A Real Sociedade de Estatística britânica criticou publicamente a conta, e a condenação foi anulada em 2003.
+
+<Exercicio enunciado="Numa cidade de 1.000.000 de habitantes, um exame de DNA dá coincidência por acaso em 1 de cada 100.000 pessoas. O culpado é um morador e certamente coincide. Quantas pessoas, contando o culpado, devem coincidir? (Use os números redondos.)" resposta="11" dica="Inocentes que coincidem por acaso: 1 em 100.000 de cerca de 1.000.000." resolucao="Cerca de 10 inocentes coincidem por acaso, mais o culpado: 11. Então um suspeito qualquer que coincide tem só cerca de 1 chance em 11 de ser o culpado, se não houver outras provas." />
+
+## Quanto vale trocar?
+
+Probabilidade também diz quanto uma decisão vale **em média**, o chamado <Termo cor="verde">valor esperado</Termo>: multiplique cada prêmio pela chance de ganhá-lo e some.
+
+<ExemploResolvido titulo="Um carro de R$ 60.000">
+  <Passo>Ficando: você ganha o carro com chance 1/3. Valor esperado: 1/3 × 60.000 = **R$ 20.000**.</Passo>
+  <Passo>Trocando: chance 2/3. Valor esperado: 2/3 × 60.000 = **R$ 40.000**.</Passo>
+  <Passo>A troca, sozinha, vale em média **R$ 20.000 a mais**. Não garante nada numa rodada, mas, em muitas rodadas, quem troca leva o dobro.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No jogo clássico, o carro vale R$ 45.000. Qual o valor esperado, em reais, de quem sempre troca?" resposta="30000" dica="Chance de ganhar trocando × valor do carro." resolucao="2/3 × 45.000 = R$ 30.000." />
+
+<Exercicio enunciado="O programa oferece R$ 18.000 em dinheiro para você desistir logo depois da sua primeira escolha, antes de qualquer porta ser aberta. O carro vale R$ 60.000 e você pretende trocar. Vale mais o dinheiro ou o jogo? Responda com o valor esperado do jogo, em reais." resposta="40000" dica="Quem troca ganha com chance 2/3." resolucao="Jogo: 2/3 × 60.000 = R$ 40.000, mais que os R$ 18.000. Em média, jogar e trocar vale mais. (Uma pessoa que não pode arriscar ficar sem nada ainda pode preferir o dinheiro: valor esperado não é tudo.)" />
+
+## Erros comuns
+
+- **"Sobraram duas opções, então é 50%."** Duas opções só valem metade cada se forem simétricas. Pergunte sempre **como** se chegou a elas.
+- **Confundir P(A | B) com P(B | A).** A chance de dar positivo sendo doente não é a chance de estar doente tendo dado positivo.
+- **Esquecer a chance de antes.** Uma pista forte sobre algo raro ainda pode deixar a chance baixa, como nos exames.
+- **Ignorar a regra de quem deu a pista.** A mesma cena dá 2/3 com o apresentador que sabe e 1/2 com o distraído.
+- **Tirar conclusão de poucas rodadas.** Com 10 ou 20 jogos, a sorte pesa muito; o simulador só fica estável com milhares.
+- **Multiplicar chances que não são independentes.** Foi o erro do caso Sally Clark.
+
 ## Onde mais aparece
 
 - **Filtros de spam:** o e-mail tem a palavra "grátis". Qual a chance de ser spam, sabendo disso? Muitos filtros fazem exatamente essa conta, palavra por palavra.
 - **Previsão do tempo:** "70% de chance de chuva" é a chance de chover **sabendo** as condições de hoje (nuvens, umidade, vento).
 - **Jogos de cartas:** quando alguém que vê as cartas escolhe o que mostrar, a escolha dela também é informação.
 
-<Aprofundar titulo="Mesma cena, outra regra: o apresentador distraído">
+<Aprofundar titulo="O apresentador distraído pelo Teorema de Bayes">
 
 Agora imagine que ele **não sabe** onde está o carro. Abre a 2 ou a 3 ao acaso e, por sorte, aparece uma cabra na 3. Chame isso de **B**.
 
@@ -309,6 +628,51 @@ Pegue 3 cartas de baralho: um ás (o carro) e dois números (as cabras). Uma pes
     correta: 1,
     explicacao: 'Com poucas rodadas o resultado varia muito por sorte. Foi o que você viu no gráfico: só com muitas rodadas as linhas se firmam em 1/3 e 2/3.',
   },
+  {
+    enunciado: 'Joga-se um dado e alguém conta que saiu número ímpar. Qual a chance de ter saído 3?',
+    opcoes: ['1/6', '1/3', '1/2'],
+    correta: 1,
+    explicacao: 'A pista deixa só 1, 3 e 5. Um desses três é o 3: chance 1/3.',
+  },
+  {
+    enunciado: 'Na tabela dos 9 jogos do Monty Hall, quantas vezes trocar ganha?',
+    opcoes: ['3 vezes', '4 vezes', '6 vezes'],
+    correta: 2,
+    explicacao: 'Trocar só perde quando você acertou de primeira (3 jogos). Nos outros 6, trocar leva ao carro.',
+  },
+  {
+    enunciado: 'Com 4 portas, você escolhe uma e o apresentador (que sabe tudo) abre uma com cabra. Qual a chance de ganhar trocando para uma das duas que sobraram?',
+    opcoes: ['1/4', '3/8', '1/2'],
+    correta: 1,
+    explicacao: 'As outras três portas tinham 3/4. Uma foi aberta, e os 3/4 se dividem entre as duas que sobraram: 3/8 para cada.',
+  },
+  {
+    enunciado: 'Na caixa de Bertrand (ouro-ouro, prata-prata, ouro-prata), você tirou uma moeda de ouro. Qual a chance de a outra ser de ouro?',
+    opcoes: ['1/2', '2/3', '1/3'],
+    correta: 1,
+    explicacao: 'Das 3 moedas de ouro, 2 estão na caixa ouro-ouro. Como cada moeda de ouro tem a mesma chance de ter sido a tirada, a chance é 2/3.',
+  },
+  {
+    enunciado: 'Uma família tem dois filhos e pelo menos um é menino. Qual a chance de os dois serem meninos?',
+    opcoes: ['1/2', '1/3', '1/4'],
+    correta: 1,
+    explicacao: 'Sobram MM, MF e FM, igualmente prováveis. Só um deles tem dois meninos: 1/3. Se a pista fosse "o mais velho é menino", seria 1/2.',
+  },
+  {
+    enunciado: 'Um exame dá positivo em quase todos os doentes. Isso quer dizer que quase todos que dão positivo estão doentes?',
+    opcoes: [
+      'Sim, é a mesma coisa',
+      'Não: depende de quão rara é a doença e de quantos falsos positivos o exame dá',
+    ],
+    correta: 1,
+    explicacao: 'P(positivo | doente) e P(doente | positivo) são perguntas diferentes. Se a doença é rara, os falsos positivos entre os muitos saudáveis podem ser maioria.',
+  },
+  {
+    enunciado: 'O carro vale R$ 90.000. Qual o valor esperado de quem sempre troca?',
+    opcoes: ['R$ 30.000', 'R$ 45.000', 'R$ 60.000'],
+    correta: 2,
+    explicacao: '2/3 × 90.000 = 60.000. Quem sempre fica tem valor esperado de 1/3 × 90.000 = 30.000.',
+  },
 ]} />
 
 </Etapa>
@@ -321,6 +685,10 @@ Pegue 3 cartas de baralho: um ás (o carro) e dois números (as cabras). Uma pes
 - **A pista vale porque ele sabe e escolhe.** Com outra regra (apresentador distraído), a mesma cena dá ½.
 - **Probabilidade condicional:** a chance muda quando chega informação nova, e depende de *como* ela foi obtida.
 - **Poucas rodadas enganam.** Para confiar num resultado de acaso, repita muitas vezes.
+- **P(A | B) = P(A e B) ÷ P(B):** a pista acende um holofote e você conta só os casos que ficaram na luz. Tabela de dupla entrada e árvore são as duas ferramentas para isso.
+- **Bayes inverte a pergunta:** chance de antes × força da pista ÷ chance total da pista. É a conta dos exames médicos, dos filtros de spam e dos tribunais.
+- **Os primos:** caixa de Bertrand (2/3), três prisioneiros (2/3 para o outro) e dois filhos (1/3 ou 1/2, conforme a pista).
+- **P(A | B) não é P(B | A).** Confundir as duas é a falácia do promotor.
 
 **Um pouco de história.** O problema tem raízes antigas: em 1889, Joseph Bertrand publicou o "paradoxo da caixa", outra armadilha em que a resposta intuitiva (½) perde para a certa (⅔). Em 1963 estreou o programa de Monty Hall, e em 1975 Steve Selvin publicou o problema com o nome dele. Em 1990, Marilyn vos Savant respondeu "troque de porta" e milhares de leitores escreveram dizendo que ela errou. Até Paul Erdős só se convenceu depois de ver uma simulação.
 

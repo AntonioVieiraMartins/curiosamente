@@ -145,7 +145,7 @@ export const capsulas: ResumoCapsula[] = [
   m('medio', 'combinatoria', 'Análise combinatória', 'Quantas senhas de 4 dígitos existem?', { grupo: 'Contagem e chance', estado: 'pronta', duracaoMin: 45, conexoes: ['probabilidade', 'polinomios', 'pensamento-computacional'] }),
   m('medio', 'probabilidade', 'Probabilidade', 'Numa sala com 23 pessoas, duas fazem aniversário no mesmo dia?', { grupo: 'Contagem e chance', estado: 'pronta', duracaoMin: 45, conexoes: ['combinatoria', 'monty-hall', 'estatistica'] }),
   m('medio', 'monty-hall', 'O problema de Monty Hall', 'Trocar de porta dobra suas chances. Por quê?', {
-    grupo: 'Contagem e chance', estado: 'pronta', duracaoMin: 20, conexoes: ['probabilidade-simples'],
+    grupo: 'Contagem e chance', estado: 'pronta', duracaoMin: 45, conexoes: ['probabilidade', 'probabilidade-simples', 'combinatoria'],
   }),
   m('medio', 'estatistica', 'Estatística', 'Pesquisa eleitoral e margem de erro.', { grupo: 'Estatística', estado: 'pronta', duracaoMin: 45, conexoes: ['dispersao-e-normal', 'probabilidade', 'graficos-e-pesquisas'] }),
   m('medio', 'dispersao-e-normal', 'Dispersão e distribuição normal', 'Duas turmas com a mesma média e notas bem diferentes.', { grupo: 'Estatística', estado: 'pronta', duracaoMin: 45, conexoes: ['estatistica', 'probabilidade', 'combinatoria'] }),
