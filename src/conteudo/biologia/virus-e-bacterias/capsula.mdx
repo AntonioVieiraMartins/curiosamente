@@ -3,6 +3,12 @@ import CrescimentoDeBacterias from '../../../components/simulacoes/CrescimentoDe
 import CicloDoVirus from '../../../components/simulacoes/CicloDoVirus'
 import AntibioticoOuNao from '../../../components/simulacoes/AntibioticoOuNao'
 import SurtoEVacinacao from '../../../components/simulacoes/SurtoEVacinacao'
+import BacteriaEVirus from '../../../components/figuras/BacteriaEVirus'
+import PartesDaBacteria from '../../../components/figuras/PartesDaBacteria'
+import FormatosDeBacterias from '../../../components/figuras/FormatosDeBacterias'
+import DivisaoBinaria from '../../../components/figuras/DivisaoBinaria'
+import FormatosDeVirus from '../../../components/figuras/FormatosDeVirus'
+import ChaveEFechadura from '../../../components/figuras/ChaveEFechadura'
 
 {/* Fatos históricos conferidos na Wikipedia em inglês (Bacteria, Virus, Bacteriophage, Germ theory of disease, Ignaz Semmelweis, Tobacco mosaic virus, Smallpox, Herd immunity, Basic reproduction number, Human microbiome), listadas no meta.ts. Tamanhos e R0 são aproximados. */}
 
@@ -67,6 +73,10 @@ Em 1796, o médico inglês **Edward Jenner** notou que as ordenhadoras que pegav
 
 - **Bactéria:** um ser vivo **completo**, de **uma célula** só, sem núcleo (procarionte). Tem parede celular, DNA solto no citoplasma e ribossomos. **Alimenta-se, cresce e se divide sozinha**.
 - **Vírus:** **não é uma célula**. É uma partícula com **material genético (DNA ou RNA)** dentro de uma **capa de proteína** (o **capsídeo**). Alguns têm ainda um envelope de gordura. **Não faz nada sozinho**: só se multiplica **dentro de uma célula hospedeira**, que usa como fábrica.
+
+<Figura legenda="A bactéria é uma célula completa. O vírus é só material genético dentro de uma capa. O vírus foi desenhado bem maior que o real: na mesma escala da bactéria, ele seria o pontinho coral ao lado dela.">
+  <BacteriaEVirus />
+</Figura>
 
 ## 2. Bem diferentes no tamanho
 
@@ -143,11 +153,25 @@ Uma bactéria tem uma **estrutura simples**, mas muito eficiente:
 - **Ribossomos:** fabricam proteínas.
 - **Flagelos e pelos:** servem para nadar e se prender.
 
+<Figura legenda="Uma bactéria em corte. Não há núcleo: o DNA fica solto no meio, no nucleoide.">
+  <PartesDaBacteria />
+</Figura>
+
 Pelo formato, as bactérias são classificadas em **cocos** (redondas), **bacilos** (bastões) e **espirilos** (em espiral).
+
+<Figura legenda="Os três formatos de bactéria. É pelo formato que vêm nomes como estreptococo e bacilo da tuberculose.">
+  <FormatosDeBacterias />
+</Figura>
 
 ## A multiplicação das bactérias
 
-A bactéria se reproduz por **divisão binária**: copia o DNA e se divide em duas. Em condições ideais, algumas se dividem a cada **20 minutos**. O número dobra a cada geração:
+A bactéria se reproduz por **divisão binária**: copia o DNA e se divide em duas.
+
+<Figura legenda="A divisão binária: a bactéria copia o DNA, cresce e se divide ao meio. As duas filhas são iguais à mãe.">
+  <DivisaoBinaria />
+</Figura>
+
+Em condições ideais, algumas se dividem a cada **20 minutos**. O número dobra a cada geração:
 
 <Formula>
   <Linha>bactérias = 2 elevado a (número de gerações)</Linha>
@@ -204,7 +228,15 @@ Um vírus é muito simples:
 - **Capsídeo:** a capa de proteína que protege o material genético.
 - **Envelope** (em alguns, como o coronavírus, o da gripe e o HIV): uma capa de gordura roubada da célula anterior, com proteínas espetadas, que servem de "chaves" para entrar.
 
+<Figura legenda="Três formas de vírus. Todos têm material genético dentro de uma capa de proteína. Alguns ainda têm um envelope de gordura com espículas.">
+  <FormatosDeVirus />
+</Figura>
+
 Cada vírus só reconhece **certos tipos de célula**, onde suas proteínas se encaixam, como uma chave numa fechadura. Por isso o vírus da gripe infecta o nariz e a garganta, e o da hepatite B, o fígado.
+
+<Figura legenda="A espícula do vírus funciona como uma chave. Ela só abre a célula que tem a fechadura certa (o receptor).">
+  <ChaveEFechadura />
+</Figura>
 
 ## O ciclo de um vírus
 
