@@ -1,0 +1,453 @@
+import GlicemiaEInsulina from '../../../components/simulacoes/GlicemiaEInsulina'
+import TermostatoDaTireoide from '../../../components/simulacoes/TermostatoDaTireoide'
+import LutaOuFuga from '../../../components/simulacoes/LutaOuFuga'
+import RitmoDaMelatonina from '../../../components/simulacoes/RitmoDaMelatonina'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Hormone, Endocrine system, Secretin, Ernest Starling, Insulin, Frederick Banting, Pituitary gland, Thyroid, Iodine deficiency, Adrenaline, Melatonin, Negative feedback, Diabetes). As curvas das simulações são ilustrativas, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Um susto no escuro e, em **dois ou três segundos**, o coração dispara, a respiração acelera e as mãos suam. Ninguém mandou um recado para cada órgão. Mesmo assim, todos reagiram juntos, como se alguém tivesse apertado um botão.
+
+O "botão" é uma gota de substância que caiu no sangue e chegou a todo o corpo em instantes. Seu corpo tem dezenas dessas mensagens químicas, e elas mandam em coisas tão diferentes quanto o **crescimento**, a **fome**, o **sono** e a **puberdade**.
+
+<Palpite
+  chave="inicial"
+  pergunta="Como um hormônio feito numa glândula do pescoço consegue agir no corpo inteiro?"
+  opcoes={['Ele viaja pelos nervos, como um sinal elétrico', 'Ele cai no sangue e chega a todas as células, mas só age nas que têm o receptor certo', 'Cada órgão fabrica o próprio hormônio']}
+/>
+
+Nesta cápsula você vai conhecer as **glândulas** e o que cada uma solta, entender como o corpo mantém o açúcar do sangue sob controle, por que falta de **iodo** faz o pescoço inchar e como funciona o "termostato" que liga e desliga os hormônios.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Durante séculos, achava-se que **tudo** no corpo era comandado pelos nervos. A descoberta de que o sangue também leva ordens mudou a medicina.
+
+<LinhaDoTempo marcos={[
+  { ano: '1855', texto: 'Thomas Addison descreve uma doença causada pelo mau funcionamento das glândulas suprarrenais.' },
+  { ano: '1869', texto: 'Paul Langerhans, ainda estudante, descreve grupinhos de células no pâncreas: as ilhotas de Langerhans.' },
+  { ano: '1901', texto: 'Jokichi Takamine isola a adrenalina, o primeiro hormônio purificado.' },
+  { ano: '1902', texto: 'William Bayliss e Ernest Starling descobrem a secretina, uma mensagem química do intestino ao pâncreas.' },
+  { ano: '1905', texto: 'Starling usa pela primeira vez a palavra "hormônio", do grego "pôr em movimento".' },
+  { ano: '1921', texto: 'Frederick Banting e Charles Best isolam a insulina, em Toronto.' },
+  { ano: '1922', texto: 'Leonard Thompson, de 14 anos, é o primeiro paciente com diabetes tratado com insulina.' },
+  { ano: '1982', texto: 'Chega às farmácias a insulina humana fabricada por bactérias modificadas.' },
+]} />
+
+## A mensagem que não passava pelos nervos
+
+Em 1902, dois fisiologistas ingleses, **William Bayliss** e **Ernest Starling**, intrigavam-se com uma questão: quando a comida ácida sai do estômago e chega ao intestino, o pâncreas solta o seu suco digestivo. Todos achavam que um nervo dava o aviso.
+
+Eles **cortaram todos os nervos** de um pedaço do intestino de um cachorro. Mesmo assim, o pâncreas respondeu. Então rasparam a parede do intestino, misturaram com ácido e injetaram no **sangue**: o pâncreas soltou o suco. O aviso era químico. Chamaram a substância de **secretina**, e três anos depois Starling criou a palavra **hormônio** para esse tipo de mensageiro.
+
+## Os cães, o pâncreas e um menino de 14 anos
+
+Antes de 1922, o **diabetes tipo 1** era uma sentença de morte. As crianças emagreciam, sentiam sede o tempo todo e morriam em meses. Sabia-se que o pâncreas tinha algo a ver: cães sem pâncreas ficavam diabéticos.
+
+Em 1921, o jovem médico **Frederick Banting** e o estudante **Charles Best** conseguiram extrair do pâncreas de cães uma substância que baixava o açúcar no sangue: a **insulina**. Em janeiro de 1922, ela foi injetada em **Leonard Thompson**, um menino de 14 anos à beira da morte. Depois que o extrato foi purificado, ele melhorou de forma impressionante. Em 1923, Banting e o chefe do laboratório, John Macleod, ganharam o Nobel de Medicina, e Banting dividiu o prêmio em dinheiro com Best.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Dois sistemas de mensagens
+
+O corpo tem dois jeitos de mandar recados:
+
+- **Sistema nervoso:** sinais elétricos por **fios** (os nervos). É rapidíssimo (milésimos de segundo) e vai para um lugar exato. Dura pouco.
+- **Sistema endócrino:** mensagens químicas, os <Termo cor="azul">hormônios</Termo>, soltas no **sangue** por **glândulas**. É mais lento (segundos a dias), chega ao corpo inteiro e o efeito pode durar horas ou anos.
+
+<Brincando titulo="Nervos e hormônios: a ligação e o alto-falante">
+
+O sistema nervoso é como uma **ligação de telefone**: a mensagem vai direto para uma pessoa só, na hora, e acaba quando você desliga.
+
+O sistema endócrino é como um **alto-falante na praça**. Todo mundo ouve a mensagem, mas só reage quem se interessa por ela. Ela demora um pouco mais para fazer efeito, mas mexe com muita gente ao mesmo tempo.
+
+</Brincando>
+
+## 2. Chave e fechadura de novo
+
+Se o hormônio vai para o corpo todo, por que ele não faz efeito em todo lugar? Porque só reagem as células que têm o <Termo cor="verde">receptor</Termo> certo para ele, como uma fechadura que só abre com a chave daquele hormônio. As células que reagem são as **células-alvo**.
+
+A insulina tem receptores em quase todas as células. Já o hormônio que estimula a tireoide (TSH) só encontra receptor na própria tireoide.
+
+## 3. O termostato
+
+O corpo precisa de cada hormônio **na medida certa**: nem de menos, nem de mais. Para isso, usa um truque parecido com o termostato do ar-condicionado. Quando o nível de um hormônio sobe demais, ele mesmo avisa a glândula para **produzir menos**. Quando cai, a glândula produz mais. Esse controle se chama <Termo cor="coral">retroalimentação negativa</Termo> (ou *feedback* negativo).
+
+<Brincando titulo="Retroalimentação: a caixa-d'água com boia">
+
+Na caixa-d'água há uma **boia**. Quando a água baixa, a boia desce e abre a torneira. Quando a caixa enche, a boia sobe e fecha a torneira. Ninguém precisa ficar olhando: o próprio nível da água controla a entrada.
+
+Os hormônios funcionam assim. O nível no sangue é a água, e a glândula é a torneira. Se o nível sobe, a "boia" fecha a produção; se cai, abre de novo.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Depois de um almoço, a glicose do sangue sobe. Com um pâncreas saudável, o que acontece nas horas seguintes?"
+  opcoes={['A glicose fica alta até a próxima refeição', 'A insulina faz as células pegarem a glicose, e o nível volta ao normal', 'A glicose cai até zero']}
+  correta={1}
+  explicacao="O pâncreas solta insulina, as células absorvem a glicose e o fígado guarda o excesso. Em poucas horas, o nível volta à faixa normal (cerca de 70 a 99 mg/dL em jejum)."
+>
+
+Escolha a refeição e o tipo de pâncreas, e veja a glicose ao longo de 6 horas:
+
+<GlicemiaEInsulina />
+
+Agora veja o termostato da tireoide funcionando, e o que a falta de iodo faz com ele:
+
+<TermostatoDaTireoide />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Ele viaja pelos nervos, como um sinal elétrico', 'Ele cai no sangue e chega a todas as células, mas só age nas que têm o receptor certo', 'Cada órgão fabrica o próprio hormônio']}
+  correta={1}
+  seAcertou="Isso: o sangue leva o hormônio a todo o corpo, e só as células com o receptor certo respondem."
+  seErrou="O hormônio não usa os nervos. Ele cai no sangue, passa por todo o corpo e só faz efeito nas células que têm o receptor dele."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Glândulas endócrinas e exócrinas
+
+<Termo cor="amarelo">Glândula</Termo> é um órgão que fabrica e solta substâncias. Há dois tipos:
+
+- **Exócrinas:** soltam o produto por um **canal**, para fora do corpo ou dentro de uma cavidade. Exemplos: glândulas do **suor**, da **saliva**, da **lágrima**, e o fígado, que solta a bile no intestino.
+- **Endócrinas:** soltam o produto (o hormônio) **direto no sangue**, sem canal. Exemplos: tireoide, hipófise, suprarrenais.
+- **Mistas:** fazem os dois. O **pâncreas** solta suco digestivo no intestino (parte exócrina) e insulina no sangue (parte endócrina). Os **testículos** e os **ovários** soltam gametas e hormônios.
+
+<Brincando titulo="Exócrina e endócrina: a torneira e o bebedouro do bairro">
+
+A glândula exócrina é como uma **mangueira**: tem um cano e despeja a água num lugar certo (o suor na pele, a saliva na boca).
+
+A endócrina é como pôr um corante na **caixa-d'água do bairro**: não tem cano próprio, e o produto sai em todas as torneiras de todas as casas. O sangue é a rede de canos que leva o hormônio a todo lugar.
+
+</Brincando>
+
+<ExemploResolvido titulo="As glândulas sebáceas soltam óleo na pele por um canal. Elas são endócrinas ou exócrinas?">
+  <Passo>Veja para onde vai o produto: para a **pele**, ou seja, para fora do corpo.</Passo>
+  <Passo>Veja como sai: por um **canal**.</Passo>
+  <Passo>Produto que sai por canal, sem cair no sangue: glândula **exócrina**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O pâncreas solta suco digestivo e também insulina. Ele é uma glândula exócrina (1), endócrina (2) ou mista (3)?" resposta="3" dica="Ele faz as duas coisas." resolucao="Mista (3): a parte exócrina faz o suco pancreático e a endócrina (as ilhotas) faz a insulina e o glucagon." />
+
+## O mapa das glândulas
+
+| Glândula | Onde fica | Principais hormônios | O que fazem |
+|---|---|---|---|
+| **Hipotálamo** | base do cérebro | hormônios que liberam ou inibem os da hipófise | liga o sistema nervoso ao endócrino |
+| **Hipófise** | abaixo do cérebro, do tamanho de uma ervilha | crescimento (GH), TSH, prolactina, ADH, ocitocina e outros | comanda várias outras glândulas |
+| **Pineal** | no meio do cérebro | melatonina | ajuda a regular o sono |
+| **Tireoide** | no pescoço, em forma de borboleta | T3 e T4 (com iodo), calcitonina | ritmo do metabolismo |
+| **Paratireoides** | 4 grãozinhos atrás da tireoide | paratormônio (PTH) | sobe o cálcio no sangue |
+| **Suprarrenais** | em cima dos rins | adrenalina, cortisol, aldosterona | susto, estresse, sal e água |
+| **Pâncreas** (ilhotas) | atrás do estômago | insulina e glucagon | açúcar do sangue |
+| **Ovários** | no abdome, na mulher | estrogênio e progesterona | características femininas e ciclo menstrual |
+| **Testículos** | na bolsa escrotal, no homem | testosterona | características masculinas e espermatozoides |
+
+<ClassificarCasos
+  titulo="De que glândula vem este hormônio?"
+  categorias={['Hipófise', 'Tireoide', 'Pâncreas', 'Suprarrenais', 'Pineal']}
+  casos={[
+    { nome: 'Insulina', certa: 2, explica: 'As células beta das ilhotas do pâncreas fazem a insulina.' },
+    { nome: 'Adrenalina', certa: 3, explica: 'A parte de dentro (medula) das suprarrenais solta a adrenalina no susto.' },
+    { nome: 'Melatonina', certa: 4, explica: 'A pineal solta melatonina no escuro.' },
+    { nome: 'Hormônio do crescimento (GH)', certa: 0, explica: 'A hipófise faz o GH, que estimula ossos e músculos a crescer.' },
+    { nome: 'T4 (tiroxina)', certa: 1, explica: 'A tireoide usa iodo para fabricar T3 e T4.' },
+    { nome: 'Glucagon', certa: 2, explica: 'As células alfa do pâncreas fazem o glucagon, que sobe a glicose.' },
+    { nome: 'Cortisol', certa: 3, explica: 'A parte de fora (córtex) das suprarrenais faz o cortisol, o hormônio do estresse prolongado.' },
+    { nome: 'TSH', certa: 0, explica: 'A hipófise solta o TSH, que manda a tireoide trabalhar.' },
+  ]}
+/>
+
+## Hipotálamo e hipófise: os chefes
+
+A <Termo cor="azul">hipófise</Termo> (ou pituitária) é chamada de "glândula-mestra", porque vários hormônios dela **mandam em outras glândulas**: o TSH comanda a tireoide; outros comandam as suprarrenais, os ovários e os testículos. Mas a hipófise também tem chefe: o **hipotálamo**, uma parte do cérebro logo acima dela. É ali que o sistema nervoso conversa com o endócrino.
+
+Hormônios da hipófise que agem direto no corpo:
+
+- **GH (hormônio do crescimento):** faz ossos e músculos crescerem, principalmente na infância e na adolescência. Falta dele causa baixa estatura; excesso na infância causa **gigantismo**.
+- **ADH (antidiurético):** faz os rins **guardarem água**. Com o corpo desidratado, sobe o ADH e a urina fica mais escura e concentrada. O álcool **inibe** o ADH, e por isso quem bebe faz muito xixi.
+- **Ocitocina:** contrai o útero no **parto** e faz o leite sair na amamentação.
+- **Prolactina:** estimula a **produção** de leite.
+
+<Brincando titulo="Hipotálamo e hipófise: o diretor e a coordenadora">
+
+Numa escola, o **diretor** (o hipotálamo) decide o que precisa ser feito, mas não fala com cada professor. Ele passa o recado para a **coordenadora** (a hipófise), que manda bilhetes para os professores de cada turma (tireoide, suprarrenais, ovários e testículos).
+
+Os professores dão a aula (fazem os hormônios deles). E, quando a turma vai bem, a coordenadora manda menos bilhetes: é a retroalimentação.
+
+</Brincando>
+
+<ExemploResolvido titulo="Depois de correr no sol sem beber água, a urina de uma pessoa fica escura. Que hormônio explica isso?">
+  <Passo>O corpo perdeu água no suor e ficou com pouca água.</Passo>
+  <Passo>O hipotálamo percebe e a hipófise solta mais **ADH**.</Passo>
+  <Passo>O ADH faz os rins devolverem mais água ao sangue. Sobra pouca água na urina, que fica **concentrada e escura**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Que hormônio contrai o útero no parto? Digite 1 para ocitocina, 2 para insulina ou 3 para adrenalina." resposta="1" dica="É o mesmo que faz o leite sair na amamentação." resolucao="A ocitocina (1)." />
+
+## A tireoide e o iodo
+
+A <Termo cor="verde">tireoide</Termo> fabrica os hormônios **T3 e T4**, que regulam a velocidade com que as células gastam energia: o **metabolismo**. O número no nome conta quantos átomos de **iodo** há em cada molécula (3 ou 4). Sem iodo na comida, a tireoide não consegue fabricá-los.
+
+- **Hipotireoidismo** (pouco hormônio): cansaço, frio, ganho de peso, pele seca, lentidão. Em bebês, sem tratamento, prejudica o desenvolvimento do cérebro. Por isso o **teste do pezinho** procura esse problema logo ao nascer.
+- **Hipertireoidismo** (hormônio demais): coração acelerado, calor, perda de peso, nervosismo, tremor.
+- **Bócio:** a tireoide aumentada, que forma um "papo" no pescoço. A causa mais comum no mundo é a **falta de iodo**: a hipófise pede mais e mais hormônio (TSH alto), e a glândula cresce tentando atender. Por isso o Brasil acrescenta iodo ao **sal de cozinha** desde os anos 1950.
+
+<Brincando titulo="Bócio: a padaria sem farinha">
+
+O dono da rede (a hipófise) pede pão à padaria (a tireoide). Mas falta **farinha** (o iodo). A padaria não consegue entregar. O dono acha que ela é pequena demais e manda contratar mais funcionários e aumentar a loja.
+
+A padaria cresce, cresce, mas o pão continua faltando, porque o problema era a farinha. A tireoide inchada é o bócio. A solução não é crescer: é pôr farinha (iodo no sal).
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma pessoa com bócio por falta de iodo faz exame. O TSH dela estará alto ou baixo?">
+  <Passo>Sem iodo, a tireoide faz **pouco** T4.</Passo>
+  <Passo>Com pouco T4, a retroalimentação negativa "abre a torneira": a hipófise solta **mais TSH**.</Passo>
+  <Passo>O TSH estará **alto**, e é esse estímulo constante que faz a glândula crescer. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos átomos de iodo há em cada molécula do hormônio T4?" resposta="4" dica="O número está no nome." resolucao="Quatro. O T3 tem três." />
+
+<Exercicio enunciado="No hipertireoidismo, o coração tende a ficar mais rápido (1) ou mais lento (2)?" resposta="1" dica="O metabolismo acelera." resolucao="Mais rápido (1)." />
+
+## Insulina, glucagon e o açúcar do sangue
+
+A <Termo cor="amarelo">glicose</Termo> é o principal combustível das células, e o cérebro depende muito dela. A quantidade no sangue (a glicemia) precisa ficar numa faixa estreita: em jejum, entre cerca de **70 e 99 mg/dL**. Quem cuida disso são dois hormônios do pâncreas, que fazem papéis **opostos**:
+
+- **Insulina** (das células beta): depois de comer, a glicose sobe e o pâncreas solta insulina. Ela faz as células **pegarem a glicose** e o fígado e os músculos **guardarem** o excesso (como glicogênio). A glicemia **baixa**.
+- **Glucagon** (das células alfa): em jejum, a glicose cai e o pâncreas solta glucagon. Ele manda o fígado **soltar** a glicose guardada. A glicemia **sobe**.
+
+<Brincando titulo="Insulina e glucagon: o cofrinho da família">
+
+Pense na glicose como **dinheiro** na carteira. Quando chega o salário (a refeição), a insulina é quem diz: "guarda o que sobrar no **cofrinho**" (o fígado e os músculos). Assim a carteira não fica cheia demais.
+
+Quando o dinheiro da carteira acaba (horas sem comer), o glucagon abre o cofrinho e devolve um pouco para a carteira. Os dois juntos fazem a carteira ter sempre o suficiente, nem de mais, nem de menos.
+
+</Brincando>
+
+### Diabetes
+
+No <Termo cor="coral">diabetes</Termo>, a glicose fica alta demais no sangue. Com o tempo, isso estraga vasos e nervos, e prejudica os olhos, os rins, o coração e os pés. Há dois tipos principais:
+
+- **Tipo 1:** a defesa do corpo **destrói** as células beta, e o pâncreas quase não faz insulina. Começa em geral na infância ou na juventude. O tratamento é **injetar insulina** todos os dias.
+- **Tipo 2:** o pâncreas faz insulina, mas as células **respondem mal** a ela (resistência à insulina). É o tipo mais comum (cerca de 9 em cada 10 casos), ligado a sedentarismo, excesso de peso e histórico familiar. O tratamento começa com alimentação, atividade física e remédios.
+
+Sinais de alerta: muita **sede**, muito **xixi**, fome, emagrecimento sem motivo e cansaço. Em jejum, glicemia de **126 mg/dL ou mais** em dois exames indica diabetes.
+
+<ExemploResolvido titulo="Por que quem tem diabetes sem controle faz muito xixi?">
+  <Passo>A glicose no sangue fica muito alta.</Passo>
+  <Passo>Os rins filtram o sangue e normalmente devolvem toda a glicose. Com glicose demais, eles não conseguem devolver tudo, e ela **sobra na urina**.</Passo>
+  <Passo>A glicose na urina "puxa" água junto (por osmose). Sai muito mais urina, e a pessoa sente muita sede. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em jejum, a glicemia de uma pessoa foi 85 mg/dL. Ela está dentro (1) ou acima (2) da faixa normal de 70 a 99?" resposta="1" dica="Compare com os limites." resolucao="Dentro (1): 85 está entre 70 e 99." />
+
+<Exercicio enunciado="De cada 10 pessoas com diabetes, cerca de quantas têm o tipo 2?" resposta="9" dica="É o tipo mais comum." resolucao="Cerca de 9 em cada 10." />
+
+<Exercicio enunciado="Depois de 8 horas sem comer, que hormônio o pâncreas solta para subir a glicose? Digite 1 para insulina ou 2 para glucagon." resposta="2" dica="É o que abre o cofrinho." resolucao="Glucagon (2): manda o fígado soltar glicose." />
+
+## Adrenalina e cortisol: o estresse
+
+As **suprarrenais** ficam como chapeuzinhos em cima dos rins e têm duas partes:
+
+- A parte de dentro (**medula**) solta a <Termo cor="coral">adrenalina</Termo> num susto ou perigo. Em segundos, ela prepara o corpo para **lutar ou fugir**: acelera o coração e a respiração, sobe a glicose, dilata as pupilas, manda sangue para os músculos e quase para a digestão.
+- A parte de fora (**córtex**) solta o **cortisol**, o hormônio do estresse **prolongado**, que sobe a glicose e diminui inflamações, e a **aldosterona**, que controla o sal e a água do corpo.
+
+Teste a diferença entre o sofá e o susto:
+
+<LutaOuFuga />
+
+O cortisol é útil por pouco tempo. Estresse que **não acaba** (semanas de preocupação, noites sem dormir) mantém o cortisol alto, e isso enfraquece a defesa do corpo, sobe a pressão e atrapalha o sono e a memória.
+
+<ExemploResolvido titulo="Por que dá 'frio na barriga' antes de uma prova importante?">
+  <Passo>O nervosismo faz as suprarrenais soltarem adrenalina.</Passo>
+  <Passo>A adrenalina desvia o sangue do estômago e do intestino para os músculos e o coração.</Passo>
+  <Passo>A digestão quase para, e essa mudança no abdome é sentida como "frio na barriga". ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="As glândulas suprarrenais ficam em cima de qual órgão? Digite 1 para rins, 2 para pulmões ou 3 para coração." resposta="1" dica="O nome diz: supra (em cima) + renal." resolucao="Em cima dos rins (1)." />
+
+## Melatonina e o sono
+
+A pequena glândula **pineal**, no meio do cérebro, solta a <Termo cor="azul">melatonina</Termo> quando fica **escuro**. Ela avisa o corpo de que é noite e ajuda a dar sono. A luz forte, principalmente a azulada das telas, segura a melatonina baixa. Mexa no horário e na tela:
+
+<RitmoDaMelatonina />
+
+É por isso que se recomenda diminuir as telas na hora antes de dormir. Na adolescência, o relógio do corpo naturalmente "atrasa", e a melatonina sobe mais tarde: muitos adolescentes sentem sono só tarde da noite, mas precisam acordar cedo.
+
+<Exercicio enunciado="A melatonina sobe no claro (1) ou no escuro (2)?" resposta="2" dica="É o hormônio da noite." resolucao="No escuro (2)." />
+
+## Retroalimentação negativa e positiva
+
+Quase todos os hormônios são controlados por **retroalimentação negativa**: o efeito desliga a causa. A glicose sobe, a insulina a derruba e, com a glicose baixa, a insulina para. O T4 sobe, e a hipófise diminui o TSH.
+
+Existem poucos casos de **retroalimentação positiva**, em que o efeito **aumenta** a causa. O melhor exemplo é o **parto**: a cabeça do bebê empurra o colo do útero, isso faz soltar ocitocina, a ocitocina contrai o útero, o bebê empurra mais, sai mais ocitocina... até o bebê nascer. A positiva serve para processos que precisam **ir até o fim**.
+
+<ExemploResolvido titulo="A amamentação estimula a saída de leite, e a saída de leite faz o bebê sugar mais. É retroalimentação negativa ou positiva?">
+  <Passo>Veja o sentido: a sucção faz sair mais ocitocina e mais leite.</Passo>
+  <Passo>Mais leite não **desliga** a sucção: enquanto o bebê está com fome, ele suga mais.</Passo>
+  <Passo>O efeito reforça a causa até o bebê se saciar: é **positiva**. Quando ele para de sugar, o ciclo termina. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Depois de comer, a glicose sobe, a insulina a derruba e, com a glicose baixa, a insulina diminui. Isso é retroalimentação negativa (1) ou positiva (2)?" resposta="1" dica="O efeito desliga a causa?" resolucao="Negativa (1): a queda da glicose desliga a produção de insulina." />
+
+## Os hormônios da puberdade
+
+Por volta dos 8 a 13 anos nas meninas e dos 9 a 14 nos meninos, o hipotálamo "acorda" e manda a hipófise estimular os **ovários** e os **testículos**. Começa a **puberdade**:
+
+- O **estrogênio** desenvolve os seios, alarga o quadril e, junto com a **progesterona**, comanda o ciclo menstrual.
+- A **testosterona** engrossa a voz, aumenta os músculos e faz crescer pelos no rosto e no corpo.
+- Nos dois, o GH e os hormônios sexuais causam o **estirão** de crescimento, e surgem pelos nas axilas e no púbis e mais oleosidade na pele (as espinhas).
+
+Os detalhes ficam na cápsula **Reprodução, puberdade e saúde**.
+
+<Exercicio enunciado="Que hormônio engrossa a voz e faz crescer a barba na puberdade? Digite 1 para estrogênio, 2 para testosterona ou 3 para melatonina." resposta="2" dica="É feito principalmente nos testículos." resolucao="A testosterona (2)." />
+
+## Hormônios fora do lugar: anabolizantes
+
+Os **esteroides anabolizantes** são cópias da testosterona, às vezes usadas sem receita para ganhar músculo depressa. Como o corpo recebe hormônio de fora, a retroalimentação **desliga** a produção natural: nos homens, os testículos diminuem e a fertilidade cai. Os riscos incluem problemas no fígado e no coração, espinhas fortes, mudanças de humor e, nas mulheres, voz grossa e pelos permanentes. Só um médico pode receitar hormônios, e em doses controladas.
+
+<Exercicio enunciado="Uma pessoa usou anabolizante por meses. A produção natural de testosterona dela tende a aumentar (1) ou diminuir (2)?" resposta="2" dica="Pense na boia da caixa-d'água." resolucao="Diminuir (2): com hormônio de fora, a retroalimentação negativa desliga a produção natural." />
+
+<Aprofundar titulo="Dois tipos de hormônio e dois jeitos de entrar na célula">
+
+Os hormônios feitos de **proteína** ou de pedaços de proteína (insulina, GH, adrenalina) não atravessam a membrana da célula, que é feita de gordura. Eles se encaixam num receptor **na superfície**, e o receptor dispara uma cadeia de reações lá dentro, como uma campainha que faz alguém abrir a porta. Por isso a insulina não pode ser tomada em comprimido: o estômago a digeriria como qualquer proteína.
+
+Os hormônios **esteroides** (cortisol, estrogênio, testosterona) são feitos a partir do colesterol e são parecidos com gordura. Eles **atravessam a membrana**, encontram um receptor **dentro** da célula e vão até o núcleo, onde ligam ou desligam genes. Agem mais devagar, mas o efeito dura mais.
+
+</Aprofundar>
+
+<Aprofundar titulo="Plantas também têm hormônios">
+
+As plantas não têm glândulas, mas fabricam mensageiros químicos. A **auxina** faz o caule crescer em direção à luz; o **etileno**, um gás, faz as frutas amadurecerem. É por isso que uma banana madura dentro de um saco fechado faz as outras frutas amadurecerem mais depressa: ela solta etileno. Esse assunto aparece na cápsula **Plantas, flores e sementes**.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Exame de sangue de rotina:** glicemia em jejum e TSH estão entre os mais pedidos.
+- **Sal iodado:** prevenção de bócio e de problemas no desenvolvimento das crianças.
+- **Teste do pezinho:** procura, entre outras coisas, o hipotireoidismo do recém-nascido.
+- **Teste de gravidez:** procura um hormônio (o hCG) que a placenta começa a fazer logo no início da gestação.
+- **Sono:** apagar as telas antes de dormir ajuda a melatonina a subir.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é um hormônio?',
+    opcoes: ['Uma mensagem química solta no sangue por uma glândula', 'Um sinal elétrico dos nervos', 'Um tipo de célula de defesa'],
+    correta: 0,
+    explicacao: 'O sangue leva o hormônio a todo o corpo, e as células-alvo respondem.',
+  },
+  {
+    enunciado: 'Por que um hormônio age só em algumas células, se vai para o corpo todo?',
+    opcoes: ['Só elas têm o receptor certo para ele', 'Porque ele perde força no caminho', 'Porque as outras células estão dormindo'],
+    correta: 0,
+    explicacao: 'O receptor funciona como fechadura, e o hormônio como chave.',
+  },
+  {
+    enunciado: 'Qual é a diferença entre glândula exócrina e endócrina?',
+    opcoes: ['A exócrina solta por um canal; a endócrina, direto no sangue', 'A exócrina fica fora do corpo', 'Não há diferença'],
+    correta: 0,
+    explicacao: 'Suor e saliva saem por canais; hormônios caem no sangue.',
+  },
+  {
+    enunciado: 'Qual glândula é chamada de "mestra" por comandar outras?',
+    opcoes: ['Hipófise', 'Tireoide', 'Pâncreas'],
+    correta: 0,
+    explicacao: 'Ela solta hormônios que comandam a tireoide, as suprarrenais e as gônadas. E é comandada pelo hipotálamo.',
+  },
+  {
+    enunciado: 'O que faz a insulina?',
+    opcoes: ['Faz as células pegarem a glicose e baixa a glicemia', 'Sobe a glicemia', 'Acelera o coração'],
+    correta: 0,
+    explicacao: 'O glucagon é que sobe a glicemia.',
+  },
+  {
+    enunciado: 'No diabetes tipo 1:',
+    opcoes: ['O pâncreas quase não produz insulina', 'As células respondem mal à insulina, que existe', 'A glicose fica baixa demais'],
+    correta: 0,
+    explicacao: 'A defesa do corpo destrói as células beta, e o tratamento é injetar insulina.',
+  },
+  {
+    enunciado: 'Por que a falta de iodo causa bócio?',
+    opcoes: ['A tireoide não faz T4, a hipófise solta mais TSH e a glândula cresce', 'O iodo encolhe a tireoide', 'Falta de iodo causa infecção'],
+    correta: 0,
+    explicacao: 'É a retroalimentação negativa tentando compensar uma produção impossível.',
+  },
+  {
+    enunciado: 'O que a adrenalina faz no corpo?',
+    opcoes: ['Acelera o coração e a respiração e sobe a glicose', 'Dá sono', 'Faz crescer os ossos'],
+    correta: 0,
+    explicacao: 'É a preparação para lutar ou fugir.',
+  },
+  {
+    enunciado: 'Por que o álcool faz a pessoa urinar muito?',
+    opcoes: ['Ele inibe o ADH, e os rins guardam menos água', 'Porque o álcool é água', 'Porque ele aumenta a insulina'],
+    correta: 0,
+    explicacao: 'Sem ADH, a água sai na urina, e a pessoa pode ficar desidratada.',
+  },
+  {
+    enunciado: 'Qual é um exemplo de retroalimentação positiva?',
+    opcoes: ['A ocitocina no parto', 'A insulina baixando a glicose', 'O TSH controlando a tireoide'],
+    correta: 0,
+    explicacao: 'As contrações liberam mais ocitocina, que causa mais contrações, até o bebê nascer.',
+  },
+  {
+    enunciado: 'Por que a insulina não pode ser tomada em comprimido?',
+    opcoes: ['Ela é uma proteína e seria digerida no estômago', 'Porque ela é muito amarga', 'Porque ela só funciona no braço'],
+    correta: 0,
+    explicacao: 'Proteínas são quebradas pelas enzimas digestivas antes de chegar ao sangue.',
+  },
+  {
+    enunciado: 'Uma pessoa usa anabolizante (testosterona de fora). O que acontece com a produção natural de testosterona?',
+    opcoes: ['Diminui, pela retroalimentação negativa', 'Aumenta muito', 'Não muda'],
+    correta: 0,
+    explicacao: 'Com muito hormônio no sangue, o hipotálamo e a hipófise "fecham a torneira", e os testículos diminuem.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Dois sistemas:** o nervoso é rápido e vai por fios; o endócrino usa hormônios no sangue, é mais lento e chega ao corpo todo.
+- **Receptores:** só as células-alvo, que têm o receptor certo, respondem a um hormônio.
+- **Glândulas:** exócrinas soltam por canal; endócrinas, no sangue; o pâncreas é misto.
+- **Os chefes:** o hipotálamo comanda a hipófise, que comanda tireoide, suprarrenais e gônadas, e solta GH, ADH, ocitocina e prolactina.
+- **Tireoide:** T3 e T4, feitos com iodo, regulam o metabolismo. Falta de iodo causa bócio.
+- **Pâncreas:** a insulina baixa a glicose; o glucagon sobe. No diabetes, a glicose fica alta (tipo 1: falta insulina; tipo 2: resistência).
+- **Suprarrenais:** adrenalina (susto) e cortisol (estresse prolongado). **Pineal:** melatonina no escuro.
+- **Controle:** quase tudo por retroalimentação negativa; o parto é retroalimentação positiva.
+
+**Um pouco de história.** Em 1902, Bayliss e Starling mostraram, com a secretina, que o sangue também leva ordens, e Starling criou a palavra "hormônio" em 1905. Em 1921, Banting e Best isolaram a insulina, e em 1922 o menino Leonard Thompson foi o primeiro paciente salvo por ela.
+
+</Resumo>
+
+Os hormônios sexuais abrem a porta para o próximo assunto: as mudanças da puberdade e a reprodução. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

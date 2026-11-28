@@ -1,0 +1,494 @@
+import MemoriaImunologica from '../../../components/simulacoes/MemoriaImunologica'
+import AnticorpoEAntigeno from '../../../components/simulacoes/AnticorpoEAntigeno'
+import ReforcoDaVacina from '../../../components/simulacoes/ReforcoDaVacina'
+import SurtoEVacinacao from '../../../components/simulacoes/SurtoEVacinacao'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Immune system, Antibody, Vaccine, Edward Jenner, Variolation, Louis Pasteur, Élie Metchnikoff, Emil von Behring, Vaccine Revolt, Smallpox, MMR vaccine and autism; Ministério da Saúde: Programa Nacional de Imunizações). As curvas das simulações são ilustrativas, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Quem já teve **catapora** quase nunca pega de novo. Quem já teve **gripe** pega outra no ano seguinte. Os dois são vírus, os dois entram pelo nariz e pela boca. Por que o corpo "lembra" de um e parece "esquecer" do outro?
+
+A resposta está num exército que você carrega sem perceber: bilhões de células que **patrulham** o sangue, **reconhecem** invasores e **guardam a ficha** de cada um que já enfrentaram.
+
+<Palpite
+  chave="inicial"
+  pergunta="Quando você toma uma vacina, o que entra no seu corpo?"
+  opcoes={['Remédio que mata o micróbio na hora', 'Uma parte ou versão fraca do micróbio, para o corpo treinar', 'Anticorpos prontos, feitos em outro animal']}
+/>
+
+Nesta cápsula você vai conhecer as **três linhas de defesa** do corpo, entender como os **anticorpos** acham o alvo certo, por que a **segunda vez** é tão diferente da primeira e como as **vacinas** usam isso para proteger você e quem está à sua volta.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A ideia de que "quem sobrevive fica protegido" é antiga. Transformar isso em ciência levou mais de dois mil anos.
+
+<LinhaDoTempo marcos={[
+  { ano: '430 a.C.', texto: 'Tucídides descreve a peste de Atenas e nota que quem sobrevivia não pegava a doença de novo de forma grave.' },
+  { ano: 'Séculos 15 a 18', texto: 'Na China, na Índia e no Oriente Médio, pratica-se a variolação: pôr pus de varíola leve num corte para proteger.' },
+  { ano: '1721', texto: 'Lady Mary Wortley Montagu leva a variolação da Turquia para a Inglaterra.' },
+  { ano: '1796', texto: 'Edward Jenner usa a varíola das vacas para proteger contra a varíola humana: nasce a vacina.' },
+  { ano: '1882', texto: 'Élie Metchnikoff vê células "comendo" invasores em larvas de estrela-do-mar: é a fagocitose.' },
+  { ano: '1885', texto: 'Louis Pasteur aplica a vacina contra a raiva no menino Joseph Meister, que sobrevive.' },
+  { ano: '1890', texto: 'Emil von Behring e Shibasaburo Kitasato criam o soro com anticorpos contra difteria e tétano.' },
+  { ano: '1904', texto: 'Revolta da Vacina no Rio de Janeiro, contra a vacinação obrigatória da varíola.' },
+  { ano: '1973', texto: 'O Brasil cria o Programa Nacional de Imunizações (PNI).' },
+  { ano: '1980', texto: 'A Organização Mundial da Saúde declara a varíola erradicada do planeta.' },
+  { ano: '2020', texto: 'As primeiras vacinas de RNA mensageiro são aprovadas, contra a covid-19.' },
+]} />
+
+## A ordenhadora e o menino
+
+No fim do século XVIII, na Inglaterra, dizia-se que as **ordenhadoras** quase nunca tinham varíola, uma doença que matava muita gente e deixava marcas no rosto de quem escapava. Elas pegavam das vacas uma doença parecida e bem mais leve, a **varíola bovina**.
+
+O médico **Edward Jenner** resolveu testar a ideia. Em 1796, tirou material de uma ferida de varíola bovina na mão da ordenhadora Sarah Nelmes e o colocou num corte no braço de James Phipps, um menino de 8 anos. Semanas depois, expôs o menino à varíola humana. Ele não adoeceu. Da palavra latina *vacca* (vaca) veio o nome **vacina**.
+
+## Pasteur e as galinhas esquecidas
+
+Quase cem anos depois, **Louis Pasteur** estudava a cólera das galinhas. Conta-se que uma cultura da bactéria ficou esquecida durante as férias de verão e envelheceu. As galinhas que a receberam não morreram, e depois resistiram à bactéria fresca. Pasteur entendeu que um micróbio **enfraquecido** podia treinar o corpo. Em 1885, aplicou uma vacina contra a raiva em Joseph Meister, um menino mordido por um cão raivoso. O menino viveu.
+
+## A Revolta da Vacina
+
+Em 1904, o Rio de Janeiro sofria com varíola, febre amarela e peste. O sanitarista **Oswaldo Cruz** liderou campanhas duras, e uma lei tornou a vacina da varíola **obrigatória**. Sem explicação clara à população, com agentes entrando nas casas, a cidade explodiu em uma semana de protestos, a **Revolta da Vacina**. A lição ficou: vacina funciona melhor com **informação e confiança**. Décadas depois, com campanhas e o personagem Zé Gotinha, o Brasil virou referência mundial em vacinação.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Três linhas de defesa
+
+Um micróbio que quer entrar em você precisa passar por três barreiras, uma depois da outra:
+
+1. **Barreiras do corpo:** a **pele**, o **muco** do nariz, os **cílios** que varrem as vias do ar, a **lágrima**, a saliva e o **ácido do estômago**. Elas impedem a entrada.
+2. **Defesa inata:** se o micróbio passa, células de plantão o atacam na hora, sem saber quem ele é. Causam a **inflamação** (vermelhidão, calor, inchaço e dor) e às vezes a **febre**.
+3. **Defesa adaptativa:** em alguns dias, células especiais **reconhecem** aquele micróbio exato, fabricam armas sob medida (os **anticorpos**) e **guardam memória**.
+
+<Brincando titulo="Linhas de defesa: o castelo medieval">
+
+Pense num castelo. O **muro e o fosso** são a pele e o muco: a maioria dos inimigos nem entra. Se alguém pula o muro, os **guardas de plantão** correm e lutam com qualquer um que não seja do castelo: é a defesa inata, rápida, mas sem plano.
+
+Se a invasão continua, o rei manda chamar os **arqueiros especialistas**, treinados para aquele inimigo específico. Eles demoram para chegar, mas acertam o alvo. E, depois da guerra, o castelo guarda o **retrato do inimigo** na parede: da próxima vez, ele é reconhecido no portão.
+
+</Brincando>
+
+## 2. Antígeno e anticorpo
+
+Cada micróbio tem, na superfície, moléculas com um **formato próprio**. Essas moléculas que o corpo reconhece como "de fora" são os <Termo cor="coral">antígenos</Termo>. Os <Termo cor="azul">anticorpos</Termo> são proteínas em forma de **Y**, fabricadas por células de defesa, com as pontas moldadas para se **encaixar** num antígeno específico.
+
+Quando o anticorpo gruda no micróbio, ele o **marca** para ser destruído e o impede de entrar nas células. Um anticorpo contra o sarampo não serve contra a gripe: cada um tem o seu **alvo**.
+
+## 3. A memória
+
+Depois de uma infecção, algumas células de defesa viram **células de memória** e ficam no corpo por anos, às vezes pela vida toda. Se o mesmo micróbio voltar, elas reagem **muito mais rápido e mais forte**. É por isso que a catapora quase nunca volta.
+
+Por que a gripe volta? Porque o vírus da gripe **muda** (sofre mutações) de um ano para o outro. Os antígenos ficam com outro formato, e a memória antiga não reconhece bem o vírus novo.
+
+<Brincando titulo="Memória imunológica: o retrato falado">
+
+Na primeira vez que um ladrão assalta a loja, a polícia demora: precisa descobrir quem é, fazer o **retrato falado** e espalhar pela cidade. Nesse tempo, o estrago acontece (você fica doente).
+
+Na segunda vez, o retrato já está na parede de todas as delegacias. O ladrão é reconhecido assim que aparece. Agora imagine um ladrão que **muda de disfarce** todo ano: o retrato antigo ajuda pouco. Esse é o vírus da gripe.
+
+</Brincando>
+
+## 4. A vacina é um treino
+
+A <Termo cor="verde">vacina</Termo> apresenta ao corpo o antígeno **sem a doença**: um micróbio morto, enfraquecido, só um pedaço dele ou a "receita" para as suas células fabricarem esse pedaço. O corpo faz o treino, produz anticorpos e **guarda memória**. Quando o micróbio de verdade chega, encontra a defesa pronta.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="No segundo contato com o mesmo micróbio, como fica a produção de anticorpos, comparada à do primeiro?"
+  opcoes={['Igual: o corpo começa do zero de novo', 'Mais rápida e muito maior', 'Mais lenta, porque o corpo está cansado']}
+  correta={1}
+  explicacao="As células de memória já conhecem o antígeno. Elas reagem em poucos dias, com muito mais anticorpos, e vencem o micróbio antes de ele causar doença."
+>
+
+Escolha quando acontece o segundo contato e compare as duas ondas de anticorpos:
+
+<MemoriaImunologica />
+
+Agora teste a especificidade: qual anticorpo se encaixa em cada micróbio?
+
+<AnticorpoEAntigeno />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Remédio que mata o micróbio na hora', 'Uma parte ou versão fraca do micróbio, para o corpo treinar', 'Anticorpos prontos, feitos em outro animal']}
+  correta={1}
+  seAcertou="Isso: a vacina mostra o antígeno sem a doença, e o próprio corpo fabrica os anticorpos e a memória."
+  seErrou="A vacina não é remédio nem traz anticorpos prontos (isso é o soro). Ela mostra ao corpo uma parte ou versão fraca do micróbio, e o corpo treina sozinho."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## As barreiras: a primeira linha
+
+A **pele** é uma parede de células mortas e bem coladas, que poucos micróbios conseguem atravessar sem um corte. O suor e a oleosidade da pele deixam a superfície levemente ácida. Nas entradas do corpo, o trabalho continua:
+
+- **Nariz e vias do ar:** pelos e **muco** grudam poeira e micróbios, e os **cílios** varrem tudo para a garganta.
+- **Olhos e boca:** a lágrima e a saliva têm a **lisozima**, uma enzima que quebra a parede de bactérias.
+- **Estômago:** o suco gástrico, muito ácido, mata boa parte do que você engole.
+- **Microbiota:** as bactérias "do bem" da pele e do intestino ocupam espaço e comida, e deixam pouca vaga para as invasoras.
+
+Por isso lavar as mãos, cuidar de cortes e não cutucar os olhos e o nariz com a mão suja ajuda tanto: você reforça a primeira linha.
+
+<ExemploResolvido titulo="Por que um corte infecciona e a pele inteira não?">
+  <Passo>A pele inteira é uma barreira: os micróbios ficam do lado de fora.</Passo>
+  <Passo>No corte, a barreira se rompe e as bactérias da superfície entram direto no tecido.</Passo>
+  <Passo>Lá dentro, só a segunda e a terceira linhas podem agir. Lavar e cobrir o corte diminui quantas bactérias entram. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A enzima da lágrima e da saliva que quebra a parede das bactérias é a lisozima (1) ou a insulina (2)?" resposta="1" dica="A insulina é um hormônio." resolucao="Lisozima (1)." />
+
+## A defesa inata: a resposta de plantão
+
+Quando um micróbio passa pelas barreiras, entram em ação os <Termo cor="amarelo">glóbulos brancos</Termo> (leucócitos) que estão sempre de plantão. Os principais:
+
+- **Neutrófilos:** os mais numerosos. Chegam primeiro e **engolem** bactérias. O pus é, em boa parte, neutrófilos mortos depois da luta.
+- **Macrófagos:** "grandes comedores". Engolem micróbios e restos de células e **mostram pedaços** do invasor às células da defesa adaptativa.
+- **Células NK** (exterminadoras naturais): destroem células do próprio corpo infectadas por vírus ou que viraram câncer.
+
+Esse ato de engolir e digerir é a <Termo cor="azul">fagocitose</Termo>, descoberta por Metchnikoff. A defesa inata é **rápida** (minutos a horas), mas **não aprende**: ataca do mesmo jeito qualquer coisa estranha.
+
+### Inflamação e febre
+
+No local da invasão, as células liberam substâncias que **dilatam os vasos**. Chega mais sangue (vermelhidão e calor), sai líquido para o tecido (inchaço) e nervos ficam irritados (dor). São os quatro sinais da <Termo cor="coral">inflamação</Termo>. Parece ruim, mas é a estrada que leva os glóbulos brancos até o problema.
+
+A **febre** é o cérebro aumentando o "termostato" do corpo. A temperatura um pouco mais alta atrapalha muitos micróbios e acelera as defesas. Febre muito alta ou muito longa, porém, é perigosa e precisa de atendimento.
+
+<Brincando titulo="Inflamação: o trânsito liberado para a ambulância">
+
+Quando acontece um acidente numa rua, a prefeitura **alarga a pista** e libera o trânsito para as ambulâncias chegarem. A rua fica cheia, barulhenta e quente de tanto movimento. Isso é o inchaço, a vermelhidão e o calor.
+
+O incômodo é o sinal de que a ajuda está chegando. Quando o problema é resolvido, a rua volta ao normal e o inchaço some.
+
+</Brincando>
+
+<Exercicio enunciado="Quantos são os sinais clássicos da inflamação (vermelhidão, calor, inchaço e...)?" resposta="4" dica="O último é a dor." resolucao="Quatro: vermelhidão, calor, inchaço e dor." />
+
+<Exercicio enunciado="Qual glóbulo branco é o mais numeroso e costuma chegar primeiro numa infecção por bactéria? Digite 1 para neutrófilo, 2 para linfócito ou 3 para hemácia." resposta="1" dica="A hemácia nem é glóbulo branco." resolucao="O neutrófilo (1). A hemácia é glóbulo vermelho e carrega oxigênio." />
+
+## A defesa adaptativa: os especialistas
+
+A terceira linha é feita pelos <Termo cor="verde">linfócitos</Termo>, glóbulos brancos que **reconhecem** cada invasor pelo antígeno. Existem dois tipos principais:
+
+| Linfócito | Onde amadurece | O que faz |
+|---|---|---|
+| **B** | medula óssea | vira **plasmócito** e fabrica **anticorpos** que circulam no sangue |
+| **T auxiliar** (CD4) | timo | é o "comandante": ativa os linfócitos B e os T citotóxicos |
+| **T citotóxico** (CD8) | timo | mata as **células do corpo** infectadas por vírus |
+
+Depois da batalha, uma parte dos linfócitos B e T vira **célula de memória**. Os linfócitos nascem na **medula óssea**, os T amadurecem no **timo** (atrás do osso do peito), e todos se encontram com os invasores nos **linfonodos** (as "ínguas" que incham na garganta quando você está doente) e no **baço**.
+
+<Brincando titulo="Linfócitos: a fábrica de chaves">
+
+Imagine um chaveiro gigante com **milhões de chaves diferentes**, uma em cada linfócito B, prontas antes de qualquer invasor existir. Quando um micróbio chega, o corpo testa as chaves na "fechadura" do antígeno. A chave que serve é **copiada aos milhares**: esse linfócito se multiplica e vira uma fábrica de anticorpos daquele formato.
+
+O linfócito T auxiliar é o gerente que **aprova a produção**. Sem ele, a fábrica quase não funciona. É ele que o vírus HIV ataca, e por isso a aids deixa o corpo sem defesa.
+
+</Brincando>
+
+<ExemploResolvido titulo="Por que a íngua do pescoço incha numa dor de garganta?">
+  <Passo>A íngua é um **linfonodo**, um ponto de encontro dos linfócitos.</Passo>
+  <Passo>Os micróbios da garganta chegam até ele pela linfa.</Passo>
+  <Passo>Lá, os linfócitos que reconhecem o invasor se multiplicam aos milhares.</Passo>
+  <Passo>Com tanta célula a mais, o linfonodo **cresce** e fica dolorido. Quando a infecção passa, ele volta ao tamanho normal. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em que órgão os linfócitos T amadurecem? Digite 1 para timo, 2 para fígado ou 3 para estômago." resposta="1" dica="A letra T vem do nome do órgão." resolucao="No timo (1). O T de linfócito T vem de timo." />
+
+## Os anticorpos e como eles agem
+
+O anticorpo é uma proteína em forma de **Y**. As duas pontas de cima são **variáveis**: mudam de anticorpo para anticorpo e se encaixam no antígeno como **chave e fechadura**. A parte de baixo é igual em todos e serve de "alça" para as células de defesa pegarem.
+
+Um anticorpo grudado num micróbio pode:
+
+- **Neutralizar:** cobrir a parte que o vírus usa para entrar na célula, ou a parte ativa de uma toxina.
+- **Aglutinar:** como tem duas pontas, prende dois micróbios ao mesmo tempo e forma "bolos" que ficam fáceis de recolher.
+- **Marcar:** servir de etiqueta "destruir", para os fagócitos engolirem mais depressa.
+
+<Brincando titulo="Anticorpo: a algema de duas argolas">
+
+Um anticorpo é como uma **algema com duas argolas**. Cada argola só fecha num pulso de um formato. Com duas argolas, ele prende dois ladrões de uma vez, e vários anticorpos juntos formam uma corrente de ladrões presos que não consegue fugir. A polícia (os fagócitos) só precisa recolher o grupo inteiro.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um exame mostra anticorpos contra o vírus da hepatite A no sangue de uma pessoa que não se lembra de ter ficado doente. O que isso indica?">
+  <Passo>Anticorpos contra um micróbio só existem se o corpo já teve contato com o antígeno dele.</Passo>
+  <Passo>Esse contato pode ter sido uma **infecção leve**, sem sintomas fortes, ou uma **vacina**.</Passo>
+  <Passo>Nos dois casos, a pessoa tem memória e provavelmente está **protegida**. É assim que muitos exames de sangue descobrem se alguém já teve uma doença. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um anticorpo tem quantas pontas que se encaixam em antígenos?" resposta="2" dica="Pense nos braços do Y." resolucao="Duas: por isso ele consegue prender dois micróbios e formar bolos (aglutinação)." />
+
+## Resposta primária e secundária
+
+O primeiro contato com um antígeno gera a <Termo cor="amarelo">resposta primária</Termo>: os anticorpos demoram de **5 a 10 dias** para subir, e o pico é baixo. É nesse tempo que a pessoa fica doente. Um novo contato gera a <Termo cor="verde">resposta secundária</Termo>: graças à memória, os anticorpos sobem em **2 ou 3 dias**, chegam a níveis muito maiores e duram mais. Na maioria das vezes, a pessoa nem percebe que foi infectada.
+
+<ExemploResolvido titulo="Na resposta primária, o pico vem no dia 12. Na secundária, a reação começa 4 vezes mais rápido. Se a primária começa no dia 8, quando começa a secundária?">
+  <Passo>A primária começa no dia 8 depois do contato.</Passo>
+  <Passo>"Quatro vezes mais rápido" quer dizer um quarto do tempo: 8 ÷ 4 = **2 dias**.</Passo>
+  <Passo>A secundária começa uns **2 dias** depois do novo contato, bem dentro da faixa de 2 a 3 dias. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa resposta secundária, o pico de anticorpos foi 6 vezes maior que o da primária. Se o pico da primária foi de 50 unidades, qual foi o da secundária?" resposta="300" dica="6 × 50." resolucao="6 × 50 = 300 unidades." />
+
+## Imunidade ativa e passiva
+
+Existem dois jeitos de ficar protegido:
+
+- **Ativa:** o **próprio corpo** fabrica os anticorpos e a memória. Demora dias para começar, mas dura muito. Acontece **naturalmente** quando você pega a doença, ou **artificialmente** com a **vacina**.
+- **Passiva:** você **recebe anticorpos prontos**. Funciona na hora, mas dura só semanas, porque o corpo não aprendeu nada. Acontece **naturalmente** quando a mãe passa anticorpos ao bebê pela **placenta** e pelo **leite materno**, ou **artificialmente** com o **soro** (como o soro antiofídico, contra picada de cobra).
+
+| | Natural | Artificial |
+|---|---|---|
+| **Ativa** | pegar a doença | vacina |
+| **Passiva** | placenta e leite materno | soro |
+
+<Brincando titulo="Ativa e passiva: aprender a cozinhar ou ganhar marmita">
+
+Imunidade ativa é **aprender a cozinhar**: leva um tempo, mas você nunca mais passa fome. Imunidade passiva é **ganhar uma marmita** pronta: mata a fome agora, mas acaba em poucos dias.
+
+O leite materno é a marmita que a mãe manda para o bebê enquanto ele ainda está aprendendo a cozinhar. E o soro contra veneno de cobra é a marmita de emergência: não dá tempo de aprender.
+
+</Brincando>
+
+<ClassificarCasos
+  titulo="Que tipo de imunidade é?"
+  categorias={['Ativa natural', 'Ativa artificial', 'Passiva natural', 'Passiva artificial']}
+  casos={[
+    { nome: 'Tomar a vacina do sarampo', certa: 1, explica: 'O corpo fabrica anticorpos e memória depois de ver o antígeno da vacina.' },
+    { nome: 'O bebê mamando no peito', certa: 2, explica: 'O leite materno traz anticorpos prontos da mãe.' },
+    { nome: 'Receber soro depois de picada de cobra', certa: 3, explica: 'Anticorpos prontos, feitos em cavalos, neutralizam o veneno na hora.' },
+    { nome: 'Pegar catapora e sarar', certa: 0, explica: 'O corpo enfrentou o vírus e guardou memória sozinho.' },
+    { nome: 'Anticorpos da mãe passando pela placenta', certa: 2, explica: 'O bebê nasce com anticorpos emprestados, que duram alguns meses.' },
+    { nome: 'Tomar a vacina do tétano', certa: 1, explica: 'A vacina tem a toxina inativada (toxoide), e o corpo aprende a neutralizá-la.' },
+  ]}
+/>
+
+<Exercicio enunciado="Uma pessoa pisou num prego enferrujado e nunca tomou vacina do tétano. Para proteção imediata, ela deve receber vacina (1) ou soro (2)?" resposta="2" dica="A vacina leva dias ou semanas para funcionar." resolucao="Soro (2), que traz anticorpos prontos. Os médicos costumam aplicar também a vacina, para a proteção durar." />
+
+<Exercicio enunciado="A imunidade dada pelo leite materno é ativa (1) ou passiva (2)?" resposta="2" dica="Os anticorpos vêm prontos da mãe." resolucao="Passiva (2): o bebê recebe anticorpos prontos." />
+
+## Os tipos de vacina
+
+Toda vacina mostra um antígeno ao corpo, mas há várias maneiras de fazer isso:
+
+- **Atenuada:** micróbio **vivo, porém enfraquecido**. Imita bem a infecção e costuma dar proteção longa. Exemplos: sarampo, caxumba, rubéola (a tríplice viral), febre amarela, BCG (tuberculose). Não é indicada para quem tem a defesa muito baixa.
+- **Inativada:** micróbio **morto**. Não causa a doença, mas costuma pedir mais doses. Exemplos: a vacina injetável da pólio e a da gripe.
+- **De subunidade:** só um **pedaço** do micróbio, como uma proteína da superfície. Exemplos: hepatite B e HPV.
+- **Toxoide:** a **toxina inativada**, para doenças em que o problema é o veneno da bactéria. Exemplos: tétano e difteria.
+- **De vetor viral** e **de RNA mensageiro:** levam às células a **receita** de uma proteína do micróbio. As próprias células fabricam o antígeno por um tempo, e o corpo treina com ele. O RNA mensageiro é desmontado em poucos dias e **não entra no núcleo** nem muda o DNA.
+
+<Brincando titulo="Tipos de vacina: treinar o cão farejador">
+
+Para treinar um cão a achar um ladrão, você pode mostrar um **ladrão amarrado e sem forças** (atenuada), um **boneco** com a roupa dele (inativada), só o **boné** do ladrão (subunidade) ou entregar ao cão a **foto e a descrição** para ele montar a imagem sozinho (RNA mensageiro).
+
+Todas ensinam o cheiro do ladrão. Algumas ensinam mais rápido, outras precisam de mais repetições, e o ladrão amarrado não serve para cães muito fracos.
+
+</Brincando>
+
+<ExemploResolvido titulo="Por que a vacina do tétano é feita com a toxina, e não com a bactéria?">
+  <Passo>No tétano, quem causa as contrações fortes é a **toxina** que a bactéria solta, e não a bactéria em si.</Passo>
+  <Passo>Então o corpo precisa de anticorpos que **neutralizem a toxina**.</Passo>
+  <Passo>A vacina usa a toxina inativada (o **toxoide**): ela tem o formato da toxina, mas não faz mal. Os anticorpos aprendem a reconhecê-la. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A vacina tríplice viral protege contra quantas doenças?" resposta="3" dica="Sarampo, caxumba e..." resolucao="Três: sarampo, caxumba e rubéola." />
+
+## Doses, reforços e o calendário
+
+Algumas vacinas protegem por décadas com uma ou duas doses. Outras perdem força com o tempo e pedem **reforço**: uma nova dose que acorda a memória e sobe os anticorpos outra vez. O **calendário de vacinação** do Ministério da Saúde diz qual vacina tomar em cada idade, do nascimento (BCG e hepatite B) até a vida adulta, e é revisto quando surgem vacinas novas. Teste como a meia-vida da proteção e o intervalo entre as doses se combinam:
+
+<ReforcoDaVacina />
+
+<ExemploResolvido titulo="Uma pessoa tomou o reforço do tétano aos 15 anos. Com reforço a cada 10 anos, quando deveria tomar os próximos dois?">
+  <Passo>Primeiro reforço seguinte: 15 + 10 = **25 anos**.</Passo>
+  <Passo>O outro: 25 + 10 = **35 anos**.</Passo>
+  <Passo>Em caso de ferimento grave, o médico pode antecipar a dose se a última tiver sido há mais de 5 anos. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se a proteção de uma vacina cai pela metade a cada 5 anos, quanto resta 10 anos depois da dose, em porcentagem?" resposta="25" dica="Metade da metade." resolucao="Depois de 5 anos, 50%. Depois de 10, metade de 50%: 25%." />
+
+## Imunidade coletiva
+
+Quando muita gente está imune, o micróbio encontra pouca gente para infectar, e o surto se apaga. Isso protege também quem **não pode** se vacinar: bebês muito novos, pessoas em tratamento de câncer e quem tem alergia grave a um componente da vacina. A fração necessária depende de quanto a doença se espalha: quanto mais contagiosa, mais gente precisa estar vacinada.
+
+<SurtoEVacinacao />
+
+<Brincando titulo="Imunidade coletiva: o boato no grupo da família">
+
+Um boato só se espalha se cada pessoa o repassar para outras. Se a maioria do grupo **não repassa** (está "vacinada"), o boato chega a uma ou duas pessoas e morre ali. Quem estava distraído nem fica sabendo.
+
+Mas se só alguns se recusam a repassar, o boato encontra caminhos em volta deles e chega a todo mundo. Para uma doença muito contagiosa como o sarampo, é preciso que quase todos (mais de 90%) estejam protegidos.
+
+</Brincando>
+
+<ExemploResolvido titulo="Numa doença, cada doente passaria a infecção a 4 pessoas (R0 = 4). Que fração precisa estar imune para o surto não crescer?">
+  <Passo>A regra aproximada é: fração imune = 1 − 1/R0.</Passo>
+  <Passo>1 − 1/4 = 1 − 0,25 = **0,75**.</Passo>
+  <Passo>Cerca de **75%** da população precisa estar imune. Assim, cada doente passa, em média, para 4 × 0,25 = 1 pessoa, e o surto deixa de crescer. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Usando 1 − 1/R0, que porcentagem precisa estar imune para uma doença com R0 = 5?" resposta="80" dica="1 − 1/5 = 1 − 0,2." resolucao="1 − 0,2 = 0,8, ou 80%." />
+
+## Quando a defesa erra
+
+O sistema imune precisa separar o que é **de fora** do que é **do próprio corpo**, e reagir na medida certa. Às vezes ele erra:
+
+- **Alergia:** reação exagerada a algo inofensivo, como pólen, ácaro, amendoim ou camarão. O corpo libera **histamina**, que causa coceira, espirro, vermelhidão e inchaço. No caso mais grave, a **anafilaxia**, a garganta pode fechar e a pressão cai: é uma emergência.
+- **Doença autoimune:** a defesa ataca o **próprio corpo**. No diabetes tipo 1, destrói as células do pâncreas que fazem insulina. No lúpus e na artrite reumatoide, ataca articulações e outros órgãos.
+- **Imunodeficiência:** a defesa fica **fraca**. O vírus **HIV** infecta os linfócitos T auxiliares e, sem tratamento, leva à **aids**, em que infecções simples ficam perigosas. Os remédios antirretrovirais controlam o vírus, e a pessoa pode ter uma vida longa.
+- **Rejeição de transplante:** o corpo reconhece o órgão novo como "de fora". Por isso se procura um doador compatível e se usam remédios que acalmam a defesa.
+
+<ExemploResolvido titulo="Por que quem tem HIV sem tratamento pega infecções que outras pessoas vencem fácil?">
+  <Passo>O HIV destrói os linfócitos **T auxiliares**.</Passo>
+  <Passo>Eles são os comandantes que ativam os linfócitos B (anticorpos) e os T citotóxicos.</Passo>
+  <Passo>Sem comandantes, a defesa adaptativa quase para. Micróbios comuns, que seriam vencidos, causam doenças graves. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na alergia, o corpo reage de forma exagerada (1) ou fraca demais (2)?" resposta="1" dica="Pólen é inofensivo, mas o corpo reage como se fosse perigoso." resolucao="Exagerada (1): a defesa trata como inimigo algo que não faz mal." />
+
+## Mitos e verdades sobre vacinas
+
+- **"Vacina causa autismo."** Falso. A ideia veio de um artigo de 1998, com só 12 crianças, que depois se descobriu ter dados **fraudados**. A revista retirou o artigo em 2010, e o autor perdeu o registro de médico. Estudos com milhões de crianças não acharam relação nenhuma.
+- **"Vacina tem efeito colateral."** Verdade, mas quase sempre leve: dor no braço, um pouco de febre. Reações graves são raríssimas, e o risco da doença é muito maior.
+- **"Se ninguém mais tem a doença, não preciso vacinar."** Falso. Se a vacinação cai, a doença volta. Foi o que aconteceu com o sarampo no Brasil: o país recebeu da Organização Pan-Americana da Saúde, em 2016, o certificado de eliminação, perdeu-o em 2019 depois de novos surtos e só o recuperou em 2024.
+- **"Pegar a doença dá uma imunidade melhor."** Às vezes a memória é forte, mas o preço pode ser a morte ou sequelas, como a paralisia da pólio. A vacina dá a memória sem esse risco.
+
+<Aprofundar titulo="Por que o corpo tem chaves para micróbios que nunca viu?">
+
+Cada linfócito B monta o gene do seu anticorpo **recortando e colando** pedaços de DNA de um jeito aleatório. Com centenas de pedaços para combinar, o corpo produz **bilhões** de anticorpos diferentes antes de ver qualquer micróbio. O japonês Susumu Tonegawa descobriu esse mecanismo e ganhou o Nobel de Medicina de 1987.
+
+Há um risco: algumas chaves podem servir em moléculas do **próprio corpo**. No timo e na medula, os linfócitos passam por uma "prova", e os que atacam o próprio corpo são eliminados. Quando essa prova falha, surgem as doenças autoimunes.
+
+</Aprofundar>
+
+<Aprofundar titulo="Como uma vacina é aprovada">
+
+Antes de chegar ao posto, uma vacina passa por testes em laboratório e em animais e depois por **três fases** com pessoas. Na fase 1, poucas dezenas de voluntários, para ver se é segura. Na fase 2, centenas, para acertar a dose. Na fase 3, milhares ou dezenas de milhares, metade com a vacina e metade com placebo, para medir se protege. Só então a agência do país (no Brasil, a Anvisa) analisa e aprova. Depois de aprovada, a vacina continua sendo vigiada (fase 4), para achar efeitos muito raros.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Caderneta de vacinação:** guarde a sua e confira se faltam reforços, como o do tétano e o da febre amarela.
+- **Teste do antígeno e da sorologia:** o teste rápido de covid procura o **antígeno** do vírus; a sorologia procura **anticorpos**, que mostram contato antigo.
+- **Antialérgicos:** os anti-histamínicos bloqueiam a histamina e aliviam espirro e coceira.
+- **Doação de sangue e de medula:** a compatibilidade entre doador e receptor é uma questão de antígenos.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual é a primeira linha de defesa do corpo?',
+    opcoes: ['Pele, muco, cílios, lágrima e ácido do estômago', 'Os anticorpos', 'As vacinas'],
+    correta: 0,
+    explicacao: 'As barreiras impedem a entrada. Os anticorpos são da terceira linha.',
+  },
+  {
+    enunciado: 'O que é um antígeno?',
+    opcoes: ['Uma molécula que o corpo reconhece como estranha', 'Um remédio contra vírus', 'Um tipo de glóbulo vermelho'],
+    correta: 0,
+    explicacao: 'Antígenos ficam na superfície de micróbios, toxinas e outras coisas de fora.',
+  },
+  {
+    enunciado: 'Qual célula fabrica anticorpos?',
+    opcoes: ['O linfócito B (como plasmócito)', 'A hemácia', 'O neurônio'],
+    correta: 0,
+    explicacao: 'O linfócito B ativado vira plasmócito, uma fábrica de anticorpos.',
+  },
+  {
+    enunciado: 'Por que a inflamação deixa o local vermelho e quente?',
+    opcoes: ['Os vasos se dilatam e chega mais sangue', 'O micróbio produz fogo', 'A pele fica mais fina'],
+    correta: 0,
+    explicacao: 'Mais sangue no local traz os glóbulos brancos até o problema.',
+  },
+  {
+    enunciado: 'O que é fagocitose?',
+    opcoes: ['Uma célula de defesa engolir e digerir um invasor', 'A produção de anticorpos', 'A febre'],
+    correta: 0,
+    explicacao: 'Neutrófilos e macrófagos fazem fagocitose.',
+  },
+  {
+    enunciado: 'Por que a segunda infecção pelo mesmo micróbio costuma ser mais leve?',
+    opcoes: ['As células de memória reagem mais rápido e mais forte', 'O micróbio fica mais fraco', 'O corpo perde os anticorpos'],
+    correta: 0,
+    explicacao: 'É a resposta secundária: anticorpos em 2 ou 3 dias, em quantidade muito maior.',
+  },
+  {
+    enunciado: 'Por que é preciso tomar vacina da gripe todo ano?',
+    opcoes: ['O vírus da gripe muda e a memória antiga reconhece mal o novo', 'A vacina estraga dentro do corpo', 'Porque a gripe é causada por bactéria'],
+    correta: 0,
+    explicacao: 'As mutações mudam os antígenos, e a vacina é atualizada para as variantes do ano.',
+  },
+  {
+    enunciado: 'Qual é a diferença entre vacina e soro?',
+    opcoes: ['Vacina faz o corpo produzir anticorpos; soro traz anticorpos prontos', 'São a mesma coisa', 'Soro previne e vacina trata'],
+    correta: 0,
+    explicacao: 'A vacina é imunidade ativa e dura muito; o soro é passiva, age na hora e dura pouco.',
+  },
+  {
+    enunciado: 'A imunidade que o bebê recebe pelo leite materno é:',
+    opcoes: ['Passiva natural', 'Ativa artificial', 'Ativa natural'],
+    correta: 0,
+    explicacao: 'Os anticorpos vêm prontos da mãe, sem vacina.',
+  },
+  {
+    enunciado: 'Qual célula o HIV ataca?',
+    opcoes: ['O linfócito T auxiliar', 'A hemácia', 'A célula da pele'],
+    correta: 0,
+    explicacao: 'Sem os T auxiliares, que comandam a defesa adaptativa, o corpo fica vulnerável.',
+  },
+  {
+    enunciado: 'Uma vacina de RNA mensageiro altera o DNA de quem a toma?',
+    opcoes: ['Não: o RNA fica fora do núcleo e é desmontado em poucos dias', 'Sim, troca os genes', 'Só nos músculos'],
+    correta: 0,
+    explicacao: 'O RNA só serve de receita para a célula fabricar a proteína do micróbio por um tempo.',
+  },
+  {
+    enunciado: 'Uma doença tem R0 = 10. Pela regra 1 − 1/R0, quanto da população precisa estar imune?',
+    opcoes: ['90%', '10%', '50%'],
+    correta: 0,
+    explicacao: '1 − 1/10 = 0,9. Doenças muito contagiosas pedem coberturas altíssimas.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Três linhas:** barreiras (pele, muco, ácido), defesa inata (fagócitos, inflamação, febre) e defesa adaptativa (linfócitos e anticorpos).
+- **Antígeno e anticorpo:** o anticorpo em Y se encaixa num antígeno específico, como chave e fechadura, e neutraliza, aglutina e marca o invasor.
+- **Linfócitos:** B fabricam anticorpos; T auxiliares comandam; T citotóxicos matam células infectadas. Depois da luta, sobram células de memória.
+- **Resposta primária e secundária:** a primeira demora de 5 a 10 dias; a segunda vem em 2 ou 3 dias e é muito maior.
+- **Ativa e passiva:** vacina e doença dão imunidade ativa (dura); soro e leite materno dão passiva (rápida e curta).
+- **Vacinas:** atenuadas, inativadas, de subunidade, toxoides, de vetor viral e de RNA mensageiro. Algumas pedem reforço.
+- **Imunidade coletiva:** com muita gente vacinada, o surto se apaga e protege quem não pode se vacinar.
+- **Erros da defesa:** alergias, doenças autoimunes, imunodeficiências como a aids e rejeição de transplantes.
+
+**Um pouco de história.** Tucídides notou, em 430 a.C., que os sobreviventes da peste ficavam protegidos. Jenner criou a vacina em 1796 com a varíola das vacas, e Pasteur mostrou em 1885 que micróbios enfraquecidos também protegem. Metchnikoff viu a fagocitose, Behring e Kitasato criaram o soro, e em 1980 a varíola foi a primeira doença humana erradicada do planeta.
+
+</Resumo>
+
+As defesas do corpo trabalham junto com outro sistema de mensagens: os **hormônios**. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

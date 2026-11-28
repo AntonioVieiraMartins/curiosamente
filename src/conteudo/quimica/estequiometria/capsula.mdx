@@ -1,0 +1,366 @@
+import ReagenteLimitante from '../../../components/simulacoes/ReagenteLimitante'
+import QueimaDoMetano from '../../../components/simulacoes/QueimaDoMetano'
+import RendimentoEPureza from '../../../components/simulacoes/RendimentoEPureza'
+import VolumeDoMolDeGas from '../../../components/simulacoes/VolumeDoMolDeGas'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Stoichiometry, Jeremias Benjamin Richter, Gay-Lussac's law of combining volumes, Amedeo Avogadro, Limiting reagent, Yield (chemistry), Molar volume, Airbag, Haber process). Todas as contas foram refeitas com as massas molares usadas no texto. */}
+
+<Etapa id="gancho">
+
+Uma receita de bolo pede **2 ovos para cada xícara de farinha**. Com 6 ovos e 2 xícaras de farinha, quantos bolos dá para fazer? Dois, e sobram 2 ovos. Você acabou de fazer um cálculo **estequiométrico** sem perceber.
+
+A química industrial faz essa mesma conta com toneladas: quanto minério para um carro, quanto gás para um adubo, quanto remédio sai de cada lote. A diferença é que os "ingredientes" são átomos e moléculas, que ninguém consegue contar um por um.
+
+<Palpite
+  chave="inicial"
+  pergunta="Na reação 2 H₂ + O₂ → 2 H₂O, você tem 10 moléculas de H₂ e 10 de O₂. Quem sobra?"
+  opcoes={['Nada sobra: 10 com 10 é igual', 'Sobram 5 moléculas de O₂', 'Sobram 5 moléculas de H₂']}
+/>
+
+Nesta cápsula você vai aprender a usar a equação balanceada como **receita**, passar de massa para mol e de mol para massa e volume, descobrir o **reagente limitante** e calcular **pureza** e **rendimento**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+"Estequiometria" vem do grego *stoicheion* (elemento) e *metron* (medida): **medir os elementos**. Por trás dessa palavra difícil, está a ideia de que as reações seguem **proporções fixas**.
+
+<LinhaDoTempo marcos={[
+  { ano: '1789', texto: 'Lavoisier mostra que a massa se conserva nas reações.' },
+  { ano: '1792', texto: 'Jeremias Richter cria a palavra "estequiometria" e mede as proporções em que ácidos e bases se neutralizam.' },
+  { ano: '1797', texto: 'Proust mostra que cada substância tem proporção fixa de elementos.' },
+  { ano: '1808', texto: 'Joseph Gay-Lussac descobre que os gases reagem em volumes de números inteiros e pequenos.' },
+  { ano: '1811', texto: 'Amedeo Avogadro propõe que volumes iguais de gases têm o mesmo número de moléculas.' },
+  { ano: '1913', texto: 'Começa a funcionar a primeira fábrica de amônia pelo processo Haber-Bosch, na Alemanha.' },
+]} />
+
+## O homem que queria matemática na química
+
+O alemão **Jeremias Richter** foi aluno do filósofo Immanuel Kant e achava que a química devia ser tão exata quanto a matemática. Ele passou anos medindo quanto de cada base era preciso para neutralizar uma certa quantidade de ácido, e percebeu que as proporções eram sempre as mesmas. Em 1792, deu a esse tipo de medida o nome de **estequiometria**. Na época, pouca gente prestou atenção: suas tabelas eram confusas e cheias de ideias estranhas. Décadas depois, ficou claro que ele estava certo.
+
+## Os balões de Gay-Lussac
+
+O francês **Joseph Gay-Lussac** gostava de aventuras: em 1804, subiu num balão a mais de 7 mil metros para coletar ar e medir o campo magnético da Terra. Em 1808, estudando gases no laboratório, notou algo curioso: **2 litros** de hidrogênio reagem com **1 litro** de oxigênio e formam **2 litros** de vapor de água. Sempre números inteiros e pequenos. Três anos depois, o italiano **Amedeo Avogadro** explicou o porquê: volumes iguais de gases, na mesma temperatura e pressão, têm **o mesmo número de moléculas**. Os volumes de Gay-Lussac eram, na verdade, uma contagem de moléculas.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. A equação é uma receita
+
+Uma equação balanceada diz a **proporção** em que as substâncias reagem. Em
+
+**2 H₂ + O₂ → 2 H₂O**
+
+lê-se: "2 moléculas de hidrogênio reagem com 1 de oxigênio e formam 2 de água". E, como o **mol** é só um "pacote" com o mesmo número de partículas (6 × 10²³), também vale: **2 mol** de H₂ + **1 mol** de O₂ → **2 mol** de H₂O.
+
+**Os coeficientes são a proporção em mol.** Esse é o segredo de toda a estequiometria.
+
+<Brincando titulo="Estequiometria: a receita de bolo em dúzias">
+
+A receita diz "2 ovos para 1 xícara de farinha". Ela vale para 1 bolo, mas também vale se você contar em **dúzias**: 2 dúzias de ovos para 1 dúzia de xícaras. A proporção não muda com a unidade de contagem.
+
+O mol é a "dúzia" dos químicos, só que gigantesca. Por isso, os coeficientes da equação funcionam tanto para moléculas quanto para mols.
+
+</Brincando>
+
+## 2. Ninguém pesa em mol
+
+Na prática, os químicos **pesam** os reagentes na balança, em gramas. Então o caminho de toda conta é:
+
+**gramas → mol → proporção da equação → mol → gramas (ou litros)**
+
+Para passar de grama para mol, usa-se a **massa molar** (a massa de 1 mol), que vem da tabela periódica: H = 1, C = 12, O = 16, N = 14, Na = 23, Cl = 35,5, Ca = 40 g/mol.
+
+## 3. Quem acaba primeiro manda
+
+Se você colocar os reagentes fora da proporção da receita, um deles **acaba antes** e a reação para, mesmo sobrando o outro. Quem acaba primeiro é o **reagente limitante**; o que sobra é o **reagente em excesso**.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Com 6 moléculas de H₂ e 5 de O₂, quantas moléculas de água se formam em 2 H₂ + O₂ → 2 H₂O?"
+  opcoes={['10, porque 5 O₂ dão 10 H₂O', '6, porque o H₂ acaba antes', '11, somando tudo']}
+  correta={1}
+  explicacao="6 H₂ só reagem com 3 O₂ e formam 6 H₂O. O H₂ é o limitante, e sobram 2 O₂."
+>
+
+Mude as quantidades e veja quem acaba primeiro:
+
+<ReagenteLimitante />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Nada sobra: 10 com 10 é igual', 'Sobram 5 moléculas de O₂', 'Sobram 5 moléculas de H₂']}
+  correta={1}
+  seAcertou="Isso: 10 H₂ só precisam de 5 O₂. O H₂ é o limitante, e sobram 5 O₂."
+  seErrou="A receita pede 2 H₂ para cada O₂. Com 10 H₂, só 5 O₂ reagem, e sobram 5 O₂. Quantidades iguais não querem dizer proporção certa."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Relações em mol
+
+A conta mais simples: com a equação balanceada, os coeficientes dizem quantos mols de um reagem ou se formam a partir de outro. É uma **regra de três**.
+
+<ExemploResolvido titulo="Na síntese da amônia, N₂ + 3 H₂ → 2 NH₃, quantos mol de NH₃ se formam a partir de 6 mol de H₂?">
+  <Passo>Proporção da equação: **3 mol de H₂ → 2 mol de NH₃**.</Passo>
+  <Passo>Regra de três: 3 está para 2 assim como 6 está para x.</Passo>
+  <Passo>x = 6 × 2 ÷ 3 = **4 mol de NH₃**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em 2 H₂ + O₂ → 2 H₂O, quantos mol de O₂ reagem com 8 mol de H₂?" resposta="4" dica="A proporção é 2 para 1." resolucao="8 ÷ 2 = 4 mol de O₂." />
+
+<Exercicio enunciado="Em CH₄ + 2 O₂ → CO₂ + 2 H₂O, quantos mol de água se formam ao queimar 5 mol de metano?" resposta="10" dica="1 mol de CH₄ dá 2 mol de água." resolucao="5 × 2 = 10 mol de H₂O." />
+
+<Exercicio enunciado="Em N₂ + 3 H₂ → 2 NH₃, quantos mol de N₂ são necessários para produzir 10 mol de NH₃?" resposta="5" dica="1 mol de N₂ dá 2 mol de NH₃." resolucao="10 ÷ 2 = 5 mol de N₂." />
+
+## De massa para massa
+
+Agora com a balança. O caminho tem três passos: **converter para mol**, **usar a proporção** e **converter de volta**.
+
+<Brincando titulo="Massa → mol → massa: trocar dinheiro numa viagem">
+
+Pense numa viagem em que você troca reais por dólares, compra algo que custa um certo número de dólares e depois converte o troco de volta para reais. Você não faz a compra direto em reais: passa pela moeda "do lugar".
+
+O mol é a moeda das reações. A balança fala em gramas, mas a equação só fala em mol. Por isso, toda conta passa por ele: gramas viram mol, a equação faz a "compra", e o mol vira gramas de novo.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quantos gramas de água se formam ao queimar 8 g de hidrogênio? (2 H₂ + O₂ → 2 H₂O; H = 1, O = 16)">
+  <Passo>**Para mol:** a massa molar do H₂ é 2 g/mol. 8 g ÷ 2 = **4 mol de H₂**.</Passo>
+  <Passo>**Proporção:** 2 mol de H₂ → 2 mol de H₂O, ou seja, 1 para 1. Formam-se **4 mol de H₂O**.</Passo>
+  <Passo>**Para massa:** a água tem 18 g/mol. 4 × 18 = **72 g de água**.</Passo>
+  <Passo>Confira com Lavoisier: 4 mol de H₂ gastam 2 mol de O₂ (64 g). 8 + 64 = 72. ✓</Passo>
+</ExemploResolvido>
+
+Teste com o gás de cozinha: mude a massa de metano e acompanhe tudo:
+
+<QueimaDoMetano />
+
+<ExemploResolvido titulo="Quantos gramas de gás carbônico saem da queima de 32 g de metano? (CH₄ + 2 O₂ → CO₂ + 2 H₂O; C = 12, H = 1, O = 16)">
+  <Passo>Massa molar do CH₄: 12 + 4 × 1 = 16 g/mol. 32 ÷ 16 = **2 mol**.</Passo>
+  <Passo>Proporção: 1 CH₄ → 1 CO₂. Formam-se **2 mol de CO₂**.</Passo>
+  <Passo>Massa molar do CO₂: 12 + 2 × 16 = 44 g/mol. 2 × 44 = **88 g de CO₂**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos gramas de CO₂ se formam ao queimar 12 g de carbono? (C + O₂ → CO₂; C = 12, O = 16)" resposta="44" dica="12 g de C é 1 mol." resolucao="1 mol de C forma 1 mol de CO₂, que pesa 44 g." />
+
+<Exercicio enunciado="Quantos gramas de água se formam ao queimar 16 g de metano? (CH₄ + 2 O₂ → CO₂ + 2 H₂O; H₂O = 18 g/mol)" resposta="36" dica="16 g de CH₄ é 1 mol; ele forma 2 mol de água." resolucao="1 mol de CH₄ → 2 mol de H₂O = 2 × 18 = 36 g." />
+
+<Exercicio enunciado="Na decomposição CaCO₃ → CaO + CO₂, quantos gramas de CaO saem de 200 g de CaCO₃? (CaCO₃ = 100 g/mol; CaO = 56 g/mol)" resposta="112" dica="200 g é 2 mol." resolucao="2 mol de CaCO₃ → 2 mol de CaO = 2 × 56 = 112 g." />
+
+## Volume de gases
+
+Pela ideia de Avogadro, **1 mol de qualquer gás** ocupa o mesmo volume, desde que estejam na mesma temperatura e pressão. Os valores mais usados:
+
+- **22,4 L** a 0 °C e 1 atm (as CNTP, condições normais).
+- Cerca de **24,5 L** a 25 °C e 1 atm (temperatura ambiente).
+
+<VolumeDoMolDeGas />
+
+<ExemploResolvido titulo="Quantos litros de CO₂, nas CNTP, saem da queima de 2 mol de carbono? (C + O₂ → CO₂)">
+  <Passo>Proporção: 1 mol de C → 1 mol de CO₂. Formam-se **2 mol de CO₂**.</Passo>
+  <Passo>Nas CNTP, 1 mol de gás ocupa 22,4 L.</Passo>
+  <Passo>2 × 22,4 = **44,8 L de CO₂**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Nas CNTP (22,4 L/mol), quantos litros ocupam 3 mol de gás oxigênio?" resposta="67,2" dica="3 × 22,4." resolucao="3 × 22,4 = 67,2 L." />
+
+<Exercicio enunciado="Gay-Lussac viu que 2 L de H₂ reagem com 1 L de O₂. Quantos litros de O₂ reagem com 10 L de H₂, na mesma temperatura e pressão?" resposta="5" dica="Para gases, a proporção em volume é a dos coeficientes." resolucao="A proporção é 2 para 1: 10 ÷ 2 = 5 L." />
+
+## O reagente limitante
+
+Quando os reagentes não estão na proporção certa, é preciso descobrir **quem acaba primeiro**. O jeito mais seguro:
+
+1. Converta tudo para **mol**.
+2. Divida o número de mols de cada reagente pelo seu **coeficiente**.
+3. O **menor** resultado é o do **limitante**. É ele que decide quanto produto se forma.
+
+<Brincando titulo="Reagente limitante: a fábrica de bicicletas">
+
+Uma fábrica tem 30 rodas e 20 quadros. Cada bicicleta usa 2 rodas e 1 quadro. Com as rodas, daria para fazer 30 ÷ 2 = 15 bicicletas; com os quadros, 20 ÷ 1 = 20. A fábrica para na **15ª** bicicleta, porque as rodas acabaram: as rodas são o limitante, e sobram 5 quadros.
+
+Repare no truque: dividir cada quantidade pelo que a receita pede. Quem der o menor número manda.
+
+</Brincando>
+
+<ExemploResolvido titulo="Misturam-se 4 mol de N₂ e 9 mol de H₂ (N₂ + 3 H₂ → 2 NH₃). Quem é o limitante? Quanto NH₃ se forma?">
+  <Passo>Divida pelos coeficientes: N₂: 4 ÷ 1 = **4**. H₂: 9 ÷ 3 = **3**.</Passo>
+  <Passo>O menor é o do H₂: ele é o **limitante**.</Passo>
+  <Passo>9 mol de H₂ formam 9 × 2 ÷ 3 = **6 mol de NH₃** e gastam 9 ÷ 3 = 3 mol de N₂.</Passo>
+  <Passo>Sobra **1 mol de N₂** (o excesso). ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em 2 H₂ + O₂ → 2 H₂O, misturam-se 10 mol de H₂ e 8 mol de O₂. Quantos mol de O₂ sobram?" resposta="3" dica="10 mol de H₂ gastam quantos de O₂?" resolucao="10 mol de H₂ gastam 5 mol de O₂. Sobram 8 − 5 = 3 mol." />
+
+<ClassificarCasos
+  titulo="Quem é o reagente limitante? (2 H₂ + O₂ → 2 H₂O)"
+  categorias={['H₂', 'O₂', 'Nenhum: proporção exata']}
+  casos={[
+    { nome: '4 mol de H₂ e 4 mol de O₂', certa: 0, explica: '4 ÷ 2 = 2 para o H₂ e 4 ÷ 1 = 4 para o O₂. O H₂ acaba primeiro.' },
+    { nome: '10 mol de H₂ e 2 mol de O₂', certa: 1, explica: '10 ÷ 2 = 5 e 2 ÷ 1 = 2. O O₂ acaba primeiro.' },
+    { nome: '6 mol de H₂ e 3 mol de O₂', certa: 2, explica: '6 ÷ 2 = 3 e 3 ÷ 1 = 3: os dois acabam juntos.' },
+    { nome: '1 mol de H₂ e 1 mol de O₂', certa: 0, explica: '1 ÷ 2 = 0,5 contra 1. O H₂ limita.' },
+    { nome: '8 mol de H₂ e 3 mol de O₂', certa: 1, explica: '8 ÷ 2 = 4 contra 3 ÷ 1 = 3. O O₂ limita.' },
+  ]}
+/>
+
+## Pureza e rendimento
+
+Na vida real, duas coisas diminuem o produto:
+
+- **Pureza:** a matéria-prima nem sempre é 100% a substância que reage. Um calcário com **80% de pureza** tem 80 g de CaCO₃ em cada 100 g; o resto é areia, argila e outros minerais.
+- **Rendimento:** mesmo com reagentes puros, a reação nem sempre forma todo o produto possível. Há perdas na filtração, reações paralelas e reações que não vão até o fim. Um **rendimento de 90%** quer dizer que se obteve 90% do máximo teórico.
+
+<RendimentoEPureza />
+
+<ExemploResolvido titulo="1 kg de calcário com 80% de pureza é aquecido (CaCO₃ → CaO + CO₂). Com rendimento de 100%, quanta cal (CaO) se obtém? (CaCO₃ = 100 g/mol; CaO = 56 g/mol)">
+  <Passo>CaCO₃ de verdade: 80% de 1.000 g = **800 g**.</Passo>
+  <Passo>Em mol: 800 ÷ 100 = **8 mol**, que formam 8 mol de CaO.</Passo>
+  <Passo>Massa: 8 × 56 = **448 g de cal**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma reação deveria formar 50 g de produto, mas formou 40 g. Qual foi o rendimento, em porcentagem?" resposta="80" dica="40 ÷ 50." resolucao="40 ÷ 50 = 0,8 = 80%." />
+
+<Exercicio enunciado="O máximo teórico de uma reação é 200 g. Com rendimento de 75%, quantos gramas se obtêm?" resposta="150" dica="75% de 200." resolucao="0,75 × 200 = 150 g." />
+
+## Estequiometria no mundo
+
+- **Airbag:** nos primeiros modelos, a azida de sódio se decompunha numa fração de segundo: 2 NaN₃ → 2 Na + 3 N₂. Os engenheiros calculavam a massa exata para encher a bolsa com o volume certo de gás nitrogênio, nem mais, nem menos.
+- **Fermento:** a quantidade de bicarbonato numa receita é calculada para soltar o gás carbônico certo para o bolo crescer.
+- **Remédios:** cada comprimido precisa ter a quantidade exata de princípio ativo. A estequiometria diz quanto de cada reagente usar para fabricá-lo.
+- **Meio ambiente:** dá para calcular quanto CO₂ sai de cada quilo de combustível queimado.
+
+<Exercicio enunciado="Na reação 2 NaN₃ → 2 Na + 3 N₂, quantos mol de N₂ se formam a partir de 4 mol de NaN₃?" resposta="6" dica="2 de NaN₃ dão 3 de N₂." resolucao="4 × 3 ÷ 2 = 6 mol de N₂." />
+
+<Aprofundar titulo="O mesmo método para reações em solução">
+
+Em reações dentro de soluções, como a neutralização, a quantidade de reagente costuma vir como **volume** e **concentração** (em mol/L). O número de mols é simplesmente: **mol = concentração × volume (em litros)**. Por exemplo, 50 mL de NaOH 0,2 mol/L têm 0,2 × 0,05 = 0,01 mol. Daí em diante, a conta segue igual: proporção da equação, regra de três e conversão. É assim que funciona a **titulação**, em que se descobre a concentração de um ácido medindo quanto de base foi preciso para neutralizá-lo. Esse assunto continua na cápsula **Soluções e concentração**.
+
+</Aprofundar>
+
+<Aprofundar titulo="Por que o rendimento quase nunca é 100%">
+
+Muitas reações são **reversíveis**: os produtos também reagem entre si e voltam a formar os reagentes, até chegar a um equilíbrio. Na síntese da amônia, por exemplo, cada passagem dos gases pelo reator transforma só uma parte deles em amônia; o resto é reciclado e passa de novo. Além disso, sempre se perde um pouco de produto ao filtrar, secar e transferir de um recipiente para outro. Melhorar o rendimento de um processo, mesmo em poucos por cento, pode economizar milhões numa indústria. O equilíbrio aparece na cápsula **Equilíbrio químico**.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Cozinha:** dobrar uma receita é estequiometria; o ingrediente que acaba primeiro é o limitante.
+- **Farmácia de manipulação:** calcula as quantidades de cada componente.
+- **Agricultura:** a quantidade de adubo depende de quanto nitrogênio a planta precisa.
+- **Mineração e metalurgia:** quanto metal se tira de cada tonelada de minério, conforme a pureza.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Numa equação balanceada, os coeficientes indicam:',
+    opcoes: ['A proporção em mol (e em moléculas) das substâncias', 'A massa em gramas', 'A temperatura da reação'],
+    correta: 0,
+    explicacao: 'Para passar para gramas, é preciso a massa molar.',
+  },
+  {
+    enunciado: 'Qual é o caminho de uma conta de massa para massa?',
+    opcoes: ['Gramas → mol → proporção → mol → gramas', 'Gramas → gramas direto pelos coeficientes', 'Mol → litros → gramas'],
+    correta: 0,
+    explicacao: 'Os coeficientes valem para mol, não para gramas.',
+  },
+  {
+    enunciado: 'Quantos mol há em 36 g de água (18 g/mol)?',
+    opcoes: ['2', '18', '0,5'],
+    correta: 0,
+    explicacao: '36 ÷ 18 = 2.',
+  },
+  {
+    enunciado: 'Em N₂ + 3 H₂ → 2 NH₃, quantos mol de H₂ reagem com 2 mol de N₂?',
+    opcoes: ['6', '3', '2'],
+    correta: 0,
+    explicacao: '1 para 3: 2 × 3 = 6.',
+  },
+  {
+    enunciado: 'Quantos gramas de CO₂ saem de 16 g de metano (CH₄ + 2 O₂ → CO₂ + 2 H₂O)?',
+    opcoes: ['44 g', '16 g', '88 g'],
+    correta: 0,
+    explicacao: '16 g de CH₄ é 1 mol, que forma 1 mol de CO₂ (44 g).',
+  },
+  {
+    enunciado: 'Quanto ocupa 1 mol de gás nas CNTP?',
+    opcoes: ['22,4 L', '1 L', '6 × 10²³ L'],
+    correta: 0,
+    explicacao: 'A 25 °C, cerca de 24,5 L.',
+  },
+  {
+    enunciado: 'O que é o reagente limitante?',
+    opcoes: ['O que acaba primeiro e determina quanto produto se forma', 'O que está em maior quantidade', 'O catalisador'],
+    correta: 0,
+    explicacao: 'O outro é o reagente em excesso.',
+  },
+  {
+    enunciado: 'Em 2 H₂ + O₂ → 2 H₂O, com 4 mol de H₂ e 4 mol de O₂, quem é o limitante?',
+    opcoes: ['H₂', 'O₂', 'Nenhum'],
+    correta: 0,
+    explicacao: '4 ÷ 2 = 2 contra 4 ÷ 1 = 4: o H₂ acaba primeiro.',
+  },
+  {
+    enunciado: 'Um calcário tem 90% de pureza. Quantos gramas de CaCO₃ há em 500 g dele?',
+    opcoes: ['450 g', '500 g', '90 g'],
+    correta: 0,
+    explicacao: '0,9 × 500 = 450 g.',
+  },
+  {
+    enunciado: 'Uma reação podia dar 80 g e deu 60 g. O rendimento foi de:',
+    opcoes: ['75%', '60%', '133%'],
+    correta: 0,
+    explicacao: '60 ÷ 80 = 0,75.',
+  },
+  {
+    enunciado: 'Por que 2 L de H₂ reagem com 1 L de O₂?',
+    opcoes: ['Volumes iguais de gases têm o mesmo número de moléculas, e a proporção é 2 para 1', 'Porque o hidrogênio é mais leve', 'Por acaso'],
+    correta: 0,
+    explicacao: 'É a ideia de Avogadro explicando a descoberta de Gay-Lussac.',
+  },
+  {
+    enunciado: 'Quantos gramas de CaO saem de 50 g de CaCO₃ puro, com rendimento de 100%? (100 e 56 g/mol)',
+    opcoes: ['28 g', '56 g', '50 g'],
+    correta: 0,
+    explicacao: '50 g é 0,5 mol, que forma 0,5 mol de CaO: 0,5 × 56 = 28 g.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Receita:** os coeficientes da equação balanceada são a proporção em mol (e em moléculas).
+- **Caminho:** gramas → mol (÷ massa molar) → proporção da equação → mol → gramas (× massa molar).
+- **Gases:** 1 mol ocupa 22,4 L nas CNTP (cerca de 24,5 L a 25 °C). Em volume, os gases reagem na proporção dos coeficientes.
+- **Limitante:** divida os mols de cada reagente pelo coeficiente; o menor resultado é o limitante, que decide o produto. O outro sobra.
+- **Pureza:** a porcentagem da matéria-prima que é a substância que reage.
+- **Rendimento:** a porcentagem do máximo teórico que se obtém de verdade.
+- **Uso:** indústria, remédios, airbags, receitas e meio ambiente.
+
+**Um pouco de história.** Richter criou a palavra "estequiometria" em 1792, medindo neutralizações. Gay-Lussac descobriu em 1808 que os gases reagem em volumes inteiros, e Avogadro explicou em 1811 que volumes iguais de gases têm o mesmo número de moléculas.
+
+</Resumo>
+
+Muitas reações acontecem com as substâncias dissolvidas em água. Para medir quanto de cada uma há num líquido, você precisa de **concentração**. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

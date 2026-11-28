@@ -1,0 +1,408 @@
+import NefronPassoAPasso from '../../../components/simulacoes/NefronPassoAPasso'
+import AguaEUrina from '../../../components/simulacoes/AguaEUrina'
+import MaquinaDeDialise from '../../../components/simulacoes/MaquinaDeDialise'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Kidney, Nephron, Urinary system, Excretion, Urea, Wöhler synthesis, Marcello Malpighi, William Bowman, Hemodialysis, Willem Johan Kolff, Kidney transplantation, Kidney stone disease). Os números das simulações são aproximados, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Seus dois rins, cada um do tamanho de um punho fechado, recebem cerca de **um quinto** de todo o sangue que o coração bombeia. Por dia, eles **filtram uns 180 litros** de líquido: dá para encher uma banheira. Mas você não faz 180 litros de xixi. Faz cerca de **1,5 litro**.
+
+Para onde vai o resto? E como os rins sabem o que jogar fora e o que guardar?
+
+<Palpite
+  chave="inicial"
+  pergunta="Dos cerca de 180 litros que os rins filtram por dia, quanto volta para o sangue?"
+  opcoes={['Quase nada: quase tudo vira urina', 'Mais ou menos metade', 'Mais de 99%: só cerca de 1% vira urina']}
+/>
+
+Nesta cápsula você vai ver o que é **excreção**, conhecer o caminho da urina, entrar num **néfron**, a unidade de filtragem do rim, entender como os hormônios controlam a água e o sal e descobrir o que acontece quando os rins param.
+
+</Etapa>
+
+<Etapa id="historia">
+
+O xixi foi um dos primeiros "exames" da medicina, e o rim, um dos órgãos mais difíceis de entender.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Século II', texto: 'Galeno amarra os ureteres de animais e mostra que a urina é feita nos rins, e não na bexiga.' },
+  { ano: '1666', texto: 'Marcello Malpighi descreve, com o microscópio, os novelos de vasos dentro do rim.' },
+  { ano: '1828', texto: 'Friedrich Wöhler fabrica ureia em laboratório, sem nenhum ser vivo.' },
+  { ano: '1842', texto: 'William Bowman descreve a cápsula em volta dos novelos e propõe que ali começa a filtração.' },
+  { ano: '1943', texto: 'Willem Kolff constrói, na Holanda ocupada, um rim artificial com tripa de salsicha e latas.' },
+  { ano: '1954', texto: 'Joseph Murray faz o primeiro transplante de rim bem-sucedido, entre gêmeos idênticos, nos Estados Unidos.' },
+  { ano: '1990', texto: 'Murray ganha o Nobel de Medicina pelos transplantes.' },
+]} />
+
+## A ureia de laboratório
+
+No começo do século XIX, quase todo mundo acreditava que as substâncias dos seres vivos só podiam ser feitas por seres vivos, por uma "força vital". Em **1828**, o químico alemão **Friedrich Wöhler** aqueceu uma substância mineral, o cianato de amônio, e obteve cristais que eram **ureia**, a mesma que sai na urina. Escreveu, empolgado, ao seu professor que tinha feito ureia "sem precisar de rins, nem de um homem, nem de um cachorro". O experimento ajudou a derrubar a ideia da força vital e abriu caminho para a química orgânica.
+
+## O rim de tripa de salsicha
+
+Durante a Segunda Guerra Mundial, o médico holandês **Willem Kolff** via pacientes morrerem porque os rins tinham parado. Ele sabia que certas membranas deixavam passar moléculas pequenas, como a ureia, e seguravam as grandes. Com o que tinha à mão, montou um aparelho: o sangue corria por um tubo de **papel celofane de tripa de salsicha**, enrolado num tambor que girava dentro de uma banheira de líquido limpo. A ureia passava para o líquido. Os primeiros pacientes não sobreviveram, mas em **1945** uma mulher de 67 anos saiu do coma e viveu mais sete anos. Nascia a **hemodiálise**.
+
+## Os gêmeos de Boston
+
+Transplantar um rim era fácil para os cirurgiões: o problema era o corpo **rejeitar** o órgão. Em **1954**, Richard Herrick estava morrendo de doença renal, e o irmão gêmeo idêntico, Ronald, ofereceu um rim. Como o DNA dos dois é igual, a defesa do corpo não estranharia o órgão. O médico **Joseph Murray** fez a cirurgia, e Richard viveu mais oito anos. Murray ganhou o Nobel de Medicina em 1990, e os remédios que controlam a rejeição permitiram, depois, transplantes entre pessoas diferentes.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Excretar não é o mesmo que evacuar
+
+As células trabalham o tempo todo, e todo trabalho gera **resíduos**. A <Termo cor="coral">excreção</Termo> é a eliminação dos resíduos produzidos **pelas células** (o metabolismo), como o gás carbônico e a ureia.
+
+As fezes são outra coisa: são principalmente restos de comida que **não foram absorvidos**, junto com bactérias. Elas nunca entraram nas células. Por isso, para os biólogos, evacuar se chama **egestão**, e não excreção.
+
+## 2. Quem faz a excreção
+
+- **Pulmões:** eliminam o **gás carbônico** da respiração celular.
+- **Pele:** pelo **suor**, sai um pouco de água, sais e ureia.
+- **Fígado:** transforma a amônia, muito tóxica, em **ureia**, que é bem menos tóxica, e manda para o sangue.
+- **Rins:** filtram o sangue e tiram a ureia, o excesso de sal e de água e outras substâncias. São os principais órgãos excretores.
+
+## 3. Por que a ureia?
+
+Quando o corpo usa as **proteínas**, sobra o nitrogênio delas, que vira **amônia**, uma substância tóxica até em pouca quantidade. O fígado junta a amônia com gás carbônico e faz a **ureia**, que pode viajar pelo sangue até os rins sem fazer mal.
+
+## 4. O filtro que devolve quase tudo
+
+O rim não "procura" o lixo no sangue. Ele faz o contrário: **filtra quase tudo** que é pequeno e, depois, **pega de volta** o que é útil (água, glicose, sais). O que não é pego de volta vira urina.
+
+<Brincando titulo="Néfron: arrumar a mochila virando tudo na cama">
+
+Para limpar uma mochila bagunçada, um jeito esperto é **virar tudo na cama**. Depois você devolve para a mochila o que presta: o estojo, os cadernos, a garrafinha. O que sobra na cama (papel de bala, lápis quebrado) vai para o lixo.
+
+O rim faz isso com o sangue. Primeiro joga quase tudo para fora (a filtração). Depois devolve o que é útil (a reabsorção). Assim nada importante se perde por esquecimento, e todo o lixo sai, mesmo os tipos que o rim "nunca viu".
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Depois da filtração, a glicose que passou para o néfron vai para a urina?"
+  opcoes={['Sim, toda ela', 'Não: numa pessoa saudável, quase toda volta para o sangue', 'Metade volta, metade sai']}
+  correta={1}
+  explicacao="A glicose é útil. Logo no começo do túbulo, ela é reabsorvida quase por completo. Glicose na urina é um sinal de que ela está alta demais no sangue, como no diabetes."
+>
+
+Siga o líquido filtrado pelas quatro paradas do néfron e veja o que sobra em cada uma:
+
+<NefronPassoAPasso />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Quase nada: quase tudo vira urina', 'Mais ou menos metade', 'Mais de 99%: só cerca de 1% vira urina']}
+  correta={2}
+  seAcertou="Isso: dos 180 litros, uns 178,5 voltam ao sangue. Só cerca de 1,5 litro vira urina."
+  seErrou="Os rins devolvem mais de 99% do que filtram. Dos 180 litros, só cerca de 1,5 litro (perto de 1%) sai como urina."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O sistema urinário
+
+O <Termo cor="azul">sistema urinário</Termo> tem quatro partes:
+
+1. **Rins:** dois, em forma de grão de feijão, na parte de trás do abdome, um de cada lado da coluna, logo abaixo das costelas. Fazem a urina.
+2. **Ureteres:** dois tubos finos, de uns 25 a 30 cm, que levam a urina de cada rim até a bexiga.
+3. **Bexiga:** uma bolsa muscular que **guarda** a urina. Num adulto, quando passa de uns 200 a 300 mL, dá vontade de urinar; ela aguenta, em geral, uns 400 a 600 mL.
+4. **Uretra:** o canal que leva a urina para fora. É mais curta na mulher (uns 4 cm) do que no homem (uns 20 cm), e por isso as infecções urinárias são mais comuns nas mulheres: as bactérias chegam mais fácil à bexiga.
+
+<ExemploResolvido titulo="Uma pessoa faz 1,5 L de urina por dia e urina cerca de 300 mL de cada vez. Quantas vezes por dia ela vai ao banheiro?">
+  <Passo>Passe tudo para mililitros: 1,5 L = **1.500 mL**.</Passo>
+  <Passo>Divida pelo volume de cada vez: 1.500 ÷ 300 = **5**.</Passo>
+  <Passo>Cerca de **5 vezes** por dia. Entre 4 e 8 vezes é o comum para um adulto. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A urina vai do rim para a bexiga por qual tubo? Digite 1 para ureter ou 2 para uretra." resposta="1" dica="A uretra leva para fora do corpo." resolucao="Pelo ureter (1). A uretra leva da bexiga para fora." />
+
+<Exercicio enunciado="Uma pessoa faz 1.800 mL de urina por dia, 360 mL de cada vez. Quantas vezes por dia ela urina?" resposta="5" dica="1.800 ÷ 360." resolucao="1.800 ÷ 360 = 5 vezes." />
+
+## Dentro do rim: o néfron
+
+Cada rim tem cerca de **1 milhão de néfrons**, tubinhos microscópicos que são as unidades de filtragem. Um néfron tem:
+
+- O **glomérulo:** um novelo de capilares, por onde o sangue passa com pressão.
+- A **cápsula de Bowman:** uma "taça" que envolve o glomérulo e recebe o líquido filtrado.
+- O **túbulo:** um tubo comprido e dobrado (túbulo proximal, alça de Henle e túbulo distal), cercado de capilares, onde acontece a devolução.
+- O **ducto coletor**, que recebe o líquido de vários néfrons e o leva até o centro do rim, de onde sai o ureter.
+
+O trabalho tem três etapas:
+
+1. <Termo cor="amarelo">Filtração</Termo>: no glomérulo, a pressão empurra água, sais, glicose, aminoácidos e ureia para a cápsula. As **células do sangue** e as **proteínas grandes** não passam: são grandes demais para os "furos".
+2. <Termo cor="verde">Reabsorção</Termo>: no túbulo, o que é útil volta para o sangue: quase **toda** a glicose e os aminoácidos, a maior parte da água e dos sais.
+3. **Secreção:** o túbulo também **tira** do sangue algumas substâncias que precisam sair e as joga no tubo, como certos remédios e o excesso de ácido.
+
+<ExemploResolvido titulo="Um exame de urina mostrou proteína. O que isso pode indicar?">
+  <Passo>As proteínas do sangue são grandes demais para passar pelo filtro do glomérulo.</Passo>
+  <Passo>Se elas aparecem na urina, é porque o **filtro está danificado** e deixou passar o que devia segurar.</Passo>
+  <Passo>Proteína na urina é um sinal de alerta de **doença nos rins**, muitas vezes ligada a pressão alta ou diabetes, e precisa ser investigada pelo médico. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="As fezes são produto de excreção (1) ou de egestão (2)?" resposta="2" dica="Elas são restos de comida que nunca entraram nas células." resolucao="Egestão (2). A urina é que é excreção." />
+
+<ClassificarCasos
+  titulo="Numa pessoa saudável, onde esta substância termina?"
+  categorias={['Não é filtrada (fica no sangue)', 'É filtrada e volta quase toda', 'É filtrada e boa parte sai na urina']}
+  casos={[
+    { nome: 'Hemácias (glóbulos vermelhos)', certa: 0, explica: 'São células grandes demais para o filtro do glomérulo.' },
+    { nome: 'Glicose', certa: 1, explica: 'É filtrada, mas reabsorvida quase toda no túbulo proximal.' },
+    { nome: 'Ureia', certa: 2, explica: 'É o principal lixo do nitrogênio: uma parte volta, mas boa parte sai.' },
+    { nome: 'Proteínas grandes do sangue', certa: 0, explica: 'Não passam pelo filtro. Proteína na urina é sinal de problema.' },
+    { nome: 'Água', certa: 1, explica: 'Mais de 99% da água filtrada volta para o sangue.' },
+    { nome: 'Aminoácidos', certa: 1, explica: 'São úteis e reabsorvidos quase por completo.' },
+  ]}
+/>
+
+<Exercicio enunciado="Se cada rim tem cerca de 1 milhão de néfrons, quantos néfrons há nos dois rins, em milhões?" resposta="2" dica="Dois rins." resolucao="2 × 1 milhão = 2 milhões de néfrons." />
+
+## As contas do rim
+
+Os números mostram como o rim é eficiente:
+
+- O coração bombeia cerca de **5 litros de sangue por minuto**, e uns **20%** passam pelos rins: cerca de **1 litro por minuto**.
+- Os glomérulos filtram uns **125 mL por minuto**. Em um dia (1.440 minutos), isso dá cerca de **180 litros** de filtrado.
+- O corpo tem só uns 3 litros de **plasma** (a parte líquida do sangue). Então os rins filtram todo o plasma cerca de **60 vezes por dia**.
+- Desses 180 litros, uns **178,5 litros** voltam ao sangue, e sai **1,5 litro** de urina: menos de 1%.
+
+<Brincando titulo="As contas do rim: a piscina que se limpa sozinha">
+
+Imagine uma piscina com 3 mil litros de água e um filtro que puxa 180 mil litros por dia. Ele passaria a água da piscina inteira pelo filtro **60 vezes** num dia. Nenhuma sujeira teria tempo de se acumular.
+
+Mas esse filtro tem um truque: ele joga a água filtrada de volta na piscina e só manda para o esgoto um baldinho com a sujeira concentrada. É assim que os rins limpam o sangue sem secar o corpo.
+
+</Brincando>
+
+<ExemploResolvido titulo="Os glomérulos filtram 125 mL por minuto. Quantos litros isso dá em um dia?">
+  <Passo>Um dia tem 24 × 60 = **1.440 minutos**.</Passo>
+  <Passo>125 mL × 1.440 = **180.000 mL**.</Passo>
+  <Passo>180.000 mL = **180 litros**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se o coração bombeia 5 litros de sangue por minuto e 20% vão para os rins, quantos litros por minuto passam pelos rins?" resposta="1" dica="20% de 5." resolucao="0,2 × 5 = 1 litro por minuto." />
+
+<Exercicio enunciado="Dos 180 litros filtrados por dia, saem 1,8 litro de urina. Que porcentagem do filtrado vira urina?" resposta="1" dica="1,8 ÷ 180." resolucao="1,8 ÷ 180 = 0,01, ou 1%." />
+
+## Os hormônios que controlam a água e o sal
+
+Os rins não trabalham sozinhos: hormônios dizem a eles quanto guardar.
+
+- **ADH** (hormônio antidiurético), da hipófise: quando falta água no corpo, o ADH sobe e faz o ducto coletor **devolver mais água** ao sangue. A urina fica **pouca e escura**. Quando sobra água, o ADH cai e a urina fica **clara e abundante**. O álcool **inibe** o ADH, por isso faz urinar muito e pode desidratar.
+- **Aldosterona**, das suprarrenais: faz o túbulo **guardar sódio** (e, junto com ele, água). Ajuda a controlar a **pressão arterial**.
+
+Teste o balanço de água de um dia:
+
+<AguaEUrina />
+
+<Brincando titulo="ADH: a esponja que você espreme ou não">
+
+Imagine que a urina passa por uma **esponja** antes de sair. Quando o corpo está com sede, o ADH **espreme** a esponja contra o sangue: a água volta para dentro, e o que sobra para sair é pouco e concentrado.
+
+Quando você bebeu bastante, o ADH solta a esponja. A água passa direto, e sai muita urina clarinha. A cor do xixi é um termômetro simples de como está a sua hidratação.
+
+</Brincando>
+
+<ExemploResolvido titulo="Num dia de calor, uma pessoa suou muito e bebeu pouca água. Como ficam o ADH e a urina?">
+  <Passo>Perdeu água pelo suor e repôs pouco: o sangue ficou mais concentrado.</Passo>
+  <Passo>O hipotálamo percebe e a hipófise solta **mais ADH**.</Passo>
+  <Passo>Os rins devolvem mais água ao sangue. A urina sai em **pouca quantidade** e **escura**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Depois de beber 2 litros de água de uma vez, o ADH sobe (1) ou desce (2)?" resposta="2" dica="Sobrou água no corpo." resolucao="Desce (2): os rins deixam sair mais água, e a urina fica clara." />
+
+## Problemas nos rins
+
+- **Cálculo renal (pedra no rim):** sais da urina, como o oxalato de cálcio, se juntam e formam cristais. Quando uma pedra desce pelo ureter, causa uma dor muito forte nas costas, a **cólica renal**. Beber pouca água é um dos principais fatores de risco.
+- **Infecção urinária:** bactérias sobem pela uretra até a bexiga e causam ardor e vontade frequente de urinar. Precisa de tratamento, para não subir até os rins.
+- **Doença renal crônica:** os néfrons vão sendo destruídos aos poucos, muitas vezes por **pressão alta** e **diabetes** mal controlados. No começo, não dá sintomas. Quando os rins trabalham muito pouco, a ureia e o excesso de água e de potássio se acumulam no sangue e podem matar.
+
+<Exercicio enunciado="Beber pouca água aumenta (1) ou diminui (2) o risco de pedra no rim?" resposta="1" dica="Com pouca água, os sais da urina ficam mais concentrados." resolucao="Aumenta (1): urina concentrada facilita a formação de cristais." />
+
+### Diálise e transplante
+
+Quando os rins param, há dois caminhos:
+
+- **Hemodiálise:** o sangue sai do corpo, passa por um filtro com uma membrana, do lado de um líquido limpo, e volta. A ureia e outras substâncias passam por **difusão** para o líquido. Costuma ser feita **3 vezes por semana**, umas 4 horas por sessão.
+- **Transplante:** a pessoa recebe um rim de um doador vivo (geralmente um parente) ou de um doador falecido. Como o corpo pode rejeitar o órgão, o paciente toma remédios que acalmam a defesa pelo resto da vida. É possível viver bem com **um rim só**: ele cresce um pouco e assume o trabalho dos dois.
+
+<MaquinaDeDialise />
+
+<ExemploResolvido titulo="Na máquina de diálise, por que o líquido precisa ser trocado o tempo todo?">
+  <Passo>A ureia passa do sangue para o líquido por **difusão**: do lado mais concentrado para o menos concentrado.</Passo>
+  <Passo>Se o líquido não é trocado, ele vai ficando com ureia, e os dois lados se igualam.</Passo>
+  <Passo>Com os dois lados iguais, a ureia **para** de passar. Trocando o líquido, ele sempre chega limpo, e a limpeza continua. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma pessoa faz hemodiálise 3 vezes por semana, 4 horas cada. Quantas horas por semana ela passa na máquina?" resposta="12" dica="3 × 4." resolucao="3 × 4 = 12 horas por semana." />
+
+<Exercicio enunciado="Uma pessoa doou um rim. Com quantos rins ela passa a viver?" resposta="1" dica="Ela tinha dois." resolucao="Com um rim, que cresce um pouco e assume o trabalho dos dois." />
+
+## Como os animais se livram do nitrogênio
+
+Todo animal precisa se livrar do nitrogênio das proteínas, mas cada grupo faz isso de um jeito, conforme a água que tem disponível:
+
+- **Amônia:** muito tóxica, mas não custa energia. Precisa de **muita água** para ser diluída. É o jeito dos **peixes** de água doce e de muitos animais aquáticos: eles a soltam direto na água pelas brânquias.
+- **Ureia:** pouco tóxica, gasta um pouco de energia para ser feita e precisa de **água moderada**. É o jeito dos **mamíferos**, dos anfíbios adultos e dos tubarões.
+- **Ácido úrico:** quase não é tóxico e sai como uma **pasta branca**, com pouquíssima água. É o jeito das **aves**, dos **répteis** e dos **insetos**. Também é ótimo dentro do ovo: o resíduo fica guardado sem envenenar o filhote.
+
+<ClassificarCasos
+  titulo="Qual excreta de nitrogênio este animal usa?"
+  categorias={['Amônia', 'Ureia', 'Ácido úrico']}
+  casos={[
+    { nome: 'Lambari, num rio', certa: 0, explica: 'Peixe de água doce: tem água à vontade para diluir a amônia.' },
+    { nome: 'Ser humano', certa: 1, explica: 'Mamíferos fazem ureia no fígado e a eliminam na urina.' },
+    { nome: 'Pombo', certa: 2, explica: 'A parte branca do cocô de pássaro é ácido úrico: economiza água e deixa o corpo leve para voar.' },
+    { nome: 'Lagarto do deserto', certa: 2, explica: 'Répteis economizam água eliminando ácido úrico quase seco.' },
+    { nome: 'Cachorro', certa: 1, explica: 'Como todo mamífero, faz ureia.' },
+    { nome: 'Embrião dentro do ovo de galinha', certa: 2, explica: 'O ácido úrico fica guardado no ovo, quase sólido, sem envenenar o filhote.' },
+  ]}
+/>
+
+<Exercicio enunciado="A parte branca do cocô das aves é feita principalmente de que excreta? Digite 1 para amônia, 2 para ureia ou 3 para ácido úrico." resposta="3" dica="É o que economiza mais água." resolucao="Ácido úrico (3)." />
+
+## Cuidando dos rins
+
+- **Beba água** ao longo do dia. A urina amarelo-clara é um bom sinal.
+- **Pouco sal:** sal demais sobe a pressão, e a pressão alta danifica os rins.
+- **Pressão e glicose controladas:** são as duas maiores causas de doença renal.
+- **Cuidado com remédios:** alguns analgésicos e anti-inflamatórios, tomados muito e sem orientação, prejudicam os rins.
+- **Não segure a urina** por horas seguidas, e procure o médico se houver ardor, sangue na urina ou dor forte nas costas.
+
+<Exercicio enunciado="Uma pessoa bebeu 2 L de água, comeu alimentos com 0,7 L e o corpo produziu 0,3 L de água no metabolismo. Quantos litros de água entraram no total?" resposta="3" dica="Some tudo." resolucao="2 + 0,7 + 0,3 = 3 litros." />
+
+<Aprofundar titulo="Como a alça de Henle concentra a urina">
+
+A alça de Henle desce para o miolo do rim e sobe de volta, como um grampo de cabelo. Na parte que sobe, o túbulo **bombeia sal para fora**, mas não deixa a água sair. Isso deixa o miolo do rim **muito salgado**. Na parte que desce, que deixa a água passar, a água sai por osmose em direção ao sal.
+
+Depois, o ducto coletor atravessa esse mesmo miolo salgado. Quando o ADH abre "portas de água" nele, a água sai por osmose e a urina fica concentrada. Quanto mais longa a alça, mais salgado o miolo e mais concentrada a urina pode ficar. Os ratos-cangurus do deserto têm alças longuíssimas e fazem uma urina muito concentrada; quase não precisam beber água.
+
+</Aprofundar>
+
+<Aprofundar titulo="O rim também é uma glândula">
+
+Além de filtrar, os rins produzem hormônios. A **eritropoetina** manda a medula óssea fabricar mais **hemácias** quando falta oxigênio, e é por isso que pessoas com doença renal crônica costumam ter anemia. Os rins também ativam a **vitamina D**, importante para os ossos, e soltam a **renina**, que ajuda a subir a pressão quando ela cai. Ou seja: quem perde os rins perde muito mais que um filtro, e o tratamento precisa repor essas funções também.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Exame de urina:** procura glicose, proteína, sangue e sinais de infecção.
+- **Exame de creatinina:** uma substância no sangue que mostra como os rins estão filtrando.
+- **Doação de órgãos:** no Brasil, a família autoriza a doação. O rim é o órgão mais transplantado no país.
+- **Cor do xixi:** um termômetro simples da hidratação no dia a dia.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual é a diferença entre excreção e egestão?',
+    opcoes: ['Excreção elimina resíduos das células; egestão elimina restos de comida não absorvidos', 'São a mesma coisa', 'Egestão é o suor'],
+    correta: 0,
+    explicacao: 'A urina e o gás carbônico são excreção; as fezes são egestão.',
+  },
+  {
+    enunciado: 'Qual órgão transforma a amônia em ureia?',
+    opcoes: ['O fígado', 'O rim', 'O pulmão'],
+    correta: 0,
+    explicacao: 'O fígado faz a ureia, e os rins a eliminam.',
+  },
+  {
+    enunciado: 'Qual é a ordem do caminho da urina?',
+    opcoes: ['Rim, ureter, bexiga, uretra', 'Bexiga, rim, uretra, ureter', 'Rim, uretra, bexiga, ureter'],
+    correta: 0,
+    explicacao: 'O ureter liga rim e bexiga; a uretra leva para fora.',
+  },
+  {
+    enunciado: 'Como se chama a unidade de filtragem do rim?',
+    opcoes: ['Néfron', 'Neurônio', 'Alvéolo'],
+    correta: 0,
+    explicacao: 'Cada rim tem cerca de 1 milhão de néfrons.',
+  },
+  {
+    enunciado: 'Onde acontece a filtração do sangue?',
+    opcoes: ['No glomérulo, para dentro da cápsula de Bowman', 'Na bexiga', 'No ureter'],
+    correta: 0,
+    explicacao: 'A pressão empurra o líquido do novelo de capilares para a cápsula.',
+  },
+  {
+    enunciado: 'Por que as hemácias não aparecem na urina de uma pessoa saudável?',
+    opcoes: ['São grandes demais para passar pelo filtro do glomérulo', 'Porque são reabsorvidas no túbulo', 'Porque o fígado as destrói'],
+    correta: 0,
+    explicacao: 'Sangue na urina é sinal de que algo está errado.',
+  },
+  {
+    enunciado: 'Dos cerca de 180 litros filtrados por dia, quanto vira urina?',
+    opcoes: ['Cerca de 1,5 litro', 'Cerca de 90 litros', 'Os 180 litros'],
+    correta: 0,
+    explicacao: 'Mais de 99% volta ao sangue pela reabsorção.',
+  },
+  {
+    enunciado: 'O que o ADH faz nos rins?',
+    opcoes: ['Faz devolver mais água ao sangue', 'Faz sair mais água na urina', 'Faz filtrar proteínas'],
+    correta: 0,
+    explicacao: 'Com ADH alto, a urina fica pouca e escura.',
+  },
+  {
+    enunciado: 'Glicose na urina costuma indicar:',
+    opcoes: ['Glicose alta demais no sangue, como no diabetes', 'Que a pessoa bebeu muita água', 'Que os rins estão ótimos'],
+    correta: 0,
+    explicacao: 'Com glicose demais, o túbulo não consegue reabsorver tudo.',
+  },
+  {
+    enunciado: 'Como a hemodiálise tira a ureia do sangue?',
+    opcoes: ['Por difusão através de uma membrana, para um líquido limpo', 'Queimando a ureia', 'Com antibióticos'],
+    correta: 0,
+    explicacao: 'A ureia passa do lado mais concentrado (sangue) para o menos concentrado (líquido).',
+  },
+  {
+    enunciado: 'Por que as aves eliminam ácido úrico?',
+    opcoes: ['Economiza água e quase não é tóxico', 'Porque não têm fígado', 'Porque bebem muita água'],
+    correta: 0,
+    explicacao: 'Sai quase seco, como uma pasta branca.',
+  },
+  {
+    enunciado: 'Os rins filtram 125 mL por minuto. Quanto isso dá em 2 horas?',
+    opcoes: ['15 litros', '250 mL', '1,5 litro'],
+    correta: 0,
+    explicacao: '2 horas = 120 minutos. 125 × 120 = 15.000 mL = 15 L.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Excreção:** eliminar os resíduos das células (gás carbônico, ureia). Fezes são egestão.
+- **Órgãos:** pulmões (CO₂), pele (suor), fígado (faz a ureia) e rins (os principais).
+- **Sistema urinário:** rins, ureteres, bexiga e uretra.
+- **Néfron:** glomérulo e cápsula de Bowman (filtração), túbulo (reabsorção e secreção) e ducto coletor. Cerca de 1 milhão por rim.
+- **Números:** uns 180 litros filtrados por dia e cerca de 1,5 litro de urina. Mais de 99% volta ao sangue.
+- **Hormônios:** o ADH guarda água; a aldosterona guarda sal. O álcool inibe o ADH.
+- **Problemas:** pedras, infecções e doença crônica (pressão alta e diabetes). Tratamento com hemodiálise ou transplante.
+- **Animais:** amônia (peixes), ureia (mamíferos) e ácido úrico (aves, répteis e insetos), conforme a água disponível.
+
+**Um pouco de história.** Galeno mostrou que a urina vem dos rins, e Malpighi e Bowman descreveram o glomérulo e a cápsula. Wöhler fez ureia em laboratório em 1828. Kolff criou a hemodiálise com tripa de salsicha na guerra, e Murray fez o primeiro transplante de rim bem-sucedido em 1954.
+
+</Resumo>
+
+O rim trabalha com o sangue que o coração bombeia e com os hormônios que o cérebro solta. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

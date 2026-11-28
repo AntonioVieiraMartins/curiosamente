@@ -1,0 +1,392 @@
+import BolsaQuenteEFria from '../../../components/simulacoes/BolsaQuenteEFria'
+import DiagramaDeEnergia from '../../../components/simulacoes/DiagramaDeEnergia'
+import EnergiaDeLigacao from '../../../components/simulacoes/EnergiaDeLigacao'
+import CalorimetroDeAgua from '../../../components/simulacoes/CalorimetroDeAgua'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Thermochemistry, Enthalpy, Exothermic reaction, Endothermic process, Ice calorimeter, Hess's law, Germain Henri Hess, Bond-dissociation energy, Calorie, Atwater system, Heat pack). Energias de ligação são valores médios; as contas foram refeitas. */}
+
+<Etapa id="gancho">
+
+Na farmácia há duas bolsas parecidas: uma diz "quente instantâneo", a outra, "frio instantâneo". Você aperta, um saquinho interno se rompe, e em segundos uma esquenta como uma bolsa térmica e a outra fica gelada, sem tomada, sem geladeira, sem fogo.
+
+Toda reação química **troca energia** com o ambiente: algumas soltam calor, outras roubam calor. É isso que aquece a sua casa no inverno (o gás queimando), que mantém o seu corpo a 37 °C (a comida "queimando" devagar nas células) e que move os carros.
+
+<Palpite
+  chave="inicial"
+  pergunta="Na bolsa de frio instantâneo, de onde vem o 'frio'?"
+  opcoes={['De um gelo escondido dentro dela', 'Um processo que absorve calor do ambiente, inclusive da sua pele', 'De um gás que sai e esfria']}
+/>
+
+Nesta cápsula você vai aprender a diferença entre processos **exotérmicos** e **endotérmicos**, o que é **entalpia**, como ler um **diagrama de energia**, por que **quebrar** ligações custa energia e **formar** rende, como se medem as **calorias** dos alimentos e a esperta **lei de Hess**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Durante muito tempo, o calor foi visto como um "fluido invisível". Entender que ele é **energia**, e que as reações a trocam, levou quase um século.
+
+<LinhaDoTempo marcos={[
+  { ano: '1761', texto: 'Joseph Black percebe que o gelo absorve calor ao derreter sem mudar de temperatura (o "calor latente").' },
+  { ano: '1782 e 1783', texto: 'Lavoisier e Laplace constroem o calorímetro de gelo e medem o calor de um porquinho-da-índia.' },
+  { ano: '1840', texto: 'Germain Hess mostra que o calor total de uma reação não depende do caminho.' },
+  { ano: '1845', texto: 'James Joule mede quanto trabalho mecânico equivale a uma quantidade de calor.' },
+  { ano: 'Anos 1890', texto: 'Wilbur Atwater mede a energia dos alimentos e propõe os valores de 4, 4 e 9 kcal por grama.' },
+]} />
+
+## O porquinho-da-índia no gelo
+
+No inverno de 1782 para 1783, **Lavoisier** e o matemático **Pierre-Simon Laplace** montaram um aparelho engenhoso: um recipiente dentro de outro, com **gelo** entre os dois. Lá dentro, colocavam algo que soltava calor. O calor derretia uma parte do gelo, e eles **pesavam a água** que escorria. Mais água, mais calor.
+
+Primeiro, queimaram carvão. Depois, colocaram um **porquinho-da-índia vivo** e mediram o calor que ele soltava em algumas horas, e também o gás carbônico que ele expirava. Os números eram parecidos com os da queima do carvão. Conclusão: a **respiração** é uma espécie de **combustão lenta**, e é ela que mantém o corpo quente.
+
+## O professor de São Petersburgo
+
+**Germain Hess**, um químico suíço que viveu na Rússia, mediu com cuidado o calor de várias reações nos anos 1830. Em 1840, publicou uma regra simples: se uma reação pode acontecer **em uma etapa só ou em várias**, o calor total é **o mesmo**. Como numa viagem de montanha, o desnível entre o ponto de partida e o de chegada não depende da trilha. Essa ideia permite calcular o calor de reações que ninguém consegue medir diretamente.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Liberar ou absorver
+
+- <Termo cor="coral">Exotérmico</Termo> ("calor para fora"): o processo **libera** calor para o ambiente, que esquenta. Exemplos: queimar gás, a bolsa quente, a respiração celular, o concreto endurecendo.
+- <Termo cor="azul">Endotérmico</Termo> ("calor para dentro"): o processo **absorve** calor do ambiente, que esfria. Exemplos: a bolsa fria, cozinhar um ovo, a fotossíntese (absorve a energia da luz), o gelo derretendo, o suor evaporando da pele.
+
+Uma dica: **quem está em volta** sente o contrário do que acontece "dentro". Se a reação absorve calor, ela tira calor da sua mão, e você sente **frio**.
+
+<Brincando titulo="Exo e endo: o cofrinho de energia">
+
+Pense que cada substância tem um **cofrinho** de energia guardada nas suas ligações. Numa reação exotérmica, os produtos ficam com **menos** dinheiro no cofrinho do que os reagentes tinham. A diferença não some: ela sai para o ambiente, como **calor** (e às vezes luz).
+
+Numa reação endotérmica, os produtos terminam com **mais** dinheiro no cofrinho. De onde veio? Do ambiente, que "pagou" com o próprio calor, e por isso esfriou.
+
+</Brincando>
+
+## 2. A entalpia
+
+Os químicos chamam a energia guardada numa substância (à pressão constante) de **entalpia**, com a letra **H**. Ninguém mede o H sozinho, mas dá para medir a **variação**, o **ΔH** ("delta H"):
+
+**ΔH = H dos produtos − H dos reagentes**
+
+- **ΔH negativo:** os produtos têm menos energia. Sobrou energia: **exotérmica**.
+- **ΔH positivo:** os produtos têm mais energia. Precisou receber: **endotérmica**.
+
+O ΔH é medido em **kJ** (quilojoules), geralmente por mol da reação como está escrita.
+
+## 3. Quebrar custa, formar rende
+
+Por que algumas reações soltam calor? Porque toda reação **quebra** ligações velhas e **forma** ligações novas:
+
+- **Quebrar** uma ligação **sempre custa** energia (como separar dois ímãs grudados).
+- **Formar** uma ligação **sempre libera** energia (como os ímãs se juntando com um estalo).
+
+Se as ligações novas são **mais fortes** que as velhas, rende mais do que custou: a reação é exotérmica.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Você dissolve nitrato de amônio na água, segurando o copo. O que sua mão sente?"
+  opcoes={['O copo esquentando, porque toda dissolução solta calor', 'O copo esfriando, porque o processo absorve calor da água e da sua mão', 'Nada muda']}
+  correta={1}
+  explicacao="A dissolução do nitrato de amônio é endotérmica: puxa calor da água, que esfria, e a água puxa calor da sua mão. É o que acontece na bolsa fria instantânea."
+>
+
+Dissolva cada sólido e veja o termômetro:
+
+<BolsaQuenteEFria />
+
+Agora mexa no diagrama de energia:
+
+<DiagramaDeEnergia />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['De um gelo escondido dentro dela', 'Um processo que absorve calor do ambiente, inclusive da sua pele', 'De um gás que sai e esfria']}
+  correta={1}
+  seAcertou="Isso: o nitrato de amônio dissolvendo na água é endotérmico. Ele 'rouba' calor do que está em volta, inclusive da sua pele."
+  seErrou="Não há gelo nenhum: a bolsa tem água e um sal (geralmente nitrato de amônio). Ao se dissolver, ele absorve calor do ambiente, e por isso a bolsa esfria. É um processo endotérmico."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Lendo o ΔH numa equação
+
+A energia costuma aparecer ao lado da equação, assim:
+
+- C(s) + O₂(g) → CO₂(g)  **ΔH = −394 kJ** (exotérmica: a queima do carvão libera 394 kJ por mol de carbono).
+- N₂(g) + O₂(g) → 2 NO(g)  **ΔH = +181 kJ** (endotérmica: só acontece com muita energia, como num raio ou num motor muito quente).
+
+O ΔH depende da **quantidade**. Se a equação for multiplicada por 2, o ΔH também dobra. Se a reação for **invertida**, o ΔH **troca de sinal**: a decomposição do CO₂ em carbono e oxigênio exigiria **+394 kJ**.
+
+<ExemploResolvido titulo="A queima de 1 mol de metano libera 890 kJ (ΔH = −890 kJ). Quanto calor sai na queima de 3 mol?">
+  <Passo>O ΔH vale para 1 mol, como na equação.</Passo>
+  <Passo>3 mol liberam 3 vezes mais: 3 × 890 = **2.670 kJ**.</Passo>
+  <Passo>Escrevendo com sinal: ΔH = **−2.670 kJ** para 3 mol. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A reação A → B tem ΔH = −50 kJ. Qual é o ΔH da reação inversa, B → A, em kJ?" resposta="50" dica="Inverter troca o sinal." resolucao="ΔH = +50 kJ: a inversa absorve o que a direta libera." />
+
+<Exercicio enunciado="Queimar 1 mol de carbono libera 394 kJ. Quantos kJ libera a queima de 2 mol?" resposta="788" dica="2 × 394." resolucao="2 × 394 = 788 kJ." />
+
+<Exercicio enunciado="Uma reação tem ΔH = +30 kJ. Ela é exotérmica (1) ou endotérmica (2)?" resposta="2" dica="Sinal positivo: os produtos têm mais energia." resolucao="Endotérmica (2)." />
+
+<ClassificarCasos
+  titulo="Exotérmico ou endotérmico?"
+  categorias={['Exotérmico (libera calor)', 'Endotérmico (absorve calor)']}
+  casos={[
+    { nome: 'Gás queimando no fogão', certa: 0, explica: 'A combustão libera calor e luz.' },
+    { nome: 'Gelo derretendo no copo', certa: 1, explica: 'O gelo absorve calor da bebida, que esfria.' },
+    { nome: 'Suor evaporando da pele', certa: 1, explica: 'A evaporação tira calor da pele: é assim que o corpo se refresca.' },
+    { nome: 'Fotossíntese', certa: 1, explica: 'A planta absorve a energia da luz e a guarda no açúcar.' },
+    { nome: 'Respiração celular', certa: 0, explica: 'A glicose "queima" devagar e libera a energia que mantém o corpo quente.' },
+    { nome: 'Cozinhar um ovo', certa: 1, explica: 'As proteínas só mudam se receberem calor da água fervendo.' },
+    { nome: 'Vapor d\'água virando gotas no espelho do banheiro', certa: 0, explica: 'A condensação libera o calor que a evaporação tinha absorvido.' },
+  ]}
+/>
+
+## O diagrama de energia e a energia de ativação
+
+No diagrama de energia, os reagentes ficam numa "altura" e os produtos noutra. A diferença entre as duas alturas é o ΔH. Mas, entre elas, há quase sempre um **morro**: a <Termo cor="amarelo">energia de ativação</Termo>, a energia mínima para a reação **começar**.
+
+É por isso que o gás de cozinha não pega fogo sozinho, mesmo sendo uma reação muito exotérmica: precisa da faísca do acendedor para subir o morro. Depois que começa, a própria energia liberada empurra as próximas moléculas por cima do morro, e a chama se mantém.
+
+<Brincando titulo="Energia de ativação: a bola atrás da lombada">
+
+Imagine uma bola parada no alto de uma ladeira, mas com uma **lombada** bem na frente. Ela **quer** descer (a reação libera energia), mas não consegue passar da lombada sozinha. Basta um pequeno empurrão para ela subir a lombada, e depois ela desce sozinha, ganhando velocidade.
+
+A faísca do fogão é esse empurrão. E o **catalisador**, que você vai ver na cápsula de velocidade das reações, é como uma máquina que **rebaixa a lombada**.
+
+</Brincando>
+
+<Exercicio enunciado="Num diagrama, os reagentes estão em 0 kJ, o topo do morro em 120 kJ e os produtos em −30 kJ. Qual a energia de ativação, em kJ?" resposta="120" dica="Do nível dos reagentes até o topo." resolucao="120 − 0 = 120 kJ. O ΔH, separado, é −30 kJ." />
+
+<Exercicio enunciado="Ainda nesse diagrama (reagentes em 0, produtos em −30 kJ), a reação é exotérmica (1) ou endotérmica (2)?" resposta="1" dica="Os produtos ficaram abaixo dos reagentes?" resolucao="Exotérmica (1): ΔH = −30 kJ." />
+
+## Energia de ligação: calculando o ΔH
+
+A **energia de ligação** é a energia necessária para quebrar 1 mol de uma certa ligação, com tudo no estado gasoso. Com uma tabela delas, dá para estimar o ΔH:
+
+**ΔH ≈ (energia para quebrar as ligações dos reagentes) − (energia liberada ao formar as dos produtos)**
+
+<EnergiaDeLigacao />
+
+<ExemploResolvido titulo="Estime o ΔH de H₂ + Cl₂ → 2 HCl. (H–H = 436, Cl–Cl = 243, H–Cl = 431 kJ/mol)">
+  <Passo>**Quebrar:** 1 H–H + 1 Cl–Cl = 436 + 243 = **679 kJ** (gasto).</Passo>
+  <Passo>**Formar:** 2 H–Cl = 2 × 431 = **862 kJ** (liberado).</Passo>
+  <Passo>ΔH ≈ 679 − 862 = **−183 kJ**. Exotérmica: as ligações H–Cl, somadas, são mais fortes que as que foram quebradas. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa reação, quebrar as ligações custa 500 kJ e formar as novas libera 700 kJ. Qual o ΔH, em kJ? (Responda com o sinal, se for negativo.)" resposta="-200" dica="Quebrar − formar." resolucao="500 − 700 = −200 kJ: exotérmica." />
+
+## Medindo o calor: a calorimetria
+
+Para medir o calor de uma reação, faz-se ela perto de uma quantidade conhecida de **água** e mede-se quanto a água esquenta. A conta é:
+
+**q = m × c × ΔT**
+
+- **q:** o calor (em calorias ou joules);
+- **m:** a massa de água (g);
+- **c:** o **calor específico**: a água precisa de **1 cal** para esquentar **1 g em 1 °C** (ou 4,18 J);
+- **ΔT:** quanto a temperatura subiu.
+
+<ExemploResolvido titulo="Uma reação aqueceu 500 g de água de 20 °C para 30 °C. Quanto calor ela liberou?">
+  <Passo>ΔT = 30 − 20 = **10 °C**.</Passo>
+  <Passo>q = 500 × 1 × 10 = **5.000 cal**, ou **5 kcal**.</Passo>
+  <Passo>Em joules: 5.000 × 4,18 = **20.900 J**, cerca de 21 kJ. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantas calorias são necessárias para aquecer 200 g de água em 5 °C?" resposta="1000" dica="q = m × c × ΔT, com c = 1." resolucao="200 × 1 × 5 = 1.000 cal." />
+
+<Exercicio enunciado="Um calorímetro tem 100 g de água. Uma reação liberou 2.000 cal. Quantos graus a água esquentou?" resposta="20" dica="ΔT = q ÷ (m × c)." resolucao="2.000 ÷ (100 × 1) = 20 °C." />
+
+<Exercicio enunciado="Quantos joules há em 10 calorias? (1 cal = 4,18 J)" resposta="41,8" dica="10 × 4,18." resolucao="10 × 4,18 = 41,8 J." />
+
+### As calorias dos alimentos
+
+A energia dos alimentos é medida do mesmo jeito: queima-se uma amostra seca num calorímetro e mede-se o calor. As "calorias" dos rótulos são, na verdade, **quilocalorias** (kcal): 1 kcal = 1.000 cal. No fim do século XIX, **Wilbur Atwater** propôs valores médios que se usam até hoje:
+
+- **Carboidratos:** cerca de **4 kcal** por grama;
+- **Proteínas:** cerca de **4 kcal** por grama;
+- **Gorduras:** cerca de **9 kcal** por grama.
+
+<CalorimetroDeAgua />
+
+<ExemploResolvido titulo="Uma barra de cereal tem 20 g de carboidrato, 3 g de proteína e 4 g de gordura. Quantas kcal ela tem, aproximadamente?">
+  <Passo>Carboidrato: 20 × 4 = **80 kcal**.</Passo>
+  <Passo>Proteína: 3 × 4 = **12 kcal**. Gordura: 4 × 9 = **36 kcal**.</Passo>
+  <Passo>Total: 80 + 12 + 36 = **128 kcal**. Compare com o rótulo: costuma bater de perto. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um alimento tem 10 g de gordura e nada mais que forneça energia. Quantas kcal ele fornece?" resposta="90" dica="9 kcal por grama de gordura." resolucao="10 × 9 = 90 kcal." />
+
+## A lei de Hess
+
+Pela lei de Hess, o ΔH de uma reação é o **mesmo**, quer ela aconteça em uma etapa só, quer em várias. Então, se você conhece o ΔH das etapas, pode **somá-las** para achar o ΔH total, como peças de um quebra-cabeça.
+
+Regras para montar o quebra-cabeça:
+
+- Se **inverter** uma etapa, **troque o sinal** do ΔH.
+- Se **multiplicar** uma etapa por um número, **multiplique** o ΔH também.
+- Some as etapas: o que aparece dos dois lados se cancela.
+
+<Brincando titulo="Lei de Hess: subir o prédio de escada ou de elevador">
+
+Você vai do térreo ao 10º andar. Pode ir de elevador direto, de escada, ou subir até o 15º e descer 5 andares. Qualquer que seja o caminho, no fim você subiu **10 andares**. O ganho de altura depende só de onde começou e onde terminou.
+
+O ΔH de uma reação é esse "ganho de altura" de energia. Por isso dá para chegar a ele somando etapas, mesmo que a reação de verdade nunca passe por elas.
+
+</Brincando>
+
+<ExemploResolvido titulo="Calcule o ΔH de C + ½ O₂ → CO, sabendo: (1) C + O₂ → CO₂, ΔH = −394 kJ; (2) CO + ½ O₂ → CO₂, ΔH = −283 kJ.">
+  <Passo>Queremos CO como **produto**. Na etapa (2), ele é reagente: **inverta** a (2): CO₂ → CO + ½ O₂, ΔH = **+283 kJ**.</Passo>
+  <Passo>Some com a (1): C + O₂ + CO₂ → CO₂ + CO + ½ O₂.</Passo>
+  <Passo>Cancele o CO₂ dos dois lados e meio O₂: sobra **C + ½ O₂ → CO**.</Passo>
+  <Passo>ΔH = −394 + 283 = **−111 kJ**. Essa reação é difícil de medir direto, porque o carbono tende a virar CO₂: a lei de Hess resolve. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A → B tem ΔH = −40 kJ e B → C tem ΔH = −25 kJ. Qual o ΔH de A → C, em kJ? (Responda com o sinal.)" resposta="-65" dica="Some as etapas." resolucao="−40 + (−25) = −65 kJ." />
+
+## Energia no dia a dia
+
+- **Bolsas quentes e frias:** dissolução de cloreto de cálcio (quente) e de nitrato de amônio (fria). Outras bolsas quentes usam pó de ferro enferrujando devagar.
+- **Combustíveis:** o **poder calorífico** diz quanta energia cada quilo libera ao queimar. O hidrogênio tem o maior por massa, mas é difícil de guardar.
+- **Corpo humano:** a respiração celular é a "queima" lenta da comida. O que não é gasto vira reserva (gordura).
+- **Construção:** o cimento esquenta ao endurecer, porque as reações com a água são exotérmicas.
+
+<Exercicio enunciado="A queima de 1 kg de um combustível libera 46.000 kJ. Quantos kJ libera a queima de 250 g?" resposta="11500" dica="250 g é um quarto de quilo." resolucao="46.000 ÷ 4 = 11.500 kJ." />
+
+<Aprofundar titulo="Entalpia de formação: a tabela que resolve tudo">
+
+Os químicos criaram uma tabela muito útil: a **entalpia de formação** (ΔHf) de cada substância, que é o ΔH para formar 1 mol dela a partir dos seus elementos na forma mais estável. Por convenção, elementos como O₂, H₂ e C (grafite) têm ΔHf = 0. Com essa tabela, qualquer ΔH sai de uma conta só:
+
+**ΔH = soma dos ΔHf dos produtos − soma dos ΔHf dos reagentes**
+
+Exemplo: CH₄ (ΔHf = −75) + 2 O₂ (0) → CO₂ (−394) + 2 H₂O líquida (2 × −286). ΔH = (−394 − 572) − (−75) = **−891 kJ**, muito perto do valor medido para a queima do metano. É a lei de Hess aplicada de um jeito organizado.
+
+</Aprofundar>
+
+<Aprofundar titulo="Por que algumas reações endotérmicas acontecem sozinhas?">
+
+Se a natureza "prefere" perder energia, por que o nitrato de amônio se dissolve sozinho, absorvendo calor? Porque a energia não é o único fator: há também a **entropia**, uma medida da "desordem" ou do número de jeitos de arrumar as partículas. Quando o sal se dissolve, íons presos num cristal arrumadinho se espalham pela água: a desordem aumenta muito. Esse ganho de desordem compensa o custo de energia. A combinação dos dois fatores se chama **energia livre de Gibbs**, assunto estudado no ensino superior.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Rótulos de alimentos:** o valor energético em kcal e kJ.
+- **Escolha de combustível:** o poder calorífico ajuda a comparar gás, etanol, gasolina e lenha.
+- **Primeiros socorros:** bolsas frias em pancadas, bolsas quentes em dores musculares.
+- **Indústria:** reações muito exotérmicas precisam de resfriamento, ou fogem do controle.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Um processo exotérmico:',
+    opcoes: ['Libera calor para o ambiente', 'Absorve calor do ambiente', 'Não troca calor'],
+    correta: 0,
+    explicacao: 'O ambiente esquenta.',
+  },
+  {
+    enunciado: 'Por que o suor refresca?',
+    opcoes: ['A evaporação é endotérmica e tira calor da pele', 'Porque o suor é gelado', 'Porque a água é exotérmica'],
+    correta: 0,
+    explicacao: 'Para evaporar, a água precisa de calor, que vem da pele.',
+  },
+  {
+    enunciado: 'ΔH negativo indica uma reação:',
+    opcoes: ['Exotérmica', 'Endotérmica', 'Que não acontece'],
+    correta: 0,
+    explicacao: 'Os produtos têm menos energia que os reagentes.',
+  },
+  {
+    enunciado: 'Se uma reação tem ΔH = −100 kJ, a reação inversa tem:',
+    opcoes: ['ΔH = +100 kJ', 'ΔH = −100 kJ', 'ΔH = 0'],
+    correta: 0,
+    explicacao: 'Inverter troca o sinal.',
+  },
+  {
+    enunciado: 'Quebrar uma ligação química:',
+    opcoes: ['Sempre custa energia', 'Sempre libera energia', 'Não envolve energia'],
+    correta: 0,
+    explicacao: 'Formar ligações é que libera.',
+  },
+  {
+    enunciado: 'Por que o gás de cozinha precisa de uma faísca para queimar?',
+    opcoes: ['Para vencer a energia de ativação', 'Porque a reação é endotérmica', 'Para criar o oxigênio'],
+    correta: 0,
+    explicacao: 'Depois de começar, o calor da própria chama mantém a reação.',
+  },
+  {
+    enunciado: 'Quanto calor é preciso para aquecer 100 g de água em 10 °C?',
+    opcoes: ['1.000 cal', '10 cal', '100 cal'],
+    correta: 0,
+    explicacao: 'q = 100 × 1 × 10.',
+  },
+  {
+    enunciado: 'Quantas kcal, aproximadamente, há em 1 g de gordura?',
+    opcoes: ['9', '4', '1'],
+    correta: 0,
+    explicacao: 'Carboidratos e proteínas têm cerca de 4.',
+  },
+  {
+    enunciado: 'O que diz a lei de Hess?',
+    opcoes: ['O ΔH total não depende do caminho, só do começo e do fim', 'Toda reação libera calor', 'O calor sempre vai do frio para o quente'],
+    correta: 0,
+    explicacao: 'Por isso dá para somar etapas.',
+  },
+  {
+    enunciado: 'Quebrar custa 300 kJ e formar libera 450 kJ. ΔH?',
+    opcoes: ['−150 kJ', '+150 kJ', '+750 kJ'],
+    correta: 0,
+    explicacao: '300 − 450 = −150: exotérmica.',
+  },
+  {
+    enunciado: 'Na bolsa fria, a dissolução do nitrato de amônio é:',
+    opcoes: ['Endotérmica', 'Exotérmica', 'Nuclear'],
+    correta: 0,
+    explicacao: 'Absorve calor da água e da pele.',
+  },
+  {
+    enunciado: 'Quem mediu o calor de um porquinho-da-índia num calorímetro de gelo?',
+    opcoes: ['Lavoisier e Laplace', 'Hess e Joule', 'Atwater'],
+    correta: 0,
+    explicacao: 'Em 1782 e 1783, mostrando que respirar é uma combustão lenta.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Exo e endo:** exotérmico libera calor (o ambiente esquenta); endotérmico absorve (o ambiente esfria).
+- **Entalpia:** ΔH = H dos produtos − H dos reagentes. Negativo: exotérmico. Positivo: endotérmico.
+- **Regras do ΔH:** multiplicou a equação, multiplica o ΔH; inverteu, troca o sinal.
+- **Ligações:** quebrar custa, formar rende. ΔH ≈ energia para quebrar − energia ao formar.
+- **Ativação:** o "morro" que toda reação precisa vencer para começar.
+- **Calorimetria:** q = m × c × ΔT; a água tem c = 1 cal/(g·°C).
+- **Alimentos:** 4 kcal/g (carboidratos e proteínas) e 9 kcal/g (gorduras). Caloria de rótulo é kcal.
+- **Lei de Hess:** o ΔH não depende do caminho; somam-se etapas.
+
+**Um pouco de história.** Lavoisier e Laplace mediram o calor de um porquinho-da-índia num calorímetro de gelo em 1782 e 1783 e concluíram que respirar é queimar devagar. Hess mostrou em 1840 que o calor de uma reação não depende do caminho, e Atwater mediu a energia dos alimentos nos anos 1890.
+
+</Resumo>
+
+Uma reação pode ser muito exotérmica e, mesmo assim, acontecer devagar, como a ferrugem. Para entender o que deixa uma reação rápida ou lenta, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

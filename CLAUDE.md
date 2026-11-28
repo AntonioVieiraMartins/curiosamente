@@ -35,7 +35,7 @@ Cinco áreas (cada uma é uma linha ou mais no mapa, em `src/conteudo/indice.ts`
 
 5. **Física** (pedido do dono): do movimento ao universo. Grupos: Movimento, Forças e energia, Calor e ondas, Eletricidade e magnetismo, Física moderna. Pastas em `src/conteudo/fisica/<id>/`, usando `fis(...)` no índice.
 
-As cápsulas de Biologia, Química e Física já estão **listadas no mapa como "em breve"** (a página mostra um rascunho). Para escrever uma, siga "Para criar uma cápsula nova" e marque `estado: 'pronta'`. Ciência de Dados virou o **Módulo 5 da Computação** (pedido do dono): 8 cápsulas "em breve" com `trilha: 'ciencia-de-dados'` no índice, a escrever aos poucos.
+Biologia e Química estão **completas** (todas as cápsulas prontas; a Biologia ganhou também "Rins e excreção" e "Ossos e músculos"). As cápsulas de Física que faltam estão **listadas no mapa como "em breve"** (a página mostra um rascunho). Para jogos de classificar dentro das cápsulas, reaproveite a simulação genérica `ClassificarCasos` (recebe `titulo`, `categorias` e `casos`). Para escrever uma, siga "Para criar uma cápsula nova" e marque `estado: 'pronta'`. Ciência de Dados virou o **Módulo 5 da Computação** (pedido do dono): 8 cápsulas "em breve" com `trilha: 'ciencia-de-dados'` no índice, a escrever aos poucos.
 A estrutura permite adicionar áreas novas sem refazer nada: crie a linha em `linhas`, a área em `areas` e um helper como `bio(...)`.
 
 ### Inspirações (o que pegamos de cada uma)

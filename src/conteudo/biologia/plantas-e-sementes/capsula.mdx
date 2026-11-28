@@ -1,0 +1,489 @@
+import CauleQueSegueALuz from '../../../components/simulacoes/CauleQueSegueALuz'
+import GerminacaoDaSemente from '../../../components/simulacoes/GerminacaoDaSemente'
+import AneisDoTronco from '../../../components/simulacoes/AneisDoTronco'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Plant, Embryophyte, Flowering plant, Gymnosperm, Theophrastus, Rudolf Jakob Camerarius, The Power of Movement in Plants, Auxin, Frits Warmolt Went, Judean date palm, Pollination, Seed dispersal, Double fertilization, Dendrochronology). As simulações são ilustrativas, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Plante um feijão de cabeça para baixo. A raiz vai sair para cima? Não: ela faz uma curva e desce. O caulezinho também faz a curva, mas para cima. A semente, sem olhos e sem cérebro, **sabe onde é o chão**.
+
+E não é só isso. Uma planta num vaso perto da janela se **entorta** em direção à luz. Uma semente pode ficar **anos** guardada e, quando encontra água, acordar como se nada tivesse acontecido.
+
+<Palpite
+  chave="inicial"
+  pergunta="Um feijão no algodão molhado, dentro de um armário escuro, vai germinar?"
+  opcoes={['Não: sem luz, nenhuma semente germina', 'Sim: ele usa a reserva da própria semente, mas a planta cresce fraca e amarelada', 'Só se tiver adubo']}
+/>
+
+Nesta cápsula você vai conhecer os **quatro grandes grupos** de plantas, as **partes** de uma planta e o que cada uma faz, como a **flor** vira **fruto** e **semente**, como as sementes **viajam** e **germinam**, e como as plantas "sentem" a luz e a gravidade.
+
+</Etapa>
+
+<Etapa id="historia">
+
+As plantas parecem paradas, e por isso por muito tempo foram tratadas como "coisas". Descobrir que elas têm sexo, movimentos e hormônios levou séculos.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 300 a.C.', texto: 'Teofrasto, aluno de Aristóteles, escreve obras sobre as plantas e ganha o apelido de "pai da botânica".' },
+  { ano: '1665', texto: 'Robert Hooke vê "celas" numa fatia de cortiça e cria a palavra célula.' },
+  { ano: '1694', texto: 'Rudolf Camerarius mostra, com experimentos, que as plantas têm partes masculinas e femininas.' },
+  { ano: '1753', texto: 'Carl Lineu publica a classificação das plantas com nomes de duas palavras.' },
+  { ano: '1880', texto: 'Charles Darwin e o filho Francis mostram que é a ponta do broto que percebe a luz.' },
+  { ano: '1898', texto: 'Sergei Navashin descobre a dupla fecundação das plantas com flores.' },
+  { ano: '1928', texto: 'Frits Went isola a substância que faz o caule se curvar: a auxina.' },
+  { ano: '2005', texto: 'Uma semente de tamareira de cerca de 2 mil anos, achada em Israel, germina.' },
+]} />
+
+## Teofrasto e o jardim de Atenas
+
+Quando Aristóteles morreu, seu aluno **Teofrasto** herdou a escola e um **jardim** em Atenas. Ali ele observou e descreveu cerca de 500 tipos de plantas: como germinam, de que solo gostam, quais servem de remédio. Ele já separava árvores, arbustos e ervas e notou diferenças entre sementes que hoje chamamos de monocotiledôneas e dicotiledôneas. Por isso é chamado de **pai da botânica**.
+
+## Darwin, o filho e as tampinhas
+
+No fim da vida, **Charles Darwin**, o da evolução, passou anos estudando plantas com o filho **Francis**. Num dos experimentos, cultivaram brotos de alpiste no escuro e acenderam uma luz de lado: os brotos se curvaram para ela. Depois, **cobriram só a pontinha** de alguns brotos com tampinhas escuras. Esses **não se curvaram**, embora a curva aconteça mais embaixo. Conclusão de 1880: a ponta percebe a luz e manda um "aviso" para baixo. Em 1928, o holandês **Frits Went** isolou esse aviso: um hormônio, a **auxina**.
+
+## A semente de Matusalém
+
+Nos anos 1960, arqueólogos acharam sementes de tamareira nas ruínas de **Massada**, uma fortaleza antiga em Israel. Em 2005, uma cientista plantou três delas. Uma germinou. A datação mostrou que a semente tinha cerca de **2 mil anos**. A plantinha ganhou o apelido de **Matusalém**, o personagem bíblico que teria vivido muitos séculos, e hoje é uma palmeira adulta.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Planta é quem faz a própria comida
+
+As <Termo cor="verde">plantas</Termo> são seres **pluricelulares** que fazem **fotossíntese**: usam a luz, a água e o gás carbônico para fabricar açúcar (você viu isso na cápsula Fotossíntese). Suas células têm **parede de celulose** e **cloroplastos**. Elas não andam, mas crescem a vida toda, em direção à luz e à água.
+
+## 2. Quatro grupos, quatro invenções
+
+As plantas surgiram na água e foram conquistando a terra firme aos poucos. Cada grande grupo trouxe uma **novidade**:
+
+1. **Briófitas** (musgos): pequenas e sem vasos. Precisam de umidade e de água para a reprodução.
+2. **Pteridófitas** (samambaias): ganharam **vasos condutores**, os "canos" que levam água, e puderam crescer mais.
+3. **Gimnospermas** (pinheiros, araucária): ganharam a **semente**, que protege o embrião e o deixa esperar o momento certo. A semente fica "nua", sem fruto em volta.
+4. **Angiospermas** (plantas com flores): ganharam a **flor** e o **fruto**, que protege a semente e ajuda a espalhá-la. São quase 9 em cada 10 espécies de plantas.
+
+<Brincando titulo="Os grupos de plantas: a mudança de casa">
+
+Imagine uma família que morava num barco (as algas, na água) e quer ir morar no deserto. Os **musgos** só conseguiram ir até a beira do rio: sem encanamento, precisam de chão molhado. As **samambaias** instalaram **canos** (os vasos) e foram mais longe, mas ainda precisam de água para os filhos nascerem.
+
+Os **pinheiros** inventaram uma **mala de viagem** para os filhos: a semente, que aguenta seca e espera. E as **plantas com flores** ainda contrataram **entregadores** (abelhas, passarinhos, morcegos) e embrulharam a mala num **presente** (o fruto), para que alguém a levasse para longe.
+
+</Brincando>
+
+## 3. As partes de uma planta com flor
+
+- **Raiz:** fixa a planta e **absorve** água e sais minerais do solo.
+- **Caule:** sustenta e **transporta**: o xilema leva água para cima, o floema leva açúcar para todo lado.
+- **Folha:** é a **fábrica** da fotossíntese e o lugar das trocas de gases.
+- **Flor:** é o órgão da **reprodução**.
+- **Fruto:** vem da flor, protege as sementes e ajuda a espalhá-las.
+- **Semente:** guarda o **embrião** e uma reserva de comida.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Um broto recebe luz só do lado direito. Para onde ele vai se curvar?"
+  opcoes={['Para a esquerda, fugindo da luz', 'Para a direita, em direção à luz', 'Não se curva, só cresce reto']}
+  correta={1}
+  explicacao="A auxina se acumula no lado escuro, que cresce mais depressa. O lado escuro fica mais comprido e empurra o caule para o lado da luz."
+>
+
+Escolha de onde vem a luz, passe os dias e depois teste a tampinha de Darwin:
+
+<CauleQueSegueALuz />
+
+Agora monte o experimento do feijão no algodão: tire a água, o ar, a luz ou mude a temperatura.
+
+<GerminacaoDaSemente />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Não: sem luz, nenhuma semente germina', 'Sim: ele usa a reserva da própria semente, mas a planta cresce fraca e amarelada', 'Só se tiver adubo']}
+  correta={1}
+  seAcertou="Isso: o feijão germina no escuro usando a reserva da semente, mas sem luz a planta não faz fotossíntese e não se sustenta."
+  seErrou="O feijão germina no escuro: para isso ele precisa de água, ar e temperatura adequada, e usa a comida guardada na semente. Sem luz, porém, a plantinha cresce fina e amarelada e acaba morrendo."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Os quatro grupos de plantas
+
+| Grupo | Vasos condutores | Semente | Flor e fruto | Exemplos |
+|---|---|---|---|---|
+| **Briófitas** | não | não | não | musgos, hepáticas |
+| **Pteridófitas** | sim | não | não | samambaias, avencas, cavalinhas |
+| **Gimnospermas** | sim | sim (nua) | não (têm cones, as "pinhas") | pinheiro, araucária, sequoia, cicas |
+| **Angiospermas** | sim | sim (dentro do fruto) | sim | feijão, laranjeira, ipê, grama, orquídea |
+
+Sem vasos, as **briófitas** levam a água de célula em célula, devagar, e por isso ficam baixinhas, rentes ao chão úmido. As **pteridófitas** já têm vasos e podem ser grandes: algumas samambaias viram árvores de vários metros. As briófitas e as pteridófitas se espalham por **esporos**, pozinhos que aparecem, por exemplo, em pontinhos marrons embaixo das folhas da samambaia.
+
+O **pinhão**, que se come nas festas juninas, é a **semente** da araucária, e não um fruto: gimnospermas não têm fruto.
+
+<ExemploResolvido titulo="Uma planta tem vasos condutores e sementes, mas não tem flores nem frutos. A que grupo ela pertence?">
+  <Passo>Tem vasos: não é briófita.</Passo>
+  <Passo>Tem semente: não é pteridófita.</Passo>
+  <Passo>Não tem flor nem fruto: não é angiosperma.</Passo>
+  <Passo>Sobra o grupo das **gimnospermas**, como o pinheiro. ✓</Passo>
+</ExemploResolvido>
+
+<ClassificarCasos
+  titulo="A que grupo pertence esta planta?"
+  categorias={['Briófita', 'Pteridófita', 'Gimnosperma', 'Angiosperma']}
+  casos={[
+    { nome: 'Musgo no muro úmido', certa: 0, explica: 'Sem vasos, baixinho e dependente de umidade.' },
+    { nome: 'Samambaia de vaso', certa: 1, explica: 'Tem vasos, mas se reproduz por esporos, sem semente.' },
+    { nome: 'Araucária (o pinheiro-do-paraná)', certa: 2, explica: 'Tem semente (o pinhão), mas não tem fruto.' },
+    { nome: 'Pé de feijão', certa: 3, explica: 'Tem flor, e a vagem é o fruto que guarda as sementes.' },
+    { nome: 'Grama do jardim', certa: 3, explica: 'Parece não ter flor, mas tem flores pequeninas, sem pétalas coloridas.' },
+    { nome: 'Avenca', certa: 1, explica: 'É uma pteridófita, parente das samambaias.' },
+    { nome: 'Sequoia gigante', certa: 2, explica: 'Uma das maiores árvores do mundo, com cones e sementes nuas.' },
+  ]}
+/>
+
+<Exercicio enunciado="Quantos dos quatro grupos de plantas produzem sementes?" resposta="2" dica="Gimnospermas e..." resolucao="Dois: gimnospermas e angiospermas." />
+
+<Exercicio enunciado="O pinhão é um fruto (1) ou uma semente (2)?" resposta="2" dica="A araucária é uma gimnosperma." resolucao="Semente (2). Gimnospermas não formam frutos." />
+
+## Raiz: a âncora e a bomba
+
+A raiz cresce **para baixo** e para os lados, prende a planta e absorve água e sais minerais. Perto da ponta, ela tem milhares de **pelos absorventes**, finíssimos, que aumentam muito a área de contato com o solo, do mesmo jeito que os alvéolos aumentam a área do pulmão.
+
+Há dois tipos principais:
+
+- **Pivotante:** uma raiz principal grossa, com raízes menores saindo dela. Comum nas dicotiledôneas, como o feijão e a cenoura (que é uma raiz pivotante cheia de reserva).
+- **Fasciculada:** um tufo de raízes finas e parecidas, sem uma principal. Comum nas monocotiledôneas, como a grama, o milho e o arroz.
+
+Algumas raízes têm tarefas especiais: as **tuberosas** guardam reserva (mandioca, batata-doce), as **aéreas** pegam umidade do ar (orquídeas) e as **respiratórias** saem da lama para cima, buscando ar, no mangue.
+
+<Brincando titulo="Pelos da raiz: a toalha felpuda">
+
+Por que a toalha de banho é felpuda? Porque os milhares de fiozinhos aumentam a **área** que encosta na pele, e ela seca muito mais. Uma toalha lisa, do mesmo tamanho, enxugaria mal.
+
+Os pelos absorventes da raiz são a parte felpuda da toalha: com eles, a raiz "encosta" em muito mais solo e puxa muito mais água. Por isso, ao mudar uma planta de vaso, é bom levar o torrão de terra junto: arrancar a raiz no seco quebra esses pelinhos.
+
+</Brincando>
+
+<Exercicio enunciado="A mandioca é uma raiz tuberosa (1) ou um caule (2)?" resposta="1" dica="Ela guarda reserva e cresce para baixo, como raiz." resolucao="Raiz tuberosa (1). A batata-inglesa, ao contrário, é um caule (tubérculo)." />
+
+## Caule: o elevador da seiva
+
+O caule sustenta as folhas e as flores e faz a ligação entre a raiz e o resto da planta. Por dentro, ele tem dois tipos de "canos":
+
+- **Xilema:** leva a **seiva bruta** (água e sais minerais) da raiz **para cima**, até as folhas. Suas células são mortas, como canos ocos.
+- **Floema:** leva a **seiva elaborada** (água com o açúcar feito nas folhas) para todas as partes que precisam, inclusive para baixo, até a raiz.
+
+O que puxa a água para cima, às vezes por dezenas de metros? Principalmente a **transpiração**: a água evapora pelos estômatos das folhas, e cada molécula que sai puxa a próxima, como uma corrente. Numa árvore grande, um dia quente pode fazer subir centenas de litros de água.
+
+<Brincando titulo="Xilema e transpiração: o canudinho da árvore">
+
+Quando você toma suco de canudinho, não empurra o suco por baixo: você **puxa** por cima. A árvore faz igual. As folhas são a boca: a água evapora por elas, e isso puxa a água de baixo pelo xilema, que é o canudinho.
+
+O floema é outro canudinho, mas que leva o **suco doce** (o açúcar) da folha para onde a planta precisa: os frutos, as raízes, os brotos novos.
+
+</Brincando>
+
+Alguns caules não parecem caules: a **batata-inglesa** é um caule subterrâneo cheio de reserva (tem "olhos", que são gemas, de onde saem brotos). O **cacto** tem o caule verde e gordo, que faz fotossíntese e guarda água, e as folhas viraram **espinhos**. A **cebola** é um caule bem curtinho cercado de folhas cheias de reserva.
+
+### Os anéis do tronco
+
+Em lugares com estações bem marcadas, uma árvore forma, por ano, uma camada nova de xilema embaixo da casca. No corte do tronco, cada camada aparece como um **anel**. Contando os anéis, descobre-se a **idade** da árvore. Anéis largos indicam anos bons, com chuva; anéis estreitos, anos secos ou frios. Nos trópicos, onde as estações são menos marcadas, os anéis podem ser menos nítidos.
+
+<AneisDoTronco />
+
+<ExemploResolvido titulo="Uma árvore cortada em 2020 tinha 85 anéis. Em que ano, mais ou menos, ela começou a crescer?">
+  <Passo>Cada anel é um ano de crescimento.</Passo>
+  <Passo>85 anéis = cerca de 85 anos.</Passo>
+  <Passo>2020 − 85 = **1935**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um tronco tem 47 anéis. Quantos anos, aproximadamente, tem a árvore?" resposta="47" dica="Um anel por ano." resolucao="Cerca de 47 anos." />
+
+<Exercicio enunciado="A batata-inglesa é uma raiz (1) ou um caule (2)?" resposta="2" dica="Ela tem 'olhos', que são gemas de onde saem brotos." resolucao="Caule (2): é um caule subterrâneo, o tubérculo." />
+
+## Folha: a fábrica
+
+A folha tem uma parte achatada, o **limbo**, que pega bastante luz, e um cabinho, o **pecíolo**. Por dentro, as células cheias de cloroplastos fazem fotossíntese, e os **estômatos** controlam a entrada de gás carbônico e a saída de vapor de água (detalhes em Fotossíntese). As **nervuras** são o xilema e o floema chegando a cada pedaço da folha.
+
+## Monocotiledôneas e dicotiledôneas
+
+As angiospermas se dividem em dois grandes grupos, conforme o número de **cotilédones**, as "folhas de reserva" do embrião, que se veem quando o feijão abre ao meio.
+
+| | Monocotiledôneas | Dicotiledôneas (eudicotiledôneas) |
+|---|---|---|
+| Cotilédones na semente | 1 | 2 |
+| Nervuras da folha | **paralelas** (como riscos de caderno) | **ramificadas**, em rede |
+| Raiz | fasciculada | pivotante |
+| Peças da flor | em múltiplos de 3 | em múltiplos de 4 ou 5 |
+| Exemplos | milho, arroz, trigo, cana, grama, banana, orquídea, coqueiro | feijão, soja, laranja, rosa, ipê, café, girassol |
+
+<ExemploResolvido titulo="Uma folha tem nervuras paralelas e a flor tem 6 pétalas. É mono ou dicotiledônea?">
+  <Passo>Nervuras paralelas são típicas das **monocotiledôneas**.</Passo>
+  <Passo>6 pétalas é múltiplo de 3 (3 × 2 = 6), outro sinal de monocotiledônea.</Passo>
+  <Passo>É uma **monocotiledônea**, como o lírio. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos cotilédones tem a semente do feijão?" resposta="2" dica="Abra um feijão de molho: ele se separa em duas metades." resolucao="Dois: o feijão é dicotiledônea." />
+
+## A flor: o órgão da reprodução
+
+Uma flor completa tem quatro conjuntos de peças, de fora para dentro:
+
+1. **Sépalas** (o cálice): folhinhas verdes que protegem o botão.
+2. **Pétalas** (a corola): coloridas e perfumadas, atraem os polinizadores.
+3. **Estames** (a parte **masculina**): cada um tem uma **antera**, que produz o **pólen**. Dentro do grão de pólen estão os gametas masculinos.
+4. **Pistilo** (ou carpelo, a parte **feminina**): tem o **estigma** no alto (que é pegajoso e recebe o pólen), um tubo chamado **estilete** e, embaixo, o **ovário**, onde ficam os **óvulos**.
+
+Muitas flores têm as duas partes: são **hermafroditas**, como o hibisco e a rosa. Outras plantas têm flores separadas, masculinas e femininas, como o milho e o mamão.
+
+### Polinização
+
+A <Termo cor="amarelo">polinização</Termo> é o transporte do pólen da antera até o estigma. Ela pode ser feita por:
+
+- **Animais:** abelhas, borboletas, beija-flores e morcegos. Flores coloridas, perfumadas e com **néctar** pagam a visita. Cerca de 3 em cada 4 tipos de plantas cultivadas dependem, ao menos em parte, de polinizadores, por isso o sumiço das abelhas preocupa tanto.
+- **Vento:** flores pequenas, sem pétalas vistosas e sem perfume, que soltam **muito** pólen leve, como o milho e a grama. É esse pólen no ar que causa alergias.
+- **Água:** em algumas plantas aquáticas.
+
+<Brincando titulo="Polinização: o entregador que é pago com lanche">
+
+A flor precisa mandar uma encomenda (o pólen) para outra flor, mas não pode sair do lugar. Então contrata um **entregador**: a abelha. O pagamento é um **lanche** (o néctar). O cartaz colorido (as pétalas) e o cheiro mostram onde fica a lanchonete.
+
+Enquanto come, a abelha se suja de pólen e, na próxima flor, deixa um pouco no estigma. A entrega foi feita sem a abelha nem perceber. Flores que usam o vento não pagam ninguém, mas precisam soltar uma quantidade enorme de encomendas, porque a maioria se perde.
+
+</Brincando>
+
+Depois da polinização, o pólen forma um **tubo** que desce pelo estilete até o óvulo, e um gameta masculino fecunda o gameta feminino. Forma-se o **embrião**.
+
+<ExemploResolvido titulo="Uma flor é pequena, verde, sem cheiro e solta muito pólen leve. Quem deve polinizá-la?">
+  <Passo>Ela não tem cor nem perfume para atrair animais.</Passo>
+  <Passo>Solta muito pólen leve, que voa fácil.</Passo>
+  <Passo>A polinização deve ser feita pelo **vento**, como no milho. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos conjuntos de peças tem uma flor completa (sépalas, pétalas, estames e...)?" resposta="4" dica="O último é a parte feminina." resolucao="Quatro: sépalas, pétalas, estames e pistilo." />
+
+## Do ovário ao fruto, do óvulo à semente
+
+Depois da fecundação, a flor muda: as pétalas caem, o **ovário cresce e vira o fruto**, e cada **óvulo vira uma semente**. Por isso, para a botânica, **tomate, pepino, abóbora, berinjela e vagem** são frutos: vieram do ovário e guardam sementes. Já a cenoura (raiz), a alface (folha) e a batata (caule) não são.
+
+Alguns "frutos" vêm de outras partes da flor e são chamados de **pseudofrutos** (falsos frutos). No **caju**, a parte suculenta que se come é o cabinho da flor inchado; o fruto verdadeiro é a **castanha**. No **morango**, a parte vermelha também não é o ovário: os frutos de verdade são os pontinhos amarelos por fora.
+
+<Brincando titulo="Fruto: o embrulho que vem do ovário">
+
+Pense na flor como uma **loja de presentes**. O ovário é a caixa, e os óvulos são os brinquedos lá dentro. Depois da fecundação, a caixa cresce e vira um **embrulho** bonito e saboroso (o fruto), e cada brinquedo vira um presente pronto (a semente).
+
+No caju, a loja fez diferente: quem inchou foi a **prateleira** (o cabinho da flor), e a caixa de verdade ficou pequenininha, pendurada embaixo: a castanha.
+
+</Brincando>
+
+<ExemploResolvido titulo="O tomate é fruto ou legume?">
+  <Passo>Na cozinha, "legume" é um nome popular para vegetais salgados.</Passo>
+  <Passo>Na botânica, o que importa é a origem: o tomate se forma a partir do **ovário** da flor e guarda **sementes**.</Passo>
+  <Passo>Então, botanicamente, o tomate é um **fruto**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No caju, o fruto verdadeiro é a parte suculenta (1) ou a castanha (2)?" resposta="2" dica="O fruto verdadeiro vem do ovário." resolucao="A castanha (2). A parte suculenta é o pedúnculo inchado, um pseudofruto." />
+
+## Sementes que viajam
+
+Se todas as sementes caíssem embaixo da planta-mãe, os filhotes disputariam luz e água com ela. Por isso as plantas desenvolveram jeitos de **espalhar** (dispersar) as sementes:
+
+- **Pelo vento:** sementes leves, com "paraquedas" ou "asas", como as do dente-de-leão, do ipê e da paineira.
+- **Por animais:** frutos carnosos e coloridos são comidos, e as sementes saem nas fezes longe dali, muitas vezes até germinando melhor. Outros têm ganchos que grudam no pelo ou na roupa, como o carrapicho.
+- **Pela água:** o **coco** flutua e atravessa o mar até outra praia.
+- **Pela própria planta:** alguns frutos secam e **estouram**, lançando as sementes longe, como a maria-sem-vergonha.
+
+<ClassificarCasos
+  titulo="Como esta semente se espalha?"
+  categorias={['Vento', 'Animais', 'Água', 'Explosão do fruto']}
+  casos={[
+    { nome: 'Dente-de-leão, com paraquedinhas', certa: 0, explica: 'Os fiozinhos fazem a semente flutuar no vento por longas distâncias.' },
+    { nome: 'Goiaba madura comida por um sabiá', certa: 1, explica: 'As sementes passam pelo intestino da ave e saem longe da árvore.' },
+    { nome: 'Coco caído na praia', certa: 2, explica: 'A casca fibrosa e cheia de ar faz o coco boiar no mar.' },
+    { nome: 'Carrapicho grudado na meia', certa: 1, explica: 'Os ganchinhos prendem no pelo dos animais (e na roupa).' },
+    { nome: 'Semente de ipê com asinhas', certa: 0, explica: 'As asas finas fazem a semente planar.' },
+    { nome: 'Fruto da maria-sem-vergonha que estoura ao toque', certa: 3, explica: 'O fruto seco se abre de repente e atira as sementes.' },
+  ]}
+/>
+
+## A germinação
+
+A semente tem três partes: a **casca** (tegumento), que protege; o **embrião**, a futura planta; e a **reserva** de comida (nos cotilédones ou num tecido próprio). Muitas sementes ficam em **dormência**, como se estivessem "dormindo", até as condições ficarem boas.
+
+Para <Termo cor="verde">germinar</Termo>, a maioria precisa de:
+
+- **Água:** a semente incha, a casca se rompe e as enzimas acordam.
+- **Oxigênio:** o embrião respira para obter energia da reserva.
+- **Temperatura adequada:** nem frio nem calor demais.
+
+A **luz não** é necessária para a maioria das sementes germinar (algumas, como a alface, precisam). Mas, depois que a reserva acaba, a plantinha só sobrevive se fizer fotossíntese. A primeira coisa que sai da semente é a **raiz**, que vai buscar água; depois vem o caule.
+
+<Exercicio enunciado="O que sai primeiro de uma semente que germina? Digite 1 para raiz, 2 para folha ou 3 para flor." resposta="1" dica="A primeira necessidade é água." resolucao="A raiz (1)." />
+
+<Exercicio enunciado="Num experimento, 50 feijões foram postos para germinar e 42 germinaram. Qual foi a porcentagem de germinação?" resposta="84" dica="42 ÷ 50." resolucao="42 ÷ 50 = 0,84, ou 84%." />
+
+## Os movimentos das plantas: tropismos
+
+A planta não anda, mas **cresce em direções**. Crescer em resposta a um estímulo é um <Termo cor="azul">tropismo</Termo>:
+
+- **Fototropismo** (luz): o caule cresce em direção à luz (positivo), e a raiz, em geral, para longe dela.
+- **Gravitropismo** (gravidade): a raiz cresce **para baixo**, a favor da gravidade (positivo), e o caule **para cima** (negativo). É assim que o feijão de cabeça para baixo se endireita.
+- **Tigmotropismo** (toque): gavinhas de maracujá e de chuchu se enrolam no que tocam.
+
+Quem comanda o fototropismo e o gravitropismo é a **auxina**, o hormônio que Went isolou. Ela se acumula de um lado, e esse lado cresce num ritmo diferente, fazendo a curva.
+
+<ExemploResolvido titulo="Um vaso foi deitado de lado. Depois de alguns dias, o que acontece com o caule e a raiz?">
+  <Passo>A gravidade agora puxa "de lado" em relação à planta.</Passo>
+  <Passo>O caule tem gravitropismo **negativo**: faz a curva e volta a crescer **para cima**.</Passo>
+  <Passo>A raiz tem gravitropismo **positivo**: faz a curva e volta a crescer **para baixo**. A planta fica com formato de "L". ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A raiz cresce para baixo por causa da gravidade. Esse gravitropismo é positivo (1) ou negativo (2)?" resposta="1" dica="Ela cresce a favor da gravidade." resolucao="Positivo (1). O do caule, que cresce para cima, é negativo." />
+
+## Os hormônios vegetais
+
+Como você viu em **Hormônios**, as plantas também usam mensageiros químicos:
+
+- **Auxina:** alongamento das células e tropismos. É usada para fazer estacas criarem raiz.
+- **Giberelina:** crescimento do caule e germinação. Usada para fazer uvas sem semente ficarem maiores.
+- **Citocinina:** divisão das células e brotação.
+- **Etileno:** um **gás** que faz os frutos **amadurecerem**. Uma fruta madura solta etileno e acelera as outras: é por isso que bananas embrulhadas em jornal amadurecem mais rápido.
+- **Ácido abscísico:** o hormônio da "espera". Mantém a dormência das sementes e fecha os estômatos na seca.
+
+<Exercicio enunciado="Que hormônio vegetal é um gás e faz os frutos amadurecerem? Digite 1 para auxina, 2 para etileno ou 3 para giberelina." resposta="2" dica="É o que a banana madura solta." resolucao="O etileno (2)." />
+
+<Aprofundar titulo="A dupla fecundação: um espermatozoide para o filho e outro para a merenda">
+
+Nas angiospermas, o tubo de pólen leva **dois** gametas masculinos até o óvulo. Um fecunda a oosfera (o gameta feminino) e forma o **embrião**. O outro se junta a duas outras células do óvulo e forma um tecido de reserva, o **endosperma**, que vai alimentar o embrião. Esse processo, descoberto por Sergei Navashin em 1898, só existe nas plantas com flores.
+
+O endosperma é muito importante para nós: a **farinha de trigo**, o **arroz** branco, o milho de pipoca e a água e a polpa branca do **coco** são, principalmente, endosperma. Boa parte da comida da humanidade é a "merenda" que as plantas preparam para os seus embriões.
+
+</Aprofundar>
+
+<Aprofundar titulo="A alternância de gerações">
+
+O ciclo de vida das plantas tem duas fases que se alternam: uma que produz **esporos** (o esporófito) e outra que produz **gametas** (o gametófito). Nos **musgos**, a fase que você vê, verdinha, é o gametófito, e o esporófito é uma hastezinha que cresce em cima dele. Nas **samambaias**, a planta grande é o esporófito, e o gametófito é uma plaquinha minúscula no chão, que quase ninguém nota. Nas plantas com sementes, o gametófito ficou microscópico: o feminino mora dentro do óvulo, e o masculino é o grão de pólen. A tendência ao longo da evolução foi a fase de esporos ficar cada vez maior e a de gametas, cada vez mais escondida e protegida.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Comida:** arroz, feijão, milho, trigo e soja são sementes ou frutos de angiospermas.
+- **Horta e jardim:** saber qual parte da planta se come (raiz, caule, folha, fruto) ajuda a plantar e colher certo.
+- **Agricultura:** proteger as abelhas é proteger boa parte das colheitas.
+- **Bancos de sementes:** guardam sementes congeladas de milhares de espécies, como uma reserva para o futuro.
+- **Alergia:** o pólen de plantas polinizadas pelo vento, como as gramas, causa rinite em muita gente.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual grupo de plantas NÃO tem vasos condutores?',
+    opcoes: ['Briófitas (musgos)', 'Pteridófitas', 'Angiospermas'],
+    correta: 0,
+    explicacao: 'Sem vasos, os musgos são baixinhos e vivem em lugares úmidos.',
+  },
+  {
+    enunciado: 'Qual foi a grande novidade das gimnospermas?',
+    opcoes: ['A semente', 'A flor', 'O fruto'],
+    correta: 0,
+    explicacao: 'A semente protege o embrião. Flor e fruto vieram com as angiospermas.',
+  },
+  {
+    enunciado: 'O que o xilema transporta?',
+    opcoes: ['Água e sais minerais, da raiz para cima', 'Açúcar das folhas', 'Pólen'],
+    correta: 0,
+    explicacao: 'O floema é que leva o açúcar (a seiva elaborada).',
+  },
+  {
+    enunciado: 'O que mais puxa a água para cima numa árvore alta?',
+    opcoes: ['A transpiração nas folhas', 'O coração da planta', 'A gravidade'],
+    correta: 0,
+    explicacao: 'A água que evapora pelas folhas puxa a coluna de água do xilema, como um canudinho.',
+  },
+  {
+    enunciado: 'Qual é a parte masculina da flor?',
+    opcoes: ['O estame, com a antera que produz pólen', 'O pistilo', 'A sépala'],
+    correta: 0,
+    explicacao: 'O pistilo, com estigma, estilete e ovário, é a parte feminina.',
+  },
+  {
+    enunciado: 'De que parte da flor se forma o fruto?',
+    opcoes: ['Do ovário', 'Da pétala', 'Da antera'],
+    correta: 0,
+    explicacao: 'O ovário cresce e vira fruto; os óvulos viram sementes.',
+  },
+  {
+    enunciado: 'Por que o tomate é considerado fruto pela botânica?',
+    opcoes: ['Vem do ovário da flor e tem sementes', 'Porque é vermelho', 'Porque é doce'],
+    correta: 0,
+    explicacao: 'O critério é a origem, e não o sabor.',
+  },
+  {
+    enunciado: 'Uma folha tem nervuras paralelas. A planta provavelmente é:',
+    opcoes: ['Monocotiledônea', 'Dicotiledônea', 'Briófita'],
+    correta: 0,
+    explicacao: 'Milho, grama e cana têm nervuras paralelas.',
+  },
+  {
+    enunciado: 'Do que a maioria das sementes precisa para germinar?',
+    opcoes: ['Água, oxigênio e temperatura adequada', 'Luz e adubo', 'Só luz'],
+    correta: 0,
+    explicacao: 'A luz é necessária depois, para a planta fazer fotossíntese.',
+  },
+  {
+    enunciado: 'Por que o caule se curva para a luz?',
+    opcoes: ['A auxina se acumula no lado escuro, que cresce mais', 'O lado da luz cresce mais', 'O caule tem músculos'],
+    correta: 0,
+    explicacao: 'O lado escuro fica mais comprido e empurra o caule para a luz.',
+  },
+  {
+    enunciado: 'Que hormônio faz as frutas amadurecerem?',
+    opcoes: ['Etileno', 'Insulina', 'Auxina'],
+    correta: 0,
+    explicacao: 'É um gás: uma fruta madura acelera as vizinhas.',
+  },
+  {
+    enunciado: 'Uma árvore cortada em 2024 tinha 120 anéis. Em que ano, aproximadamente, ela começou a crescer?',
+    opcoes: ['1904', '1924', '2144'],
+    correta: 0,
+    explicacao: '2024 − 120 = 1904.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Quatro grupos:** briófitas (sem vasos), pteridófitas (com vasos, sem semente), gimnospermas (semente nua) e angiospermas (flor e fruto).
+- **Partes:** raiz (absorve), caule (sustenta e transporta), folha (fotossíntese), flor (reprodução), fruto (protege e espalha) e semente (embrião e reserva).
+- **Transporte:** o xilema leva água e sais para cima, puxados pela transpiração; o floema leva o açúcar para todo lado.
+- **Mono e dicotiledôneas:** 1 ou 2 cotilédones, nervuras paralelas ou em rede, raiz fasciculada ou pivotante.
+- **Flor:** sépalas, pétalas, estames (pólen) e pistilo (óvulos). A polinização é feita por animais, vento ou água.
+- **Fruto e semente:** o ovário vira fruto e o óvulo vira semente. Caju e morango são pseudofrutos.
+- **Germinação:** água, oxigênio e temperatura. A raiz sai primeiro.
+- **Tropismos e hormônios:** a auxina curva o caule para a luz e a raiz para baixo; o etileno amadurece os frutos.
+
+**Um pouco de história.** Teofrasto descreveu centenas de plantas por volta de 300 a.C. Camerarius mostrou em 1694 que as plantas têm sexo, Darwin e o filho viram em 1880 que a ponta do broto percebe a luz, e Went isolou a auxina em 1928. Em 2005, uma semente de 2 mil anos germinou.
+
+</Resumo>
+
+As plantas sustentam quase todas as cadeias alimentares e trocam gases com a atmosfera. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

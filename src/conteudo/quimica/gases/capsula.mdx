@@ -1,0 +1,378 @@
+import MoleculasNaCaixa from '../../../components/simulacoes/MoleculasNaCaixa'
+import SeringaDeBoyle from '../../../components/simulacoes/SeringaDeBoyle'
+import BalaoNoFrio from '../../../components/simulacoes/BalaoNoFrio'
+import PanelaDePressao from '../../../components/simulacoes/PanelaDePressao'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Gas, Kinetic theory of gases, Boyle's law, Charles's law, Gay-Lussac's law, Ideal gas law, Dalton's law, Graham's law, Jacques Charles, Atmosphere of Earth, Robert Boyle). Os números das simulações seguem as leis dos gases ideais. */}
+
+<Etapa id="gancho">
+
+Encha um balão de festa e coloque no **freezer**. Meia hora depois, ele está **murcho**. Tire do freezer e deixe no sol: ele **enche de novo**, sem ninguém soprar. Nenhum ar entrou nem saiu.
+
+O ar parece "nada", mas é feito de trilhões de moléculas correndo em todas as direções a centenas de metros por segundo, batendo umas nas outras e nas paredes. E esse movimento invisível obedece a leis bem simples.
+
+<Palpite
+  chave="inicial"
+  pergunta="Por que o balão murcha no freezer?"
+  opcoes={['O ar escapa pelos poros da borracha', 'No frio, as moléculas de ar ficam mais lentas e empurram menos a borracha, e o volume diminui', 'O frio transforma o ar em água']}
+/>
+
+Nesta cápsula você vai entender a **teoria cinética** dos gases, as três grandezas que os descrevem (**pressão, volume e temperatura**), as leis de **Boyle, Charles e Gay-Lussac**, a **equação dos gases ideais** e como tudo isso aparece na panela de pressão, no pneu, no mergulho e no balão de ar quente.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Os gases foram o último estado da matéria a ser entendido: são invisíveis, escapam de qualquer recipiente aberto e parecem não pesar nada. Medi-los exigiu bombas, tubos de vidro e muita coragem.
+
+<LinhaDoTempo marcos={[
+  { ano: '1643', texto: 'Evangelista Torricelli inventa o barômetro de mercúrio e mede a pressão do ar.' },
+  { ano: '1662', texto: 'Robert Boyle mostra que, apertando um gás, a pressão sobe na mesma proporção em que o volume diminui.' },
+  { ano: '1783', texto: 'Jacques Charles sobe num balão cheio de hidrogênio, poucos dias depois do primeiro voo tripulado de balão de ar quente.' },
+  { ano: 'Cerca de 1787', texto: 'Charles observa que os gases se dilatam igualmente com o calor (publicado por Gay-Lussac em 1802).' },
+  { ano: '1801', texto: 'John Dalton mostra que, numa mistura, cada gás exerce sua pressão como se estivesse sozinho.' },
+  { ano: '1834', texto: 'Émile Clapeyron reúne as leis dos gases numa só equação.' },
+  { ano: '1857 a 1860', texto: 'Rudolf Clausius e James Maxwell explicam a pressão e a temperatura pelo movimento das moléculas: é a teoria cinética.' },
+]} />
+
+## O tubo em J de Boyle
+
+O irlandês **Robert Boyle** e seu assistente **Robert Hooke** usaram um tubo de vidro dobrado em forma de **J**, fechado na ponta curta. Despejavam **mercúrio** pela ponta longa, e o mercúrio prendia uma bolha de ar na ponta fechada. Quanto mais mercúrio colocavam, mais o ar era espremido. Em 1662, Boyle publicou o resultado: dobrando a pressão, o volume do ar cai **pela metade**. Triplicando, cai para **um terço**.
+
+## Os balões da corrida de 1783
+
+Em 1783, Paris assistiu a uma disputa no céu. Em novembro, os irmãos **Montgolfier** fizeram subir o primeiro balão de **ar quente** com pessoas a bordo. Dez dias depois, o físico **Jacques Charles** subiu num balão cheio de **hidrogênio**, um gás muito mais leve que o ar. Interessado em balões, Charles estudou como os gases se dilatam com o calor e descobriu que todos se dilatam **na mesma proporção**. Ele não publicou a descoberta; anos depois, o químico **Gay-Lussac** a mediu com mais cuidado e deu o crédito a Charles.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Um gás é um enxame
+
+Num gás, as moléculas estão **muito afastadas** umas das outras (quase tudo é espaço vazio) e se movem **o tempo todo**, em linha reta, até baterem em algo. Por isso os gases:
+
+- **Ocupam todo o recipiente** em que estão, qualquer que seja a forma.
+- **Podem ser comprimidos**: há muito espaço vazio para apertar.
+- **Se espalham** e se misturam sozinhos (a **difusão**): é por isso que o cheiro do bolo chega à sala.
+
+## 2. Pressão, volume e temperatura
+
+Três números descrevem um gás:
+
+- **Volume (V):** o espaço que ele ocupa, o do recipiente.
+- **Pressão (P):** o efeito das **batidas** das moléculas nas paredes. Cada batida é um empurrãozinho; somados, são a pressão. Mede-se em **atm**, em **pascal** (Pa) ou em **mmHg**. A pressão do ar ao nível do mar é **1 atm**.
+- **Temperatura (T):** mede a **agitação** das moléculas. Quanto mais quente, mais rápido elas correm. Nas leis dos gases, a temperatura **sempre** é usada em **kelvin**: K = °C + 273.
+
+<Brincando titulo="Pressão: as bolinhas de pingue-pongue na caixa">
+
+Imagine uma caixa de papelão com dezenas de bolinhas de pingue-pongue pulando sem parar lá dentro. Cada bolinha que bate na parede dá um empurrãozinho. Uma batida sozinha não faz nada, mas milhares por segundo **empurram a caixa para fora**: isso é a pressão.
+
+Se a caixa encolher, as bolinhas batem mais vezes: a pressão sobe. Se as bolinhas ficarem mais rápidas (mais quentes), batem mais vezes e mais forte: a pressão também sobe. Se você colocar mais bolinhas, mesma coisa. As leis dos gases são só essas três ideias, com números.
+
+</Brincando>
+
+## 3. Por que kelvin
+
+O kelvin começa no **zero absoluto** (−273 °C), a temperatura em que as moléculas teriam o mínimo de agitação possível. Nessa escala, "duas vezes mais quente" faz sentido: 600 K é o dobro da agitação de 300 K. Em Celsius, isso não vale: 20 °C não é "o dobro" de 10 °C. Por isso, nas contas de gases, **converta sempre para kelvin**.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Numa caixa fechada, você aquece o gás. O que acontece com as batidas nas paredes?"
+  opcoes={['Ficam menos frequentes', 'Ficam mais frequentes e mais fortes, e a pressão sobe', 'Não mudam']}
+  correta={1}
+  explicacao="Mais temperatura quer dizer moléculas mais rápidas. Elas chegam às paredes mais vezes e com mais força, e a pressão aumenta."
+>
+
+Solte as moléculas e mexa na temperatura:
+
+<MoleculasNaCaixa />
+
+Agora o balão do começo: leve-o ao freezer e ao sol.
+
+<BalaoNoFrio />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['O ar escapa pelos poros da borracha', 'No frio, as moléculas de ar ficam mais lentas e empurram menos a borracha, e o volume diminui', 'O frio transforma o ar em água']}
+  correta={1}
+  seAcertou="Isso: as mesmas moléculas, mais lentas, empurram menos. O balão encolhe e, no calor, volta a crescer. É a lei de Charles."
+  seErrou="O ar não escapou: tanto que o balão volta a encher no calor. No frio, as moléculas ficam mais lentas, empurram menos a borracha, e o volume diminui. É a lei de Charles."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Convertendo temperaturas e pressões
+
+Antes das leis, duas conversões que aparecem o tempo todo:
+
+- **Temperatura:** K = °C + 273. Então 27 °C = 300 K, e 0 °C = 273 K.
+- **Pressão:** 1 atm = 760 mmHg ≈ 101.325 Pa (cerca de 101 kPa).
+
+<Exercicio enunciado="Quanto é 127 °C em kelvin?" resposta="400" dica="Some 273." resolucao="127 + 273 = 400 K." />
+
+<Exercicio enunciado="Quanto é 380 mmHg em atm?" resposta="0,5" dica="1 atm = 760 mmHg." resolucao="380 ÷ 760 = 0,5 atm." />
+
+## Lei de Boyle: apertar o gás
+
+Com a **temperatura constante**, a pressão e o volume são **inversamente proporcionais**: se um dobra, o outro cai pela metade.
+
+**P₁ × V₁ = P₂ × V₂**
+
+<SeringaDeBoyle />
+
+<Brincando titulo="Boyle: o elevador lotado">
+
+Num elevador grande, 10 pessoas ficam à vontade e quase não se esbarram. Se o mesmo grupo entrar num elevador com **metade** do tamanho, os esbarrões dobram: cada um sente o dobro de "pressão" dos vizinhos.
+
+No gás, os "esbarrões" são as batidas nas paredes. Metade do espaço, o dobro de batidas por segundo: o dobro de pressão. Por isso P × V fica igual.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um gás ocupa 10 L a 2 atm. Se o volume passar para 4 L, sem mudar a temperatura, qual será a pressão?">
+  <Passo>Boyle: P₁ × V₁ = P₂ × V₂.</Passo>
+  <Passo>2 × 10 = P₂ × 4, então 20 = P₂ × 4.</Passo>
+  <Passo>P₂ = 20 ÷ 4 = **5 atm**. O volume diminuiu 2,5 vezes, e a pressão aumentou 2,5 vezes. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um gás está a 1 atm em 12 L. Comprimido até 3 L, sem mudar a temperatura, qual será a pressão, em atm?" resposta="4" dica="1 × 12 = P × 3." resolucao="12 ÷ 3 = 4 atm." />
+
+<Exercicio enunciado="Um balão tem 2 L ao nível do mar (1 atm). Num lugar com 0,5 atm, à mesma temperatura, qual será o volume, em litros?" resposta="4" dica="Metade da pressão." resolucao="1 × 2 = 0,5 × V, V = 4 L." />
+
+## Lei de Charles: aquecer com pressão constante
+
+Com a **pressão constante**, o volume é **diretamente proporcional** à temperatura em kelvin:
+
+**V₁ ÷ T₁ = V₂ ÷ T₂**
+
+É a lei do balão no freezer e do **balão de ar quente**: aquecido, o ar de dentro se expande, parte dele sai pela abertura de baixo, e o ar que fica dentro, mais rarefeito, pesa menos que o ar frio de fora. O balão sobe.
+
+<ExemploResolvido titulo="Um balão tem 3 L a 27 °C. Qual o volume a −23 °C, com a mesma pressão?">
+  <Passo>Converta: 27 °C = **300 K**; −23 °C = **250 K**.</Passo>
+  <Passo>Charles: 3 ÷ 300 = V₂ ÷ 250.</Passo>
+  <Passo>V₂ = 3 × 250 ÷ 300 = **2,5 L**. O balão encolheu. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um gás ocupa 4 L a 300 K. A que temperatura, em kelvin, ele ocupará 8 L, com a mesma pressão?" resposta="600" dica="Volume dobra, temperatura em kelvin dobra." resolucao="4 ÷ 300 = 8 ÷ T, T = 600 K." />
+
+## Lei de Gay-Lussac: aquecer com volume constante
+
+Com o **volume constante** (um recipiente rígido), a pressão é **diretamente proporcional** à temperatura em kelvin:
+
+**P₁ ÷ T₁ = P₂ ÷ T₂**
+
+É por isso que **nunca** se deve jogar uma lata de aerossol no fogo: a lata não estica, a temperatura sobe, a pressão dispara e a lata pode explodir. E é por isso que a **panela de pressão** cozinha mais rápido: com a tampa travada, a pressão sobe, e a água só ferve a uma temperatura maior que 100 °C.
+
+<PanelaDePressao />
+
+<ExemploResolvido titulo="Um pneu está a 2 atm numa manhã de 17 °C. Depois de rodar, chega a 47 °C. Qual a nova pressão (supondo o volume constante)?">
+  <Passo>Converta: 17 °C = **290 K**; 47 °C = **320 K**.</Passo>
+  <Passo>Gay-Lussac: 2 ÷ 290 = P₂ ÷ 320.</Passo>
+  <Passo>P₂ = 2 × 320 ÷ 290 ≈ **2,2 atm**. Por isso se calibra o pneu **frio**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um gás num recipiente rígido está a 1 atm e 300 K. Aquecido a 450 K, qual a nova pressão, em atm?" resposta="1,5" dica="450 ÷ 300 = 1,5." resolucao="1 ÷ 300 = P ÷ 450, P = 1,5 atm." />
+
+<Exercicio enunciado="Um mergulhador a 10 m de profundidade sente cerca de 2 atm. Uma bolha de 1 L solta por ele terá quantos litros ao chegar à superfície (1 atm), na mesma temperatura?" resposta="2" dica="Boyle: a pressão cai pela metade." resolucao="2 × 1 = 1 × V, V = 2 L. Por isso o mergulhador sobe soltando o ar." />
+
+<ClassificarCasos
+  titulo="Qual lei explica a situação?"
+  categorias={['Boyle (T constante)', 'Charles (P constante)', 'Gay-Lussac (V constante)']}
+  casos={[
+    { nome: 'Apertar uma seringa tampada fica cada vez mais difícil', certa: 0, explica: 'O volume diminui, a pressão sobe, e a temperatura quase não muda.' },
+    { nome: 'O balão murcha no freezer', certa: 1, explica: 'A borracha mole mantém a pressão quase igual à de fora, e o volume acompanha a temperatura.' },
+    { nome: 'Lata de spray no fogo pode explodir', certa: 2, explica: 'A lata rígida não muda de volume; a pressão sobe com a temperatura.' },
+    { nome: 'As bolhas do mergulhador crescem enquanto sobem', certa: 0, explica: 'A pressão da água diminui perto da superfície, e o volume da bolha aumenta.' },
+    { nome: 'O pneu fica mais cheio depois de rodar no sol', certa: 2, explica: 'O pneu quase não muda de volume; esquentou, e a pressão subiu.' },
+    { nome: 'O balão de ar quente se enche quando o queimador é aceso', certa: 1, explica: 'O ar aquecido se expande, com a pressão igual à de fora.' },
+  ]}
+/>
+
+## A equação geral e a equação dos gases ideais
+
+As três leis cabem numa só, para uma mesma quantidade de gás:
+
+**(P₁ × V₁) ÷ T₁ = (P₂ × V₂) ÷ T₂**
+
+E, para qualquer quantidade, vale a **equação de Clapeyron** (ou dos gases ideais):
+
+**P × V = n × R × T**
+
+onde **n** é o número de mols e **R** é uma constante: **0,082 atm·L/(mol·K)**. Com ela, sai o famoso volume molar: 1 mol a 1 atm e 273 K ocupa V = 0,082 × 273 ≈ **22,4 L**.
+
+<Brincando titulo="PV = nRT: a receita completa do gás">
+
+Pense na equação como uma balança de dois pratos. De um lado, o que o gás **ocupa e empurra** (pressão × volume). Do outro, o que **produz** esse empurrão: **quantas** moléculas há (n) e **quão agitadas** elas estão (T). O R é só o "câmbio" entre as unidades.
+
+Se você coloca mais moléculas ou esquenta, o lado direito pesa mais, e o esquerdo precisa crescer: ou a pressão sobe, ou o volume aumenta.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quantos mols de gás há num botijão de 10 L, a 300 K e 4,92 atm? (R = 0,082)">
+  <Passo>PV = nRT, então n = PV ÷ (RT).</Passo>
+  <Passo>n = (4,92 × 10) ÷ (0,082 × 300) = 49,2 ÷ 24,6.</Passo>
+  <Passo>n = **2 mol**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um gás está a 2 atm, 6 L e 300 K. Se for para 3 atm e 600 K, qual será o volume, em litros?" resposta="8" dica="Use (P₁V₁)/T₁ = (P₂V₂)/T₂." resolucao="(2 × 6) ÷ 300 = (3 × V) ÷ 600. 12 ÷ 300 = 0,04; 0,04 × 600 = 24 = 3V; V = 8 L." />
+
+<Exercicio enunciado="Que volume, em litros, ocupam 2 mol de gás a 1 atm e 273 K? (R = 0,082)" resposta="44,8" dica="V = nRT/P." resolucao="V = 2 × 0,082 × 273 ÷ 1 ≈ 44,8 L." />
+
+## Misturas de gases
+
+O ar é uma **mistura**: cerca de **78% de nitrogênio**, **21% de oxigênio**, quase 1% de argônio e um pouco de gás carbônico. Em 1801, **John Dalton** mostrou que, numa mistura, cada gás exerce a sua **pressão parcial** como se estivesse sozinho, e a pressão total é a **soma** delas.
+
+A pressão parcial de cada gás é a fração dele na mistura vezes a pressão total. Ao nível do mar (1 atm), o oxigênio tem pressão parcial de cerca de 0,21 atm. No alto de uma montanha, onde a pressão total cai, a porcentagem de oxigênio continua 21%, mas a pressão parcial dele diminui, e o corpo recebe menos oxigênio a cada respiração.
+
+<ExemploResolvido titulo="Num lugar alto, a pressão do ar é 0,6 atm. Qual a pressão parcial do oxigênio (21% do ar)?">
+  <Passo>Pressão parcial = fração × pressão total.</Passo>
+  <Passo>0,21 × 0,6 = **0,126 atm**.</Passo>
+  <Passo>É pouco mais da metade dos 0,21 atm do nível do mar: por isso falta fôlego nas montanhas. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa mistura, o N₂ tem pressão parcial de 0,8 atm e o O₂, de 0,2 atm. Qual a pressão total, em atm?" resposta="1" dica="Some as pressões parciais." resolucao="0,8 + 0,2 = 1 atm." />
+
+<Exercicio enunciado="Ao nível do mar (1 atm), qual é a pressão parcial do nitrogênio, que é 78% do ar? Responda em atm." resposta="0,78" dica="Fração × pressão total." resolucao="0,78 × 1 = 0,78 atm." />
+
+## Gases leves e pesados
+
+Na mesma temperatura e pressão, 1 mol de qualquer gás ocupa o mesmo volume. Então o gás com **maior massa molar** é o mais **denso**. O ar tem massa molar média de cerca de **29 g/mol**:
+
+- **Hélio** (4 g/mol) e **hidrogênio** (2 g/mol) são muito mais leves: balões com eles **sobem**.
+- **Gás carbônico** (44 g/mol) é mais pesado: se acumula em lugares baixos, como poços e porões, e pode sufocar quem entra.
+- O **gás de cozinha** (propano e butano, 44 e 58 g/mol) é mais pesado que o ar: num vazamento, ele se acumula **perto do chão**. Já o **gás natural** (metano, 16 g/mol) é mais leve e sobe.
+
+<Exercicio enunciado="O gás de botijão é mais pesado que o ar. Num vazamento, ele se acumula perto do chão (1) ou perto do teto (2)?" resposta="1" dica="Propano e butano têm massa molar maior que 29." resolucao="Perto do chão (1). Abra portas e janelas e não acenda nada." />
+
+<Aprofundar titulo="Por que o cheiro se espalha mais rápido em alguns gases: a lei de Graham">
+
+Na mesma temperatura, as moléculas de gases diferentes têm a mesma energia de movimento média, mas as **leves** correm mais rápido que as pesadas. Em 1846, Thomas Graham mostrou que a velocidade de difusão é **inversamente proporcional à raiz quadrada** da massa molar. O hidrogênio (2) se espalha 4 vezes mais rápido que o oxigênio (32), porque a raiz de 32 ÷ 2 = 16 é 4. Essa diferença foi usada no século XX para separar tipos de urânio para usinas nucleares, fazendo o gás passar milhares de vezes por membranas porosas.
+
+</Aprofundar>
+
+<Aprofundar titulo="Gás ideal e gás real">
+
+As leis desta cápsula valem para um **gás ideal**: moléculas sem tamanho e que não se atraem. Os gases reais chegam muito perto disso em pressões baixas e temperaturas altas, como no ar comum. Mas quando um gás é muito comprimido ou muito resfriado, as moléculas ficam próximas, começam a se atrair e passam a ocupar uma parte do volume. Aí as contas se desviam, e, no limite, o gás vira **líquido**. É assim que se faz o nitrogênio líquido e que o gás do isqueiro fica líquido dentro dele. Em 1873, Johannes van der Waals propôs uma equação com correções para esses dois efeitos.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Pneus:** calibrados frios, porque esquentam e a pressão sobe ao rodar.
+- **Mergulho:** a cada 10 m de profundidade, a pressão sobe cerca de 1 atm. O mergulhador precisa subir devagar e soltar o ar, para o ar dos pulmões não se expandir demais.
+- **Aerossóis e extintores:** gás comprimido empurra o conteúdo para fora; a lata esfria ao ser usada, porque o gás se expande.
+- **Airbag e pneus de avião:** contas de PV = nRT definem quanto gás é preciso.
+- **Previsão do tempo:** áreas de alta e baixa pressão do ar movem os ventos e as chuvas.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é a pressão de um gás, segundo a teoria cinética?',
+    opcoes: ['O efeito das batidas das moléculas nas paredes', 'O peso do gás', 'A cor do gás'],
+    correta: 0,
+    explicacao: 'Milhares de batidas por segundo somam um empurrão.',
+  },
+  {
+    enunciado: 'Por que as leis dos gases usam a temperatura em kelvin?',
+    opcoes: ['Porque o kelvin começa no zero absoluto, e as proporções fazem sentido', 'Porque é mais bonito', 'Porque Celsius não existe nos gases'],
+    correta: 0,
+    explicacao: 'Dobrar a temperatura em kelvin dobra a agitação; em Celsius, não.',
+  },
+  {
+    enunciado: 'Quanto é 0 °C em kelvin?',
+    opcoes: ['273 K', '0 K', '−273 K'],
+    correta: 0,
+    explicacao: 'K = °C + 273.',
+  },
+  {
+    enunciado: 'Pela lei de Boyle, se o volume de um gás cai pela metade (T constante), a pressão:',
+    opcoes: ['Dobra', 'Cai pela metade', 'Não muda'],
+    correta: 0,
+    explicacao: 'P × V fica constante.',
+  },
+  {
+    enunciado: 'Um balão murcha no freezer. Que lei explica?',
+    opcoes: ['Charles (pressão constante)', 'Boyle (temperatura constante)', 'Dalton'],
+    correta: 0,
+    explicacao: 'O volume acompanha a temperatura em kelvin.',
+  },
+  {
+    enunciado: 'Por que não se joga uma lata de spray no fogo?',
+    opcoes: ['A pressão sobe com a temperatura e a lata pode explodir', 'Porque ela apaga o fogo', 'Porque o spray congela'],
+    correta: 0,
+    explicacao: 'Volume constante: a pressão acompanha a temperatura (Gay-Lussac).',
+  },
+  {
+    enunciado: 'Na equação PV = nRT, o que é n?',
+    opcoes: ['O número de mols', 'A pressão', 'O número de átomos por molécula'],
+    correta: 0,
+    explicacao: 'R é a constante (0,082 atm·L/(mol·K)).',
+  },
+  {
+    enunciado: 'Quanto ocupa 1 mol de gás a 1 atm e 273 K?',
+    opcoes: ['Cerca de 22,4 L', '1 L', '273 L'],
+    correta: 0,
+    explicacao: 'V = 0,082 × 273 ≈ 22,4 L.',
+  },
+  {
+    enunciado: 'O que diz a lei de Dalton das pressões parciais?',
+    opcoes: ['A pressão total é a soma das pressões de cada gás', 'Todos os gases têm a mesma pressão', 'A pressão não depende da quantidade'],
+    correta: 0,
+    explicacao: 'Cada gás age como se estivesse sozinho.',
+  },
+  {
+    enunciado: 'Por que balões de hélio sobem?',
+    opcoes: ['O hélio é bem menos denso que o ar', 'O hélio é quente', 'Porque o balão é leve'],
+    correta: 0,
+    explicacao: 'Massa molar 4 contra uns 29 do ar.',
+  },
+  {
+    enunciado: 'Um gás a 300 K e 2 atm é aquecido a 600 K num recipiente rígido. Nova pressão?',
+    opcoes: ['4 atm', '1 atm', '2 atm'],
+    correta: 0,
+    explicacao: 'Temperatura em kelvin dobra, pressão dobra.',
+  },
+  {
+    enunciado: 'Um gás ocupa 6 L a 3 atm. Que volume ocupará a 1 atm (T constante)?',
+    opcoes: ['18 L', '2 L', '6 L'],
+    correta: 0,
+    explicacao: '3 × 6 = 1 × V, V = 18 L.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Gases:** moléculas afastadas, em movimento constante. Ocupam todo o recipiente, são compressíveis e se difundem.
+- **Variáveis:** pressão (batidas nas paredes; 1 atm = 760 mmHg), volume e temperatura (sempre em kelvin: K = °C + 273).
+- **Boyle (T constante):** P₁V₁ = P₂V₂. Apertou, a pressão sobe.
+- **Charles (P constante):** V₁/T₁ = V₂/T₂. Esquentou, o volume cresce.
+- **Gay-Lussac (V constante):** P₁/T₁ = P₂/T₂. Esquentou, a pressão sobe.
+- **Equação geral:** P₁V₁/T₁ = P₂V₂/T₂. **Gases ideais:** PV = nRT, com R = 0,082 atm·L/(mol·K).
+- **Misturas (Dalton):** a pressão total é a soma das parciais. O ar tem 78% de N₂ e 21% de O₂.
+- **Densidade:** gases com massa molar menor que 29 g/mol sobem no ar; maiores, descem.
+
+**Um pouco de história.** Torricelli mediu a pressão do ar em 1643, e Boyle mostrou com um tubo em J, em 1662, que pressão e volume se compensam. Jacques Charles voou num balão de hidrogênio em 1783 e estudou a dilatação dos gases, que Gay-Lussac mediu e publicou em 1802. Clausius e Maxwell explicaram tudo pelo movimento das moléculas.
+
+</Resumo>
+
+Quando os gases reagem, como na queima do gás de cozinha, eles soltam calor. Para entender de onde vem essa energia, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

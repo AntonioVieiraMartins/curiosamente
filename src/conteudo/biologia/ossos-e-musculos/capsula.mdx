@@ -1,0 +1,442 @@
+import AlavancaDoBraco from '../../../components/simulacoes/AlavancaDoBraco'
+import BicepsETriceps from '../../../components/simulacoes/BicepsETriceps'
+import MassaOsseaNaVida from '../../../components/simulacoes/MassaOsseaNaVida'
+import PesoDaMochila from '../../../components/simulacoes/PesoDaMochila'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Human skeleton, Bone, Bone remodeling, Vertebral column, Joint, Skeletal muscle, Sliding filament theory, Andreas Vesalius, Luigi Galvani, Wilhelm Röntgen, Giovanni Alfonso Borelli, Osteoporosis, Delayed onset muscle soreness). As curvas e medidas das simulações são aproximadas, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Um bebê nasce com uns **300 ossos**. Um adulto tem **206**. Ninguém perdeu osso nenhum: no caminho, vários se **juntaram**. E tem mais: o esqueleto que você tem hoje não é o mesmo de dez anos atrás. O osso é **vivo**, e se desmancha e se reconstrói o tempo todo.
+
+Para mover esse esqueleto, você usa mais de **600 músculos**, que fazem algo curioso: eles só sabem **puxar**. Nunca empurram.
+
+<Palpite
+  chave="inicial"
+  pergunta="Para segurar um pacote de 5 kg com o braço dobrado, quanta força o bíceps faz?"
+  opcoes={['Uns 5 kg, o mesmo que o pacote', 'Bem menos que 5 kg, porque o braço ajuda', 'Bem mais: algo como 40 kg']}
+/>
+
+Nesta cápsula você vai conhecer o **esqueleto** e o que ele faz além de sustentar, entender como o osso se **renova**, como funcionam as **articulações**, os **três tipos de músculo** e o truque das **alavancas**, e aprender a cuidar da postura e dos ossos.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Durante mais de mil anos, os médicos estudaram o corpo humano em livros, sem olhar dentro dele. Quando alguém resolveu olhar, os livros estavam errados.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Século II', texto: 'Galeno descreve o corpo humano, mas dissecando principalmente macacos e porcos.' },
+  { ano: '1543', texto: 'Andreas Vesalius publica "Sobre a estrutura do corpo humano", com desenhos de dissecações reais.' },
+  { ano: '1680', texto: 'Giovanni Borelli explica os movimentos do corpo como alavancas, em "Sobre o movimento dos animais".' },
+  { ano: '1780 a 1791', texto: 'Luigi Galvani faz pernas de rã se mexerem com eletricidade.' },
+  { ano: '1895', texto: 'Wilhelm Röntgen descobre os raios X e fotografa os ossos da mão da esposa.' },
+  { ano: '1954', texto: 'Dois grupos de cientistas, ambos com um Huxley, explicam como as fibras do músculo deslizam umas sobre as outras.' },
+]} />
+
+## Vesalius e os erros de mil anos
+
+Por séculos, a anatomia seguiu os livros de **Galeno**, um médico grego do século II. Mas ele quase não pôde dissecar pessoas e descreveu muito do que viu em **macacos e porcos**. Na década de 1530, o jovem professor **Andreas Vesalius**, em Pádua, na Itália, resolveu dissecar corpos humanos ele mesmo, na frente dos alunos. Achou mais de 200 erros. Um exemplo: Galeno dizia que a mandíbula humana era feita de dois ossos, como a de muitos animais; Vesalius mostrou que é **um só**. Em **1543**, publicou um livro enorme com desenhos detalhados de ossos e músculos, e a anatomia nunca mais foi a mesma.
+
+## A mão de Anna
+
+Em novembro de 1895, o físico alemão **Wilhelm Röntgen** estudava tubos de vidro com eletricidade quando notou que uma tela do outro lado da sala brilhava, mesmo com o tubo coberto. Algo invisível atravessava o papelão. Chamou de **raios X** ("X" de desconhecido). Dias depois, pediu à esposa, **Anna Bertha**, que pusesse a mão diante de uma chapa fotográfica. Na imagem apareceram os **ossos** e a **aliança**. Conta-se que ela disse ter visto a própria morte. Em poucos meses, médicos do mundo todo usavam raios X para achar fraturas e balas, e Röntgen ganhou o primeiro Nobel de Física, em 1901.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O que o esqueleto faz
+
+O esqueleto não é só um cabide para o corpo. Ele tem cinco trabalhos:
+
+1. **Sustentar:** dá forma ao corpo e o mantém de pé.
+2. **Proteger:** o crânio guarda o encéfalo, as costelas guardam o coração e os pulmões, a coluna guarda a medula.
+3. **Movimentar:** os músculos puxam os ossos, que funcionam como alavancas.
+4. **Fabricar sangue:** a **medula vermelha**, dentro de alguns ossos, produz as hemácias, os glóbulos brancos e as plaquetas.
+5. **Guardar minerais:** cerca de **99% do cálcio** do corpo fica nos ossos e nos dentes. Quando falta cálcio no sangue, os ossos emprestam.
+
+## 2. O osso é vivo
+
+Por fora, o osso parece uma pedra. Por dentro, ele tem **vasos sanguíneos**, **nervos** (por isso a fratura dói) e células que trabalham sem parar:
+
+- **Osteoclastos:** **desmancham** o osso velho.
+- **Osteoblastos:** **constroem** osso novo, usando cálcio e fosfato.
+
+Essa troca se chama **remodelação**. Cerca de **10%** do esqueleto é renovado por ano, e é por isso que um osso quebrado consegue se emendar.
+
+<Brincando titulo="Remodelação: a estrada sempre em obras">
+
+Pense numa estrada muito usada. Uma equipe vai **arrancando o asfalto gasto** (os osteoclastos), e logo atrás outra equipe vai **pondo asfalto novo** (os osteoblastos). A estrada nunca fecha, mas em alguns anos foi toda refeita.
+
+E as equipes reforçam onde passa mais caminhão: quem pratica esporte com impacto ganha ossos mais fortes nos lugares que mais trabalham. Já astronautas, que flutuam sem peso, perdem osso, porque a "estrada" quase não é usada.
+
+</Brincando>
+
+## 3. Músculos só puxam
+
+Um músculo é feito de fibras que podem **encurtar** (contrair). Ao encurtar, ele puxa o osso ao qual está preso por um **tendão**. Mas ele não consegue se esticar sozinho com força: alguém precisa puxá-lo de volta. Por isso, os músculos que movem os ossos trabalham em **pares opostos**, os **antagônicos**: um dobra, o outro estica.
+
+<Brincando titulo="Músculos antagônicos: as duas cordas da janela">
+
+Imagine uma janela de abrir com **duas cordas**: uma de cada lado. Puxando a da esquerda, a janela abre; para fechar, não adianta "empurrar" a corda da esquerda, porque corda não empurra. É preciso puxar a da direita.
+
+O bíceps e o tríceps são essas cordas. O bíceps puxa e dobra o braço; para esticá-lo, quem trabalha é o tríceps, do outro lado.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Quando você estica o braço depois de dobrá-lo, quem faz a força?"
+  opcoes={['O bíceps, empurrando', 'O tríceps, puxando do outro lado', 'Ninguém: o braço cai sozinho']}
+  correta={1}
+  explicacao="Músculos só puxam. O bíceps dobra; para esticar com força, o tríceps, atrás do braço, contrai e puxa o antebraço de volta. (Com o braço para baixo, a gravidade também ajuda.)"
+>
+
+Dobre e estique o braço e veja qual músculo trabalha:
+
+<BicepsETriceps />
+
+Agora a pergunta do começo: mude o peso e a distância e veja a força que o bíceps precisa fazer.
+
+<AlavancaDoBraco />
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Uns 5 kg, o mesmo que o pacote', 'Bem menos que 5 kg, porque o braço ajuda', 'Bem mais: algo como 40 kg']}
+  correta={2}
+  seAcertou="Isso: o bíceps se prende muito perto do cotovelo, e por isso precisa fazer umas 9 vezes a força do peso na mão."
+  seErrou="O bíceps puxa a uns 4 cm do cotovelo, e o pacote está a uns 35 cm. Pela regra da alavanca, ele precisa fazer umas 9 vezes mais força: perto de 44 kg."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O esqueleto em duas partes
+
+O esqueleto adulto tem **206 ossos**, divididos em dois grupos:
+
+- **Esqueleto axial** (o "eixo" do corpo): **crânio**, **coluna vertebral**, **costelas** e **esterno**. Protege os órgãos mais importantes.
+- **Esqueleto apendicular** (os "apêndices"): os ossos dos **braços** e das **pernas** e as cinturas que os prendem ao eixo, a **escapular** (escápulas e clavículas) e a **pélvica** (os ossos do quadril). É ele que faz a maior parte dos movimentos.
+
+Alguns recordes: o maior osso é o **fêmur**, na coxa, com cerca de um quarto da altura da pessoa. O menor é o **estribo**, na orelha, com uns 3 mm. As **mãos e os pés**, juntos, têm mais da metade dos ossos do corpo: 106 dos 206.
+
+<ExemploResolvido titulo="As mãos têm 54 ossos e os pés têm 52. Que fração dos 206 ossos fica nas mãos e nos pés?">
+  <Passo>Some: 54 + 52 = **106 ossos**.</Passo>
+  <Passo>A fração é 106 ÷ 206 ≈ **0,51**.</Passo>
+  <Passo>Pouco mais de **metade** dos ossos do corpo está nas mãos e nos pés. Isso explica a precisão dos movimentos deles. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um bebê nasce com cerca de 300 ossos, e o adulto tem 206. Quantos 'desapareceram' por terem se juntado?" resposta="94" dica="300 − 206." resolucao="300 − 206 = 94 ossos se fundiram com outros." />
+
+<Exercicio enunciado="O fêmur mede cerca de um quarto da altura. Qual o tamanho aproximado do fêmur de uma pessoa de 1,60 m, em centímetros?" resposta="40" dica="160 ÷ 4." resolucao="160 ÷ 4 = 40 cm." />
+
+### A coluna vertebral
+
+A coluna é uma pilha de **vértebras**, com um canal no meio por onde passa a **medula espinhal**. Entre uma vértebra e outra há os **discos**, almofadas de cartilagem que amortecem os impactos. Vista de lado, ela tem curvas suaves, que funcionam como **molas**.
+
+| Região | Vértebras |
+|---|---|
+| Cervical (pescoço) | 7 |
+| Torácica (costas, presas às costelas) | 12 |
+| Lombar (parte baixa das costas) | 5 |
+| Sacro | 5, fundidas num osso só |
+| Cóccix | 4, fundidas |
+
+As **costelas** são **12 pares**. Elas se prendem às 12 vértebras torácicas atrás e, a maioria, ao **esterno** na frente, formando a caixa torácica.
+
+<Exercicio enunciado="Somando todas as regiões da tabela (7 + 12 + 5 + 5 + 4), quantas vértebras a coluna tem?" resposta="33" dica="Some os cinco números." resolucao="7 + 12 + 5 + 5 + 4 = 33 vértebras (no adulto, o sacro e o cóccix se fundem)." />
+
+## Por dentro de um osso
+
+Um osso longo, como o fêmur, tem:
+
+- O **periósteo**, uma película por fora, com vasos e nervos, que ajuda o osso a crescer em espessura e a se emendar.
+- O **osso compacto**, a camada dura e densa de fora, que aguenta o peso.
+- O **osso esponjoso**, nas pontas, cheio de buraquinhos como uma esponja: leve e resistente.
+- A **medula**: a **vermelha** fabrica o sangue (nas crianças, em quase todos os ossos; nos adultos, principalmente nos ossos chatos, como o esterno, as costelas e o quadril); a **amarela**, no meio dos ossos longos dos adultos, é principalmente gordura.
+
+O osso é uma mistura de **minerais** (cálcio e fosfato), que dão dureza, com uma proteína, o **colágeno**, que dá flexibilidade. Sem o colágeno, o osso quebraria como giz; sem os minerais, dobraria como borracha.
+
+<Brincando titulo="Osso compacto e esponjoso: a ponte de treliça">
+
+Uma ponte de aço não é um bloco maciço: ela é feita de **vigas cruzadas** (treliças), com espaços vazios entre elas. Assim ela fica forte, mas muito mais leve do que se fosse toda cheia.
+
+O osso esponjoso é a treliça do corpo: suas plaquinhas se arrumam nas direções em que o peso empurra. O osso compacto, por fora, é como o tubo de aço da bicicleta: oco e firme. Se os ossos fossem maciços, você seria pesado demais para correr.
+
+</Brincando>
+
+<ExemploResolvido titulo="Por que o osso de uma criança costuma 'entortar' e trincar, em vez de quebrar em pedaços?">
+  <Passo>O osso da criança tem proporcionalmente **mais colágeno** e menos mineral que o do adulto.</Passo>
+  <Passo>O colágeno dá **flexibilidade**: o osso dobra um pouco antes de quebrar.</Passo>
+  <Passo>Por isso são comuns as fraturas "em galho verde", em que o osso trinca de um lado só, como um galho novo dobrado. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Cerca de que porcentagem do cálcio do corpo fica nos ossos e nos dentes?" resposta="99" dica="É quase todo." resolucao="Cerca de 99%." />
+
+<Exercicio enunciado="Se 10% do esqueleto é renovado por ano, em quantos anos, mais ou menos, o esqueleto inteiro é refeito?" resposta="10" dica="100% ÷ 10% por ano." resolucao="100 ÷ 10 = 10 anos." />
+
+## As articulações
+
+<Termo cor="verde">Articulação</Termo> é o ponto em que dois ossos se encontram. Existem três tipos:
+
+- **Fixas** (imóveis): os ossos se encaixam e quase não se mexem, como as **suturas** do crânio. No bebê, elas ainda estão abertas (as "moleiras"), para o crânio passar no parto e o cérebro crescer.
+- **Semimóveis:** se mexem um pouco, como as vértebras, ligadas pelos discos.
+- **Móveis:** se mexem bastante, como o **joelho**, o **ombro** e o **cotovelo**.
+
+Numa articulação móvel, as pontas dos ossos são cobertas de **cartilagem** lisinha, e um líquido, o **líquido sinovial**, lubrifica tudo, como óleo numa dobradiça. Os ossos são presos uns aos outros por **ligamentos**, faixas resistentes. Os músculos se prendem aos ossos por **tendões**. Os dois têm nomes parecidos, mas não confunda: **ligamento liga osso com osso; tendão liga músculo com osso**.
+
+<ClassificarCasos
+  titulo="Que tipo de articulação é esta?"
+  categorias={['Fixa', 'Semimóvel', 'Móvel']}
+  casos={[
+    { nome: 'Entre os ossos do crânio', certa: 0, explica: 'As suturas do crânio do adulto não se mexem.' },
+    { nome: 'Entre duas vértebras', certa: 1, explica: 'O disco permite um movimento pequeno; somando todas, a coluna se curva bastante.' },
+    { nome: 'Joelho', certa: 2, explica: 'Dobra e estica, com cartilagem e líquido sinovial.' },
+    { nome: 'Ombro', certa: 2, explica: 'É a articulação que mais se mexe no corpo, em quase todas as direções.' },
+    { nome: 'Cotovelo', certa: 2, explica: 'Funciona como uma dobradiça.' },
+  ]}
+/>
+
+<ExemploResolvido titulo="Num entorse do tornozelo, o que se machuca: ligamento ou tendão?">
+  <Passo>No entorse, o pé vira de mau jeito e a articulação é forçada além do normal.</Passo>
+  <Passo>Quem segura os ossos da articulação no lugar são os **ligamentos**.</Passo>
+  <Passo>São eles que se esticam demais ou se rompem. Por isso o tornozelo incha e fica instável. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O tendão liga músculo a osso (1) ou osso a osso (2)?" resposta="1" dica="O ligamento é que liga osso a osso." resolucao="Músculo a osso (1)." />
+
+## Os três tipos de músculo
+
+| Tipo | Onde está | Controle | Aparência |
+|---|---|---|---|
+| **Estriado esquelético** | preso aos ossos | **voluntário** (você decide) | listrado, fibras longas com vários núcleos |
+| **Estriado cardíaco** | só no coração | **involuntário** | listrado, fibras ramificadas, nunca se cansa |
+| **Liso** | parede do estômago, intestino, vasos, bexiga, útero | **involuntário** | sem listras, contração lenta e longa |
+
+Os músculos esqueléticos são mais de 600 e formam cerca de **40% do peso** de um adulto. O maior é o **glúteo máximo**, no bumbum, que mantém o corpo de pé e ajuda a subir escadas.
+
+<Exercicio enunciado="Uma pessoa pesa 60 kg. Se 40% do peso são músculos esqueléticos, quantos quilos de músculo ela tem?" resposta="24" dica="0,4 × 60." resolucao="0,4 × 60 = 24 kg." />
+
+<Exercicio enunciado="O músculo do estômago é estriado esquelético (1), cardíaco (2) ou liso (3)?" resposta="3" dica="Você não controla o estômago." resolucao="Liso (3): involuntário e de contração lenta." />
+
+## Como o músculo contrai
+
+Cada fibra muscular é recheada de filamentos de duas proteínas, a **actina** e a **miosina**, arrumadas em fileiras. Quando chega um sinal do nervo, entra **cálcio** na fibra, e as "cabecinhas" da miosina agarram a actina e a **puxam**, como remadores puxando uma corda. Os filamentos **deslizam** uns sobre os outros, e a fibra encurta. Cada puxada gasta **ATP**, a energia que vem da respiração celular.
+
+<Brincando titulo="Actina e miosina: o cabo de guerra com remadores">
+
+Imagine duas fileiras de remadores (a miosina) sentados no meio de duas cordas (a actina), uma de cada lado. A cada remada, eles puxam as duas cordas **para o meio**. As cordas não encolhem: elas **deslizam**, e as pontas se aproximam.
+
+Cada remada gasta um pouco de energia (ATP). Quando o nervo para de mandar o sinal, os remadores soltam a corda, e o músculo relaxa. Se acabar a energia, eles não conseguem nem soltar: é por isso que, depois da morte, os músculos ficam duros.
+
+</Brincando>
+
+<ExemploResolvido titulo="Por que o músculo do atleta treinado cansa menos?">
+  <Passo>O músculo gasta ATP a cada contração, e o ATP vem da respiração celular, que usa oxigênio.</Passo>
+  <Passo>Com o treino, o músculo ganha **mais mitocôndrias** e **mais capilares**, que trazem mais oxigênio.</Passo>
+  <Passo>Ele passa a fazer ATP mais depressa e por mais tempo, e demora mais a cansar. ✓</Passo>
+</ExemploResolvido>
+
+Uma curiosidade: aquela dor muscular **no dia seguinte** a um exercício novo não é causada pelo "ácido lático", como se dizia. Ela vem de **microlesões** nas fibras, que o corpo conserta e, no processo, deixa o músculo mais forte. A **cãibra** é uma contração forte e involuntária, que pode ter várias causas, como cansaço e falta de água e sais.
+
+## Alavancas no corpo
+
+Os ossos são **barras rígidas**, as articulações são os **pontos de apoio** e os músculos fazem a **força**. Juntos, formam <Termo cor="amarelo">alavancas</Termo>. Dependendo da posição das três peças (apoio, força e resistência, que é o peso a mover), há três tipos:
+
+1. **Interfixa** (apoio no meio), como uma gangorra: a **cabeça** sobre a coluna. Os músculos da nuca puxam atrás, o peso do rosto fica na frente, e o apoio está no meio.
+2. **Inter-resistente** (resistência no meio), como um carrinho de mão: **ficar na ponta dos pés**. O apoio são os dedos, o peso do corpo cai no meio do pé, e a panturrilha puxa o calcanhar.
+3. **Interpotente** (força no meio), como uma pinça: o **antebraço**. O apoio é o cotovelo, o bíceps puxa perto dele, e o peso fica na mão, longe.
+
+Na alavanca do antebraço, o músculo precisa fazer **muito mais força** que o peso, porque puxa perto do apoio. A regra é: **força × distância da força = peso × distância do peso**. Em troca, o músculo encurta só um pouquinho e a mão percorre um caminho grande e rápido: é ótima para **velocidade**.
+
+<Brincando titulo="Alavancas: a porta e a maçaneta">
+
+Tente fechar uma porta empurrando bem **perto das dobradiças**: é muito difícil. Agora empurre perto da **maçaneta**, longe delas: fica fácil. Quanto mais longe do apoio você empurra, menos força precisa.
+
+O bíceps está no pior lugar: ele "empurra a porta perto da dobradiça" (perto do cotovelo). Por isso faz tanta força. Mas tem uma vantagem: um movimento pequeno perto da dobradiça faz a ponta da porta andar muito. É assim que você consegue lançar uma bola rápido.
+
+</Brincando>
+
+<ExemploResolvido titulo="O bíceps puxa a 4 cm do cotovelo e você segura 3 kg na mão, a 32 cm. Quanta força o bíceps faz?">
+  <Passo>Use a regra: força × 4 = 3 × 32.</Passo>
+  <Passo>3 × 32 = 96. Então força × 4 = 96.</Passo>
+  <Passo>Força = 96 ÷ 4 = **24 kg** (de força). É 8 vezes o peso, porque 32 ÷ 4 = 8. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O bíceps puxa a 4 cm do cotovelo e você segura 2 kg a 36 cm. Que força (em kg) o bíceps faz?" resposta="18" dica="Força × 4 = 2 × 36." resolucao="2 × 36 = 72; 72 ÷ 4 = 18 kg." />
+
+<ClassificarCasos
+  titulo="Que tipo de alavanca é?"
+  categorias={['Interfixa (apoio no meio)', 'Inter-resistente (peso no meio)', 'Interpotente (força no meio)']}
+  casos={[
+    { nome: 'Cabeça equilibrada sobre a coluna', certa: 0, explica: 'O apoio (a primeira vértebra) fica entre o peso do rosto e a força da nuca.' },
+    { nome: 'Ficar na ponta dos pés', certa: 1, explica: 'Apoio nos dedos, peso do corpo no meio do pé, força da panturrilha no calcanhar.' },
+    { nome: 'Antebraço segurando um copo', certa: 2, explica: 'Apoio no cotovelo, força do bíceps logo depois, peso na mão.' },
+    { nome: 'Gangorra do parquinho', certa: 0, explica: 'O apoio fica bem no meio.' },
+    { nome: 'Carrinho de mão', certa: 1, explica: 'A roda é o apoio, a carga fica no meio e você levanta nas pontas.' },
+    { nome: 'Pinça de pegar gelo', certa: 2, explica: 'Você aperta no meio, o apoio fica numa ponta e o gelo na outra.' },
+  ]}
+/>
+
+## Cuidando dos ossos e dos músculos
+
+### O banco de osso
+
+Até uns **30 anos**, o corpo "deposita" mais osso do que retira, e a massa óssea chega ao **pico**. Depois, retira um pouco mais do que deposita, e a massa cai devagar. Nas mulheres, a queda acelera depois da **menopausa**, quando o estrogênio cai. Se a massa cai demais, os ossos ficam porosos e frágeis: é a <Termo cor="coral">osteoporose</Termo>, que causa fraturas com quedas leves, principalmente no quadril, no punho e nas vértebras.
+
+<MassaOsseaNaVida />
+
+Para encher o banco enquanto é jovem: **cálcio** (leite e derivados, folhas verde-escuras, feijão, sardinha), **vitamina D** (o corpo a fabrica na pele com o **sol**) e **exercícios com impacto**, como correr, pular e dançar. Fumar e o excesso de álcool tiram osso.
+
+<Exercicio enunciado="Até cerca de que idade a massa óssea costuma aumentar e chegar ao pico?" resposta="30" dica="Depois disso, ela cai devagar." resolucao="Até uns 30 anos." />
+
+### Fraturas
+
+Quando um osso quebra, forma-se um coágulo no local, e os osteoblastos começam a construir um "calo" de osso novo, que vai sendo remodelado até ficar quase igual ao original. O **gesso** ou a tala mantém as pontas **paradas e alinhadas** enquanto isso acontece, o que leva, em geral, de 6 a 8 semanas num adulto e menos numa criança. Numa fratura, não tente "ajeitar" o osso: imobilize e procure atendimento.
+
+### Postura e mochila
+
+A coluna aguenta muito, mas não gosta de peso mal distribuído por horas. Recomenda-se que a mochila tenha no máximo cerca de **10% do peso** de quem a carrega, seja usada com as **duas alças**, bem ajustada às costas. Ao levantar algo do chão, **dobre os joelhos** e mantenha as costas retas: assim quem trabalha são as pernas, e não a lombar.
+
+<PesoDaMochila />
+
+<ExemploResolvido titulo="Um aluno pesa 45 kg e a mochila dele pesa 7 kg. Ela está dentro da recomendação?">
+  <Passo>O limite é cerca de 10% do peso do aluno: 10% de 45 = **4,5 kg**.</Passo>
+  <Passo>A mochila tem 7 kg, mais que 4,5 kg.</Passo>
+  <Passo>Está **acima** do recomendado: 7 ÷ 45 ≈ 16% do peso dele. Vale tirar o que não for usado naquele dia. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma estudante pesa 50 kg. Pela regra de 10%, qual o peso máximo recomendado para a mochila dela, em kg?" resposta="5" dica="10% de 50." resolucao="0,1 × 50 = 5 kg." />
+
+<Exercicio enunciado="Um adulto quebrou o braço e o gesso fica 7 semanas. Quantos dias são?" resposta="49" dica="7 × 7." resolucao="7 × 7 = 49 dias." />
+
+<Aprofundar titulo="Por que os astronautas perdem osso?">
+
+No espaço, sem o peso do corpo puxando para baixo, os ossos das pernas e da coluna quase não recebem carga. As células que constroem osso diminuem o ritmo, e as que desmancham continuam. Um astronauta pode perder, a cada mês, cerca de 1% a 1,5% da massa óssea do quadril, o que em meses equivale a anos de envelhecimento na Terra. Para compensar, eles se exercitam umas duas horas por dia na estação espacial, presos a esteiras e aparelhos com elásticos. É a prova de que o osso se adapta ao uso: osso que não trabalha, enfraquece.
+
+</Aprofundar>
+
+<Aprofundar titulo="O mesmo músculo, fibras diferentes">
+
+Os músculos têm dois tipos principais de fibra. As **lentas** (vermelhas) têm muitas mitocôndrias e muito sangue, cansam pouco e são boas para esforço longo, como uma maratona. As **rápidas** (brancas) fazem muita força de uma vez, mas cansam logo, como num salto ou numa corrida de 100 metros. Cada pessoa nasce com uma mistura, e o treino ajusta o desempenho delas. Nas aves, a diferença aparece na cozinha: a coxa do frango, que anda o dia todo, é escura (lenta); o peito, usado em voos curtos de fuga, é claro (rápido).
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Raio X, tomografia e densitometria:** mostram fraturas, articulações e a densidade dos ossos.
+- **Fisioterapia:** recupera músculos e articulações depois de lesões.
+- **Esporte e brincadeiras com impacto:** constroem ossos fortes na infância e na adolescência.
+- **Ergonomia:** cadeiras, mesas e telas na altura certa protegem a coluna de quem estuda e trabalha sentado.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Quantos ossos tem o esqueleto de um adulto?',
+    opcoes: ['206', '300', '600'],
+    correta: 0,
+    explicacao: 'O bebê nasce com uns 300, e vários se fundem com o crescimento.',
+  },
+  {
+    enunciado: 'Qual destas NÃO é uma função do esqueleto?',
+    opcoes: ['Digerir os alimentos', 'Fabricar células do sangue', 'Guardar cálcio'],
+    correta: 0,
+    explicacao: 'A digestão é trabalho do sistema digestório.',
+  },
+  {
+    enunciado: 'Que células constroem osso novo?',
+    opcoes: ['Osteoblastos', 'Osteoclastos', 'Neurônios'],
+    correta: 0,
+    explicacao: 'Os osteoclastos desmancham; os osteoblastos constroem.',
+  },
+  {
+    enunciado: 'Onde fica a medula vermelha que fabrica sangue, num adulto?',
+    opcoes: ['Principalmente nos ossos chatos, como esterno, costelas e quadril', 'No crânio apenas', 'Nos dentes'],
+    correta: 0,
+    explicacao: 'Nas crianças ela está em quase todos os ossos; nos adultos, principalmente nos chatos.',
+  },
+  {
+    enunciado: 'O que é um ligamento?',
+    opcoes: ['Uma faixa que liga osso a osso', 'Uma faixa que liga músculo a osso', 'Um tipo de músculo'],
+    correta: 0,
+    explicacao: 'O tendão é que liga músculo a osso.',
+  },
+  {
+    enunciado: 'Para que serve o líquido sinovial?',
+    opcoes: ['Lubrificar as articulações móveis', 'Fabricar sangue', 'Fazer os músculos contraírem'],
+    correta: 0,
+    explicacao: 'Funciona como óleo numa dobradiça.',
+  },
+  {
+    enunciado: 'Qual músculo é involuntário e nunca descansa?',
+    opcoes: ['O músculo cardíaco', 'O bíceps', 'O glúteo'],
+    correta: 0,
+    explicacao: 'O coração bate sozinho, sem você decidir.',
+  },
+  {
+    enunciado: 'Por que os músculos trabalham em pares antagônicos?',
+    opcoes: ['Porque músculos só puxam, nunca empurram', 'Para gastar menos energia', 'Porque cada osso tem dois músculos iguais'],
+    correta: 0,
+    explicacao: 'Um dobra a articulação, o outro estica.',
+  },
+  {
+    enunciado: 'Que proteínas deslizam umas sobre as outras na contração?',
+    opcoes: ['Actina e miosina', 'Insulina e glucagon', 'Colágeno e queratina'],
+    correta: 0,
+    explicacao: 'As cabeças da miosina puxam a actina, gastando ATP.',
+  },
+  {
+    enunciado: 'O antebraço segurando um peso é uma alavanca:',
+    opcoes: ['Interpotente (força no meio)', 'Interfixa (apoio no meio)', 'Inter-resistente (peso no meio)'],
+    correta: 0,
+    explicacao: 'Apoio no cotovelo, força do bíceps perto dele e peso na mão.',
+  },
+  {
+    enunciado: 'O que mais ajuda a prevenir a osteoporose na velhice?',
+    opcoes: ['Cálcio, vitamina D e exercícios com impacto desde jovem', 'Ficar parado para não gastar o osso', 'Tomar muito refrigerante'],
+    correta: 0,
+    explicacao: 'Quanto mais osso se deposita até os 30 anos, maior a reserva.',
+  },
+  {
+    enunciado: 'O bíceps puxa a 5 cm do cotovelo e há 4 kg na mão, a 30 cm. Qual a força do bíceps?',
+    opcoes: ['24 kg', '4 kg', '120 kg'],
+    correta: 0,
+    explicacao: 'Força × 5 = 4 × 30 = 120, então a força é 120 ÷ 5 = 24 kg.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Esqueleto:** 206 ossos no adulto. Sustenta, protege, movimenta, fabrica sangue (medula vermelha) e guarda cálcio.
+- **Axial e apendicular:** crânio, coluna (33 vértebras) e costelas (12 pares) formam o eixo; braços, pernas e cinturas, os apêndices.
+- **Osso vivo:** osteoclastos desmancham e osteoblastos constroem; cerca de 10% do esqueleto se renova por ano.
+- **Articulações:** fixas, semimóveis e móveis. Cartilagem e líquido sinovial lubrificam; ligamentos ligam osso a osso; tendões ligam músculo a osso.
+- **Músculos:** esquelético (voluntário), cardíaco e liso (involuntários). Actina e miosina deslizam, gastando ATP.
+- **Antagônicos:** músculo só puxa, por isso trabalham em pares, como bíceps e tríceps.
+- **Alavancas:** força × distância da força = peso × distância do peso. O antebraço troca força por velocidade.
+- **Cuidados:** cálcio, vitamina D, sol e exercício até os 30 anos; mochila com até cerca de 10% do peso, nas duas alças.
+
+**Um pouco de história.** Vesalius corrigiu, em 1543, os erros de mil anos de anatomia copiada de animais. Borelli explicou os movimentos como alavancas em 1680, Galvani mexeu pernas de rã com eletricidade, e Röntgen fotografou os ossos da mão da esposa em 1895, com os recém-descobertos raios X.
+
+</Resumo>
+
+Os músculos obedecem aos nervos e gastam a energia que o sangue e os pulmões entregam. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,356 @@
+import TorreDeDestilacao from '../../../components/simulacoes/TorreDeDestilacao'
+import PoderCalorifico from '../../../components/simulacoes/PoderCalorifico'
+import EtanolOuGasolina from '../../../components/simulacoes/EtanolOuGasolina'
+import QueimaDoMetano from '../../../components/simulacoes/QueimaDoMetano'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Fuel, Heat of combustion, Petroleum, Fractional distillation, Octane rating, Ethanol fuel in Brazil, Pró-Álcool, Flexible-fuel vehicle, Biodiesel, Biogas, Hydrogen economy, Edwin Drake, Rudolf Diesel, Petrobras). Poderes caloríficos e emissões são valores aproximados. */}
+
+<Etapa id="gancho">
+
+Um tanque de carro com 40 litros de gasolina guarda a energia de centenas de horas de trabalho pesado de uma pessoa. E ela cabe dentro de um líquido que você segura com uma mão. Como tanta energia fica "presa" num litro de combustível?
+
+E por que, no posto, a gente faz conta para decidir entre **etanol** e **gasolina**? Por que o Brasil é um dos poucos países em que os carros andam com álcool de cana?
+
+<Palpite
+  chave="inicial"
+  pergunta="De onde vem, no fundo, a energia guardada na gasolina e no etanol?"
+  opcoes={['Do calor do interior da Terra', 'Da luz do Sol, captada por plantas e outros seres pela fotossíntese, há muito ou pouco tempo', 'Da eletricidade das refinarias']}
+/>
+
+Nesta cápsula você vai entender o que é um **combustível**, de onde vêm os **fósseis** e os **renováveis**, como o **petróleo** é separado na refinaria, como comparar a **energia** e o **CO₂** de cada um, e por que o etanol brasileiro, o biodiesel e o hidrogênio fazem parte do futuro.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A humanidade começou queimando lenha. A virada para o carvão e depois para o petróleo mudou o mundo, e agora começa outra virada.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Há centenas de milhares de anos', texto: 'Nossos ancestrais passam a controlar o fogo, queimando lenha.' },
+  { ano: 'Séculos 18 e 19', texto: 'O carvão mineral alimenta as máquinas a vapor da Revolução Industrial.' },
+  { ano: '1859', texto: 'Edwin Drake perfura um dos primeiros poços de petróleo comerciais, na Pensilvânia (EUA).' },
+  { ano: '1900', texto: 'Na Exposição de Paris, um motor de Rudolf Diesel é mostrado funcionando com óleo de amendoim.' },
+  { ano: '1953', texto: 'É criada a Petrobras, depois da campanha "O petróleo é nosso".' },
+  { ano: '1975', texto: 'O Brasil lança o Proálcool, para usar etanol de cana no lugar da gasolina importada.' },
+  { ano: '2003', texto: 'Chega ao mercado brasileiro o carro flex, que aceita etanol, gasolina ou qualquer mistura dos dois.' },
+  { ano: '2006', texto: 'São anunciadas as grandes reservas de petróleo do pré-sal, no fundo do mar.' },
+]} />
+
+## A crise que inventou o carro a álcool
+
+Em 1973, os países que mais exportavam petróleo cortaram a produção, e o preço do barril **quadruplicou** em poucos meses. O Brasil importava a maior parte do petróleo que usava, e a conta ficou impagável. Em **1975**, o governo lançou o **Proálcool**: em vez de gasolina, carros movidos a **etanol** feito de **cana-de-açúcar**, uma planta que o país sabia plantar como poucos.
+
+Nos anos 1980, a maioria dos carros novos vendidos no Brasil era a álcool. Depois vieram crises de abastecimento, e muita gente desistiu. A solução veio em **2003**, com o **carro flex**: um sensor e um computador ajustam o motor a qualquer mistura de etanol e gasolina. Hoje, a gasolina vendida no país também leva uma boa parte de etanol misturado.
+
+## O motor que bebia óleo de amendoim
+
+O engenheiro alemão **Rudolf Diesel** criou um motor que não precisava de faísca: o ar, muito comprimido, esquenta tanto que o combustível pega fogo sozinho ao ser injetado. Na Exposição Universal de Paris, em **1900**, um motor desse tipo funcionou com **óleo de amendoim**. Diesel acreditava que óleos vegetais poderiam abastecer motores no futuro. Um século depois, o **biodiesel**, feito de óleos vegetais e gordura animal, passou a ser misturado ao diesel do petróleo em vários países, inclusive no Brasil.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O que é um combustível
+
+Um <Termo cor="coral">combustível</Termo> é uma substância que, ao reagir com o **oxigênio** (a combustão), libera **muita energia** em forma de calor e luz. A maioria tem **carbono e hidrogênio**, e a queima completa forma **gás carbônico e água**:
+
+**combustível + oxigênio → CO₂ + H₂O + energia**
+
+A energia vem das **ligações**: as ligações do CO₂ e da água são mais fortes que as do combustível e do oxigênio, e a diferença sai como calor (você viu isso em Energia nas reações).
+
+## 2. Luz do Sol guardada
+
+Quase toda essa energia veio, um dia, do **Sol**. As plantas usam a luz para fazer açúcar (fotossíntese) e guardam energia nas ligações das suas moléculas.
+
+- **Lenha, etanol e biodiesel** vêm de plantas que cresceram há **poucos anos**: guardam luz do Sol "recente".
+- **Petróleo, gás natural e carvão** vêm de seres vivos (algas, plânctons, florestas) soterrados há **milhões de anos**, que se transformaram com o calor e a pressão da Terra. São luz do Sol "antiga".
+
+<Brincando titulo="Combustíveis: a pilha de luz do Sol">
+
+Pense nas plantas como **carregadores solares**: elas pegam a luz do Sol e a guardam em "pilhas" de açúcar, óleo e madeira. Quando você queima lenha, está gastando a carga que a árvore juntou nos últimos anos.
+
+O petróleo é uma pilha que ficou **milhões de anos** guardada no fundo da Terra. Ela tem muita carga, mas não se recarrega no tempo de uma vida humana. Por isso ele é **não renovável**. Já a cana se recarrega todo ano.
+
+</Brincando>
+
+## 3. Renováveis e fósseis
+
+- **Fósseis (não renováveis):** petróleo e seus derivados (gasolina, diesel, GLP), gás natural, carvão mineral. Levam milhões de anos para se formar.
+- **Renováveis:** etanol, biodiesel, biogás, lenha de reflorestamento, hidrogênio feito com energia limpa. Podem ser repostos em pouco tempo.
+
+O CO₂ que um combustível renovável solta ao queimar foi tirado do ar **pouco tempo antes**, pela planta. O dos fósseis estava **guardado** havia milhões de anos e vai **somar-se** ao que já está no ar, aumentando o efeito estufa.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Qual libera mais energia por quilo ao queimar: a gasolina ou o etanol?"
+  opcoes={['O etanol', 'A gasolina', 'Os dois liberam igual']}
+  correta={1}
+  explicacao="A gasolina libera uns 44 MJ por kg; o etanol, uns 27. O etanol já tem oxigênio na molécula: é como se ele estivesse 'meio queimado'."
+>
+
+Compare a energia e o CO₂ de vários combustíveis:
+
+<PoderCalorifico />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Do calor do interior da Terra', 'Da luz do Sol, captada por plantas e outros seres pela fotossíntese, há muito ou pouco tempo', 'Da eletricidade das refinarias']}
+  correta={1}
+  seAcertou="Isso: o etanol guarda luz do Sol de uma safra de cana; a gasolina, luz do Sol de milhões de anos atrás, captada por seres que viraram petróleo."
+  seErrou="A energia veio do Sol. A cana captou a luz há meses (etanol); os seres que viraram petróleo captaram há milhões de anos (gasolina). O calor da Terra só ajudou a transformar esses restos em petróleo."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O petróleo e a refinaria
+
+O **petróleo** é uma mistura de milhares de hidrocarbonetos, de moléculas pequenas (gases) a enormes (asfalto). Ele se formou a partir de **plânctons e algas** que morreram e se acumularam no fundo de mares antigos, soterrados por camadas de sedimento. Com o calor e a pressão, ao longo de milhões de anos, a matéria orgânica virou petróleo, que fica preso nos poros de certas rochas, como água numa esponja.
+
+Na refinaria, ele é separado por **destilação fracionada**: aquecido a uns 400 °C, vira vapor e sobe por uma torre que vai ficando mais fria para cima. Cada grupo de moléculas condensa num andar, conforme o seu ponto de ebulição.
+
+<TorreDeDestilacao />
+
+<Brincando titulo="Torre de destilação: o prédio dos que se cansam em andares diferentes">
+
+Imagine um prédio em que todos sobem pela escada, mas cada um para quando se cansa. As pessoas leves e agitadas (moléculas pequenas) chegam ao último andar; as mais pesadas param nos andares de baixo. No fim, cada andar tem só um "tipo" de gente.
+
+No petróleo, o "cansaço" é o ponto de ebulição: moléculas grandes condensam logo nos andares quentes de baixo; as pequenas sobem até o topo frio. Cada andar recolhe uma fração.
+
+</Brincando>
+
+<ExemploResolvido titulo="Em que andar da torre sai o diesel, em relação à gasolina: acima ou abaixo?">
+  <Passo>O diesel tem moléculas maiores (14 a 20 carbonos) que a gasolina (5 a 12).</Passo>
+  <Passo>Moléculas maiores têm ponto de ebulição **mais alto**: condensam em andares **mais quentes**.</Passo>
+  <Passo>Os andares quentes ficam **embaixo**. O diesel sai **abaixo** da gasolina. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na torre de destilação, as frações com moléculas menores saem no topo (1) ou embaixo (2)?" resposta="1" dica="Elas fervem a temperaturas mais baixas." resolucao="No topo (1), que é a parte mais fria da torre." />
+
+<Exercicio enunciado="O GLP do botijão é feito principalmente de propano (3 C) e butano (4 C). Ele sai na fração dos gases (1) ou do asfalto (2)?" resposta="1" dica="Moléculas pequenas." resolucao="Dos gases (1)." />
+
+<Exercicio enunciado="O querosene de avião tem moléculas de 10 a 16 carbonos. Ele sai acima (1) ou abaixo (2) da gasolina na torre?" resposta="2" dica="Moléculas maiores condensam em andares mais quentes." resolucao="Abaixo (2), entre a gasolina e o diesel." />
+
+## Comparando combustíveis
+
+Dois números ajudam a comparar:
+
+- **Poder calorífico:** quanta energia sai da queima de 1 kg (em MJ, megajoules). O **hidrogênio** é o campeão (uns 120 MJ/kg), mas é um gás difícil de guardar. Gasolina e diesel ficam perto de 43 a 44; o etanol, uns 27; a lenha seca, uns 15.
+- **CO₂ por energia:** quanto gás carbônico sai para cada MJ produzido. O **gás natural** solta menos CO₂ por MJ que a gasolina, e esta, menos que o carvão.
+
+<ExemploResolvido titulo="Quanta energia sai da queima de 5 kg de gasolina (44 MJ/kg)?">
+  <Passo>Energia = massa × poder calorífico.</Passo>
+  <Passo>5 × 44 = **220 MJ**.</Passo>
+  <Passo>Daria para ferver uns 660 litros de água partindo de 20 °C (cerca de 3 litros por MJ). ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos MJ libera a queima de 2 kg de gás natural (50 MJ/kg)?" resposta="100" dica="2 × 50." resolucao="2 × 50 = 100 MJ." />
+
+<Exercicio enunciado="Quantos kg de lenha (15 MJ/kg) são precisos para liberar a mesma energia de 1 kg de gasolina (45 MJ/kg)?" resposta="3" dica="45 ÷ 15." resolucao="45 ÷ 15 = 3 kg de lenha." />
+
+<Exercicio enunciado="Um fogão gasta 0,5 kg de GLP (46 MJ/kg) num dia. Quantos MJ isso libera?" resposta="23" dica="0,5 × 46." resolucao="0,5 × 46 = 23 MJ." />
+
+## A queima de perto
+
+A equação balanceada mostra quanto CO₂ cada combustível produz. Para o gás natural (metano):
+
+**CH₄ + 2 O₂ → CO₂ + 2 H₂O**
+
+<QueimaDoMetano />
+
+<ExemploResolvido titulo="Quantos kg de CO₂ saem da queima de 1 kg de etanol (C₂H₆O)? (C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O; etanol 46 g/mol, CO₂ 44 g/mol)">
+  <Passo>1 kg de etanol = 1.000 ÷ 46 ≈ **21,7 mol**.</Passo>
+  <Passo>Cada mol de etanol forma **2 mol** de CO₂: 21,7 × 2 = 43,5 mol.</Passo>
+  <Passo>Massa: 43,5 × 44 ≈ **1.910 g**, ou cerca de **1,9 kg de CO₂**. Mais que a massa do etanol, porque o oxigênio do ar entra na conta. ✓</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Quantos kg de CO₂ saem da queima de 16 kg de metano? (CH₄ + 2 O₂ → CO₂ + 2 H₂O)">
+  <Passo>16 kg de metano = 16.000 g ÷ 16 g/mol = **1.000 mol**.</Passo>
+  <Passo>Proporção 1 para 1: formam-se **1.000 mol de CO₂**.</Passo>
+  <Passo>1.000 × 44 g = 44.000 g = **44 kg de CO₂**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Pela proporção do exemplo acima, quantos kg de CO₂ saem da queima de 32 kg de metano?" resposta="88" dica="O dobro de 16 kg." resolucao="O dobro de 44 kg: 88 kg." />
+
+### Combustão incompleta e poluentes
+
+Quando falta oxigênio, a queima é **incompleta** e surgem **monóxido de carbono** (CO, muito tóxico) e **fuligem**. Além disso, os motores e as usinas soltam:
+
+- **Óxidos de nitrogênio (NOx):** formados pelo nitrogênio do ar na temperatura alta do motor. Causam chuva ácida e ajudam a formar o ozônio poluente perto do chão.
+- **Dióxido de enxofre (SO₂):** vem do enxofre que existe no petróleo e no carvão. Causa chuva ácida. Por isso o diesel vendido hoje tem muito menos enxofre do que antigamente.
+- **Material particulado:** partículas finas que entram fundo nos pulmões.
+
+<Exercicio enunciado="Na combustão incompleta, forma-se um gás tóxico, sem cor e sem cheiro. É o CO (1) ou o CO₂ (2)?" resposta="1" dica="Monóxido de carbono." resolucao="CO (1), o monóxido de carbono." />
+
+## O etanol brasileiro
+
+O **etanol** (C₂H₅OH) é feito pela **fermentação** do caldo de cana: leveduras comem o açúcar e soltam etanol e gás carbônico. Depois, ele é **destilado**. O bagaço que sobra é queimado nas usinas para gerar vapor e eletricidade.
+
+No posto, a regra prática diz: **se o etanol custar menos de 70% do preço da gasolina, ele compensa**. O motivo é que um litro de etanol libera menos energia, e o carro anda uns 30% menos com ele.
+
+<EtanolOuGasolina />
+
+<ExemploResolvido titulo="A gasolina custa R$ 6,00 e o etanol R$ 4,50. Qual compensa?">
+  <Passo>Divida: 4,50 ÷ 6,00 = **0,75**, ou 75%.</Passo>
+  <Passo>75% é **maior** que 70%.</Passo>
+  <Passo>A **gasolina** compensa nesse caso. O etanol só compensaria abaixo de 0,70 × 6,00 = **R$ 4,20**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se a gasolina custa R$ 5,00, até que preço (em reais) o etanol compensa pela regra dos 70%?" resposta="3,5" dica="70% de 5." resolucao="0,7 × 5 = R$ 3,50." />
+
+<Exercicio enunciado="Um carro faz 10 km/L com gasolina. Com etanol, rende cerca de 70% disso. Quantos km/L ele faz com etanol?" resposta="7" dica="70% de 10." resolucao="0,7 × 10 = 7 km/L." />
+
+## Biodiesel, biogás e hidrogênio
+
+- **Biodiesel:** feito de **óleos vegetais** (soja, principalmente, no Brasil) ou **gordura animal**, que reagem com um álcool (a **transesterificação**). Sai também **glicerina**. É misturado ao diesel do petróleo.
+- **Biogás:** quando restos de comida, esgoto ou esterco apodrecem **sem oxigênio**, bactérias produzem uma mistura rica em **metano**. Aterros e fazendas podem queimá-lo para gerar energia, em vez de deixar o metano escapar (ele é um gás de efeito estufa muito mais forte que o CO₂).
+- **Hidrogênio:** queima formando **só água**. O problema é produzi-lo: hoje, a maior parte vem do gás natural. O **hidrogênio verde** é feito pela **eletrólise** da água com energia solar ou eólica. Pode ser usado em **células a combustível**, que transformam a reação do hidrogênio com o oxigênio diretamente em eletricidade.
+
+<ClassificarCasos
+  titulo="Renovável ou fóssil?"
+  categorias={['Renovável', 'Fóssil']}
+  casos={[
+    { nome: 'Etanol de cana', certa: 0, explica: 'A cana cresce de novo a cada safra.' },
+    { nome: 'Gasolina', certa: 1, explica: 'Vem do petróleo, formado em milhões de anos.' },
+    { nome: 'Biogás de esterco', certa: 0, explica: 'Vem de restos de seres vivos de agora.' },
+    { nome: 'Carvão mineral', certa: 1, explica: 'Restos de florestas soterradas há centenas de milhões de anos.' },
+    { nome: 'Biodiesel de soja', certa: 0, explica: 'Feito de óleo de uma planta que se replanta.' },
+    { nome: 'Gás natural', certa: 1, explica: 'Encontrado junto com o petróleo.' },
+    { nome: 'GLP do botijão', certa: 1, explica: 'Vem do refino do petróleo e do gás natural.' },
+  ]}
+/>
+
+<Exercicio enunciado="Na transesterificação, além do biodiesel, forma-se qual subproduto? Digite 1 para glicerina, 2 para gasolina ou 3 para carvão." resposta="1" dica="É usada em sabonetes e cosméticos." resolucao="Glicerina (1)." />
+
+<Exercicio enunciado="O hidrogênio verde é produzido por eletrólise (1) ou por destilação do petróleo (2)?" resposta="1" dica="Usa eletricidade para quebrar a água." resolucao="Eletrólise (1), com eletricidade de fontes renováveis." />
+
+<Aprofundar titulo="Octanagem: por que existe gasolina 'aditivada' e 'de alta octanagem'">
+
+Num motor a gasolina, a mistura de ar e combustível é comprimida e depois a **vela** solta uma faísca. Se a mistura pegar fogo **sozinha**, antes da hora, por causa da compressão, acontece a **detonação** (a "batida de pino"), que tira potência e pode danificar o motor. A **octanagem** mede a resistência da gasolina a essa detonação. Moléculas **ramificadas**, como o iso-octano, resistem melhor que as de cadeia reta. O **etanol** tem octanagem alta, e por isso misturá-lo à gasolina ajuda o motor. Motores de alta compressão, mais eficientes, pedem gasolina de octanagem maior.
+
+</Aprofundar>
+
+<Aprofundar titulo="O etanol é mesmo 'neutro' em carbono?">
+
+Na conta simples, o CO₂ que sai do escapamento foi tirado do ar pela cana na safra anterior: o saldo seria zero. Na prática, o ciclo completo tem emissões: o diesel dos tratores e caminhões, os fertilizantes (cuja produção gasta energia e solta óxido nitroso), e, se a cana ocupar o lugar de uma floresta, o carbono que a floresta guardava. Estudos do ciclo de vida mostram que o etanol de cana brasileiro emite **bem menos** que a gasolina, mas não zero. A forma de plantar e onde se planta fazem toda a diferença.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **No posto:** a conta dos 70% e a mistura de etanol na gasolina.
+- **Na cozinha:** o gás de botijão (GLP) ou o gás encanado (natural). Os dois ganham um cheiro artificial para os vazamentos serem percebidos.
+- **Na energia elétrica:** usinas a gás, carvão e bagaço de cana geram parte da eletricidade.
+- **No clima:** a queima de combustíveis fósseis é a principal fonte do CO₂ que aquece o planeta.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é um combustível?',
+    opcoes: ['Uma substância que libera muita energia ao reagir com o oxigênio', 'Qualquer líquido', 'Um gás que apaga o fogo'],
+    correta: 0,
+    explicacao: 'O oxigênio é o comburente.',
+  },
+  {
+    enunciado: 'O que forma a queima completa de um combustível com carbono e hidrogênio?',
+    opcoes: ['CO₂ e água', 'CO e fuligem', 'Oxigênio puro'],
+    correta: 0,
+    explicacao: 'CO e fuligem aparecem na queima incompleta.',
+  },
+  {
+    enunciado: 'Como o petróleo se formou?',
+    opcoes: ['De restos de plânctons e algas soterrados por milhões de anos', 'Do magma dos vulcões', 'Da água do mar evaporada'],
+    correta: 0,
+    explicacao: 'Calor e pressão transformaram a matéria orgânica.',
+  },
+  {
+    enunciado: 'Como a refinaria separa o petróleo?',
+    opcoes: ['Por destilação fracionada, pelos pontos de ebulição', 'Por filtração', 'Com ímãs'],
+    correta: 0,
+    explicacao: 'Cada fração condensa num andar da torre.',
+  },
+  {
+    enunciado: 'Qual combustível tem o maior poder calorífico por quilo?',
+    opcoes: ['Hidrogênio', 'Etanol', 'Lenha'],
+    correta: 0,
+    explicacao: 'Uns 120 MJ/kg, mas é difícil de armazenar.',
+  },
+  {
+    enunciado: 'Por que o etanol libera menos energia por litro que a gasolina?',
+    opcoes: ['Sua molécula já tem oxigênio, está "meio queimada"', 'Porque é feito de cana', 'Porque é mais pesado'],
+    correta: 0,
+    explicacao: 'Por isso o carro anda uns 30% menos com ele.',
+  },
+  {
+    enunciado: 'Gasolina a R$ 6,00 e etanol a R$ 4,00. Qual compensa pela regra dos 70%?',
+    opcoes: ['Etanol (67%)', 'Gasolina', 'Tanto faz'],
+    correta: 0,
+    explicacao: '4 ÷ 6 ≈ 0,67, abaixo de 0,70.',
+  },
+  {
+    enunciado: 'Qual é um combustível renovável?',
+    opcoes: ['Biodiesel', 'Diesel', 'Carvão mineral'],
+    correta: 0,
+    explicacao: 'Feito de óleos vegetais ou gordura animal.',
+  },
+  {
+    enunciado: 'O biogás é rico em qual gás?',
+    opcoes: ['Metano', 'Oxigênio', 'Hélio'],
+    correta: 0,
+    explicacao: 'Bactérias o produzem a partir de restos orgânicos sem oxigênio.',
+  },
+  {
+    enunciado: 'O que é o hidrogênio verde?',
+    opcoes: ['Hidrogênio feito pela eletrólise da água com energia renovável', 'Hidrogênio de cor verde', 'Hidrogênio tirado do petróleo'],
+    correta: 0,
+    explicacao: 'Na queima, forma só água.',
+  },
+  {
+    enunciado: 'Quando o Brasil lançou o Proálcool?',
+    opcoes: ['1975', '2003', '1859'],
+    correta: 0,
+    explicacao: 'Depois da crise do petróleo de 1973. O carro flex veio em 2003.',
+  },
+  {
+    enunciado: 'Quantos MJ libera a queima de 3 kg de diesel (43 MJ/kg)?',
+    opcoes: ['129 MJ', '43 MJ', '46 MJ'],
+    correta: 0,
+    explicacao: '3 × 43 = 129.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Combustível:** reage com oxigênio e libera muita energia; na queima completa forma CO₂ e água.
+- **Origem da energia:** luz do Sol captada por plantas e outros seres, recentemente (renováveis) ou há milhões de anos (fósseis).
+- **Petróleo:** mistura de hidrocarbonetos, separada por destilação fracionada em GLP, gasolina, querosene, diesel, óleos e asfalto.
+- **Comparação:** poder calorífico (hidrogênio 120, gasolina 44, etanol 27, lenha 15 MJ/kg) e CO₂ por energia.
+- **Poluentes:** CO e fuligem (queima incompleta), NOx, SO₂ e partículas.
+- **Etanol:** fermentação da cana. Compensa se custar menos de 70% da gasolina.
+- **Outros renováveis:** biodiesel (transesterificação de óleos), biogás (metano de restos orgânicos) e hidrogênio verde (eletrólise com energia limpa).
+
+**Um pouco de história.** Drake perfurou um dos primeiros poços comerciais de petróleo em 1859, e um motor de Diesel funcionou com óleo de amendoim em 1900. Depois da crise de 1973, o Brasil criou o Proálcool (1975) e, em 2003, o carro flex.
+
+</Resumo>
+
+O CO₂ e os poluentes da queima dos combustíveis mudam o ar, a chuva e o clima. Para entender esses efeitos e o que fazer, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

@@ -20,6 +20,7 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'problema', frente: 'No experimento das agulhas de Buffon, qual a chance de cruzar (agulha do tamanho do espaçamento)?', verso: '2 ÷ π, cerca de 63,7%. Por isso π ≈ 2 × total ÷ cruzaram.' },
   { tipo: 'regra', frente: 'Relação entre ângulo inscrito e ângulo central?', verso: 'No mesmo arco, o inscrito vale a metade do central. Inscrito num semicírculo: 90°.' },
   { tipo: 'definição', frente: 'Reta secante, tangente e externa?', verso: 'Secante corta em 2 pontos (d < r), tangente encosta em 1 ponto (d = r) e é perpendicular ao raio, externa não toca (d > r).' },
+  { tipo: 'conta', frente: 'Área da coroa circular?', verso: 'π × (R² − r²): o círculo grande menos o pequeno. Nunca (R − r)².' },
 ]
 
 export default cartoes

@@ -1,0 +1,413 @@
+import EscalaDePh from '../../../components/simulacoes/EscalaDePh'
+import DiluirOAcido from '../../../components/simulacoes/DiluirOAcido'
+import HortensiaEOSolo from '../../../components/simulacoes/HortensiaEOSolo'
+import RepolhoRoxo from '../../../components/simulacoes/RepolhoRoxo'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: PH, Søren Peter Lauritz Sørensen, Arnold Orville Beckman, Self-ionization of water, Buffer solution, Blood pH / Acid–base homeostasis, Ocean acidification, Hydrangea, Acid rain, Tooth enamel). Os valores de pH das simulações são típicos e aproximados. */}
+
+<Etapa id="gancho">
+
+O suco de limão tem pH perto de **2**. A água pura, **7**. A diferença parece pequena, só 5 pontos. Mas o limão tem **100 mil vezes** mais íons H⁺ que a água.
+
+Isso acontece porque a escala de pH não anda de um em um: cada ponto vale **10 vezes**. É uma escala **logarítmica**, como a dos terremotos. E ela está por toda parte: no seu sangue, na piscina, no xampu, no solo da horta e até na cor das flores.
+
+<Palpite
+  chave="inicial"
+  pergunta="Uma solução tem pH 3 e outra tem pH 6. Quantas vezes mais H⁺ tem a de pH 3?"
+  opcoes={['2 vezes', '3 vezes', '1.000 vezes']}
+/>
+
+Nesta cápsula você vai entender o que o pH **mede**, por que a escala vai de 0 a 14, como fazer as contas com potências de 10, o que é **pOH**, como o corpo **segura** o pH do sangue e onde o pH muda a vida, da cárie à acidificação dos oceanos.
+
+</Etapa>
+
+<Etapa id="historia">
+
+O pH nasceu numa fábrica de **cerveja**, e o primeiro aparelho para medi-lo foi feito para **plantadores de limão**.
+
+<LinhaDoTempo marcos={[
+  { ano: '1664', texto: 'Robert Boyle usa xarope de violeta como indicador de ácidos e bases.' },
+  { ano: '1887', texto: 'Svante Arrhenius explica a acidez pelos íons H⁺ na água.' },
+  { ano: '1909', texto: 'Søren Sørensen, no laboratório da cervejaria Carlsberg, cria a escala de pH.' },
+  { ano: '1934', texto: 'Arnold Beckman inventa um medidor de pH eletrônico, a pedido de produtores de cítricos.' },
+  { ano: 'Anos 1970', texto: 'A chuva ácida vira problema ambiental na Europa e na América do Norte, e o pH da chuva passa a ser medido.' },
+  { ano: '2000 em diante', texto: 'Cientistas medem a queda do pH dos oceanos causada pelo CO₂ do ar.' },
+]} />
+
+## A cervejaria Carlsberg
+
+No começo do século XX, o químico dinamarquês **Søren Sørensen** chefiava o laboratório da cervejaria **Carlsberg**, em Copenhague. Ele estudava as **enzimas** que transformam os grãos em cerveja e percebeu que elas funcionavam bem ou mal conforme a **acidez** do meio.
+
+Para medir a acidez, era preciso escrever números como 0,0000001 mol/L de H⁺, o que era confuso. Em **1909**, Sørensen propôs um atalho: usar só o **expoente**. Em vez de 10⁻⁷, escrever **7**. Nasceu o **pH**. Ninguém sabe ao certo o que o "p" quer dizer: há quem diga "potência", outros "potencial".
+
+## O limão de Beckman
+
+Em 1934, produtores de **laranja e limão** da Califórnia precisavam medir a acidez do suco dos frutos para fabricar um produto, mas os métodos com corantes falhavam no suco colorido. Eles pediram ajuda ao químico **Arnold Beckman**, que montou um aparelho com um eletrodo de vidro e um amplificador: o **pHmetro**. A invenção virou empresa, e o aparelho, peça obrigatória em laboratórios do mundo todo.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O que o pH mede
+
+O <Termo cor="coral">pH</Termo> mede a **quantidade de íons H⁺** numa solução, ou seja, o quanto ela é ácida. Quanto **mais H⁺**, **menor** o pH.
+
+- **pH menor que 7:** ácido.
+- **pH igual a 7:** neutro (a 25 °C).
+- **pH maior que 7:** básico (ou alcalino).
+
+## 2. Cada ponto vale 10 vezes
+
+A concentração de H⁺ costuma ser um número muito pequeno, como 0,001 mol/L. O pH pega só o **expoente** da potência de 10, trocado de sinal:
+
+- [H⁺] = 10⁻¹ mol/L → **pH 1**
+- [H⁺] = 10⁻³ mol/L → **pH 3**
+- [H⁺] = 10⁻⁷ mol/L → **pH 7**
+
+Por isso, **descer 1 ponto** de pH quer dizer **10 vezes mais** H⁺, descer 2 pontos é **100 vezes**, descer 3 pontos é **1.000 vezes**.
+
+<Brincando titulo="pH: o andar do prédio que conta zeros">
+
+Imagine um prédio em que cada andar mostra **quantos zeros** tem a quantidade de H⁺ depois da vírgula. No andar 1 está 0,1; no andar 3 está 0,001; no andar 7, 0,0000001. Quanto **mais alto** o andar, **menos** H⁺, porque há mais zeros.
+
+Subir um andar é dividir por 10. Por isso, quem mora no andar 3 tem **mil vezes** mais H⁺ que quem mora no andar 6: são três andares, três divisões por 10.
+
+</Brincando>
+
+## 3. A água pura também tem H⁺
+
+Mesmo a água pura tem um pouquinho de H⁺ e de OH⁻: de vez em quando, uma molécula de água se quebra em H⁺ e OH⁻. Na água pura, os dois aparecem em quantidades **iguais**, 10⁻⁷ mol/L cada. Por isso ela é **neutra**, com pH 7. Ácido é quando o H⁺ ganha do OH⁻; básico é quando o OH⁻ ganha.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Uma solução de pH 2 é quantas vezes mais ácida que uma de pH 4?"
+  opcoes={['2 vezes', '100 vezes', '4 vezes']}
+  correta={1}
+  explicacao="A diferença é de 2 pontos. Cada ponto vale 10 vezes: 10 × 10 = 100 vezes mais H⁺."
+>
+
+Mexa nos dois pH e compare quanto H⁺ cada amostra tem:
+
+<EscalaDePh />
+
+Agora pegue um ácido e vá diluindo, sempre 10 vezes. Até onde o pH sobe?
+
+<DiluirOAcido />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['2 vezes', '3 vezes', '1.000 vezes']}
+  correta={2}
+  seAcertou="Isso: 3 pontos de diferença são 10 × 10 × 10 = 1.000 vezes mais H⁺."
+  seErrou="Cada ponto de pH vale 10 vezes. De 6 para 3 são 3 pontos: 10 × 10 × 10 = 1.000 vezes mais H⁺."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## A escala de pH
+
+| pH | Exemplo | [H⁺] em mol/L |
+|---|---|---|
+| 1 | suco gástrico do estômago | 10⁻¹ |
+| 2 | suco de limão | 10⁻² |
+| 3 | vinagre, refrigerante | 10⁻³ |
+| 5 | café | 10⁻⁵ |
+| 6 | leite | 10⁻⁶ |
+| 7 | água pura | 10⁻⁷ |
+| perto de 7,4 | sangue | perto de 4 × 10⁻⁸ |
+| 8 | água do mar | 10⁻⁸ |
+| 10 | leite de magnésia | 10⁻¹⁰ |
+| 12 | água sanitária | 10⁻¹² |
+
+A escala costuma ir de **0 a 14**, mas não é um limite obrigatório: ácidos muito concentrados podem ter pH negativo.
+
+Teste algumas dessas amostras com o indicador de repolho roxo:
+
+<RepolhoRoxo />
+
+<ClassificarCasos
+  titulo="Ácido, neutro ou básico?"
+  categorias={['Ácido (pH < 7)', 'Neutro (pH = 7)', 'Básico (pH > 7)']}
+  casos={[
+    { nome: 'Suco de laranja (pH 3,5)', certa: 0, explica: 'Tem ácido cítrico: pH abaixo de 7.' },
+    { nome: 'Água destilada (pH 7)', certa: 1, explica: 'H⁺ e OH⁻ em quantidades iguais.' },
+    { nome: 'Sabonete (pH 9 a 10)', certa: 2, explica: 'Sabões são básicos.' },
+    { nome: 'Sangue (pH 7,4)', certa: 2, explica: 'Levemente básico. Uma variação pequena já é perigosa.' },
+    { nome: 'Chuva comum (pH 5,6)', certa: 0, explica: 'Mesmo sem poluição, o CO₂ do ar deixa a chuva levemente ácida.' },
+    { nome: 'Leite de magnésia (pH 10,5)', certa: 2, explica: 'É uma base, usada como antiácido.' },
+  ]}
+/>
+
+## Fazendo as contas
+
+A definição é **pH = −log[H⁺]**. Quando a concentração é uma potência de 10 "redonda", a conta é só ler o expoente:
+
+<ExemploResolvido titulo="Qual o pH de uma solução com [H⁺] = 0,0001 mol/L?">
+  <Passo>Escreva como potência de 10: 0,0001 = 10⁻⁴ (o 1 está na quarta casa depois da vírgula).</Passo>
+  <Passo>O pH é o expoente com o sinal trocado: **pH = 4**.</Passo>
+  <Passo>4 é menor que 7: a solução é **ácida**. ✓</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Um refrigerante tem pH 3. Qual é a [H⁺]?">
+  <Passo>O pH é o expoente com o sinal trocado, então [H⁺] = 10⁻³ mol/L.</Passo>
+  <Passo>Em número decimal: **0,001 mol/L**.</Passo>
+  <Passo>Confira: 0,001 tem o 1 na terceira casa, e o pH é 3. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o pH de uma solução com [H⁺] = 10⁻⁵ mol/L?" resposta="5" dica="Leia o expoente e troque o sinal." resolucao="pH = 5." />
+
+<Exercicio enunciado="Qual o pH de uma solução com [H⁺] = 0,01 mol/L?" resposta="2" dica="0,01 = 10⁻²." resolucao="0,01 = 10⁻², então pH = 2." />
+
+<Exercicio enunciado="Uma solução tem pH 4 e outra tem pH 7. Quantas vezes mais H⁺ tem a de pH 4?" resposta="1000" dica="3 pontos de diferença: 10 × 10 × 10." resolucao="10³ = 1.000 vezes." />
+
+<Exercicio enunciado="O pH de uma solução caiu de 6 para 5. A quantidade de H⁺ ficou quantas vezes maior?" resposta="10" dica="Um ponto de pH." resolucao="Um ponto a menos = 10 vezes mais H⁺." />
+
+## Diluir e concentrar
+
+Se você **dilui** um ácido forte 10 vezes (por exemplo, 10 mL viram 100 mL com água), a concentração de H⁺ fica 10 vezes menor, e o pH **sobe 1 ponto**. Diluir 100 vezes sobe 2 pontos. Mas diluir um ácido **nunca** o deixa básico: o pH vai se aproximando de 7 e para ali, porque o H⁺ da própria água passa a contar.
+
+<Brincando titulo="Diluição: o suco aguado">
+
+Um copo de suco de limão concentrado é muito azedo. Jogue o suco num jarro 10 vezes maior e complete com água: o azedo diminui muito, porque o mesmo ácido ficou espalhado em mais água.
+
+Se você continuar aguando, o suco vai ficando cada vez mais parecido com água pura, até não dar mais para sentir o limão. Mas ele nunca vai ficar com gosto de sabão: aguar um ácido não o transforma em base.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma solução de HCl tem pH 2. Ela é diluída 1.000 vezes. Qual o novo pH?">
+  <Passo>1.000 = 10³: diluir 1.000 vezes divide o H⁺ por 10³.</Passo>
+  <Passo>Cada divisão por 10 sobe 1 ponto: são 3 pontos a mais.</Passo>
+  <Passo>Novo pH: 2 + 3 = **5**. Continua ácida. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma solução de ácido forte tem pH 1 e é diluída 100 vezes. Qual o novo pH?" resposta="3" dica="100 = 10²." resolucao="Sobe 2 pontos: 1 + 2 = 3." />
+
+## pOH e a regra do 14
+
+Assim como o pH mede o H⁺, o **pOH** mede o OH⁻: pOH = −log[OH⁻]. Na água, a 25 °C, o produto das duas concentrações é sempre o mesmo: **[H⁺] × [OH⁻] = 10⁻¹⁴**. Somando os expoentes, chega-se a uma regra muito útil:
+
+**pH + pOH = 14**
+
+Se uma solução tem muito H⁺ (pH baixo), ela tem pouco OH⁻ (pOH alto), e vice-versa. É uma **gangorra**.
+
+<Brincando titulo="pH e pOH: a gangorra de 14 lugares">
+
+Imagine uma gangorra com 14 lugares no total, divididos entre o time do H⁺ e o time do OH⁻. O número de lugares do time OH⁻ é o pH; o do time H⁺ é o pOH (os nomes se cruzam, como num espelho). Se um lado tem 3 lugares, o outro tem 11. Sempre somam 14.
+
+Na água pura, a gangorra fica equilibrada: 7 de cada lado.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma solução de limpeza tem pOH 3. Qual o pH? Ela é ácida ou básica?">
+  <Passo>Use a regra: pH + pOH = 14.</Passo>
+  <Passo>pH = 14 − 3 = **11**.</Passo>
+  <Passo>11 é maior que 7: a solução é **básica**. Faz sentido: pOH baixo quer dizer muito OH⁻. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma solução tem pH 9. Qual é o pOH dela?" resposta="5" dica="pH + pOH = 14." resolucao="14 − 9 = 5." />
+
+<Exercicio enunciado="Uma solução tem [OH⁻] = 10⁻² mol/L. Qual é o pH dela?" resposta="12" dica="Primeiro o pOH, depois a regra do 14." resolucao="pOH = 2; pH = 14 − 2 = 12." />
+
+## Indicadores e pHmetros
+
+Há três jeitos principais de medir o pH:
+
+- **Indicadores de cor:** substâncias que mudam de cor numa faixa de pH. A **fenolftaleína** muda de incolor para rosa entre 8,2 e 10; o **azul de bromotimol**, de amarelo para azul entre 6 e 7,6; o repolho roxo passa por várias cores.
+- **Papel indicador universal:** uma tira com uma mistura de indicadores, que se compara com uma tabela de cores. É o que se usa em kits de piscina e aquário.
+- **pHmetro:** um aparelho eletrônico com um eletrodo, que mostra o número na tela. É o mais preciso.
+
+<Exercicio enunciado="A fenolftaleína muda de cor numa faixa de pH a partir de 8,2. Numa solução de pH 4, ela fica incolor (1) ou rosa (2)?" resposta="1" dica="4 está longe da faixa de mudança." resolucao="Incolor (1): ela só fica rosa em meio básico, acima de 8,2." />
+
+## O pH dentro do corpo
+
+O corpo tem regiões com pH muito diferentes, e cada uma precisa ficar na sua faixa:
+
+- **Estômago:** entre 1,5 e 3,5. A acidez ajuda a digerir proteínas e mata micróbios.
+- **Intestino delgado:** perto de 7 a 8. O pâncreas solta **bicarbonato** para neutralizar o ácido que vem do estômago.
+- **Pele:** perto de 5,5, levemente ácida, o que ajuda a proteger contra micróbios.
+- **Sangue:** entre **7,35 e 7,45**. É uma faixa estreitíssima: abaixo de 7,35 é **acidose**, acima de 7,45 é **alcalose**, e as duas podem ser graves.
+
+### As soluções-tampão
+
+Como o sangue segura o pH tão firme, se a gente come, respira e se exercita produzindo ácidos o tempo todo? Com um <Termo cor="azul">tampão</Termo>: uma mistura que **"engole"** pequenas quantidades de ácido ou de base sem deixar o pH mudar muito. No sangue, o principal é o par **ácido carbônico e bicarbonato** (H₂CO₃ e HCO₃⁻). Se entra ácido, o bicarbonato o captura; se entra base, o ácido carbônico a neutraliza. E os pulmões ajudam, soltando mais ou menos CO₂.
+
+<Brincando titulo="Tampão: o goleiro com duas mãos">
+
+Imagine um goleiro com uma luva em cada mão. Se vem uma bola de ácido (H⁺), a luva do bicarbonato a agarra. Se vem uma bola de base (OH⁻), a luva do ácido carbônico a agarra. O placar (o pH) quase não muda.
+
+Mas o goleiro tem limite: se vierem bolas demais de uma vez, ele não segura todas, e o pH dispara. É o que acontece em algumas doenças graves.
+
+</Brincando>
+
+<ExemploResolvido titulo="Por que respirar muito rápido e fundo (hiperventilar) pode deixar o sangue básico demais?">
+  <Passo>O CO₂ no sangue forma ácido carbônico: CO₂ + H₂O → H₂CO₃.</Passo>
+  <Passo>Respirando rápido demais, a pessoa **solta muito CO₂**.</Passo>
+  <Passo>Com menos CO₂, há menos ácido carbônico e menos H⁺: o pH do sangue **sobe**. É a alcalose respiratória, que causa formigamento e tontura. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No estômago, o pH fica entre 1,5 e 3,5. O suco gástrico é ácido (1) ou básico (2)?" resposta="1" dica="Compare com 7." resolucao="Ácido (1): tem ácido clorídrico." />
+
+## Dentes, piscina, solo e oceano
+
+### Cárie
+
+As bactérias da boca comem o açúcar e soltam **ácidos**. Quando o pH na superfície do dente cai abaixo de cerca de **5,5**, o esmalte começa a se **dissolver**. A saliva, que é um tampão, leva de 20 a 40 minutos para trazer o pH de volta. Por isso, beliscar doce o dia inteiro é pior que comer o doce de uma vez: o dente passa mais tempo no "pH perigoso".
+
+### Piscina
+
+A água da piscina deve ficar com pH entre **7,2 e 7,8**. Abaixo disso, irrita os olhos e corrói metais; acima, o cloro perde a força e a água fica turva.
+
+### Solo e flores
+
+Muitas plantas preferem solo levemente ácido; outras, básico. No Brasil, boa parte dos solos é **ácida**, e os agricultores fazem a **calagem**: espalham calcário (CaCO₃) para subir o pH. As **hortênsias** mostram o pH do solo na cor das flores:
+
+<HortensiaEOSolo />
+
+### A acidificação dos oceanos
+
+O mar absorve uma parte do CO₂ que jogamos no ar. O CO₂ dissolvido forma ácido carbônico, e o pH da superfície do oceano caiu de cerca de **8,2 para 8,1** desde a Revolução Industrial. Parece pouco, mas 0,1 ponto quer dizer uns **26% a mais** de H⁺. Corais, ostras e outros animais que fazem casca de carbonato de cálcio sofrem para construí-la.
+
+<ExemploResolvido titulo="Se o pH do oceano caísse de 8,1 para 7,1, quantas vezes mais H⁺ haveria?">
+  <Passo>A diferença é de **1 ponto** inteiro.</Passo>
+  <Passo>Um ponto = **10 vezes** mais H⁺.</Passo>
+  <Passo>Seria uma mudança enorme para a vida marinha. A queda real até hoje foi de 0,1 ponto, mas já tem efeitos. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O sangue normal tem pH entre 7,35 e 7,45. Um exame mostrou pH 7,2. É acidose (1) ou alcalose (2)?" resposta="1" dica="7,2 está abaixo de 7,35." resolucao="Acidose (1): o sangue está ácido demais." />
+
+<Exercicio enunciado="A faixa ideal de pH de uma piscina vai de 7,2 a 7,8. Qual a largura dessa faixa, em pontos de pH?" resposta="0,6" dica="7,8 − 7,2." resolucao="7,8 − 7,2 = 0,6." />
+
+<Exercicio enunciado="Uma horta tem solo de pH 5. O agricultor quer chegar a pH 6. A quantidade de H⁺ do solo precisa ficar quantas vezes menor?" resposta="10" dica="Um ponto de pH." resolucao="Um ponto a mais de pH = 10 vezes menos H⁺." />
+
+<Aprofundar titulo="Quando o pH não é um número redondo">
+
+Nem sempre a concentração é uma potência de 10 exata. Se [H⁺] = 2 × 10⁻³ mol/L, o pH é −log(2 × 10⁻³) = −(log 2 + log 10⁻³) = −(0,30 − 3) = **2,7**. Repare que o pH ficou entre 2 e 3, como esperado: 2 × 10⁻³ está entre 10⁻³ e 10⁻². Para fazer o caminho inverso, [H⁺] = 10⁻ᵖᴴ. Com pH 7,4 (sangue), [H⁺] = 10 elevado a −7,4, que dá cerca de 4 × 10⁻⁸ mol/L. Essas contas usam as propriedades dos logaritmos que você viu na cápsula de Logaritmo.
+
+</Aprofundar>
+
+<Aprofundar titulo="O 7 só é neutro a 25 °C">
+
+A quebra da água em H⁺ e OH⁻ depende da temperatura. A 25 °C, [H⁺] × [OH⁻] = 10⁻¹⁴, e o neutro é pH 7. Na água fervendo, a 100 °C, a água se quebra mais, e o neutro fica perto de **pH 6,1**. Essa água não é ácida: ela continua com H⁺ e OH⁻ iguais. Só o número que marca o "neutro" mudou. Por isso, em medidas precisas, sempre se anota a temperatura.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Xampus e sabonetes "pH neutro" ou "pH balanceado":** próximos do pH da pele, para irritar menos.
+- **Aquário:** cada peixe tem uma faixa de pH preferida.
+- **Laboratórios de análises:** o pH da urina e do sangue ajuda a diagnosticar doenças.
+- **Indústria de alimentos:** o pH controla a conservação. Picles e conservas ácidas estragam menos.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que o pH mede?',
+    opcoes: ['A quantidade de íons H⁺ numa solução', 'A temperatura da água', 'A quantidade de sal'],
+    correta: 0,
+    explicacao: 'Mais H⁺, menor o pH.',
+  },
+  {
+    enunciado: 'Uma solução de pH 3 é:',
+    opcoes: ['Ácida', 'Básica', 'Neutra'],
+    correta: 0,
+    explicacao: 'Abaixo de 7 é ácido.',
+  },
+  {
+    enunciado: 'Uma solução de pH 2 tem quantas vezes mais H⁺ que uma de pH 5?',
+    opcoes: ['1.000', '3', '30'],
+    correta: 0,
+    explicacao: '3 pontos: 10³ = 1.000.',
+  },
+  {
+    enunciado: 'Qual o pH de uma solução com [H⁺] = 10⁻⁸ mol/L?',
+    opcoes: ['8', '−8', '0,8'],
+    correta: 0,
+    explicacao: 'O pH é o expoente com o sinal trocado.',
+  },
+  {
+    enunciado: 'Se pH = 4, qual é o pOH (a 25 °C)?',
+    opcoes: ['10', '4', '18'],
+    correta: 0,
+    explicacao: 'pH + pOH = 14.',
+  },
+  {
+    enunciado: 'Diluir um ácido forte 10 vezes faz o pH:',
+    opcoes: ['Subir 1 ponto', 'Cair 1 ponto', 'Ficar igual'],
+    correta: 0,
+    explicacao: 'O H⁺ fica 10 vezes menos concentrado.',
+  },
+  {
+    enunciado: 'Diluindo muito um ácido, o pH pode passar de 7?',
+    opcoes: ['Não: ele se aproxima de 7, mas não passa', 'Sim, vira base', 'Sim, vai a 14'],
+    correta: 0,
+    explicacao: 'Aguar um ácido não cria OH⁻ a mais.',
+  },
+  {
+    enunciado: 'Qual é a faixa normal do pH do sangue?',
+    opcoes: ['7,35 a 7,45', '1,5 a 3,5', '5 a 6'],
+    correta: 0,
+    explicacao: 'Fora dela, há acidose ou alcalose.',
+  },
+  {
+    enunciado: 'O que é uma solução-tampão?',
+    opcoes: ['Uma mistura que resiste a mudanças de pH', 'Um ácido muito forte', 'Água destilada'],
+    correta: 0,
+    explicacao: 'No sangue, o par ácido carbônico e bicarbonato faz esse papel.',
+  },
+  {
+    enunciado: 'Por que a chuva comum, sem poluição, tem pH perto de 5,6?',
+    opcoes: ['O CO₂ do ar forma ácido carbônico na água', 'Porque tem sal', 'Porque vem do mar'],
+    correta: 0,
+    explicacao: 'Chuva ácida é a que fica abaixo disso, por causa de óxidos de enxofre e de nitrogênio.',
+  },
+  {
+    enunciado: 'Quem criou a escala de pH e onde ele trabalhava?',
+    opcoes: ['Sørensen, na cervejaria Carlsberg', 'Lavoisier, em Paris', 'Arrhenius, num hospital'],
+    correta: 0,
+    explicacao: 'Foi em 1909, estudando enzimas da cerveja.',
+  },
+  {
+    enunciado: 'O pH do oceano caiu de 8,2 para 8,1. O H⁺ aumentou cerca de:',
+    opcoes: ['26%', '1%', '10 vezes'],
+    correta: 0,
+    explicacao: '10 elevado a 0,1 dá cerca de 1,26: uns 26% a mais.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **pH:** mede o H⁺. Menor que 7, ácido; 7, neutro; maior que 7, básico (a 25 °C).
+- **Logarítmico:** pH = −log[H⁺]. Cada ponto a menos é 10 vezes mais H⁺. De pH 6 para pH 3, mil vezes.
+- **Contas:** [H⁺] = 10⁻ᵖᴴ. Com 0,001 mol/L, pH 3.
+- **Diluição:** diluir 10 vezes um ácido forte sobe o pH em 1, mas ele nunca passa de 7.
+- **pOH:** mede o OH⁻. pH + pOH = 14.
+- **Medida:** indicadores (fenolftaleína, repolho), papel universal e pHmetro.
+- **Corpo:** estômago 1,5 a 3,5; sangue 7,35 a 7,45, mantido por tampões (bicarbonato).
+- **Vida:** cárie abaixo de 5,5 no dente; piscina 7,2 a 7,8; calagem dos solos; acidificação dos oceanos.
+
+**Um pouco de história.** Sørensen criou a escala de pH em 1909, no laboratório da cervejaria Carlsberg, para estudar enzimas. Em 1934, Arnold Beckman inventou o pHmetro eletrônico para ajudar produtores de cítricos.
+
+</Resumo>
+
+Ácidos, bases e o pH aparecem em quase toda reação química. Para ver como as substâncias se transformam, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

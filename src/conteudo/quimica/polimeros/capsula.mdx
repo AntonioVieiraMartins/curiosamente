@@ -1,0 +1,397 @@
+import CorrenteDeMonomeros from '../../../components/simulacoes/CorrenteDeMonomeros'
+import AquecerOPlastico from '../../../components/simulacoes/AquecerOPlastico'
+import PontesDeEnxofre from '../../../components/simulacoes/PontesDeEnxofre'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Polymer, Hermann Staudinger, Vulcanization, Charles Goodyear, Bakelite, Polyethylene, Nylon, Wallace Carothers, Polytetrafluoroethylene, Kevlar, Resin identification code, Microplastics, Plastic recycling, Bioplastic). Números de produção e reciclagem são aproximados. */}
+
+<Etapa id="gancho">
+
+Olhe em volta: a capa do celular, a escova de dentes, a sacola, a garrafa de água, a roupa de poliéster, a sola do tênis. Tudo isso é feito de moléculas **gigantes**, formadas por milhares de pedacinhos iguais engatados em fila, como vagões de um trem quilométrico.
+
+E não são só os plásticos. O **amido** do arroz, a **celulose** do papel, as **proteínas** do seu cabelo e o seu **DNA** também são correntes desse tipo. A natureza inventou os polímeros muito antes de nós.
+
+<Palpite
+  chave="inicial"
+  pergunta="Uma garrafa PET e um cabo de panela de baquelite são aquecidos. O que acontece?"
+  opcoes={['Os dois derretem', 'A garrafa amolece e pode ser remoldada; o cabo não amolece e, muito quente, se decompõe', 'Nenhum dos dois muda']}
+/>
+
+Nesta cápsula você vai descobrir o que são **monômeros** e **polímeros**, como as cadeias se formam por **adição** e por **condensação**, a diferença entre **termoplásticos**, **termorrígidos** e **borrachas**, e o que fazer com o plástico depois de usado: **reciclagem**, biodegradáveis e o problema dos **microplásticos**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+O primeiro grande polímero "domado" pela química foi a borracha, e por acidente.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Antes de 1500', texto: 'Povos da Mesoamérica e da Amazônia já usavam o látex das seringueiras para fazer bolas e objetos impermeáveis.' },
+  { ano: '1839', texto: 'Charles Goodyear deixa cair borracha com enxofre num fogão e descobre a vulcanização.' },
+  { ano: '1907', texto: 'Leo Baekeland cria a baquelite, o primeiro plástico totalmente sintético.' },
+  { ano: '1920', texto: 'Hermann Staudinger propõe que os polímeros são moléculas gigantes, feitas de unidades ligadas.' },
+  { ano: '1933', texto: 'Pesquisadores da empresa inglesa ICI obtêm, por acaso, o polietileno.' },
+  { ano: '1935', texto: 'Wallace Carothers, da DuPont, cria o náilon.' },
+  { ano: '1938', texto: 'Roy Plunkett descobre o teflon dentro de um cilindro de gás que parecia vazio.' },
+  { ano: '1965', texto: 'Stephanie Kwolek inventa o kevlar, a fibra dos coletes à prova de balas.' },
+  { ano: '2010', texto: 'Começa no Brasil a produção em larga escala de polietileno feito a partir da cana-de-açúcar.' },
+]} />
+
+## O fogão de Goodyear
+
+A borracha natural, o látex seco da seringueira, era um material frustrante: no calor do verão ficava **mole e grudenta**, e no frio do inverno ficava **dura e rachava**. O americano **Charles Goodyear** gastou anos e quase todo o seu dinheiro misturando a borracha com tudo o que encontrava.
+
+Em 1839, segundo a história que ele mesmo contou, deixou cair uma mistura de borracha e **enxofre** sobre um fogão quente. Em vez de derreter, ela endureceu na medida certa e continuou **elástica** no calor e no frio. Era a **vulcanização** (do deus romano do fogo, Vulcano). Sem ela, não haveria pneus. Goodyear, porém, morreu endividado, e a famosa empresa de pneus que leva seu nome foi fundada décadas depois, sem ligação com a família.
+
+## A molécula que ninguém aceitava
+
+No começo do século XX, a maioria dos químicos achava que a borracha e a celulose eram **aglomerados** de moléculas pequenas grudadas. Em 1920, o alemão **Hermann Staudinger** defendeu uma ideia "absurda": seriam **moléculas gigantes**, as **macromoléculas**, com milhares de átomos ligados de verdade. Foi ridicularizado em congressos durante anos. Acabou provando que estava certo e ganhou o **Nobel de Química de 1953**. Sem essa ideia, a indústria de plásticos não teria entendido o que estava fazendo.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Monômero e polímero
+
+- **Monômero** ("uma parte") é a molécula pequena que serve de peça.
+- **Polímero** ("muitas partes") é a molécula gigante formada por **milhares** de monômeros ligados em sequência.
+- **Polimerização** é a reação que faz essa ligação em cadeia.
+
+O polietileno das sacolas, por exemplo, é feito de milhares de moléculas de **eteno** (C₂H₄) engatadas.
+
+<Brincando titulo="Polímero: o colar de clipes">
+
+Pegue uma caixa de clipes de papel. Um clipe sozinho é o **monômero**. Engate um no outro, e mais outro, e mais outro, até ter um colar de mil clipes: esse colar é o **polímero**.
+
+Um clipe solto escorrega pela mão; um punhado de colares longos se **embaraça** e vira um bolo difícil de desfazer. É por isso que os polímeros são materiais resistentes, enquanto os monômeros sozinhos costumam ser gases ou líquidos.
+
+</Brincando>
+
+## 2. Naturais e sintéticos
+
+- **Naturais:** feitos por seres vivos. **Celulose** (madeira, papel, algodão) e **amido** (arroz, batata) são polímeros de glicose; **proteínas** (seda, lã, cabelo) são polímeros de aminoácidos; o **DNA** é um polímero de nucleotídeos; a **borracha natural** vem do látex.
+- **Sintéticos:** feitos na indústria, quase sempre a partir do **petróleo** (e hoje também da cana). Polietileno, PVC, náilon, poliéster, isopor.
+
+## 3. O tamanho muda tudo
+
+O eteno é um **gás**. Com dezenas de unidades ligadas, vira uma **cera** (como a parafina). Com milhares, vira o **plástico** firme de um pote. As propriedades dependem de **quantas** unidades a cadeia tem e de como as cadeias se **arrumam** e se **prendem** umas às outras.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Ligando 10 mil moléculas de eteno (C₂H₄, 28 g/mol), qual a massa molar aproximada da cadeia?"
+  opcoes={['28 g/mol', '280 mil g/mol', '10 mil g/mol']}
+  correta={1}
+  explicacao="Cada unidade soma 28 g/mol: 10.000 × 28 = 280.000 g/mol. É uma molécula gigante."
+>
+
+Engate monômeros e veja a cadeia crescer:
+
+<CorrenteDeMonomeros />
+
+Agora aqueça dois tipos de plástico:
+
+<AquecerOPlastico />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Os dois derretem', 'A garrafa amolece e pode ser remoldada; o cabo não amolece e, muito quente, se decompõe', 'Nenhum dos dois muda']}
+  correta={1}
+  seAcertou="Isso: o PET é termoplástico (cadeias soltas) e a baquelite é termorrígida (cadeias amarradas em rede)."
+  seErrou="Eles se comportam diferente. O PET tem cadeias soltas, que deslizam no calor: amolece. A baquelite tem as cadeias amarradas numa rede, que não deixa deslizar: ela não amolece e, quente demais, se decompõe."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Polímeros de adição
+
+Na **polimerização por adição**, monômeros com uma **ligação dupla** abrem essa ligação e se ligam uns aos outros, **sem perder nenhum átomo**. A massa do polímero é a soma das massas dos monômeros.
+
+**n CH₂=CH₂ → −(CH₂−CH₂)ₙ−** (eteno → polietileno)
+
+Trocando um dos hidrogênios do eteno por outro grupo, surgem plásticos diferentes:
+
+| Monômero | Polímero | Sigla | Usos |
+|---|---|---|---|
+| eteno | polietileno | PE (PEAD e PEBD) | sacolas, frascos de xampu, filmes |
+| propeno | polipropileno | PP | potes, tampas, para-choques |
+| cloreto de vinila | policloreto de vinila | PVC | canos, fios, mangueiras |
+| estireno | poliestireno | PS (e o isopor) | copos descartáveis, isopor |
+| tetrafluoreteno | politetrafluoretileno | PTFE (teflon) | antiaderente de panelas |
+
+<ExemploResolvido titulo="Uma cadeia de polipropileno tem 5.000 unidades de propeno (C₃H₆, 42 g/mol). Qual sua massa molar?">
+  <Passo>Na adição, nenhum átomo se perde: cada unidade contribui com a massa inteira do monômero.</Passo>
+  <Passo>5.000 × 42 = **210.000 g/mol**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma cadeia de polietileno tem massa molar de 56.000 g/mol. Quantas unidades de eteno (28 g/mol) ela tem?" resposta="2000" dica="Divida a massa da cadeia pela do monômero." resolucao="56.000 ÷ 28 = 2.000 unidades." />
+
+<Exercicio enunciado="Quantos carbonos há numa cadeia de polietileno com 1.000 unidades de eteno (C₂H₄)?" resposta="2000" dica="Cada eteno tem 2 carbonos." resolucao="1.000 × 2 = 2.000 carbonos." />
+
+## Polímeros de condensação
+
+Na **polimerização por condensação**, dois monômeros **diferentes** (ou com dois grupos diferentes) reagem e, a cada ligação, **soltam uma molécula pequena**, geralmente **água**. Por isso a massa do polímero é um pouco menor que a soma dos monômeros.
+
+- **PET** (polietileno tereftalato): um **poliéster**, feito de um ácido e um álcool. Garrafas de refrigerante e fibras de roupa.
+- **Náilon:** uma **poliamida**, feita de um ácido e uma amina. Meias, cordas, escovas de dente.
+- **Baquelite:** de fenol e formol; forma uma rede rígida.
+- Na natureza: as **proteínas** (aminoácidos se ligam soltando água) e o **amido** e a **celulose** (glicoses se ligam soltando água) são polímeros de condensação.
+
+<Brincando titulo="Adição e condensação: dois jeitos de montar a fila">
+
+Na **adição**, cada pessoa da fila só dá as mãos a quem está do lado: ninguém sai, todo mundo entra inteiro na corrente.
+
+Na **condensação**, para dar as mãos, cada dupla precisa **tirar a luva** e deixá-la no chão. A corrente se forma, mas sobra uma pilha de luvas: são as moléculas de água que saem a cada ligação.
+
+</Brincando>
+
+<ExemploResolvido titulo="Ao formar uma cadeia de proteína com 100 aminoácidos, quantas moléculas de água são liberadas?">
+  <Passo>Cada ligação entre dois aminoácidos libera **1 água**.</Passo>
+  <Passo>Uma fila de 100 aminoácidos tem **99 ligações** (como 100 pessoas de mãos dadas em fila: 99 apertos de mão).</Passo>
+  <Passo>São liberadas **99 moléculas de água**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa condensação em fila, 50 monômeros se ligam. Quantas moléculas de água saem?" resposta="49" dica="Há uma ligação a menos que o número de monômeros." resolucao="50 − 1 = 49." />
+
+<ClassificarCasos
+  titulo="Adição ou condensação?"
+  categorias={['Adição', 'Condensação']}
+  casos={[
+    { nome: 'Polietileno (eteno com eteno)', certa: 0, explica: 'A ligação dupla se abre e nenhum átomo sai.' },
+    { nome: 'Náilon (ácido + amina, soltando água)', certa: 1, explica: 'Cada ligação libera uma molécula de água.' },
+    { nome: 'PVC (cloreto de vinila)', certa: 0, explica: 'O monômero tem ligação dupla, que se abre.' },
+    { nome: 'PET (ácido + álcool)', certa: 1, explica: 'É um poliéster: cada ligação éster solta água.' },
+    { nome: 'Proteína (aminoácidos)', certa: 1, explica: 'A ligação peptídica solta água.' },
+    { nome: 'Teflon (tetrafluoreteno)', certa: 0, explica: 'Polímero de adição, com flúor no lugar dos hidrogênios.' },
+  ]}
+/>
+
+## Termoplásticos, termorrígidos e borrachas
+
+O que acontece com um polímero no calor depende de como as cadeias estão presas umas às outras:
+
+- **Termoplásticos:** as cadeias ficam **soltas**, presas só por atrações fracas, como fios de macarrão cozido num prato. No calor, elas deslizam: o plástico **amolece** e pode ser **remoldado**. Quase todos os plásticos do dia a dia (PE, PP, PVC, PS, PET) são assim, e por isso são **recicláveis** por derretimento.
+- **Termorrígidos:** as cadeias ficam **amarradas** umas às outras por ligações químicas (ligações cruzadas), formando uma **rede**. No calor, não amolecem: se aquecidos demais, **se decompõem**. Exemplos: baquelite (cabos de panela, tomadas antigas), resinas de fibra de vidro, colas do tipo epóxi. São difíceis de reciclar.
+- **Elastômeros (borrachas):** têm **poucas** ligações cruzadas. Esticam muito e voltam ao formato. A **vulcanização** cria essas ligações com pontes de enxofre.
+
+<PontesDeEnxofre />
+
+<Brincando titulo="Termoplástico e termorrígido: macarrão e rede de pesca">
+
+Um prato de **macarrão** cozido é como um termoplástico: os fios estão enrolados, mas soltos. Esquente com um pouco de molho e dá para remexer e dar nova forma.
+
+Uma **rede de pesca** é como um termorrígido: os fios estão amarrados uns aos outros em nós. Você pode esquentar quanto quiser, os fios não escorregam. E uma **borracha** é uma rede com nós bem espaçados: estica, mas os nós puxam tudo de volta.
+
+</Brincando>
+
+<Exercicio enunciado="Um material amolece no calor e pode ser derretido e remoldado várias vezes. Ele é termoplástico (1) ou termorrígido (2)?" resposta="1" dica="As cadeias estão soltas." resolucao="Termoplástico (1)." />
+
+<ExemploResolvido titulo="Por que um cabo de panela é feito de termorrígido, e não de termoplástico?">
+  <Passo>O cabo fica perto do fogo e esquenta bastante.</Passo>
+  <Passo>Um **termoplástico** amoleceria e deformaria com o calor.</Passo>
+  <Passo>Um **termorrígido**, com as cadeias amarradas em rede, continua firme. Por isso cabos de panela e tomadas usam baquelite e resinas parecidas. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma borracha com pontes de enxofre demais vira um material duro (1) ou fica mais mole e grudenta (2)?" resposta="1" dica="Muitas ligações cruzadas travam as cadeias." resolucao="Duro (1): é a ebonite." />
+
+## Polímeros especiais
+
+- **Teflon:** quase nada gruda nele, porque os átomos de flúor que cobrem a cadeia quase não atraem outras moléculas. Foi descoberto em 1938 quando Roy Plunkett abriu um cilindro de gás que parecia vazio e encontrou um pó branco escorregadio lá dentro.
+- **Kevlar:** cadeias rígidas e muito bem alinhadas, que se atraem fortemente. Por peso, é várias vezes mais resistente que o aço. Usado em coletes, capacetes e cordas.
+- **Silicone:** a cadeia principal é de **silício e oxigênio**, e não de carbono. Aguenta muito calor: formas de bolo, vedações.
+- **Polímeros superabsorventes:** nas fraldas descartáveis, absorvem centenas de vezes o próprio peso em água.
+
+<Exercicio enunciado="O kevlar é, por peso, várias vezes mais resistente que o aço. Se um cabo de aço de 10 kg aguenta certa carga, e o kevlar fosse 5 vezes mais resistente por peso, quantos kg de kevlar aguentariam a mesma carga?" resposta="2" dica="Divida por 5." resolucao="10 ÷ 5 = 2 kg." />
+
+## Os códigos de reciclagem
+
+Os plásticos trazem um triângulo de setas com um número, que diz de que tipo eles são. Isso facilita a separação nas cooperativas.
+
+| Código | Plástico | Exemplos |
+|---|---|---|
+| 1 | PET | garrafas de refrigerante e água |
+| 2 | PEAD (polietileno de alta densidade) | frascos de xampu e de produtos de limpeza |
+| 3 | PVC | canos, embalagens de remédio |
+| 4 | PEBD (polietileno de baixa densidade) | sacolas, filmes plásticos |
+| 5 | PP | potes de margarina, tampas |
+| 6 | PS | copos descartáveis, isopor |
+| 7 | outros | misturas e outros plásticos |
+
+<ClassificarCasos
+  titulo="Qual o código de reciclagem?"
+  categorias={['1 (PET)', '2 (PEAD)', '3 (PVC)', '5 (PP)', '6 (PS)']}
+  casos={[
+    { nome: 'Garrafa de refrigerante', certa: 0, explica: 'PET, código 1.' },
+    { nome: 'Cano de água', certa: 2, explica: 'PVC, código 3.' },
+    { nome: 'Pote de margarina', certa: 3, explica: 'Polipropileno, código 5.' },
+    { nome: 'Bandeja de isopor', certa: 4, explica: 'Poliestireno expandido, código 6.' },
+    { nome: 'Frasco de amaciante', certa: 1, explica: 'Polietileno de alta densidade, código 2.' },
+  ]}
+/>
+
+<Exercicio enunciado="Qual o número do código de reciclagem do PET?" resposta="1" dica="É o das garrafas de refrigerante." resolucao="1." />
+
+<Exercicio enunciado="Um pote de margarina tem o código 5. Qual plástico é? Digite 1 para PET, 2 para PP ou 3 para PVC." resposta="2" dica="5 = polipropileno." resolucao="PP (2)." />
+
+## O problema do lixo plástico
+
+O mundo produz algo como **400 milhões de toneladas** de plástico por ano, e estima-se que só uma parte pequena de todo o plástico já produzido tenha sido reciclada (perto de 1 em cada 10 toneladas). Os plásticos comuns **quase não se decompõem** na natureza: os micróbios não têm enzimas para quebrar essas cadeias. Com o sol e as ondas, eles se partem em pedaços cada vez menores, os **microplásticos** (menores que 5 mm), que já foram encontrados no mar, no sal de cozinha, na água e até no corpo humano.
+
+Caminhos para diminuir o problema:
+
+- **Reduzir e reutilizar:** sacolas retornáveis, garrafas reutilizáveis, menos descartáveis.
+- **Reciclagem mecânica:** o plástico é lavado, moído, derretido e vira outro produto. No Brasil, mais da metade das garrafas PET é reciclada, boa parte virando fibra de tecido.
+- **Reciclagem química:** as cadeias são quebradas de volta em moléculas pequenas, que viram plástico novo.
+- **Reciclagem energética:** queimar o plástico para gerar energia, com filtros para os gases.
+- **Bioplásticos:** o **plástico verde** brasileiro é polietileno feito com eteno vindo do **etanol de cana**: é igual ao do petróleo e reciclável, mas tira CO₂ do ar enquanto a cana cresce. Há também plásticos **biodegradáveis**, como o PLA (de milho ou cana), que se decompõem em condições de compostagem industrial.
+
+<ExemploResolvido titulo="Uma cidade produz 200 toneladas de plástico por mês e recicla 25%. Quantas toneladas por ano deixam de ir para o aterro?">
+  <Passo>Por mês: 25% de 200 = **50 toneladas** recicladas.</Passo>
+  <Passo>Por ano: 50 × 12 = **600 toneladas**.</Passo>
+  <Passo>É o peso de uns 600 carros pequenos, só de plástico, poupados do aterro em um ano. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um microplástico tem menos de quantos milímetros?" resposta="5" dica="É a definição mais usada." resolucao="Menos de 5 mm." />
+
+<Exercicio enunciado="Uma cooperativa recebe 800 kg de plástico e consegue reciclar 600 kg. Qual a porcentagem reciclada?" resposta="75" dica="600 ÷ 800." resolucao="600 ÷ 800 = 0,75 = 75%." />
+
+<ExemploResolvido titulo="Uma família usa 4 sacolas plásticas por dia. Trocando por sacolas retornáveis, quantas deixa de usar em um ano?">
+  <Passo>Por dia: 4 sacolas.</Passo>
+  <Passo>Por ano: 4 × 365 = **1.460 sacolas**.</Passo>
+  <Passo>Somando todas as famílias de uma cidade, são milhões de sacolas a menos. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se uma pessoa usa 1 garrafa PET por dia, quantas garrafas usa em uma semana?" resposta="7" dica="7 dias." resolucao="7 garrafas." />
+
+<Exercicio enunciado="O mundo produz cerca de 400 milhões de toneladas de plástico por ano. Se 10% fossem recicladas, quantos milhões de toneladas seriam?" resposta="40" dica="10% de 400." resolucao="0,1 × 400 = 40 milhões de toneladas." />
+
+<Aprofundar titulo="Por que os plásticos não apodrecem como a madeira?">
+
+A madeira é feita de celulose, um polímero que existe há centenas de milhões de anos. Nesse tempo, fungos e bactérias "aprenderam", por evolução, a produzir **enzimas** que quebram a celulose. Os plásticos sintéticos existem há menos de cem anos: quase nenhum ser vivo tem enzimas para eles. Em 2016, porém, cientistas japoneses descreveram uma bactéria, encontrada perto de uma fábrica de reciclagem, que consegue digerir o PET devagar. Pesquisadores estão melhorando essas enzimas em laboratório para tentar reciclar o PET de um jeito biológico.
+
+</Aprofundar>
+
+<Aprofundar titulo="Copolímeros e aditivos">
+
+Muitos plásticos não são feitos de um monômero só. Os **copolímeros** juntam dois ou mais monômeros diferentes na mesma cadeia, somando qualidades: o **ABS**, das peças de Lego e dos capacetes, combina três monômeros e é rígido e resistente a impacto. Além disso, quase todo plástico leva **aditivos**: corantes, plastificantes (que deixam o PVC flexível, como numa mangueira), protetores contra o sol e retardantes de chama. Alguns aditivos antigos foram proibidos por fazerem mal à saúde, e por isso as normas sobre plásticos para alimentos são rigorosas.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Embalagens:** a maior parte do plástico produzido no mundo.
+- **Roupas:** poliéster (feito até de garrafas PET recicladas), náilon e elastano.
+- **Saúde:** seringas, luvas, próteses, fios de sutura que o corpo absorve.
+- **Construção e carros:** canos de PVC, isolantes, para-choques, peças leves que gastam menos combustível.
+- **Seu corpo:** proteínas, DNA, glicogênio, todos polímeros naturais.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é um polímero?',
+    opcoes: ['Uma molécula gigante formada por muitos monômeros ligados', 'Um tipo de metal', 'Uma mistura de gases'],
+    correta: 0,
+    explicacao: 'O monômero é a peça; o polímero é a corrente.',
+  },
+  {
+    enunciado: 'Qual destes é um polímero natural?',
+    opcoes: ['Celulose', 'PVC', 'Náilon'],
+    correta: 0,
+    explicacao: 'A celulose é um polímero de glicose, feito pelas plantas.',
+  },
+  {
+    enunciado: 'O monômero do polietileno é:',
+    opcoes: ['Eteno', 'Etanol', 'Etano'],
+    correta: 0,
+    explicacao: 'O eteno tem uma ligação dupla que se abre na polimerização.',
+  },
+  {
+    enunciado: 'Na polimerização por adição:',
+    opcoes: ['Nenhum átomo é perdido', 'Sai água a cada ligação', 'O polímero fica mais leve que os monômeros'],
+    correta: 0,
+    explicacao: 'Na condensação é que sai uma molécula pequena.',
+  },
+  {
+    enunciado: 'Qual polímero é feito por condensação?',
+    opcoes: ['Náilon', 'Polietileno', 'PVC'],
+    correta: 0,
+    explicacao: 'Ácido + amina, soltando água.',
+  },
+  {
+    enunciado: 'Por que um termoplástico pode ser reciclado por derretimento?',
+    opcoes: ['Suas cadeias estão soltas e deslizam no calor', 'Porque é feito de metal', 'Porque suas cadeias estão amarradas em rede'],
+    correta: 0,
+    explicacao: 'Os termorrígidos é que têm a rede e não amolecem.',
+  },
+  {
+    enunciado: 'O que a vulcanização faz na borracha?',
+    opcoes: ['Cria pontes de enxofre entre as cadeias', 'Derrete a borracha', 'Tira o carbono'],
+    correta: 0,
+    explicacao: 'Poucas pontes deixam a borracha elástica no calor e no frio.',
+  },
+  {
+    enunciado: 'Quem provou que os polímeros são moléculas gigantes?',
+    opcoes: ['Hermann Staudinger', 'Charles Goodyear', 'Wallace Carothers'],
+    correta: 0,
+    explicacao: 'Propôs em 1920 e ganhou o Nobel de 1953.',
+  },
+  {
+    enunciado: 'Qual o código de reciclagem do PVC?',
+    opcoes: ['3', '1', '6'],
+    correta: 0,
+    explicacao: '1 é PET, 6 é PS.',
+  },
+  {
+    enunciado: 'O que são microplásticos?',
+    opcoes: ['Pedaços de plástico menores que 5 mm', 'Plásticos feitos por micróbios', 'Plásticos que se dissolvem na água'],
+    correta: 0,
+    explicacao: 'Surgem da quebra de plásticos maiores e de fibras de roupas.',
+  },
+  {
+    enunciado: 'O "plástico verde" brasileiro é feito a partir de:',
+    opcoes: ['Etanol de cana-de-açúcar', 'Folhas de árvores', 'Algas marinhas'],
+    correta: 0,
+    explicacao: 'O etanol vira eteno, que vira polietileno.',
+  },
+  {
+    enunciado: 'Uma cadeia de PVC tem 3.000 unidades de cloreto de vinila (62,5 g/mol). Massa molar?',
+    opcoes: ['187.500 g/mol', '3.062,5 g/mol', '62,5 g/mol'],
+    correta: 0,
+    explicacao: 'Adição: 3.000 × 62,5 = 187.500.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Monômero e polímero:** peças pequenas que se ligam aos milhares numa polimerização.
+- **Naturais e sintéticos:** celulose, amido, proteínas, DNA, borracha; polietileno, PVC, náilon, PET.
+- **Adição:** monômeros com ligação dupla se ligam sem perder átomos (PE, PP, PVC, PS, teflon).
+- **Condensação:** cada ligação solta uma molécula pequena, geralmente água (PET, náilon, proteínas).
+- **Termoplásticos:** cadeias soltas, amolecem e são recicláveis. **Termorrígidos:** cadeias em rede, não amolecem. **Elastômeros:** poucas ligações cruzadas; a vulcanização usa enxofre.
+- **Reciclagem:** códigos de 1 a 7; reciclagem mecânica, química e energética.
+- **Problema:** os plásticos quase não se decompõem e viram microplásticos. Reduzir, reutilizar e reciclar; bioplásticos ajudam.
+
+**Um pouco de história.** Goodyear descobriu a vulcanização em 1839, Baekeland criou a baquelite em 1907, e Staudinger mostrou em 1920 que os polímeros são moléculas gigantes. Polietileno, náilon e teflon surgiram nos anos 1930, e o kevlar em 1965. Em 2010, o Brasil passou a produzir plástico a partir da cana.
+
+</Resumo>
+
+Boa parte dos plásticos vem do petróleo, a mesma fonte da gasolina e do diesel. Para entender de onde vem a energia dos combustíveis, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,436 @@
+import RepolhoRoxo from '../../../components/simulacoes/RepolhoRoxo'
+import NeutralizacaoGotaAGota from '../../../components/simulacoes/NeutralizacaoGotaAGota'
+import MontarOSal from '../../../components/simulacoes/MontarOSal'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Acid, Base (chemistry), Salt (chemistry), Acid–base reaction, Svante Arrhenius, Brønsted–Lowry acid–base theory, pH indicator, Robert Boyle, Oxide, Hydrochloric acid). As cores do indicador de repolho são aproximadas, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Ferva umas folhas de **repolho roxo** e coe a água: ela fica roxa. Pingue limão e ela fica **rosa**. Pingue água com sabão e ela fica **verde**. Nenhum truque de mágica: o repolho tem uma substância que muda de cor conforme o líquido é **ácido** ou **básico**.
+
+Ácidos e bases estão em todo lugar: no seu estômago, no refrigerante, no sabonete, no remédio para azia, na bateria do carro. E quando um encontra o outro, eles se **anulam** e formam um terceiro tipo de substância: o **sal**.
+
+<Palpite
+  chave="inicial"
+  pergunta="O que acontece quando se mistura um ácido com uma base, na quantidade certa?"
+  opcoes={['Explodem', 'Os dois se anulam e formam sal e água', 'Formam um ácido mais forte']}
+/>
+
+Nesta cápsula você vai aprender a reconhecer **ácidos, bases, sais e óxidos**, dar nome a eles, usar **indicadores** e entender a **neutralização**, a reação que acontece quando você toma um antiácido.
+
+</Etapa>
+
+<Etapa id="historia">
+
+"Ácido" vem do latim *acidus*, azedo. Durante séculos, ácido era simplesmente o que tinha **gosto azedo**, e base (ou álcali) era o que tinha gosto amargo e era **escorregadio** como sabão. Explicar o porquê levou muito tempo.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Século 9', texto: 'Alquimistas árabes, como Jabir ibn Hayyan, preparam ácidos fortes, como o nítrico e o sulfúrico.' },
+  { ano: '1664', texto: 'Robert Boyle usa xarope de violeta para separar ácidos (ficam vermelhos) de bases (ficam verdes).' },
+  { ano: 'Anos 1770', texto: 'Antoine Lavoisier acha que todo ácido tem oxigênio e dá ao elemento esse nome: "gerador de ácido".' },
+  { ano: '1810', texto: 'Humphry Davy mostra que o ácido muriático (clorídrico) não tem oxigênio. Lavoisier estava errado.' },
+  { ano: '1884 a 1887', texto: 'Svante Arrhenius propõe que ácidos soltam H⁺ e bases soltam OH⁻ na água.' },
+  { ano: '1903', texto: 'Arrhenius ganha o Nobel de Química.' },
+  { ano: '1923', texto: 'Brønsted e Lowry, cada um por seu lado, definem ácido como quem doa H⁺ e base como quem recebe.' },
+]} />
+
+## As flores de Boyle
+
+O inglês **Robert Boyle**, o mesmo da lei dos gases, gostava de testar tudo. Em 1664, ele notou que o **xarope de violetas** ficava **vermelho** com vinagre e suco de limão e **verde** com cinza de madeira dissolvida em água. Ali estava um jeito simples de separar os dois grupos sem precisar provar o gosto, o que era perigoso. Boyle criou, sem esse nome, os **indicadores**, a mesma ideia do repolho roxo e do papel de tornassol usados até hoje.
+
+## O erro do oxigênio
+
+**Lavoisier** analisou vários ácidos (sulfúrico, nítrico, fosfórico) e encontrou **oxigênio** em todos. Concluiu que o oxigênio era o "princípio" da acidez e batizou o elemento de *oxygène*, "gerador de ácido". O nome ficou, mas a ideia caiu: em 1810, **Humphry Davy** mostrou que o ácido clorídrico é só **hidrogênio e cloro**. O elemento comum aos ácidos não era o oxigênio, e sim o **hidrogênio**.
+
+## O estudante que quase reprovou
+
+Em 1884, o sueco **Svante Arrhenius** apresentou uma tese ousada: certas substâncias, ao se dissolverem na água, se **separam em íons**, partículas com carga elétrica. A banca achou a ideia estranha e deu a ele a nota mínima para aprovação. Ele continuou trabalhando e explicou: o ácido é quem solta íons **H⁺** na água, e a base é quem solta íons **OH⁻**. Vinte anos depois, a ideia lhe rendeu o **Nobel de Química** de 1903.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Íons na água
+
+Muitas substâncias, quando entram na água, **se quebram em íons**: partículas com carga positiva (cátions) e negativa (ânions). Por isso, a água com sal ou com ácido **conduz eletricidade**, e a água com açúcar não: o açúcar se dissolve, mas não forma íons.
+
+## 2. Ácido solta H⁺, base solta OH⁻
+
+Segundo **Arrhenius**:
+
+- <Termo cor="coral">Ácido</Termo> é a substância que, na água, solta íons **H⁺**. Exemplo: HCl → H⁺ + Cl⁻.
+- <Termo cor="azul">Base</Termo> é a substância que, na água, solta íons **OH⁻** (hidroxila). Exemplo: NaOH → Na⁺ + OH⁻.
+
+Quando um H⁺ encontra um OH⁻, os dois se juntam e formam **água**: H⁺ + OH⁻ → H₂O. É por isso que ácido e base **se anulam**.
+
+<Brincando titulo="Ácido e base: as peças de quebra-cabeça que se encaixam">
+
+Imagine que todo ácido carrega uma peça de quebra-cabeça com um **dente** (o H⁺), e toda base carrega uma peça com um **buraco** do mesmo formato (o OH⁻). Sozinhas, essas peças "incomodam": o dente arranha, o buraco suga. Quando se encontram, se encaixam perfeitamente e formam uma peça lisa e inofensiva: a **água**.
+
+O que sobrou de cada lado (o resto do ácido e o resto da base) fica solto na água. Esses restos juntos são o **sal**.
+
+</Brincando>
+
+## 3. Como reconhecer
+
+| | Ácidos | Bases |
+|---|---|---|
+| Sabor (não prove no laboratório!) | azedo | amargo, "adstringente" |
+| Ao toque | podem queimar | escorregadias, como sabão; podem queimar |
+| Papel de tornassol azul | fica **vermelho** | continua azul |
+| Fenolftaleína | **incolor** | **rosa** |
+| Repolho roxo | rosa a vermelho | azul, verde ou amarelo |
+| Exemplos | limão, vinagre, refrigerante, suco gástrico | sabão, soda cáustica, leite de magnésia, água sanitária |
+
+Os <Termo cor="verde">indicadores</Termo> são substâncias que **mudam de cor** conforme o meio é ácido ou básico. São a forma mais segura de testar, sem provar nem tocar.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="O suco de repolho roxo fica de que cor no sabão em pó dissolvido na água?"
+  opcoes={['Rosa, porque o sabão é ácido', 'Verde, porque o sabão é básico', 'Continua roxo, porque o sabão é neutro']}
+  correta={1}
+  explicacao="Sabões e detergentes em pó são básicos. No repolho roxo, os meios básicos ficam azuis, verdes ou até amarelos."
+>
+
+Teste as amostras com o indicador de repolho roxo:
+
+<RepolhoRoxo />
+
+Agora junte ácido e base, gota a gota, e veja o momento exato em que eles se anulam:
+
+<NeutralizacaoGotaAGota />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Explodem', 'Os dois se anulam e formam sal e água', 'Formam um ácido mais forte']}
+  correta={1}
+  seAcertou="Isso: o H⁺ do ácido e o OH⁻ da base viram água, e o resto forma o sal. É a neutralização."
+  seErrou="Na quantidade certa, eles se anulam: H⁺ + OH⁻ → H₂O, e o que sobra forma um sal. É a neutralização. (Ela solta calor, e com ácidos e bases fortes e concentrados pode ser perigosa, mas não é uma explosão.)"
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Ionização e dissociação
+
+Existem dois jeitos de uma substância formar íons na água:
+
+- **Ionização:** a substância é **molecular** (não tem íons prontos), e os íons **se formam** na hora em que ela encontra a água. É o que acontece com os **ácidos**: o HCl é um gás de moléculas, e só na água vira H⁺ e Cl⁻.
+- **Dissociação:** a substância **já é iônica** (já tem íons presos num cristal), e a água só os **separa**. É o que acontece com as **bases** de metais e com os **sais**: o NaCl sólido já tem Na⁺ e Cl⁻; na água, eles se soltam.
+
+<Brincando titulo="Ionização e dissociação: cortar a pizza ou separar as fatias">
+
+Uma pizza inteira, sem cortes, é como uma molécula de ácido: para virar fatias, alguém precisa **cortar** na hora (é a ionização, que a água faz).
+
+Uma pizza que já vem **fatiada** é como um sal: as fatias já existem, só estão grudadas. A água só precisa **separar** uma da outra (a dissociação). No fim, nos dois casos, você tem fatias soltas: íons na água.
+
+</Brincando>
+
+<ExemploResolvido titulo="Por que a água com sal acende uma lâmpada num circuito e a água com açúcar não?">
+  <Passo>Para conduzir corrente, a água precisa de **partículas com carga** que se movam.</Passo>
+  <Passo>O sal se dissocia: NaCl → Na⁺ + Cl⁻. Há íons livres.</Passo>
+  <Passo>O açúcar se dissolve como **moléculas inteiras**, sem carga.</Passo>
+  <Passo>Por isso só a água com sal conduz e acende a lâmpada. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O HCl, ao entrar na água, forma íons que não existiam antes. Isso é ionização (1) ou dissociação (2)?" resposta="1" dica="O HCl é molecular." resolucao="Ionização (1): os íons se formam na água." />
+
+<Exercicio enunciado="Quantos íons se formam quando um NaCl se dissocia na água (Na⁺ e...)?" resposta="2" dica="Um cátion e um ânion." resolucao="Dois: Na⁺ e Cl⁻." />
+
+## Os ácidos
+
+### Como se escreve e como se chama
+
+Todo ácido de Arrhenius tem **H** no começo da fórmula. Eles se dividem em dois grupos:
+
+- **Hidrácidos:** **sem oxigênio**. O nome termina em **-ídrico**. Exemplos: **HCl**, ácido clor**ídrico** (o "ácido muriático" de limpeza, e o ácido do estômago); **H₂S**, ácido sulf**ídrico** (o cheiro de ovo podre); **HF**, ácido fluor**ídrico** (corrói até vidro).
+- **Oxiácidos:** **com oxigênio**. O nome termina em **-ico** ou **-oso**. Quando o mesmo elemento forma dois ácidos, o que tem **mais oxigênio** termina em **-ico**, e o que tem **menos** termina em **-oso**. Exemplos: **H₂SO₄**, ácido sulfúr**ico** (bateria de carro); **H₂SO₃**, ácido sulfur**oso**; **HNO₃**, ácido nítr**ico**; **H₂CO₃**, ácido carbôn**ico** (o gás do refrigerante); **H₃PO₄**, ácido fosfór**ico** (nos refrigerantes de cola).
+
+<ExemploResolvido titulo="Qual tem mais oxigênio: o ácido nítrico ou o ácido nitroso?">
+  <Passo>O mesmo elemento (o nitrogênio) forma os dois.</Passo>
+  <Passo>O final **-ico** indica o que tem **mais** oxigênio: o nítrico é HNO₃.</Passo>
+  <Passo>O nitroso, com **-oso**, tem um oxigênio a menos: HNO₂. ✓</Passo>
+</ExemploResolvido>
+
+### Ácidos fortes e fracos
+
+Nem todo ácido solta seus H⁺ com a mesma facilidade. Num **ácido forte**, quase todas as moléculas se ionizam. Num **ácido fraco**, só uma pequena parte se ioniza, e a maioria das moléculas fica inteira.
+
+- **Fortes:** HCl, HNO₃, H₂SO₄.
+- **Fracos:** ácido acético (o do vinagre), ácido carbônico, ácido cítrico (do limão), HF.
+
+"Fraco" não quer dizer "inofensivo": o HF é fraco, mas extremamente perigoso. Força fala de **quanto se ioniza**; perigo depende também da concentração e da substância.
+
+<Brincando titulo="Ácido forte e fraco: a turma que solta a mão">
+
+Imagine uma turma de crianças, cada uma segurando um balão (o H⁺). Numa turma "forte", quase todas **soltam** o balão ao entrar na sala (a água): o teto fica cheio de balões. Numa turma "fraca", a maioria **segura firme**, e só umas poucas soltam.
+
+Quanto mais balões soltos, mais ácida fica a sala. É por isso que um pouco de HCl deixa a água muito mais ácida que a mesma quantidade de vinagre.
+
+</Brincando>
+
+<Exercicio enunciado="Quantos átomos de hidrogênio há na fórmula do ácido sulfúrico, H₂SO₄?" resposta="2" dica="Olhe o número depois do H." resolucao="Dois: H₂." />
+
+<Exercicio enunciado="O ácido do vinagre (acético) é forte (1) ou fraco (2)?" resposta="2" dica="Só uma pequena parte das moléculas se ioniza." resolucao="Fraco (2)." />
+
+## As bases
+
+As bases de Arrhenius mais comuns são os **hidróxidos**: um metal ligado ao grupo **OH**. O nome é sempre **hidróxido de** + o nome do metal.
+
+- **NaOH**, hidróxido de sódio: a **soda cáustica**, usada para fazer sabão e desentupir canos. Muito corrosiva.
+- **Ca(OH)₂**, hidróxido de cálcio: a **cal hidratada**, usada na construção e para corrigir solos ácidos.
+- **Mg(OH)₂**, hidróxido de magnésio: o **leite de magnésia**, um antiácido e laxante.
+- **Al(OH)₃**, hidróxido de alumínio: outro **antiácido**.
+- **NH₃** (amônia): não tem OH, mas na água forma NH₄⁺ e OH⁻, e por isso age como base. Está em produtos de limpeza.
+
+Como nos ácidos, há bases **fortes** (as dos metais dos grupos 1 e 2, como NaOH e KOH) e **fracas** (como a amônia e o hidróxido de alumínio, que quase não se dissolve).
+
+<ExemploResolvido titulo="Quantos grupos OH tem o hidróxido de cálcio, Ca(OH)₂? E por quê?">
+  <Passo>O índice 2 fora dos parênteses multiplica tudo o que está dentro: há **2 grupos OH**.</Passo>
+  <Passo>O cálcio, do grupo 2, forma o íon Ca²⁺, com carga +2.</Passo>
+  <Passo>Cada OH⁻ tem carga −1. Para anular +2, são precisos **dois** OH⁻. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos grupos OH tem o hidróxido de alumínio, Al(OH)₃?" resposta="3" dica="O alumínio forma Al³⁺." resolucao="Três: um para cada carga positiva do alumínio." />
+
+## A neutralização
+
+Quando um ácido reage com uma base, os íons **H⁺** e **OH⁻** formam **água**, e os íons que sobram formam um <Termo cor="amarelo">sal</Termo>. Essa é a reação de **neutralização**:
+
+**ácido + base → sal + água**
+
+Exemplo: HCl + NaOH → **NaCl** + H₂O. O sal de cozinha pode ser feito a partir de dois produtos corrosivos!
+
+Para neutralizar **por completo**, o número de H⁺ precisa ser igual ao de OH⁻. O H₂SO₄ tem 2 H; o NaOH tem 1 OH. Então são precisos **2 NaOH** para cada H₂SO₄:
+
+**H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O**
+
+Monte você mesmo:
+
+<MontarOSal />
+
+<ExemploResolvido titulo="Por que um antiácido de leite de magnésia alivia a azia?">
+  <Passo>A azia acontece quando o **ácido clorídrico** do estômago sobe ou está em excesso.</Passo>
+  <Passo>O leite de magnésia é uma **base**: Mg(OH)₂.</Passo>
+  <Passo>Os dois reagem: 2 HCl + Mg(OH)₂ → MgCl₂ + 2 H₂O. O ácido em excesso vira **sal e água**, e a queimação diminui. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na reação H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O, quantas moléculas de água se formam para cada H₂SO₄?" resposta="2" dica="Cada H⁺ encontra um OH⁻." resolucao="Duas: os 2 H⁺ do ácido encontram os 2 OH⁻ das duas bases." />
+
+<Exercicio enunciado="Quantos NaOH são necessários para neutralizar completamente um H₃PO₄ (ácido fosfórico)?" resposta="3" dica="Conte os H do ácido." resolucao="O ácido tem 3 H⁺; cada NaOH dá 1 OH⁻. São necessários 3 NaOH." />
+
+## Os sais
+
+O sal é formado por um **cátion** que veio da base (geralmente um metal) e um **ânion** que veio do ácido. O nome segue uma regra simples: troca-se o final do nome do ácido e acrescenta-se "de" + o metal.
+
+| Ácido termina em | Ânion (e o sal) termina em | Exemplo |
+|---|---|---|
+| **-ídrico** | **-eto** | clorídrico → **cloreto** de sódio (NaCl) |
+| **-ico** | **-ato** | sulfúrico → **sulfato** de cálcio (CaSO₄) |
+| **-oso** | **-ito** | sulfuroso → **sulfito** de sódio (Na₂SO₃) |
+
+Uma frase para lembrar: "o **mosquito** (oso/ito) **picou** (ico/ato) o **perereca** (ídrico/eto)". Ou faça a sua!
+
+<Brincando titulo="Nomes dos sais: o sobrenome que muda no casamento">
+
+Pense no ácido como uma família com sobrenome terminado em "-ico", como "Sulfúrico". Quando um filho dessa família (o ânion) se "casa" com um metal para formar o sal, o sobrenome muda de jeito: "Sulfúrico" vira "**Sulfato**". Quem era "-oso" vira "-ito", e quem era "-ídrico" vira "-eto".
+
+O metal, por sua vez, entra com o próprio nome, como o "de Sódio" no fim. Assim, ao ler "sulfato de cálcio", você já sabe que ele veio do ácido sulfúrico e do hidróxido de cálcio.
+
+</Brincando>
+
+Sais do dia a dia:
+
+- **NaCl**, cloreto de sódio: o sal de cozinha.
+- **NaHCO₃**, bicarbonato de sódio: fermento químico e antiácido.
+- **CaCO₃**, carbonato de cálcio: mármore, calcário, casca de ovo, giz escolar.
+- **CaSO₄**, sulfato de cálcio: gesso.
+- **NaF**, fluoreto de sódio: na pasta de dente, protege contra cáries.
+- **NaClO**, hipoclorito de sódio: a água sanitária.
+
+<ExemploResolvido titulo="Qual o nome do sal formado pelo ácido nítrico (HNO₃) e o hidróxido de potássio (KOH)?">
+  <Passo>O ácido é nítr**ico**: o ânion termina em **-ato**, nitrato.</Passo>
+  <Passo>O metal da base é o potássio.</Passo>
+  <Passo>O sal é o **nitrato de potássio**, KNO₃, usado em fertilizantes e na pólvora. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O sal formado com ácido clorídrico tem nome terminado em -eto (1), -ato (2) ou -ito (3)?" resposta="1" dica="Clorídrico termina em -ídrico." resolucao="-eto (1): cloreto." />
+
+<Exercicio enunciado="O fluoreto de sódio da pasta de dente vem de qual ácido? Digite 1 para fluorídrico, 2 para fluórico ou 3 para fluoroso." resposta="1" dica="-eto vem de -ídrico." resolucao="Do ácido fluorídrico (1): -ídrico vira -eto." />
+
+<Exercicio enunciado="Quantos átomos ao todo há na fórmula do carbonato de cálcio, CaCO₃?" resposta="5" dica="1 Ca + 1 C + 3 O." resolucao="1 + 1 + 3 = 5 átomos." />
+
+## Os óxidos
+
+<Termo cor="verde">Óxidos</Termo> são substâncias formadas por **dois elementos**, sendo um deles o **oxigênio**. Os mais importantes:
+
+- **Óxidos ácidos** (geralmente de não metais): com água, formam **ácidos**. O **CO₂** com água forma o ácido carbônico (a água com gás); o **SO₂** e os óxidos de nitrogênio, soltos pela queima de carvão e combustíveis, formam a **chuva ácida**.
+- **Óxidos básicos** (geralmente de metais): com água, formam **bases**. A **cal virgem** (CaO), com água, vira cal hidratada: CaO + H₂O → Ca(OH)₂, esquentando muito.
+- **Outros:** o **CO** (monóxido de carbono), muito tóxico, não reage com água nem com ácidos e bases; a ferrugem é um óxido de ferro.
+
+<ExemploResolvido titulo="Por que a água com gás é um pouquinho ácida?">
+  <Passo>A água com gás tem **CO₂** dissolvido sob pressão.</Passo>
+  <Passo>O CO₂ é um óxido ácido: CO₂ + H₂O → H₂CO₃ (ácido carbônico).</Passo>
+  <Passo>O ácido carbônico é fraco, mas solta alguns H⁺. Por isso a água com gás tem pH perto de 4 a 5. ✓</Passo>
+</ExemploResolvido>
+
+<ClassificarCasos
+  titulo="Ácido, base, sal ou óxido?"
+  categorias={['Ácido', 'Base', 'Sal', 'Óxido']}
+  casos={[
+    { nome: 'HNO₃', certa: 0, explica: 'Começa com H e solta H⁺ na água: ácido nítrico.' },
+    { nome: 'KOH', certa: 1, explica: 'Metal + OH: hidróxido de potássio, uma base forte.' },
+    { nome: 'CaCO₃', certa: 2, explica: 'Cátion de metal (Ca²⁺) + ânion de ácido (carbonato): sal.' },
+    { nome: 'CO₂', certa: 3, explica: 'Dois elementos, um deles oxigênio: óxido (ácido).' },
+    { nome: 'H₂S', certa: 0, explica: 'Hidrácido (sem oxigênio): ácido sulfídrico.' },
+    { nome: 'NaCl', certa: 2, explica: 'Cloreto de sódio, o sal de cozinha.' },
+    { nome: 'CaO', certa: 3, explica: 'Cal virgem, um óxido básico.' },
+    { nome: 'Mg(OH)₂', certa: 1, explica: 'Leite de magnésia, uma base.' },
+  ]}
+/>
+
+<Exercicio enunciado="Quantos elementos químicos diferentes formam um óxido como o CO₂?" resposta="2" dica="Um deles é sempre o oxigênio." resolucao="Dois: carbono e oxigênio." />
+
+<Exercicio enunciado="Na reação CaO + H₂O → Ca(OH)₂, o produto é um ácido (1) ou uma base (2)?" resposta="2" dica="Tem metal e OH." resolucao="Base (2): hidróxido de cálcio. Por isso o CaO é um óxido básico." />
+
+## Segurança com ácidos e bases
+
+- **Nunca misture** água sanitária com produtos que tenham ácido (como alguns limpadores de banheiro) ou amônia: formam gases tóxicos, como o cloro.
+- Para diluir um ácido forte, **jogue o ácido na água**, devagar, e nunca a água no ácido. A diluição solta muito calor, e a água jogada no ácido pode ferver na hora e espirrar ácido.
+- Use **luvas e óculos** com soda cáustica e ácido muriático. Se respingar na pele ou nos olhos, lave com **muita água corrente** por vários minutos e procure atendimento.
+- Não use vinagre para "neutralizar" soda cáustica na pele, nem o contrário: a reação solta calor. Água corrente em abundância é o mais seguro.
+
+<Aprofundar titulo="Brønsted-Lowry: ácido é quem doa H⁺">
+
+A definição de Arrhenius só vale dentro da água e não explica bem a amônia, que é base sem ter OH. Em 1923, o dinamarquês **Johannes Brønsted** e o inglês **Thomas Lowry** propuseram algo mais geral: **ácido é quem doa um H⁺** (um próton), e **base é quem recebe**.
+
+Na reação NH₃ + H₂O → NH₄⁺ + OH⁻, a água **doa** um H⁺ para a amônia. Então, nessa reação, a água age como ácido e a amônia como base. Já com o HCl, a água **recebe** o H⁺ e vira H₃O⁺ (o íon hidrônio): ali, ela age como base. Uma substância que pode fazer os dois papéis, como a água, é chamada de **anfótera**. No mesmo ano, Gilbert Lewis foi ainda mais longe: para ele, base é quem doa um **par de elétrons**, e ácido é quem recebe.
+
+</Aprofundar>
+
+<Aprofundar titulo="O H⁺ não fica sozinho">
+
+Na prática, um próton (H⁺) sozinho não existe solto na água: ele é tão pequeno e tão carregado que gruda imediatamente numa molécula de água, formando o **hidrônio**, H₃O⁺. Por isso muitos livros escrevem a ionização do HCl como HCl + H₂O → H₃O⁺ + Cl⁻. Escrever só "H⁺" é um atalho, e os dois jeitos querem dizer a mesma coisa.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Estômago:** o suco gástrico tem ácido clorídrico; antiácidos são bases fracas ou sais como o bicarbonato.
+- **Limpeza:** água sanitária e soda cáustica são básicas; vinagre e ácido muriático são ácidos.
+- **Agricultura:** solos ácidos recebem **calcário** (CaCO₃) para corrigir a acidez, a "calagem".
+- **Indústria:** o ácido sulfúrico é um dos produtos químicos mais fabricados do mundo, usado em fertilizantes e baterias.
+- **Saúde bucal:** o fluoreto da pasta de dente deixa o esmalte mais resistente aos ácidos das bactérias.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Segundo Arrhenius, o que é um ácido?',
+    opcoes: ['Uma substância que solta H⁺ na água', 'Uma substância que solta OH⁻ na água', 'Qualquer substância azeda'],
+    correta: 0,
+    explicacao: 'A base é que solta OH⁻.',
+  },
+  {
+    enunciado: 'O que é formado quando um H⁺ encontra um OH⁻?',
+    opcoes: ['Água', 'Sal', 'Gás oxigênio'],
+    correta: 0,
+    explicacao: 'H⁺ + OH⁻ → H₂O. É o coração da neutralização.',
+  },
+  {
+    enunciado: 'A fenolftaleína fica rosa em meio:',
+    opcoes: ['Básico', 'Ácido', 'Neutro'],
+    correta: 0,
+    explicacao: 'Em meio ácido ou neutro, ela fica incolor.',
+  },
+  {
+    enunciado: 'Qual é um hidrácido?',
+    opcoes: ['HCl', 'H₂SO₄', 'HNO₃'],
+    correta: 0,
+    explicacao: 'Hidrácidos não têm oxigênio; os outros dois são oxiácidos.',
+  },
+  {
+    enunciado: 'Entre ácido sulfúrico e ácido sulfuroso, qual tem mais oxigênio?',
+    opcoes: ['Sulfúrico (-ico)', 'Sulfuroso (-oso)', 'Os dois têm o mesmo'],
+    correta: 0,
+    explicacao: 'H₂SO₄ tem 4 oxigênios; H₂SO₃ tem 3.',
+  },
+  {
+    enunciado: 'Qual é o nome do NaOH?',
+    opcoes: ['Hidróxido de sódio', 'Cloreto de sódio', 'Óxido de sódio'],
+    correta: 0,
+    explicacao: 'É a soda cáustica, uma base forte.',
+  },
+  {
+    enunciado: 'Qual é a reação de neutralização?',
+    opcoes: ['Ácido + base → sal + água', 'Sal + água → ácido + base', 'Ácido + sal → base'],
+    correta: 0,
+    explicacao: 'Exemplo: HCl + NaOH → NaCl + H₂O.',
+  },
+  {
+    enunciado: 'O sal formado pelo ácido sulfúrico se chama:',
+    opcoes: ['Sulfato', 'Sulfeto', 'Sulfito'],
+    correta: 0,
+    explicacao: '-ico vira -ato. Sulfeto vem do sulfídrico, e sulfito do sulfuroso.',
+  },
+  {
+    enunciado: 'Por que o leite de magnésia alivia a azia?',
+    opcoes: ['É uma base que neutraliza o excesso de ácido do estômago', 'É um ácido mais forte', 'Porque esfria o estômago'],
+    correta: 0,
+    explicacao: '2 HCl + Mg(OH)₂ → MgCl₂ + 2 H₂O.',
+  },
+  {
+    enunciado: 'O CO₂ com água forma:',
+    opcoes: ['Ácido carbônico', 'Uma base', 'Sal de cozinha'],
+    correta: 0,
+    explicacao: 'É um óxido ácido: CO₂ + H₂O → H₂CO₃.',
+  },
+  {
+    enunciado: 'Como se deve diluir um ácido forte?',
+    opcoes: ['Jogando o ácido na água, devagar', 'Jogando a água no ácido', 'Tanto faz'],
+    correta: 0,
+    explicacao: 'A diluição solta muito calor; jogar água no ácido pode fazer espirrar.',
+  },
+  {
+    enunciado: 'Quantos Mg(OH)₂ são necessários para neutralizar 4 HCl?',
+    opcoes: ['2', '4', '1'],
+    correta: 0,
+    explicacao: '4 HCl dão 4 H⁺. Cada Mg(OH)₂ dá 2 OH⁻. São precisos 4 ÷ 2 = 2.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Ácidos (Arrhenius):** soltam H⁺ na água. Hidrácidos (-ídrico, sem oxigênio) e oxiácidos (-ico com mais oxigênio, -oso com menos). Fortes se ionizam quase todos; fracos, pouco.
+- **Bases:** soltam OH⁻ na água. Hidróxidos de metais, como NaOH (soda cáustica) e Mg(OH)₂ (leite de magnésia).
+- **Ionização e dissociação:** ácidos formam íons na água; bases e sais já têm íons, que a água separa.
+- **Indicadores:** tornassol, fenolftaleína e repolho roxo mudam de cor conforme o meio.
+- **Neutralização:** ácido + base → sal + água. O número de H⁺ precisa igualar o de OH⁻.
+- **Sais:** cátion da base + ânion do ácido. -ídrico vira -eto, -ico vira -ato, -oso vira -ito.
+- **Óxidos:** dois elementos, um deles oxigênio. Os ácidos (CO₂, SO₂) formam ácidos com água; os básicos (CaO) formam bases.
+- **Segurança:** nunca misture água sanitária com ácido ou amônia; dilua jogando o ácido na água.
+
+**Um pouco de história.** Boyle separou ácidos e bases com xarope de violeta em 1664. Lavoisier achou que todo ácido tinha oxigênio, e Davy mostrou em 1810 que não. Arrhenius explicou os ácidos e as bases pelos íons H⁺ e OH⁻, ganhou o Nobel em 1903, e em 1923 Brønsted e Lowry ampliaram a ideia.
+
+</Resumo>
+
+Quanto H⁺ tem uma solução? Para medir isso, os químicos inventaram uma escala que usa logaritmo: o **pH**. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

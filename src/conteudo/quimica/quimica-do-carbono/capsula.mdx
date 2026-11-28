@@ -1,0 +1,394 @@
+import MonteOHidrocarboneto from '../../../components/simulacoes/MonteOHidrocarboneto'
+import CadeiaEPontoDeEbulicao from '../../../components/simulacoes/CadeiaEPontoDeEbulicao'
+import NomeOrganico from '../../../components/simulacoes/NomeOrganico'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Organic chemistry, Carbon, Catenation, Wöhler synthesis, Vitalism, August Kekulé, Benzene, Alkane, Functional group, Isomer, IUPAC nomenclature of organic chemistry, PubChem). Os pontos de ebulição são valores de tabela arredondados. */}
+
+<Etapa id="gancho">
+
+Existem pouco mais de 100 elementos químicos. Mas, entre os milhões e milhões de substâncias conhecidas, a imensa maioria tem um ponto em comum: **carbono**. O açúcar, o álcool, a gasolina, o plástico, o DNA, as proteínas, os remédios, o perfume: todos são construídos sobre esqueletos de carbono.
+
+Por que justamente ele? O que o carbono tem que os outros não têm?
+
+<Palpite
+  chave="inicial"
+  pergunta="Por que o carbono forma tantas substâncias diferentes?"
+  opcoes={['Porque é o elemento mais abundante da Terra', 'Porque faz 4 ligações e se liga a outros carbonos formando cadeias longas e variadas', 'Porque é um metal']}
+/>
+
+Nesta cápsula você vai entender o que torna o carbono especial, aprender a ler e desenhar **cadeias carbônicas**, conhecer os **hidrocarbonetos** e as principais **funções orgânicas** (álcool, ácido, éster...), dar **nome** às moléculas e descobrir que a mesma fórmula pode esconder substâncias diferentes: os **isômeros**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Durante séculos, achou-se que as substâncias dos seres vivos eram feitas de um jeito "mágico", impossível de copiar. Um frasco de ureia mudou isso.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Início do século XIX', texto: 'Jöns Berzelius separa a química em "orgânica" (dos seres vivos) e "inorgânica" (dos minerais).' },
+  { ano: '1828', texto: 'Friedrich Wöhler fabrica ureia a partir de uma substância mineral, sem nenhum ser vivo.' },
+  { ano: '1845', texto: 'Hermann Kolbe sintetiza o ácido acético a partir de elementos, reforçando que não há "força vital".' },
+  { ano: '1858', texto: 'August Kekulé e Archibald Couper propõem que o carbono faz 4 ligações e forma cadeias.' },
+  { ano: '1865', texto: 'Kekulé propõe a estrutura em anel do benzeno.' },
+  { ano: '1874', texto: 'Van \'t Hoff e Le Bel explicam que as 4 ligações do carbono apontam para os cantos de um tetraedro.' },
+  { ano: 'Hoje', texto: 'Os bancos de dados de química registram mais de cem milhões de substâncias, quase todas com carbono.' },
+]} />
+
+## O fim da força vital
+
+Até o começo do século XIX, valia o **vitalismo**: as substâncias "orgânicas", tiradas de plantas e animais, teriam uma **força vital** e só poderiam ser feitas por seres vivos. Em **1828**, o alemão **Friedrich Wöhler** aqueceu cianato de amônio, uma substância mineral, e obteve **ureia**, a mesma que sai na urina. A ideia da força vital não caiu de uma vez, mas começou a ruir. Hoje, "química orgânica" quer dizer simplesmente **química dos compostos de carbono**, venham eles de seres vivos ou de laboratório.
+
+## A cobra que morde o próprio rabo
+
+O alemão **August Kekulé** foi um dos que propuseram, em 1858, que o carbono faz **quatro ligações** e se liga a outros carbonos em **correntes**. Mas uma substância o intrigava: o **benzeno** (C₆H₆), com muito pouco hidrogênio para uma cadeia aberta. Anos depois, Kekulé contou que, cochilando perto da lareira, sonhou com átomos dançando como **cobras**, até que uma delas **mordeu o próprio rabo**. Acordou com a ideia: o benzeno é um **anel** de seis carbonos. Não se sabe se o sonho aconteceu mesmo ou se é uma história bonita contada décadas depois; a estrutura em anel, porém, se confirmou.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Quatro braços
+
+O carbono tem **4 elétrons** na camada de valência, e completa o octeto fazendo **4 ligações** covalentes. Ele é **tetravalente**. Essas 4 ligações podem ser:
+
+- **4 simples** (como no metano, CH₄);
+- **1 dupla + 2 simples** (como no eteno, CH₂=CH₂);
+- **1 tripla + 1 simples** (como no etino, o gás acetileno do maçarico);
+- **2 duplas**.
+
+## 2. Carbono gosta de carbono
+
+O que torna o carbono único é a facilidade de se ligar a **outros carbonos**, formando **cadeias**: retas, ramificadas, fechadas em anéis, com milhares de átomos. Outros elementos até fazem isso, mas não com a mesma força e variedade. Somando os átomos que ele aceita como vizinhos (H, O, N, S, halogênios), o número de combinações é praticamente infinito.
+
+<Brincando titulo="O carbono: a peça de Lego com quatro encaixes">
+
+Imagine uma caixa de Lego com um tipo de peça que tem **quatro pinos** e se encaixa muito bem em outras iguais a ela. Você pode fazer trens compridos, árvores com galhos, anéis, redes. Agora junte pecinhas de um pino só (o hidrogênio) para tampar os pinos que sobram, e umas peças de dois pinos (o oxigênio) para variar.
+
+Com só essas três peças, dá para montar milhões de brinquedos diferentes. Os seres vivos e a indústria química fazem exatamente isso com o carbono.
+
+</Brincando>
+
+## 3. Cadeias e funções
+
+Uma molécula orgânica tem duas partes:
+
+- O **esqueleto** de carbonos (a cadeia), que decide o tamanho e a forma;
+- Os **grupos funcionais**: pedaços com outros átomos (como −OH ou −COOH) que dão o "jeito" de reagir. Moléculas com o mesmo grupo funcional pertencem à mesma **função orgânica** e se comportam de modo parecido.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Uma cadeia de 3 carbonos ligados só por ligações simples precisa de quantos hidrogênios para que cada carbono tenha 4 ligações?"
+  opcoes={['6', '8', '3']}
+  correta={1}
+  explicacao="Os carbonos das pontas fazem 1 ligação com outro carbono e precisam de 3 H cada; o do meio faz 2 ligações com carbonos e precisa de 2 H. 3 + 2 + 3 = 8: é o propano, C₃H₈."
+>
+
+Monte hidrocarbonetos mudando o número de carbonos e o tipo de ligação:
+
+<MonteOHidrocarboneto />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Porque é o elemento mais abundante da Terra', 'Porque faz 4 ligações e se liga a outros carbonos formando cadeias longas e variadas', 'Porque é um metal']}
+  correta={1}
+  seAcertou="Isso: quatro ligações e a facilidade de formar cadeias com outros carbonos dão uma variedade quase sem fim."
+  seErrou="O carbono nem é tão abundante na crosta terrestre, e não é metal. O segredo está nas 4 ligações e na facilidade de se ligar a outros carbonos, formando cadeias de todos os tipos."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Jeitos de escrever uma molécula orgânica
+
+A mesma molécula pode ser escrita de vários modos. Para o **butano**:
+
+- **Fórmula molecular:** C₄H₁₀. Diz quantos átomos há, mas não como estão ligados.
+- **Fórmula estrutural:** mostra todas as ligações, com tracinhos.
+- **Fórmula condensada:** CH₃−CH₂−CH₂−CH₃. Junta os H a cada carbono.
+- **Fórmula de bastão (ou de linhas):** só um zigue-zague. Cada **ponta** e cada **dobra** é um carbono, e os hidrogênios ficam **subentendidos**. É a mais usada por quem trabalha com moléculas grandes.
+
+<ExemploResolvido titulo="Qual a fórmula molecular de CH₃−CH₂−CH₂−OH?">
+  <Passo>Carbonos: 3.</Passo>
+  <Passo>Hidrogênios: 3 + 2 + 2 + 1 (do OH) = **8**.</Passo>
+  <Passo>Oxigênio: 1. Fórmula: **C₃H₈O**. É o propan-1-ol. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos hidrogênios há em CH₃−CH₂−CH₂−CH₂−CH₃?" resposta="12" dica="3 + 2 + 2 + 2 + 3." resolucao="3 + 2 + 2 + 2 + 3 = 12. É o pentano, C₅H₁₂." />
+
+<Exercicio enunciado="Quantos carbonos há na molécula CH₃−CH₂−CH₂−OH?" resposta="3" dica="Conte os C." resolucao="Três: é o propan-1-ol." />
+
+## Classificando as cadeias
+
+As cadeias carbônicas são classificadas de quatro jeitos:
+
+| Critério | Tipos |
+|---|---|
+| **Forma** | **aberta** (acíclica), com pontas; ou **fechada** (cíclica), em anel |
+| **Ramificação** | **normal** (uma linha só, com duas pontas); ou **ramificada** (com galhos, mais de duas pontas) |
+| **Ligações entre carbonos** | **saturada** (só simples); ou **insaturada** (tem dupla ou tripla) |
+| **Átomos na cadeia** | **homogênea** (só carbonos na cadeia); ou **heterogênea** (tem um outro átomo, como O ou N, **entre** dois carbonos) |
+
+Um caso especial de cadeia fechada é a **aromática**, que tem o anel do **benzeno**: seis carbonos com ligações duplas e simples alternadas, muito estável. O nome "aromático" vem do cheiro de algumas dessas substâncias, como a baunilha e a canela, mas nem todas cheiram.
+
+<Brincando titulo="Tipos de cadeia: trilhas no parque">
+
+Uma cadeia **aberta** é uma trilha com início e fim; uma **fechada** é uma pista circular. **Normal** é uma trilha sem desvios; **ramificada** tem bifurcações. **Saturada** é a trilha toda de terra batida (só ligações simples); **insaturada** tem trechos com degraus duplos ou triplos. E **heterogênea** é quando, no meio da trilha de carbonos, aparece uma ponte de outro material (um oxigênio ou um nitrogênio) que faz parte do caminho.
+
+</Brincando>
+
+<ExemploResolvido titulo="Classifique a cadeia de CH₃−CH₂−O−CH₂−CH₃ (o éter comum).">
+  <Passo>Tem pontas: **aberta**.</Passo>
+  <Passo>Uma linha só, sem galhos: **normal**.</Passo>
+  <Passo>Só ligações simples: **saturada**.</Passo>
+  <Passo>Tem um oxigênio **entre** carbonos: **heterogênea**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A cadeia CH₂=CH−CH₃ é saturada (1) ou insaturada (2)?" resposta="2" dica="Procure ligações duplas ou triplas entre carbonos." resolucao="Insaturada (2): tem uma ligação dupla. É o propeno." />
+
+<Exercicio enunciado="Quantos carbonos tem o anel do benzeno?" resposta="6" dica="A fórmula é C₆H₆." resolucao="Seis." />
+
+<Exercicio enunciado="Uma cadeia tem um nitrogênio entre dois carbonos. Ela é homogênea (1) ou heterogênea (2)?" resposta="2" dica="Há outro átomo dentro da cadeia." resolucao="Heterogênea (2)." />
+
+## Hidrocarbonetos
+
+Os <Termo cor="amarelo">hidrocarbonetos</Termo> são os compostos orgânicos mais simples: só têm **carbono e hidrogênio**. São a base do **petróleo** e do **gás natural**.
+
+| Grupo | Ligações | Fórmula geral | Exemplo |
+|---|---|---|---|
+| **Alcanos** | só simples | CₙH₂ₙ₊₂ | metano (CH₄), propano (C₃H₈) |
+| **Alcenos** | uma dupla | CₙH₂ₙ | eteno (C₂H₄) |
+| **Alcinos** | uma tripla | CₙH₂ₙ₋₂ | etino (C₂H₂), o acetileno |
+| **Aromáticos** | anel benzênico | — | benzeno (C₆H₆), tolueno |
+
+Os alcanos são pouco reativos (por isso também se chamam **parafinas**, "pouca afinidade"), mas **queimam** muito bem: são os combustíveis. Quanto **maior a cadeia**, mais as moléculas se atraem e **maior o ponto de ebulição**:
+
+<CadeiaEPontoDeEbulicao />
+
+<ExemploResolvido titulo="Qual a fórmula do alcano com 6 carbonos?">
+  <Passo>Fórmula geral dos alcanos: CₙH₂ₙ₊₂.</Passo>
+  <Passo>Com n = 6: H = 2 × 6 + 2 = **14**.</Passo>
+  <Passo>**C₆H₁₄**, o hexano. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos hidrogênios tem o alcano de 10 carbonos (decano)?" resposta="22" dica="2n + 2." resolucao="2 × 10 + 2 = 22: C₁₀H₂₂." />
+
+<Exercicio enunciado="Quantos hidrogênios tem o alceno de 4 carbonos (buteno)?" resposta="8" dica="CₙH₂ₙ." resolucao="2 × 4 = 8: C₄H₈." />
+
+## Dando nome: prefixo + infixo + sufixo
+
+A nomenclatura oficial (da IUPAC, a união internacional de química) monta o nome em três pedaços:
+
+1. **Prefixo** (quantos carbonos na cadeia principal): **met** (1), **et** (2), **prop** (3), **but** (4), **pent** (5), **hex** (6), **hept** (7), **oct** (8), **non** (9), **dec** (10).
+2. **Infixo** (tipo de ligação): **an** (só simples), **en** (uma dupla), **in** (uma tripla).
+3. **Sufixo** (função): **o** (hidrocarboneto), **ol** (álcool), **al** (aldeído), **ona** (cetona), **oico** (ácido carboxílico, com a palavra "ácido" na frente).
+
+Assim, **etanol** = 2 carbonos + só simples + álcool; **propanona** = 3 carbonos + só simples + cetona (a **acetona**).
+
+<NomeOrganico />
+
+<Brincando titulo="Nomenclatura: o endereço da molécula">
+
+O nome orgânico funciona como um endereço: o **prefixo** é a rua (quantos carbonos), o **infixo** é o tipo de casa (térrea, sobrado, prédio: simples, dupla, tripla) e o **sufixo** é o que funciona lá dentro (residência, padaria, farmácia: o grupo funcional).
+
+Quem lê "propanona" já sabe: 3 carbonos, só ligações simples, e uma cetona no meio. Sem ver a molécula, dá para desenhá-la.
+
+</Brincando>
+
+<Exercicio enunciado="O prefixo 'pent' indica quantos carbonos?" resposta="5" dica="met 1, et 2, prop 3, but 4..." resolucao="Cinco." />
+
+<Exercicio enunciado="Quantos carbonos tem o butanol?" resposta="4" dica="Olhe o prefixo." resolucao="Quatro: 'but'." />
+
+<Exercicio enunciado="Quantos hidrogênios tem o etino (acetileno), um alcino de 2 carbonos?" resposta="2" dica="CₙH₂ₙ₋₂." resolucao="2 × 2 − 2 = 2: C₂H₂." />
+
+## As funções orgânicas
+
+| Função | Grupo | Exemplo do dia a dia |
+|---|---|---|
+| **Álcool** | −OH ligado a carbono saturado | **etanol** (álcool do carro e das bebidas) |
+| **Fenol** | −OH ligado ao anel aromático | fenol (desinfetantes antigos) |
+| **Aldeído** | −CHO na ponta | **metanal** (formol) |
+| **Cetona** | C=O no meio da cadeia | **propanona** (acetona) |
+| **Ácido carboxílico** | −COOH | **ácido acético** (vinagre), ácido cítrico (limão) |
+| **Éster** | −COO− entre carbonos | aromas de frutas (banana, abacaxi), gorduras |
+| **Éter** | −O− entre carbonos | éter comum (antigo anestésico) |
+| **Amina** | −NH₂ (ou N ligado a carbonos) | cheiro de peixe; muitas drogas e remédios |
+| **Amida** | −CONH₂ | **ureia**; as ligações das proteínas e do náilon |
+
+Um mesmo pedaço da molécula muda tudo. O **etano** é um gás; o **etanol** (mesmo esqueleto, com um −OH) é um líquido que se mistura à água; o **ácido etanoico** (com −COOH) é o vinagre.
+
+<ClassificarCasos
+  titulo="Qual é a função orgânica?"
+  categorias={['Álcool', 'Ácido carboxílico', 'Cetona', 'Éster', 'Hidrocarboneto']}
+  casos={[
+    { nome: 'CH₃−CH₂−OH (etanol)', certa: 0, explica: 'Tem −OH num carbono saturado.' },
+    { nome: 'CH₃−COOH (ácido acético)', certa: 1, explica: 'Tem o grupo −COOH, a marca dos ácidos carboxílicos.' },
+    { nome: 'CH₃−CO−CH₃ (acetona)', certa: 2, explica: 'O C=O está no meio da cadeia, entre dois carbonos.' },
+    { nome: 'CH₃−COO−CH₂−CH₃ (acetato de etila, do esmalte)', certa: 3, explica: 'Tem −COO− entre dois carbonos.' },
+    { nome: 'CH₃−CH₂−CH₃ (propano)', certa: 4, explica: 'Só carbono e hidrogênio.' },
+    { nome: 'CH₃−OH (metanol)', certa: 0, explica: 'É o álcool mais simples, e é tóxico.' },
+  ]}
+/>
+
+<ExemploResolvido titulo="O cheiro de banana dos doces vem do acetato de isoamila. Pelo nome, que função ele tem?">
+  <Passo>O nome termina em **-ato de ...ila**: esse é o jeito de nomear **ésteres** (como os sais, mas com um grupo de carbonos no lugar do metal).</Passo>
+  <Passo>"Acetato" vem do ácido acético, e "isoamila" é um grupo de 5 carbonos ramificado.</Passo>
+  <Passo>É um **éster**. Muitos ésteres têm cheiro de fruta e são usados como aromatizantes. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O vinagre tem cerca de 4% de qual substância? Digite 1 para etanol, 2 para ácido acético ou 3 para acetona." resposta="2" dica="É o ácido etanoico." resolucao="Ácido acético (2)." />
+
+<Exercicio enunciado="O etanol e o éter dimetílico têm a fórmula C₂H₆O. Quantos átomos ao todo há nessa fórmula?" resposta="9" dica="2 + 6 + 1." resolucao="2 + 6 + 1 = 9 átomos." />
+
+## Isômeros: mesma fórmula, substâncias diferentes
+
+A fórmula **C₂H₆O** descreve **duas** substâncias completamente diferentes:
+
+- **Etanol**, CH₃−CH₂−OH: líquido, ferve a 78 °C, se mistura com a água, é a bebida e o combustível.
+- **Éter dimetílico**, CH₃−O−CH₃: gás à temperatura ambiente, usado como propelente de aerossóis.
+
+Mesma quantidade de cada átomo, **arrumação diferente**. Essas substâncias são <Termo cor="verde">isômeros</Termo>. A isomeria explica por que a química orgânica tem tantos compostos: com 10 carbonos e 22 hidrogênios, há **75** alcanos diferentes.
+
+<Brincando titulo="Isômeros: as mesmas letras, palavras diferentes">
+
+As letras de "AMOR" também formam "ROMA" e "MORA". São as mesmas quatro letras, mas as palavras querem dizer coisas totalmente diferentes, porque a **ordem** muda.
+
+Os isômeros são palavras químicas com as mesmas letras (os mesmos átomos) em ordens diferentes. A fórmula molecular é só a lista de letras; para saber qual é a palavra, é preciso a fórmula estrutural.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quantos isômeros de cadeia existem para o butano, C₄H₁₀?">
+  <Passo>Cadeia **normal**: CH₃−CH₂−CH₂−CH₃ (o butano).</Passo>
+  <Passo>Cadeia **ramificada**: três carbonos em linha com um galho no do meio, CH₃−CH(CH₃)−CH₃ (o metilpropano, ou isobutano).</Passo>
+  <Passo>Não há outra arrumação com 4 carbonos: são **2 isômeros**. Os dois estão no gás de isqueiro. ✓</Passo>
+</ExemploResolvido>
+
+<Aprofundar titulo="Isomeria espacial: a mão direita e a esquerda">
+
+Alguns isômeros têm até as mesmas ligações, na mesma ordem, e só diferem na **arrumação no espaço**. Quando um carbono está ligado a **quatro grupos diferentes**, a molécula e a sua imagem no espelho não se sobrepõem, como a mão direita e a esquerda. São os isômeros **ópticos** (ou enantiômeros). Eles podem ter efeitos muito diferentes no corpo: uma forma da **carvona** tem cheiro de hortelã, e a outra, de alcaravia (uma semente parecida com o cominho). Num caso trágico dos anos 1950 e 1960, a **talidomida** foi vendida para enjoo na gravidez e causou malformações em milhares de bebês, inclusive no Brasil. Uma das formas é apontada como a responsável, e, para piorar, dentro do corpo uma forma se transforma na outra. Desde então, os remédios passam por testes muito mais rigorosos.
+
+</Aprofundar>
+
+<Aprofundar titulo="Por que o carbono e não o silício?">
+
+O silício fica logo abaixo do carbono na tabela e também faz 4 ligações. Por que a vida não é feita de silício? As ligações **silício-silício** são bem mais fracas que as de carbono-carbono, e as cadeias longas de silício se desfazem com facilidade. Além disso, o silício se liga fortemente ao **oxigênio**: o "CO₂ do silício" é a sílica (SiO₂), um sólido, a areia, e não um gás que se troca com o ambiente como o gás carbônico. O carbono tem o equilíbrio certo: ligações fortes o bastante para formar cadeias estáveis, mas não tão fortes que não possam ser rearrumadas pelas enzimas.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Combustíveis:** gás natural, GLP, gasolina e diesel são misturas de hidrocarbonetos; o etanol é um álcool.
+- **Cozinha:** o vinagre (ácido acético), o açúcar e as gorduras (ésteres) são orgânicos.
+- **Perfumes e aromas:** ésteres e aldeídos dão cheiro de fruta, de flor e de canela.
+- **Remédios:** quase todos são moléculas orgânicas, desenhadas grupo a grupo.
+- **Plásticos:** cadeias gigantes de carbono, assunto da próxima cápsula.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Quantas ligações o carbono faz?',
+    opcoes: ['4', '2', '1'],
+    correta: 0,
+    explicacao: 'Ele é tetravalente.',
+  },
+  {
+    enunciado: 'O que Wöhler mostrou em 1828?',
+    opcoes: ['Que dá para fazer uma substância orgânica (ureia) sem ser vivo', 'Que o carbono tem 4 ligações', 'Que o benzeno é um anel'],
+    correta: 0,
+    explicacao: 'Foi o começo do fim da ideia de "força vital".',
+  },
+  {
+    enunciado: 'Uma cadeia só com ligações simples entre carbonos é:',
+    opcoes: ['Saturada', 'Insaturada', 'Aromática'],
+    correta: 0,
+    explicacao: 'Insaturada tem dupla ou tripla.',
+  },
+  {
+    enunciado: 'Uma cadeia com um oxigênio entre dois carbonos é:',
+    opcoes: ['Heterogênea', 'Homogênea', 'Ramificada'],
+    correta: 0,
+    explicacao: 'Átomo diferente de carbono dentro da cadeia.',
+  },
+  {
+    enunciado: 'Qual a fórmula do propano?',
+    opcoes: ['C₃H₈', 'C₃H₆', 'C₃H₄'],
+    correta: 0,
+    explicacao: 'Alcano: CₙH₂ₙ₊₂, com n = 3.',
+  },
+  {
+    enunciado: 'O que indica o infixo "-en-" num nome orgânico?',
+    opcoes: ['Uma ligação dupla', 'Uma ligação tripla', 'Só ligações simples'],
+    correta: 0,
+    explicacao: '-an- = simples; -en- = dupla; -in- = tripla.',
+  },
+  {
+    enunciado: 'Quantos carbonos tem o "hexano"?',
+    opcoes: ['6', '5', '8'],
+    correta: 0,
+    explicacao: 'hex = 6.',
+  },
+  {
+    enunciado: 'Qual grupo caracteriza um álcool?',
+    opcoes: ['−OH ligado a carbono saturado', '−COOH', 'C=O no meio da cadeia'],
+    correta: 0,
+    explicacao: '−COOH é ácido carboxílico; C=O no meio, cetona.',
+  },
+  {
+    enunciado: 'A acetona (propanona) é de qual função?',
+    opcoes: ['Cetona', 'Álcool', 'Éster'],
+    correta: 0,
+    explicacao: 'O sufixo -ona indica cetona.',
+  },
+  {
+    enunciado: 'Muitos aromas de frutas vêm de qual função?',
+    opcoes: ['Ésteres', 'Alcanos', 'Aminas'],
+    correta: 0,
+    explicacao: 'Como o acetato de isoamila, com cheiro de banana.',
+  },
+  {
+    enunciado: 'O que são isômeros?',
+    opcoes: ['Substâncias com a mesma fórmula molecular e estruturas diferentes', 'Átomos com o mesmo número de prótons', 'Moléculas iguais'],
+    correta: 0,
+    explicacao: 'Etanol e éter dimetílico são ambos C₂H₆O.',
+  },
+  {
+    enunciado: 'Por que o octano ferve a uma temperatura maior que o metano?',
+    opcoes: ['Moléculas maiores se atraem mais', 'Porque tem oxigênio', 'Porque é mais leve'],
+    correta: 0,
+    explicacao: 'Quanto maior a cadeia, mais forte a atração entre as moléculas.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Carbono:** tetravalente (4 ligações) e forma cadeias com outros carbonos. Daí os milhões de compostos orgânicos.
+- **Fórmulas:** molecular, estrutural, condensada e de bastão.
+- **Cadeias:** aberta ou fechada; normal ou ramificada; saturada ou insaturada; homogênea ou heterogênea; aromática (anel do benzeno).
+- **Hidrocarbonetos:** só C e H. Alcanos (CₙH₂ₙ₊₂), alcenos (CₙH₂ₙ), alcinos (CₙH₂ₙ₋₂), aromáticos. Cadeia maior, ponto de ebulição maior.
+- **Nomes:** prefixo (met, et, prop, but...) + infixo (an, en, in) + sufixo (o, ol, al, ona, oico).
+- **Funções:** álcool, fenol, aldeído, cetona, ácido carboxílico, éster, éter, amina, amida.
+- **Isômeros:** mesma fórmula molecular, estruturas e propriedades diferentes.
+
+**Um pouco de história.** Wöhler fez ureia em laboratório em 1828, abalando a ideia de "força vital". Kekulé e Couper propuseram em 1858 que o carbono faz 4 ligações e forma cadeias, e Kekulé imaginou o anel do benzeno em 1865, numa história que ele contou como um sonho com cobras.
+
+</Resumo>
+
+Ligando milhares de pequenas moléculas de carbono umas nas outras, surgem cadeias gigantes: os **polímeros**, como os plásticos. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

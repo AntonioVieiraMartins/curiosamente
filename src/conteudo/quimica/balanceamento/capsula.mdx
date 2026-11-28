@@ -1,0 +1,365 @@
+import MoleculasEmBolinhas from '../../../components/simulacoes/MoleculasEmBolinhas'
+import BalancearEquacao from '../../../components/simulacoes/BalancearEquacao'
+import BalancaDeEquacao from '../../../components/simulacoes/BalancaDeEquacao'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Chemical equation, Conservation of mass, Antoine Lavoisier, John Dalton, Jöns Jacob Berzelius, Jeremias Benjamin Richter, Stoichiometry, Haber process). Os coeficientes de todas as equações foram conferidos contando os átomos dos dois lados. */}
+
+<Etapa id="gancho">
+
+Escreva assim: **H₂ + O₂ → H₂O**. Parece certo: hidrogênio mais oxigênio dá água. Mas conte os átomos de oxigênio. Do lado esquerdo há **dois**. Do lado direito, **um**. Para onde foi o outro?
+
+Nenhum átomo pode sumir numa reação. Então essa equação está **incompleta**. Acertar os números para que tudo bata é o **balanceamento**, e ele é um quebra-cabeça com uma regra de ouro.
+
+<Palpite
+  chave="inicial"
+  pergunta="Para balancear H₂ + O₂ → H₂O, qual é a jogada permitida?"
+  opcoes={['Trocar H₂O por H₂O₂, para ter 2 oxigênios', 'Colocar números na frente das fórmulas: 2 H₂ + O₂ → 2 H₂O', 'Apagar um O do O₂']}
+/>
+
+Nesta cápsula você vai entender **por que** as equações precisam ser balanceadas, aprender o método das **tentativas** com a ordem que facilita tudo, resolver casos difíceis com **frações** e com **álgebra** e balancear até equações com **cargas elétricas**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+O balanceamento só faz sentido depois que se aceitou que **a matéria se conserva** e que ela é feita de **átomos**. As duas ideias vieram em poucas décadas.
+
+<LinhaDoTempo marcos={[
+  { ano: '1789', texto: 'Lavoisier publica a lei da conservação da massa: nada se perde numa reação.' },
+  { ano: '1792', texto: 'Jeremias Richter cria a palavra "estequiometria", a medida das proporções nas reações.' },
+  { ano: '1808', texto: 'John Dalton propõe que cada elemento é feito de átomos iguais, que se combinam em números inteiros.' },
+  { ano: '1813', texto: 'Jöns Berzelius propõe os símbolos de uma ou duas letras para os elementos.' },
+  { ano: 'Século XIX', texto: 'Os números pequenos (índices) e os coeficientes se firmam no jeito de escrever as equações.' },
+  { ano: '1909', texto: 'Fritz Haber consegue produzir amônia (N₂ + 3 H₂ → 2 NH₃) em laboratório; Carl Bosch a leva para a indústria.' },
+]} />
+
+## As bolinhas de madeira de Dalton
+
+O professor inglês **John Dalton** dava aulas usando **bolinhas de madeira** para representar átomos. Em 1808, ele propôs que cada elemento é feito de átomos idênticos, com uma massa própria, e que as substâncias se formam quando os átomos se juntam em **números inteiros**: um com um, um com dois, dois com três. Nunca "um e meio".
+
+Essa ideia explicava a lei de Proust (proporções fixas) e a de Lavoisier (a massa se conserva): se os átomos não se criam nem se destroem, e só se rearrumam, então o número de cada tipo de átomo é o mesmo antes e depois. Balancear uma equação é **contar as bolinhas de Dalton**.
+
+## Das bolinhas às letras
+
+Dalton desenhava cada átomo com um símbolo circular diferente, difícil de imprimir. Em **1813**, o sueco **Jöns Berzelius** sugeriu usar **letras**: a inicial do nome em latim (H, O, C, N), e uma segunda letra quando duas começavam igual (Ca, Cl, Cu). Com isso, ficou fácil escrever as reações numa linha, e o balanceamento virou uma conta.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Nenhum átomo some
+
+Pela lei de Lavoisier, a massa se conserva. Por dentro, isso quer dizer que cada átomo que entra na reação **sai** dela, só que ligado a outros. Uma equação química **balanceada** mostra isso: o número de cada tipo de átomo é **igual** dos dois lados da seta.
+
+## 2. Coeficiente pode mudar, índice não
+
+Na equação há dois tipos de número:
+
+- O **índice** (pequeno, embaixo) faz parte da **identidade** da substância. H₂O é água; H₂O₂ é água oxigenada, outra substância. **Nunca** mexa no índice para balancear.
+- O **coeficiente** (grande, na frente) diz **quantas** moléculas participam. É **só** ele que se ajusta.
+
+<Brincando titulo="Coeficiente e índice: o kit de bicicleta">
+
+Uma loja monta bicicletas. Cada bicicleta precisa de **1 quadro e 2 rodas**. Esse "2 rodas por bicicleta" é como o índice: faz parte do que é uma bicicleta. Se você trocar para 3 rodas, não é mais bicicleta, é triciclo.
+
+Se a loja tem 10 rodas, não adianta inventar uma bicicleta de 10 rodas. O certo é montar **5 bicicletas**, e para isso precisa de **5 quadros**. O "5" é o coeficiente: você muda **quantas** monta, nunca **como** cada uma é.
+
+</Brincando>
+
+## 3. Os menores números inteiros
+
+Por convenção, usam-se os **menores coeficientes inteiros** possíveis. "4 H₂ + 2 O₂ → 4 H₂O" está certo na conta, mas o costume é dividir tudo por 2: **2 H₂ + O₂ → 2 H₂O**. O coeficiente 1 não se escreve.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Em H₂ + O₂ → H₂O, se você colocar 2 na frente da água (2 H₂O), o que fica desequilibrado?"
+  opcoes={['Nada, já está pronto', 'O hidrogênio: agora há 4 H à direita e só 2 à esquerda', 'O oxigênio: agora há 4 O à direita']}
+  correta={1}
+  explicacao="2 H₂O têm 4 H e 2 O. O oxigênio passou a bater (2 e 2), mas o hidrogênio ficou 2 contra 4. A solução é pôr 2 também na frente do H₂."
+>
+
+Monte a reação com bolinhas e conte:
+
+<MoleculasEmBolinhas />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Trocar H₂O por H₂O₂, para ter 2 oxigênios', 'Colocar números na frente das fórmulas: 2 H₂ + O₂ → 2 H₂O', 'Apagar um O do O₂']}
+  correta={1}
+  seAcertou="Isso: só os coeficientes mudam. Trocar a fórmula muda a substância, e apagar átomos é proibido."
+  seErrou="Trocar H₂O por H₂O₂ cria outra substância (água oxigenada), e apagar um O faria um átomo sumir. A jogada certa é mexer só nos coeficientes: 2 H₂ + O₂ → 2 H₂O."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Contar átomos: o primeiro passo
+
+Antes de balancear, é preciso saber contar. Para cada substância: **coeficiente × índice**. Atenção aos **parênteses**: o índice fora deles multiplica tudo o que está dentro.
+
+<ExemploResolvido titulo="Quantos átomos de cada elemento há em 3 Ca(OH)₂?">
+  <Passo>Dentro de uma fórmula Ca(OH)₂: 1 Ca, e o grupo OH aparece 2 vezes: 2 O e 2 H.</Passo>
+  <Passo>Multiplique pelo coeficiente 3.</Passo>
+  <Passo>Ca: 3 × 1 = **3**. O: 3 × 2 = **6**. H: 3 × 2 = **6**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos átomos de oxigênio há em 2 Al₂(SO₄)₃?" resposta="24" dica="Cada SO₄ tem 4 O, e há 3 deles por fórmula." resolucao="Em uma fórmula: 3 × 4 = 12 O. Em duas: 2 × 12 = 24." />
+
+<Exercicio enunciado="Quantos átomos de hidrogênio há em 4 NH₃?" resposta="12" dica="4 × 3." resolucao="4 × 3 = 12 átomos de H." />
+
+<Exercicio enunciado="Quantos átomos de nitrogênio há em 3 Mg(NO₃)₂?" resposta="6" dica="Cada fórmula tem 2 grupos NO₃." resolucao="Uma fórmula tem 2 N; três fórmulas têm 3 × 2 = 6." />
+
+## O método das tentativas
+
+É o método mais usado para equações simples. Você escolhe um elemento, acerta o número dele, depois passa para outro, e assim por diante, conferindo tudo no fim. Uma ordem que costuma facilitar é a da sigla **MACHO**:
+
+1. **M**etais;
+2. **A**metais (não metais), exceto C, H e O;
+3. **C**arbono;
+4. **H**idrogênio;
+5. **O**xigênio.
+
+O oxigênio e o hidrogênio costumam aparecer em muitas substâncias, então ficam para o fim: quando chegar a vez deles, os outros já estão no lugar.
+
+Outra dica útil: comece pelo elemento que aparece em **uma só** substância de cada lado e tem o **maior índice**.
+
+<Brincando titulo="Método das tentativas: arrumar a mesa da festa">
+
+Para arrumar a mesa de uma festa, você não começa pelos guardanapos, que vão em todo canto. Começa pelo que é mais difícil de mexer depois, como a **toalha** e os **pratos grandes**. No fim, ajeita os guardanapos onde sobrar espaço.
+
+No balanceamento é igual: os metais e os não metais "raros" são os pratos grandes. O oxigênio e o hidrogênio são os guardanapos: aparecem em quase tudo, e é mais fácil ajustá-los no final.
+
+</Brincando>
+
+<ExemploResolvido titulo="Balanceie: N₂ + H₂ → NH₃ (a síntese da amônia)">
+  <Passo>**N:** 2 à esquerda (N₂) e 1 à direita (NH₃). Coloque 2 na frente da amônia: N₂ + H₂ → **2** NH₃.</Passo>
+  <Passo>**H:** agora há 2 × 3 = 6 H à direita e 2 à esquerda. Coloque 3 na frente do H₂: N₂ + **3** H₂ → 2 NH₃.</Passo>
+  <Passo>**Confira:** N: 2 e 2. H: 6 e 6. ✓ Resultado: **N₂ + 3 H₂ → 2 NH₃**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Balanceie a queima do metano: CH₄ + O₂ → CO₂ + H₂O">
+  <Passo>**C:** 1 e 1. Já está certo.</Passo>
+  <Passo>**H:** 4 à esquerda e 2 à direita. Coloque 2 na água: CH₄ + O₂ → CO₂ + **2** H₂O.</Passo>
+  <Passo>**O:** à direita, 2 (no CO₂) + 2 (nas 2 águas) = 4. À esquerda, cada O₂ tem 2: são precisos **2** O₂.</Passo>
+  <Passo>**Confira:** C 1 e 1; H 4 e 4; O 4 e 4. ✓ **CH₄ + 2 O₂ → CO₂ + 2 H₂O**.</Passo>
+</ExemploResolvido>
+
+Agora é sua vez. Escolha uma das equações e acerte os coeficientes:
+
+<BalancearEquacao />
+
+<Exercicio enunciado="Em Fe + O₂ → Fe₂O₃, balanceada com os menores inteiros (4 Fe + 3 O₂ → 2 Fe₂O₃), qual é a soma de todos os coeficientes?" resposta="9" dica="4 + 3 + 2." resolucao="4 + 3 + 2 = 9." />
+
+<Exercicio enunciado="Na equação balanceada C₃H₈ + 5 O₂ → 3 CO₂ + x H₂O, quanto vale x?" resposta="4" dica="Conte os H do propano." resolucao="O propano tem 8 H; cada água tem 2. 8 ÷ 2 = 4." />
+
+<Exercicio enunciado="Na equação 2 Al + x HCl → 2 AlCl₃ + 3 H₂, quanto vale x?" resposta="6" dica="Conte o cloro à direita." resolucao="À direita, 2 AlCl₃ têm 6 Cl. Então x = 6. Confira o H: 6 à esquerda e 3 × 2 = 6 à direita." />
+
+### Um caso com grupos que se repetem
+
+Quando um grupo de átomos, como o **SO₄** ou o **OH**, passa inteiro de um lado para o outro, dá para contá-lo **como se fosse uma peça só**. Isso economiza muito trabalho.
+
+<ExemploResolvido titulo="Balanceie: Al₂(SO₄)₃ + Ca(OH)₂ → Al(OH)₃ + CaSO₄ (reação usada no tratamento de água)">
+  <Passo>**Al (metal):** 2 à esquerda e 1 à direita. Coloque 2 no Al(OH)₃.</Passo>
+  <Passo>**Ca (metal):** 1 e 1 por enquanto. Vamos ao grupo **SO₄**: 3 à esquerda, 1 à direita. Coloque 3 no CaSO₄. Agora o Ca ficou 3 à direita: coloque 3 no Ca(OH)₂.</Passo>
+  <Passo>**OH:** à esquerda, 3 × 2 = 6; à direita, 2 × 3 = 6. Já bate!</Passo>
+  <Passo>**Al₂(SO₄)₃ + 3 Ca(OH)₂ → 2 Al(OH)₃ + 3 CaSO₄**. Confira átomo por átomo: Al 2 e 2; S 3 e 3; Ca 3 e 3; H 6 e 6; O 18 e 18. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Balanceie a fotossíntese: x CO₂ + y H₂O → C₆H₁₂O₆ + z O₂. Quanto vale z?" resposta="6" dica="Primeiro o C (x = 6), depois o H (y = 6), por fim o O." resolucao="C: x = 6. H: 2y = 12, y = 6. O: à esquerda 12 + 6 = 18; à direita 6 + 2z. Então 2z = 12 e z = 6." />
+
+## Quando aparece uma fração
+
+Às vezes, o oxigênio fica num número **ímpar** de um lado e você precisaria de "meio O₂". Tudo bem usar a fração **durante a conta**: no fim, multiplique **todos** os coeficientes pelo número que tira a fração.
+
+<ExemploResolvido titulo="Balanceie a queima do etano: C₂H₆ + O₂ → CO₂ + H₂O">
+  <Passo>**C:** 2 à esquerda. Coloque 2 no CO₂.</Passo>
+  <Passo>**H:** 6 à esquerda. Coloque 3 na água (3 × 2 = 6).</Passo>
+  <Passo>**O:** à direita, 2 × 2 + 3 × 1 = **7**. À esquerda, cada O₂ dá 2: precisaria de **7/2** O₂.</Passo>
+  <Passo>Multiplique tudo por 2: **2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O**. Confira: C 4 e 4; H 12 e 12; O 14 e 14. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Ao balancear, você chegou a C₄H₁₀ + 13/2 O₂ → 4 CO₂ + 5 H₂O. Multiplicando tudo por 2, qual fica o coeficiente do O₂?" resposta="13" dica="13/2 × 2." resolucao="13/2 × 2 = 13. A equação fica 2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O." />
+
+## O método algébrico
+
+Para equações mais difíceis, dá para usar **letras** como coeficientes e montar um **sistema de equações**, uma para cada elemento. Se você gosta das equações da matemática, vai se sentir em casa: o princípio é o mesmo da balança, o que está de um lado precisa ser igual ao que está do outro.
+
+<BalancaDeEquacao />
+
+<ExemploResolvido titulo="Balanceie pelo método algébrico: a Al + b O₂ → c Al₂O₃">
+  <Passo>**Al:** à esquerda, a; à direita, 2c. Então **a = 2c**.</Passo>
+  <Passo>**O:** à esquerda, 2b; à direita, 3c. Então **2b = 3c**.</Passo>
+  <Passo>Escolha um valor fácil: c = 2. Então a = 4 e 2b = 6, ou seja, b = 3.</Passo>
+  <Passo>**4 Al + 3 O₂ → 2 Al₂O₃**. Confira: Al 4 e 4; O 6 e 6. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Pelo método algébrico, em a KClO₃ → b KCl + c O₂, com a = 2, quanto vale c?" resposta="3" dica="Oxigênio: 3a = 2c." resolucao="3 × 2 = 2c, então c = 3. A equação é 2 KClO₃ → 2 KCl + 3 O₂." />
+
+## Equações com íons: as cargas também se conservam
+
+Quando a equação tem **íons**, há duas coisas para conferir: o número de cada átomo **e a carga total** dos dois lados. Elétrons também não aparecem nem somem do nada.
+
+<ExemploResolvido titulo="A equação Cu + Ag⁺ → Cu²⁺ + Ag está balanceada?">
+  <Passo>**Átomos:** 1 Cu e 1 Ag de cada lado. Parece certo.</Passo>
+  <Passo>**Cargas:** à esquerda, +1 (do Ag⁺). À direita, +2 (do Cu²⁺). Não batem!</Passo>
+  <Passo>Coloque 2 na prata: Cu + **2** Ag⁺ → Cu²⁺ + **2** Ag. Agora as cargas são +2 e +2, e os átomos também batem. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na equação Zn + x H⁺ → Zn²⁺ + H₂, quanto vale x para que átomos e cargas batam?" resposta="2" dica="Conte o H e a carga à direita." resolucao="O H₂ tem 2 H, e a carga à direita é +2. Com 2 H⁺, os dois batem." />
+
+<ClassificarCasos
+  titulo="Esta equação está balanceada?"
+  categorias={['Balanceada', 'Não balanceada']}
+  casos={[
+    { nome: '2 H₂ + O₂ → 2 H₂O', certa: 0, explica: 'H: 4 e 4. O: 2 e 2.' },
+    { nome: 'CH₄ + O₂ → CO₂ + 2 H₂O', certa: 1, explica: 'O: 2 à esquerda e 4 à direita. Faltou o 2 no O₂.' },
+    { nome: 'N₂ + 3 H₂ → 2 NH₃', certa: 0, explica: 'N: 2 e 2. H: 6 e 6.' },
+    { nome: 'CaCO₃ → CaO + CO₂', certa: 0, explica: 'Ca 1 e 1; C 1 e 1; O 3 e 3.' },
+    { nome: 'Fe + O₂ → Fe₂O₃', certa: 1, explica: 'Fe 1 e 2; O 2 e 3. O certo é 4 Fe + 3 O₂ → 2 Fe₂O₃.' },
+    { nome: 'Cu + Ag⁺ → Cu²⁺ + Ag', certa: 1, explica: 'Os átomos batem, mas as cargas não (+1 e +2).' },
+  ]}
+/>
+
+## Os erros mais comuns
+
+- **Mexer no índice:** trocar H₂O por H₂O₂ "para fechar a conta" cria outra substância.
+- **Esquecer os parênteses:** em Ca(OH)₂ há 2 O e 2 H, e não 1 de cada.
+- **Não conferir tudo no fim:** acertar o O pode bagunçar o H. Sempre passe por todos os elementos de novo.
+- **Deixar coeficientes que podem ser simplificados:** 4, 2 e 4 devem virar 2, 1 e 2.
+- **Esquecer as cargas** nas equações com íons.
+
+<Exercicio enunciado="Os coeficientes 6, 3 e 6 podem ser divididos por qual número para ficarem os menores inteiros?" resposta="3" dica="Qual o maior divisor comum de 6, 3 e 6?" resolucao="Por 3: ficam 2, 1 e 2." />
+
+<Exercicio enunciado="Na equação balanceada 2 KClO₃ → 2 KCl + 3 O₂, quantos átomos de oxigênio há de cada lado?" resposta="6" dica="2 × 3 à esquerda." resolucao="Esquerda: 2 × 3 = 6. Direita: 3 × 2 = 6." />
+
+<Aprofundar titulo="Por que balancear importa fora do caderno">
+
+O balanceamento é o ponto de partida da **estequiometria**, a conta de quanto de cada reagente usar. Na indústria, isso é dinheiro e segurança: na síntese da amônia, N₂ + 3 H₂ → 2 NH₃, as fábricas precisam misturar os gases na proporção de **1 para 3**; com hidrogênio a mais, ele sobra e é desperdiçado. Num motor de carro, a central eletrônica ajusta a mistura de combustível e ar perto da proporção da equação balanceada da combustão: com ar de menos, sobra combustível e sai monóxido de carbono; com ar demais, o motor perde força. A equação balanceada é a "receita" de todas essas contas.
+
+</Aprofundar>
+
+<Aprofundar titulo="Equações de oxirredução: um método para os casos difíceis">
+
+Algumas reações, como as das pilhas e da corrosão, são muito difíceis de balancear por tentativas. Para elas, existe o **método da oxirredução**: conta-se quantos elétrons cada átomo **perde** ou **ganha**, e acertam-se os coeficientes para que o total de elétrons perdidos seja igual ao de ganhos. Depois, completa-se com os outros átomos. Esse método aparece na cápsula **Oxirredução, pilhas e baterias**.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Química de laboratório:** antes de qualquer conta de quantidades, a equação precisa estar balanceada.
+- **Indústria:** fertilizantes, remédios e combustíveis são produzidos seguindo as proporções das equações.
+- **Meio ambiente:** a equação da combustão mostra quanto CO₂ sai de cada litro de combustível queimado.
+- **Matemática:** o método algébrico é um sistema de equações lineares, o mesmo das cápsulas de matemática.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Por que é preciso balancear as equações químicas?',
+    opcoes: ['Porque os átomos não aparecem nem somem numa reação', 'Para a equação ficar mais bonita', 'Porque a massa sempre aumenta'],
+    correta: 0,
+    explicacao: 'É a lei de Lavoisier vista de dentro: cada átomo que entra, sai.',
+  },
+  {
+    enunciado: 'O que se pode mudar para balancear?',
+    opcoes: ['Só os coeficientes', 'Os índices', 'As fórmulas'],
+    correta: 0,
+    explicacao: 'Mudar o índice muda a substância.',
+  },
+  {
+    enunciado: 'Quantos átomos de O há em 3 H₂SO₄?',
+    opcoes: ['12', '4', '7'],
+    correta: 0,
+    explicacao: '3 × 4 = 12.',
+  },
+  {
+    enunciado: 'Qual é a forma balanceada de H₂ + O₂ → H₂O?',
+    opcoes: ['2 H₂ + O₂ → 2 H₂O', 'H₂ + O₂ → H₂O₂', 'H₂ + 2 O₂ → H₂O'],
+    correta: 0,
+    explicacao: 'H: 4 e 4. O: 2 e 2.',
+  },
+  {
+    enunciado: 'Na ordem MACHO, qual elemento costuma ser acertado por último?',
+    opcoes: ['Oxigênio', 'Metais', 'Carbono'],
+    correta: 0,
+    explicacao: 'O e H aparecem em muitas substâncias, por isso ficam para o fim.',
+  },
+  {
+    enunciado: 'Balanceie N₂ + H₂ → NH₃. Qual o coeficiente do H₂?',
+    opcoes: ['3', '2', '1'],
+    correta: 0,
+    explicacao: 'N₂ + 3 H₂ → 2 NH₃.',
+  },
+  {
+    enunciado: 'Em CH₄ + 2 O₂ → CO₂ + 2 H₂O, quantos átomos de O há em cada lado?',
+    opcoes: ['4', '2', '3'],
+    correta: 0,
+    explicacao: 'Esquerda: 2 × 2. Direita: 2 + 2 × 1.',
+  },
+  {
+    enunciado: 'Se durante a conta aparece 7/2 O₂, o que fazer?',
+    opcoes: ['Multiplicar todos os coeficientes por 2', 'Arredondar para 4', 'Apagar um oxigênio'],
+    correta: 0,
+    explicacao: 'Assim todos viram inteiros, mantendo a proporção.',
+  },
+  {
+    enunciado: 'Quantos átomos de H há em 2 Ca(OH)₂?',
+    opcoes: ['4', '2', '1'],
+    correta: 0,
+    explicacao: 'Cada fórmula tem 2 H (o índice 2 multiplica o OH); duas fórmulas têm 4.',
+  },
+  {
+    enunciado: 'Numa equação com íons, além dos átomos, o que precisa bater?',
+    opcoes: ['A carga total dos dois lados', 'A cor das substâncias', 'O estado físico'],
+    correta: 0,
+    explicacao: 'Elétrons também se conservam.',
+  },
+  {
+    enunciado: '4 H₂ + 2 O₂ → 4 H₂O está:',
+    opcoes: ['Balanceada, mas não com os menores inteiros', 'Errada', 'Com os menores inteiros'],
+    correta: 0,
+    explicacao: 'Dividindo por 2: 2 H₂ + O₂ → 2 H₂O.',
+  },
+  {
+    enunciado: 'Em a Fe + b O₂ → c Fe₂O₃, com c = 2, quanto valem a e b?',
+    opcoes: ['a = 4 e b = 3', 'a = 2 e b = 2', 'a = 3 e b = 4'],
+    correta: 0,
+    explicacao: 'Fe: a = 2c = 4. O: 2b = 3c = 6, então b = 3.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Por quê:** os átomos não aparecem nem somem; o número de cada um é igual dos dois lados da seta.
+- **Regra de ouro:** só os coeficientes mudam. Mudar o índice muda a substância.
+- **Contar:** coeficiente × índice; o índice fora dos parênteses multiplica tudo o que está dentro.
+- **Tentativas:** siga a ordem MACHO (metais, ametais, carbono, hidrogênio, oxigênio) e confira tudo no fim.
+- **Frações:** podem aparecer na conta; multiplique todos os coeficientes para tirá-las.
+- **Algébrico:** letras nos coeficientes e uma equação por elemento.
+- **Íons:** a carga total também precisa bater.
+- **Menores inteiros:** simplifique os coeficientes pelo maior divisor comum.
+
+**Um pouco de história.** Lavoisier mostrou em 1789 que a massa se conserva. Dalton, com suas bolinhas de madeira, propôs em 1808 que os átomos se combinam em números inteiros, e Berzelius trocou os desenhos de Dalton por letras em 1813, deixando as equações como as escrevemos hoje.
+
+</Resumo>
+
+Com a equação balanceada, dá para calcular quanto de cada reagente usar e quanto produto vai sair. Essa é a **estequiometria**. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

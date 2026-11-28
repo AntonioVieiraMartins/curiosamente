@@ -1,0 +1,386 @@
+import CorridaDoComprimido from '../../../components/simulacoes/CorridaDoComprimido'
+import ColisoesEficazes from '../../../components/simulacoes/ColisoesEficazes'
+import CurvaDaVelocidade from '../../../components/simulacoes/CurvaDaVelocidade'
+import PhDasEnzimas from '../../../components/simulacoes/PhDasEnzimas'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Reaction rate, Chemical kinetics, Collision theory, Activation energy, Arrhenius equation, Catalysis, Jöns Jacob Berzelius, Wilhelm Ostwald, Catalytic converter, Enzyme, Ludwig Wilhelmy, Food preservation). A regra "10 °C a mais, cerca do dobro da velocidade" é aproximada e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Um pedaço de ferro leva **anos** para enferrujar. Um palito de fósforo queima em **segundos**. A dinamite reage em **milésimos** de segundo. Todas são reações com oxigênio ou que liberam muita energia. Por que umas são tão rápidas e outras tão lentas?
+
+E por que a comida dura mais na **geladeira**? Por que se tritura o comprimido para ele agir mais depressa? Por que o carro tem um "**catalisador**" no escapamento? Tudo isso é uma questão de **velocidade das reações**.
+
+<Palpite
+  chave="inicial"
+  pergunta="Por que a carne dura mais na geladeira do que fora dela?"
+  opcoes={['O frio mata todos os micróbios', 'No frio, as reações que estragam a comida (inclusive as dos micróbios) ficam mais lentas', 'A geladeira tira o oxigênio da carne']}
+/>
+
+Nesta cápsula você vai aprender a **medir** a velocidade de uma reação, entender a **teoria das colisões** e os **fatores** que aceleram ou freiam uma reação: temperatura, concentração, superfície de contato, catalisadores e inibidores.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Durante séculos, a química quis saber **se** uma reação acontecia e **quanto** produto formava. Perguntar **quão rápido** ela acontece veio bem depois.
+
+<LinhaDoTempo marcos={[
+  { ano: '1835', texto: 'Jöns Berzelius cria a palavra "catálise" para substâncias que aceleram reações sem serem gastas.' },
+  { ano: '1850', texto: 'Ludwig Wilhelmy mede, pela primeira vez, a velocidade de uma reação: a quebra do açúcar em meio ácido.' },
+  { ano: '1864', texto: 'Cato Guldberg e Peter Waage mostram que a velocidade depende das concentrações dos reagentes.' },
+  { ano: '1889', texto: 'Svante Arrhenius explica por que a temperatura acelera tanto as reações: a energia de ativação.' },
+  { ano: '1909', texto: 'Wilhelm Ostwald ganha o Nobel de Química pelo estudo da catálise.' },
+  { ano: '1926', texto: 'James Sumner cristaliza uma enzima e mostra que ela é uma proteína.' },
+  { ano: '1975', texto: 'Os carros novos nos Estados Unidos passam a sair de fábrica com catalisador no escapamento.' },
+]} />
+
+## O açúcar que girava a luz
+
+Em 1850, o alemão **Ludwig Wilhelmy** estudava uma reação lenta: em meio ácido, o açúcar comum (sacarose) se quebra em glicose e frutose. Ele tinha um truque para acompanhar a reação sem mexer nela: as soluções de açúcar **giram** a luz polarizada, e cada açúcar gira de um jeito. Medindo o giro de tempos em tempos, ele via quanto açúcar ainda restava. Descobriu que a reação andava **mais rápido no começo** e ia diminuindo, e que mais ácido a deixava mais rápida. Foi a primeira vez que alguém mediu a **velocidade** de uma reação.
+
+## Arrhenius e a temperatura
+
+Os químicos sabiam que esquentar acelerava as reações, mas o efeito era **grande demais** para ser explicado só porque as partículas andam um pouco mais rápido. Em 1889, **Svante Arrhenius** (o mesmo dos ácidos e bases) teve a ideia: só as colisões com energia **acima de um certo valor**, a **energia de ativação**, conseguem fazer a reação. E um pequeno aumento de temperatura **multiplica** o número dessas colisões especiais. É por isso que alguns graus a mais fazem tanta diferença.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Velocidade é o quanto muda por tempo
+
+A <Termo cor="azul">velocidade de uma reação</Termo> diz **quanto** reagente some (ou quanto produto aparece) **em cada unidade de tempo**. É como a velocidade de um carro, que diz quantos quilômetros ele anda por hora. Na química, costuma ser medida em **mol/L por segundo** ou **por minuto**.
+
+## 2. Para reagir, é preciso bater
+
+Pela **teoria das colisões**, as partículas só reagem quando **se chocam**. Mas nem todo choque funciona. Um choque é **eficaz** se:
+
+1. Tiver **energia suficiente**: pelo menos a **energia de ativação**, para quebrar as ligações velhas;
+2. Acontecer na **posição certa**: as partes que vão se ligar precisam se encontrar.
+
+Tudo o que aumenta o número de **choques eficazes por segundo** acelera a reação.
+
+<Brincando titulo="Colisões: o bate-bate do parque de diversões">
+
+Imagine os carrinhos de bate-bate. Para um carrinho "trocar de passageiro" (a reação), não basta encostar devagarinho: precisa bater **forte** (energia) e **de frente**, no lugar certo (orientação).
+
+Se você coloca **mais carrinhos** na pista (concentração), as batidas ficam mais frequentes. Se todos correm **mais rápido** (temperatura), as batidas ficam mais frequentes e mais fortes. E se alguém **rebaixa a exigência** de força para a troca (um catalisador), muitas batidas que antes não serviam passam a servir.
+
+</Brincando>
+
+## 3. Os cinco fatores
+
+- **Temperatura:** mais quente, mais choques e muito mais choques fortes.
+- **Concentração** (ou pressão, nos gases): mais partículas no mesmo espaço, mais choques.
+- **Superfície de contato:** sólidos em pedaços menores expõem mais partículas aos choques.
+- **Catalisador:** abre um "atalho" com energia de ativação menor.
+- **Natureza dos reagentes:** algumas ligações se quebram com muito mais facilidade que outras.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Qual comprimido efervescente acaba primeiro?"
+  opcoes={['Inteiro, na água gelada', 'Triturado, na água morna', 'Inteiro, na água morna']}
+  correta={1}
+  explicacao="Triturado, ele tem muito mais superfície em contato com a água; e na água morna os choques são mais frequentes e mais fortes. Os dois fatores se somam."
+>
+
+Teste as combinações:
+
+<CorridaDoComprimido />
+
+Agora veja por que a temperatura pesa tanto, e o que o catalisador faz:
+
+<ColisoesEficazes />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['O frio mata todos os micróbios', 'No frio, as reações que estragam a comida (inclusive as dos micróbios) ficam mais lentas', 'A geladeira tira o oxigênio da carne']}
+  correta={1}
+  seAcertou="Isso: o frio não mata a maioria dos micróbios, mas deixa as reações (deles e da própria comida) muito mais lentas."
+  seErrou="A geladeira não mata os micróbios nem tira o oxigênio. Ela deixa mais lentas as reações que estragam a comida, inclusive as dos micróbios, que crescem devagar no frio."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Medindo a velocidade
+
+A **velocidade média** num intervalo de tempo é:
+
+**velocidade média = variação da quantidade ÷ intervalo de tempo**
+
+Para um reagente, a quantidade **diminui**, e usa-se o valor da queda (sem o sinal de menos). Para um produto, usa-se o aumento.
+
+<CurvaDaVelocidade />
+
+<ExemploResolvido titulo="A concentração de um reagente caiu de 0,80 mol/L para 0,50 mol/L em 10 minutos. Qual a velocidade média?">
+  <Passo>Queda: 0,80 − 0,50 = **0,30 mol/L**.</Passo>
+  <Passo>Tempo: **10 min**.</Passo>
+  <Passo>Velocidade média = 0,30 ÷ 10 = **0,03 mol/L por minuto**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em 5 minutos, a concentração de um produto subiu de 0 para 0,5 mol/L. Qual a velocidade média de formação, em mol/L por minuto?" resposta="0,1" dica="0,5 ÷ 5." resolucao="0,5 ÷ 5 = 0,1 mol/L por minuto." />
+
+<Exercicio enunciado="Na reação 2 H₂O₂ → 2 H₂O + O₂, a água oxigenada some a 0,04 mol/L por minuto. Com que velocidade se forma o O₂, em mol/L por minuto?" resposta="0,02" dica="Para cada 2 H₂O₂ gastos, forma-se 1 O₂." resolucao="Metade: 0,04 ÷ 2 = 0,02 mol/L por minuto." />
+
+Repare na curva: a reação é **rápida no começo** e vai ficando lenta. Com menos reagente, há menos choques por segundo.
+
+## Temperatura
+
+Esquentar acelera quase todas as reações. Uma regra prática, **aproximada**, diz que um aumento de **10 °C** costuma **dobrar** (às vezes triplicar) a velocidade de muitas reações perto da temperatura ambiente. O motivo é o que Arrhenius explicou: a temperatura aumenta muito a **fração** das colisões com energia acima da ativação.
+
+Exemplos:
+
+- **Geladeira e freezer** conservam alimentos porque deixam lentas as reações de decomposição e o crescimento dos micróbios.
+- **Panela de pressão** cozinha mais rápido porque a água chega a uns 120 °C.
+- **Febre**: alguns graus a mais aceleram reações do corpo, o que ajuda a defesa, mas febre muito alta é perigosa.
+
+<ExemploResolvido titulo="Uma reação leva 40 minutos a 20 °C. Pela regra aproximada (dobra a cada 10 °C), quanto levaria a 40 °C?">
+  <Passo>De 20 °C a 40 °C são **2** saltos de 10 °C.</Passo>
+  <Passo>A velocidade dobra duas vezes: fica **4 vezes** maior.</Passo>
+  <Passo>O tempo cai para 40 ÷ 4 = **10 minutos**. (É só uma estimativa: cada reação tem o seu fator.) ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Pela regra aproximada, se a velocidade dobra a cada 10 °C, quantas vezes mais rápida fica a reação ao passar de 10 °C para 40 °C?" resposta="8" dica="São 3 saltos de 10 °C: 2 × 2 × 2." resolucao="2³ = 8 vezes." />
+
+<Exercicio enunciado="Uma reação leva 20 minutos a 30 °C. Pela regra aproximada (dobra a cada 10 °C), quanto tempo levaria a 20 °C, em minutos?" resposta="40" dica="Mais frio: a velocidade cai pela metade." resolucao="Metade da velocidade, o dobro do tempo: 40 minutos." />
+
+## Concentração e pressão
+
+Quanto **mais concentrados** os reagentes, mais partículas no mesmo espaço e mais choques. Por isso:
+
+- A lenha queima muito mais forte em **oxigênio puro** do que no ar (que tem só 21% de oxigênio). É por isso que é proibido fumar perto de cilindros de oxigênio hospitalar.
+- Um ácido mais concentrado ataca o mármore mais depressa.
+- Nos **gases**, aumentar a **pressão** aproxima as moléculas e funciona como aumentar a concentração.
+
+<Exercicio enunciado="Ao trocar o ar (21% de O₂) por oxigênio puro, a combustão fica mais rápida (1) ou mais lenta (2)?" resposta="1" dica="Mais oxigênio no mesmo espaço." resolucao="Mais rápida (1): há muito mais choques com o oxigênio." />
+
+<ExemploResolvido titulo="Duplicar a concentração de um reagente sempre duplica a velocidade?">
+  <Passo>Mais partículas querem dizer mais choques, então a velocidade costuma **aumentar**.</Passo>
+  <Passo>Mas **quanto** ela aumenta depende da reação: em algumas dobra, em outras quadruplica, em outras quase não muda.</Passo>
+  <Passo>Por isso os químicos medem no laboratório como cada concentração influi (veja o Aprofundar "A lei de velocidade"). ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num cilindro de gás, a pressão é dobrada sem mudar a temperatura. O número de moléculas por litro fica 2 vezes maior (1) ou 2 vezes menor (2)?" resposta="1" dica="Lembre da lei de Boyle: o volume cai pela metade." resolucao="2 vezes maior (1): o mesmo número de moléculas em metade do volume. Mais choques, reação mais rápida." />
+
+## Superfície de contato
+
+Num sólido, só as partículas **da superfície** podem ser atingidas. Dividir o sólido em pedaços menores **expõe** muito mais partículas.
+
+- Comprimido **triturado** age mais rápido que inteiro.
+- Lenha em **gravetos** pega fogo mais fácil que um tronco.
+- **Poeira** de farinha, de açúcar ou de serragem suspensa no ar pode até **explodir** se encontrar uma faísca: é um perigo real em moinhos e silos.
+- **Mastigar bem** ajuda a digestão: as enzimas atacam mais superfície.
+
+<Brincando titulo="Superfície de contato: o cubo de gelo e o gelo moído">
+
+Coloque um cubo grande de gelo num copo e, noutro copo, a mesma quantidade de gelo **moído**. O moído derrete muito mais rápido, porque muito mais gelo fica encostado na bebida ao mesmo tempo.
+
+Com as reações é igual. A quantidade de reagente é a mesma, mas, partida em pedacinhos, ela oferece muito mais "portas" para os choques acontecerem.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um cubo de 2 cm de lado é cortado em 8 cubinhos de 1 cm. A área da superfície aumenta quanto?">
+  <Passo>Cubo grande: 6 faces de 2 × 2 = 4 cm². Área = 6 × 4 = **24 cm²**.</Passo>
+  <Passo>Cada cubinho: 6 faces de 1 cm² = 6 cm². Oito cubinhos: 8 × 6 = **48 cm²**.</Passo>
+  <Passo>A área **dobrou**, com a mesma quantidade de material. Cortando mais, cresce mais ainda. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um cubo de 3 cm de lado tem área de superfície de 6 × 9 = 54 cm². Cortado em 27 cubinhos de 1 cm, qual a área total, em cm²?" resposta="162" dica="Cada cubinho tem 6 cm²." resolucao="27 × 6 = 162 cm², três vezes a área original." />
+
+<Exercicio enunciado="Para uma fogueira pegar mais fácil, você usa gravetos finos (1) ou uma tora inteira (2)?" resposta="1" dica="Mais superfície exposta ao oxigênio." resolucao="Gravetos finos (1)." />
+
+## Catalisadores
+
+Um <Termo cor="verde">catalisador</Termo> é uma substância que **acelera** uma reação e **sai inteira** no final, pronta para ser usada de novo. Ele não muda o ΔH (nem quanto produto se forma no fim): ele abre um **caminho diferente**, com **energia de ativação menor**. Com o "morro" mais baixo, muito mais colisões passam a ser eficazes.
+
+Exemplos:
+
+- **Catalisador do carro:** uma colmeia de cerâmica coberta de metais como platina, paládio e ródio, no escapamento. Ela transforma gases tóxicos (monóxido de carbono, hidrocarbonetos e óxidos de nitrogênio) em gases menos nocivos (CO₂, água e N₂).
+- **Indústria:** a amônia (Haber-Bosch) é produzida com catalisador de ferro; sem ele, a reação seria lentíssima.
+- **Enzimas:** os catalisadores dos seres vivos. A **catalase**, presente no fígado e na batata, decompõe a água oxigenada em água e oxigênio milhares de vezes mais rápido. Por isso a água oxigenada **espuma** num machucado.
+
+<Brincando titulo="Catalisador: o túnel na montanha">
+
+Para ir de uma cidade a outra, a estrada antiga sobe uma montanha alta. Poucos carros conseguem: é preciso muita força (energia de ativação). Um dia, abrem um **túnel** que passa mais embaixo. A viagem começa e termina nos mesmos lugares (o mesmo ΔH), mas agora quase todo carro consegue passar.
+
+O catalisador é o túnel. E ele não é gasto: o túnel continua lá para o próximo carro.
+
+</Brincando>
+
+<ExemploResolvido titulo="Ao colocar uma rodela de batata crua em água oxigenada, forma-se muita espuma. Na batata cozida, quase nada. Por quê?">
+  <Passo>A batata crua tem a enzima **catalase**, que acelera 2 H₂O₂ → 2 H₂O + O₂. A espuma é o **oxigênio**.</Passo>
+  <Passo>Enzimas são **proteínas**. O cozimento as **desnatura**: elas perdem a forma e param de funcionar.</Passo>
+  <Passo>Sem o catalisador, a decomposição volta a ser lenta, e quase não se vê espuma. ✓</Passo>
+</ExemploResolvido>
+
+### As enzimas têm suas condições
+
+Cada enzima trabalha melhor numa certa **temperatura** (no corpo humano, perto de 37 °C) e num certo **pH**. Fora disso, ela perde eficiência e pode se desnaturar. Mexa no pH e veja três enzimas do sistema digestório:
+
+<PhDasEnzimas />
+
+<Exercicio enunciado="Um catalisador é consumido na reação? Digite 1 para sim ou 2 para não." resposta="2" dica="Ele sai inteiro no final." resolucao="Não (2): ele participa, mas é regenerado no fim e pode ser usado de novo." />
+
+<Exercicio enunciado="Uma enzima do corpo humano trabalha melhor perto de 37 °C. A 80 °C, ela tende a funcionar melhor (1) ou a se desnaturar e parar (2)?" resposta="2" dica="Enzimas são proteínas." resolucao="Desnaturar e parar (2): o calor desmancha a forma da proteína." />
+
+## Inibidores: frear de propósito
+
+Às vezes queremos **retardar** reações. Os **inibidores** fazem isso:
+
+- **Conservantes e antioxidantes** nos alimentos (como o ácido ascórbico, a vitamina C) retardam a oxidação e o crescimento de micróbios.
+- **Embalagens a vácuo** tiram o oxigênio, um dos reagentes.
+- **Pintar, galvanizar ou passar graxa** no ferro impede o contato com o oxigênio e a água, e a ferrugem não começa.
+- **Limão na maçã cortada:** o ácido e a vitamina C retardam o escurecimento.
+
+<ClassificarCasos
+  titulo="Que fator está mudando a velocidade?"
+  categorias={['Temperatura', 'Concentração', 'Superfície de contato', 'Catalisador ou inibidor']}
+  casos={[
+    { nome: 'Leite dura mais na geladeira', certa: 0, explica: 'O frio deixa as reações de decomposição mais lentas.' },
+    { nome: 'Lenha queima melhor em gravetos que em toras', certa: 2, explica: 'Pedaços menores expõem mais superfície ao oxigênio.' },
+    { nome: 'O escapamento do carro tem platina e ródio', certa: 3, explica: 'É um catalisador: acelera a transformação dos gases tóxicos.' },
+    { nome: 'Fogueira aviva quando se abana', certa: 1, explica: 'Abanar traz mais oxigênio para perto da lenha.' },
+    { nome: 'Pó de serragem no ar pode explodir', certa: 2, explica: 'Partículas finíssimas: área enorme em contato com o oxigênio.' },
+    { nome: 'Vitamina C impede a maçã cortada de escurecer', certa: 3, explica: 'Age como inibidor da oxidação.' },
+    { nome: 'A panela de pressão cozinha o feijão mais rápido', certa: 0, explica: 'A água chega a uns 120 °C dentro dela.' },
+  ]}
+/>
+
+<Exercicio enunciado="Embalar café a vácuo retarda a oxidação porque tira qual reagente? Digite 1 para oxigênio, 2 para nitrogênio ou 3 para água." resposta="1" dica="É o gás que causa a oxidação." resolucao="O oxigênio (1)." />
+
+<Exercicio enunciado="Uma maçã cortada escureceu em 20 minutos. Com limão, levou 60 minutos. Quantas vezes mais lenta ficou a reação?" resposta="3" dica="60 ÷ 20." resolucao="60 ÷ 20 = 3 vezes mais lenta: o limão agiu como inibidor." />
+
+<Aprofundar titulo="A lei de velocidade: com que força a concentração pesa">
+
+Os químicos descrevem a velocidade com uma fórmula chamada **lei de velocidade**. Para uma reação A + B → produtos, ela costuma ter a forma **v = k × [A]ᵐ × [B]ⁿ**, onde **k** é uma constante que depende da temperatura e os expoentes **m** e **n** mostram o quanto cada concentração pesa. Se m = 1, dobrar [A] dobra a velocidade; se m = 2, dobrar [A] **quadruplica**; se m = 0, mexer em [A] não muda nada.
+
+Um cuidado importante: esses expoentes **não** vêm dos coeficientes da equação balanceada. Eles precisam ser **medidos** no laboratório, porque dependem do caminho real da reação (o **mecanismo**), que muitas vezes tem várias etapas. A etapa mais lenta manda na velocidade, como o trecho mais estreito de uma estrada manda no trânsito.
+
+</Aprofundar>
+
+<Aprofundar titulo="A equação de Arrhenius">
+
+Arrhenius escreveu a constante de velocidade assim: **k = A × e^(−Ea/RT)**. O termo e^(−Ea/RT) é justamente a fração das colisões com energia maior que a de ativação. Como a temperatura está no **expoente**, um pequeno aumento de T muda bastante o resultado. E como Ea também está no expoente, um catalisador que abaixa Ea um pouco pode multiplicar a velocidade por milhares ou milhões. É por isso que as enzimas conseguem fazer, a 37 °C, reações que fora do corpo precisariam de muito calor.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Cozinha:** fogo alto, panela de pressão, alimentos picados, fermento, conservas.
+- **Remédios:** comprimidos de liberação lenta controlam a velocidade com que o remédio se dissolve.
+- **Carros:** o catalisador no escapamento reduz a poluição.
+- **Corpo:** milhares de enzimas aceleram as reações da vida.
+- **Segurança:** evitar poeira fina em silos e não fumar perto de oxigênio puro.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é a velocidade de uma reação?',
+    opcoes: ['Quanto reagente some ou produto aparece por unidade de tempo', 'A rapidez das moléculas', 'A temperatura da reação'],
+    correta: 0,
+    explicacao: 'Mede-se, por exemplo, em mol/L por minuto.',
+  },
+  {
+    enunciado: 'Pela teoria das colisões, para um choque ser eficaz ele precisa de:',
+    opcoes: ['Energia suficiente e orientação adequada', 'Só ser rápido', 'Só acontecer no frio'],
+    correta: 0,
+    explicacao: 'A energia mínima é a energia de ativação.',
+  },
+  {
+    enunciado: 'Por que a geladeira conserva os alimentos?',
+    opcoes: ['O frio deixa as reações mais lentas', 'O frio mata todos os micróbios', 'O frio tira o oxigênio'],
+    correta: 0,
+    explicacao: 'A maioria dos micróbios só fica mais lenta.',
+  },
+  {
+    enunciado: 'Por que o comprimido triturado se dissolve mais rápido?',
+    opcoes: ['Tem mais superfície de contato', 'Fica mais concentrado', 'Fica mais quente'],
+    correta: 0,
+    explicacao: 'Mais partículas ficam expostas à água.',
+  },
+  {
+    enunciado: 'O que um catalisador faz?',
+    opcoes: ['Diminui a energia de ativação', 'Aumenta o ΔH', 'É consumido na reação'],
+    correta: 0,
+    explicacao: 'Ele abre um caminho mais fácil e sai inteiro.',
+  },
+  {
+    enunciado: 'O catalisador muda a quantidade final de produto?',
+    opcoes: ['Não, só faz chegar lá mais rápido', 'Sim, dobra', 'Sim, diminui'],
+    correta: 0,
+    explicacao: 'Ele acelera a reação, sem mudar o ponto de chegada.',
+  },
+  {
+    enunciado: 'O que são as enzimas?',
+    opcoes: ['Catalisadores biológicos, geralmente proteínas', 'Tipos de açúcar', 'Inibidores'],
+    correta: 0,
+    explicacao: 'Cada uma acelera uma reação específica.',
+  },
+  {
+    enunciado: 'Por que a água oxigenada espuma no machucado?',
+    opcoes: ['A catalase do sangue a decompõe rápido, soltando oxigênio', 'Porque ela ferve', 'Porque reage com o sal'],
+    correta: 0,
+    explicacao: '2 H₂O₂ → 2 H₂O + O₂, acelerada pela enzima.',
+  },
+  {
+    enunciado: 'A concentração caiu de 1,0 para 0,6 mol/L em 20 s. Velocidade média?',
+    opcoes: ['0,02 mol/L por segundo', '0,4 mol/L por segundo', '20 mol/L por segundo'],
+    correta: 0,
+    explicacao: '0,4 ÷ 20 = 0,02.',
+  },
+  {
+    enunciado: 'Por que a poeira de farinha no ar pode explodir?',
+    opcoes: ['A superfície de contato com o oxigênio é enorme', 'Porque a farinha é um explosivo', 'Porque o ar está quente'],
+    correta: 0,
+    explicacao: 'Uma faísca basta para a combustão se espalhar quase instantaneamente.',
+  },
+  {
+    enunciado: 'Um conservante de alimentos age como:',
+    opcoes: ['Inibidor', 'Catalisador', 'Reagente'],
+    correta: 0,
+    explicacao: 'Ele retarda as reações que estragam a comida.',
+  },
+  {
+    enunciado: 'Pela regra aproximada (dobra a cada 10 °C), uma reação que leva 60 min a 25 °C levaria quanto a 45 °C?',
+    opcoes: ['15 min', '30 min', '120 min'],
+    correta: 0,
+    explicacao: 'Dois saltos de 10 °C: 4 vezes mais rápida. 60 ÷ 4 = 15.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Velocidade:** quanto reagente some ou produto aparece por unidade de tempo. Média = variação ÷ intervalo.
+- **Colisões:** só reagem os choques com energia acima da ativação e na orientação certa.
+- **Temperatura:** aumenta muito a fração de choques eficazes. Regra aproximada: +10 °C, cerca do dobro.
+- **Concentração e pressão:** mais partículas, mais choques.
+- **Superfície de contato:** pedaços menores expõem mais partículas.
+- **Catalisador:** abaixa a energia de ativação, não é consumido e não muda o ΔH nem o produto final. Enzimas são catalisadores biológicos.
+- **Inibidores:** retardam reações (conservantes, antioxidantes, pintura contra ferrugem).
+
+**Um pouco de história.** Berzelius criou a palavra "catálise" em 1835, e Wilhelmy mediu pela primeira vez a velocidade de uma reação em 1850, acompanhando a quebra do açúcar. Arrhenius explicou em 1889 o papel da energia de ativação, e Ostwald ganhou o Nobel de 1909 pelos estudos da catálise.
+
+</Resumo>
+
+E quando uma reação parece parar no meio, com reagentes e produtos convivendo? Ela não parou: chegou ao **equilíbrio**. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

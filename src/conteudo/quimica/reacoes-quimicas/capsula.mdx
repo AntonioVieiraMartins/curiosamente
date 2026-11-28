@@ -1,0 +1,418 @@
+import BalancaDeLavoisier from '../../../components/simulacoes/BalancaDeLavoisier'
+import FilaDeReatividade from '../../../components/simulacoes/FilaDeReatividade'
+import MisturarSolucoes from '../../../components/simulacoes/MisturarSolucoes'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Chemical reaction, Chemical equation, Conservation of mass, Antoine Lavoisier, Marie-Anne Paulze Lavoisier, Law of definite proportions, Joseph Proust, Reactivity series, Precipitation (chemistry), Combustion). Os valores da balança são ilustrativos, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Um prego esquecido na chuva fica coberto de **ferrugem**. Uma maçã cortada fica **marrom**. Um bolo cresce no forno. Uma fogueira vira **cinza**. Em todos esses casos, as substâncias do começo deixaram de existir, e surgiram **substâncias novas**.
+
+E aqui vai um enigma: um tronco de madeira pesa quilos, e a cinza que sobra da fogueira pesa quase nada. Para onde foi a madeira?
+
+<Palpite
+  chave="inicial"
+  pergunta="Quando a madeira queima e vira um punhado de cinza, o que aconteceu com a maior parte da massa dela?"
+  opcoes={['Foi destruída pelo fogo', 'Virou gases (como gás carbônico e vapor de água) que foram para o ar', 'Virou energia pura']}
+/>
+
+Nesta cápsula você vai aprender a reconhecer uma **reação química**, escrever **equações**, entender as duas grandes leis de Lavoisier e Proust e conhecer os **tipos de reação**: síntese, decomposição, simples troca, dupla troca e combustão.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Por milênios, o fogo pareceu destruir as coisas. Foi preciso uma **balança** muito precisa para provar que nada some.
+
+<LinhaDoTempo marcos={[
+  { ano: '1667', texto: 'Johann Becher propõe que materiais que queimam têm uma substância que escapa no fogo, mais tarde chamada de flogisto.' },
+  { ano: '1774', texto: 'Priestley obtém o oxigênio, mas acha que é "ar sem flogisto".' },
+  { ano: '1775 a 1789', texto: 'Antoine Lavoisier, com a esposa Marie-Anne, mostra que queimar é combinar com o oxigênio e que a massa se conserva.' },
+  { ano: '1789', texto: 'Lavoisier publica o "Tratado elementar de química", com a lei da conservação da massa.' },
+  { ano: '1794', texto: 'Lavoisier é executado na guilhotina, durante a Revolução Francesa.' },
+  { ano: '1797', texto: 'Joseph Proust mostra que uma substância tem sempre a mesma proporção de elementos.' },
+  { ano: '1813', texto: 'Jöns Berzelius propõe os símbolos de letras para os elementos, usados até hoje nas equações.' },
+]} />
+
+## O flogisto que não existia
+
+No século XVIII, a explicação mais aceita para o fogo era o **flogisto**: uma substância invisível que os materiais combustíveis teriam e que **escaparia** ao queimar. A madeira perdia flogisto e virava cinza, mais leve. Parecia fazer sentido.
+
+Mas havia um problema: quando metais eram queimados (calcinados), eles ficavam **mais pesados**. Se perdiam flogisto, como ganhavam peso? Alguns chegaram a dizer que o flogisto tinha "peso negativo".
+
+## O casal da balança
+
+**Antoine Lavoisier** resolveu o mistério com uma ideia simples: fazer as reações em **recipientes fechados** e **pesar tudo**, antes e depois. Quando o metal queimava dentro de um frasco fechado, o frasco inteiro pesava o mesmo. O metal ficava mais pesado, mas o **ar** de dentro ficava mais leve na mesma quantidade: o metal tinha se combinado com uma parte do ar, o **oxigênio**. A madeira, por sua vez, perde massa porque se combina com o oxigênio e forma **gases** que escapam.
+
+Sua esposa, **Marie-Anne Paulze Lavoisier**, foi parceira em todo o trabalho: traduzia artigos do inglês, anotava os experimentos e fez os desenhos dos aparelhos para o livro de 1789. Em 1794, durante a Revolução Francesa, Lavoisier foi guilhotinado por ter sido cobrador de impostos. Conta-se que o matemático Lagrange lamentou: "Bastou um instante para cortar aquela cabeça, e talvez cem anos não bastem para produzir outra igual".
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Transformação de verdade
+
+Uma <Termo cor="coral">reação química</Termo> acontece quando substâncias se transformam em **outras substâncias**, com propriedades diferentes. Por dentro, os **átomos** continuam os mesmos, mas as **ligações** entre eles se desfazem e se refazem de outro jeito.
+
+Isso é diferente de um **fenômeno físico**, em que a substância muda de forma ou de estado, mas continua sendo a mesma: gelo derretendo continua sendo água; papel rasgado continua sendo papel.
+
+<Brincando titulo="Reação química: desmontar o Lego e montar outra coisa">
+
+Pense num carrinho de Lego. Se você só o empurra, ou o pinta, ele continua sendo o carrinho: isso é um fenômeno físico.
+
+Agora você **desmonta** o carrinho e, com as **mesmas peças**, monta um avião. Nenhuma peça sumiu e nenhuma peça nova apareceu, mas agora existe um brinquedo diferente. Uma reação química é isso: as peças são os átomos, e o que muda é o jeito como estão encaixadas.
+
+</Brincando>
+
+## 2. Os sinais de que houve reação
+
+Você não vê os átomos, mas pode ver **pistas**:
+
+- **Mudança de cor** (a maçã escurecendo, o ferro enferrujando);
+- **Liberação de gás**, em bolhas, sem aquecer (comprimido efervescente na água);
+- **Formação de um sólido** dentro de um líquido, o **precipitado**;
+- **Liberação ou absorção de calor e de luz** (fogo, bolsa de gelo instantâneo);
+- **Mudança de cheiro** (comida estragando).
+
+Nenhuma pista sozinha é prova: a água fervendo solta bolhas, e é só física. Mas várias pistas juntas são um bom sinal.
+
+## 3. Reagentes e produtos
+
+As substâncias do começo são os **reagentes**; as que surgem são os **produtos**. A reação é escrita como uma **equação química**, com uma seta no meio:
+
+**reagentes → produtos**
+
+Exemplo: carbono + oxigênio → gás carbônico, ou, em símbolos, **C + O₂ → CO₂**.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Num frasco aberto, você mistura vinagre e bicarbonato em cima de uma balança. O que acontece com o número da balança?"
+  opcoes={['Aumenta, porque formou espuma', 'Diminui, porque o gás que se formou escapa', 'Fica igual']}
+  correta={1}
+  explicacao="O gás carbônico produzido sai do frasco aberto, levando massa com ele. Se o frasco for fechado, a massa total fica igual."
+>
+
+Teste com o frasco aberto e depois fechado:
+
+<BalancaDeLavoisier />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Foi destruída pelo fogo', 'Virou gases (como gás carbônico e vapor de água) que foram para o ar', 'Virou energia pura']}
+  correta={1}
+  seAcertou="Isso: os átomos de carbono e hidrogênio da madeira se juntaram ao oxigênio e viraram gás carbônico e vapor de água, que subiram com a fumaça. Nada foi destruído."
+  seErrou="Nada foi destruído. Os átomos da madeira se combinaram com o oxigênio do ar e formaram gás carbônico e vapor de água, que foram para o ar. Se você pesasse também esses gases, a massa total não teria mudado."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Como ler uma equação química
+
+Numa equação química, cada parte tem um significado:
+
+**2 H₂(g) + O₂(g) → 2 H₂O(l)**
+
+- As **fórmulas** dizem quais substâncias participam: H₂ (gás hidrogênio), O₂ (gás oxigênio), H₂O (água).
+- Os **índices** (os números pequenos, embaixo) dizem quantos átomos há **em cada molécula**: H₂O tem 2 H e 1 O.
+- Os **coeficientes** (os números grandes, na frente) dizem **quantas moléculas** participam: 2 H₂O são duas moléculas de água.
+- O **estado físico** aparece entre parênteses: **(s)** sólido, **(l)** líquido, **(g)** gás, **(aq)** dissolvido em água.
+- Sobre a seta podem aparecer condições: **Δ** (aquecimento), **luz**, ou o nome de um catalisador.
+
+<Brincando titulo="Equação química: a receita de bolo">
+
+Uma equação é como uma receita: "2 xícaras de farinha + 1 ovo → 1 bolo". O número na frente diz **quantas** de cada ingrediente; o nome diz **qual** ingrediente.
+
+E o número pequeno dentro da fórmula é como o que está **dentro** de cada embalagem: "H₂O" é uma caixinha que sempre tem 2 hidrogênios e 1 oxigênio. Se você mudar esse número, muda o produto: H₂O₂ já não é água, é água oxigenada.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quantos átomos de hidrogênio há em 3 H₂O?">
+  <Passo>Cada molécula de H₂O tem **2** átomos de H (o índice).</Passo>
+  <Passo>São **3** moléculas (o coeficiente).</Passo>
+  <Passo>Total: 3 × 2 = **6 átomos de H**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos átomos de oxigênio há em 2 CO₂?" resposta="4" dica="Coeficiente × índice." resolucao="2 moléculas × 2 átomos de O = 4." />
+
+<Exercicio enunciado="Quantos átomos ao todo (de todos os elementos) há em 2 H₂O?" resposta="6" dica="Cada H₂O tem 3 átomos." resolucao="Cada molécula tem 2 H + 1 O = 3 átomos; 2 × 3 = 6." />
+
+<Exercicio enunciado="Na equação, o símbolo (aq) indica: 1 para sólido, 2 para gás ou 3 para dissolvido em água?" resposta="3" dica="Vem de 'aquoso'." resolucao="Dissolvido em água (3)." />
+
+## A lei de Lavoisier: nada se perde
+
+Em um sistema fechado, **a massa total dos reagentes é igual à massa total dos produtos**. É a <Termo cor="verde">lei da conservação da massa</Termo>, resumida na frase atribuída a Lavoisier: "Na natureza, nada se cria, nada se perde, tudo se transforma".
+
+O motivo é simples: numa reação, os átomos **não aparecem nem desaparecem**. Eles só trocam de parceiro. Se há o mesmo número de cada átomo antes e depois, a massa é a mesma.
+
+<ExemploResolvido titulo="12 g de carbono reagem com oxigênio e formam 44 g de gás carbônico. Quanto oxigênio reagiu?">
+  <Passo>Pela lei de Lavoisier: massa dos reagentes = massa dos produtos.</Passo>
+  <Passo>12 g + oxigênio = 44 g.</Passo>
+  <Passo>Oxigênio = 44 − 12 = **32 g**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em um frasco fechado, 56 g de ferro reagem com 32 g de enxofre, sem sobras. Qual a massa de sulfeto de ferro formada, em gramas?" resposta="88" dica="Some as massas dos reagentes." resolucao="56 + 32 = 88 g." />
+
+<Exercicio enunciado="Na decomposição de 100 g de calcário, formam-se 56 g de cal. Quantos gramas de gás carbônico se formaram?" resposta="44" dica="100 = 56 + gás." resolucao="100 − 56 = 44 g de CO₂." />
+
+## A lei de Proust: a receita é fixa
+
+Em **1797**, o francês **Joseph Proust** mostrou que uma substância tem **sempre a mesma proporção em massa** entre os seus elementos, venha de onde vier. A água de um rio, de uma chuva ou feita em laboratório tem sempre **1 g de hidrogênio para 8 g de oxigênio**. É a <Termo cor="amarelo">lei das proporções definidas</Termo>.
+
+Consequência prática: se você dobra um reagente, precisa dobrar o outro, e o produto também dobra. Se colocar a mais de um deles, o **excesso sobra** sem reagir.
+
+<Brincando titulo="Lei de Proust: o sanduíche de sempre">
+
+Numa lanchonete, cada sanduíche leva **2 fatias de pão e 1 fatia de queijo**, sempre. Com 10 fatias de pão e 5 de queijo, saem 5 sanduíches. Com 10 de pão e 8 de queijo, também saem só 5: sobram 3 fatias de queijo, porque o pão acabou.
+
+As substâncias são assim: a água leva sempre a mesma proporção de hidrogênio e oxigênio. Quem estiver a mais na mistura sobra, como o queijo.
+
+</Brincando>
+
+<ExemploResolvido titulo="1 g de hidrogênio reage com 8 g de oxigênio e forma 9 g de água. E se você tiver 3 g de hidrogênio e 30 g de oxigênio?">
+  <Passo>A proporção é sempre 1 g de H para 8 g de O.</Passo>
+  <Passo>3 g de H precisam de 3 × 8 = **24 g de O**. Há 30 g: sobram **6 g de oxigênio** sem reagir.</Passo>
+  <Passo>Formam-se 3 + 24 = **27 g de água**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se 1 g de hidrogênio reage com 8 g de oxigênio, quantos gramas de oxigênio reagem com 5 g de hidrogênio?" resposta="40" dica="Multiplique a proporção." resolucao="5 × 8 = 40 g." />
+
+## Os tipos de reação
+
+### Síntese (ou adição)
+
+Duas ou mais substâncias se juntam e formam **uma só**: **A + B → AB**.
+
+- C + O₂ → CO₂
+- CaO + H₂O → Ca(OH)₂ (a cal virgem com água)
+- 2 Mg + O₂ → 2 MgO (o magnésio queimando com luz branca e forte, como nos antigos flashes de fotografia)
+
+### Decomposição (ou análise)
+
+Uma substância se **quebra** em duas ou mais: **AB → A + B**. Muitas vezes, precisa de energia:
+
+- Por **calor** (pirólise): CaCO₃ → CaO + CO₂. É assim que se faz a cal a partir do calcário.
+- Por **luz** (fotólise): a água oxigenada se decompõe na luz, e por isso é vendida em frasco escuro: 2 H₂O₂ → 2 H₂O + O₂.
+- Por **eletricidade** (eletrólise): 2 H₂O → 2 H₂ + O₂.
+
+<Brincando titulo="Síntese e decomposição: casar e separar">
+
+Na **síntese**, duas peças soltas viram um conjunto só, como dois amigos que formam uma dupla de dança. Na **decomposição**, o conjunto se desfaz, como a dupla que se separa.
+
+A decomposição costuma precisar de um "empurrão" (calor, luz, eletricidade), porque é preciso gastar energia para separar quem estava bem ligado.
+
+</Brincando>
+
+<Exercicio enunciado="A água oxigenada é vendida em frasco escuro para evitar sua decomposição pela luz. Esse tipo de decomposição é a pirólise (1), a fotólise (2) ou a eletrólise (3)?" resposta="2" dica="'Foto' quer dizer luz." resolucao="Fotólise (2)." />
+
+### Simples troca (ou deslocamento)
+
+Um elemento **toma o lugar** de outro numa substância: **A + BC → AC + B**. Só acontece se o elemento que entra for **mais reativo** que o que sai. Para os metais, existe uma **fila de reatividade**:
+
+K > Na > Ca > Mg > Al > Zn > Fe > Pb > **H** > Cu > Ag > Au
+
+Um prego de ferro num copo de sulfato de cobre fica coberto de **cobre avermelhado**, porque o ferro, mais reativo, desloca o cobre. Já um fio de cobre nesse mesmo copo não muda nada. E os metais que vêm **antes do H** reagem com ácidos e soltam **gás hidrogênio**; os que vêm depois (como cobre, prata e ouro) não reagem. É por isso que o ouro não se estraga: ele está no fim da fila.
+
+<FilaDeReatividade />
+
+<ExemploResolvido titulo="Um pedaço de zinco é colocado em ácido clorídrico. Há reação?">
+  <Passo>Na fila, o zinco (Zn) vem **antes** do hidrogênio (H).</Passo>
+  <Passo>Então o zinco é mais reativo e desloca o H do ácido: Zn + 2 HCl → ZnCl₂ + H₂.</Passo>
+  <Passo>**Sim**, há reação, e saem bolhas de **gás hidrogênio**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma moeda de prata (Ag) é posta em ácido clorídrico. Há reação? Digite 1 para sim ou 2 para não." resposta="2" dica="Onde a prata está em relação ao H na fila?" resolucao="Não (2): a prata vem depois do H, é menos reativa." />
+
+### Dupla troca
+
+Duas substâncias **trocam de par**: **AB + CD → AD + CB**. Em solução, os íons estão soltos, e a reação só "acontece de verdade" se um dos produtos **sair** da mistura de íons, de um destes três jeitos:
+
+1. Formando um **precipitado** (um sólido que não se dissolve);
+2. Formando um **gás**, que escapa em bolhas;
+3. Formando **água** (como na neutralização).
+
+<MisturarSolucoes />
+
+<ExemploResolvido titulo="Ao misturar nitrato de prata com cloreto de sódio, aparece uma nuvem branca. O que é?">
+  <Passo>Os íons trocam de par: AgNO₃ + NaCl → AgCl + NaNO₃.</Passo>
+  <Passo>O **cloreto de prata** (AgCl) quase não se dissolve na água.</Passo>
+  <Passo>A nuvem branca é o **precipitado** de AgCl. O nitrato de sódio fica dissolvido. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos são os 'sinais' que fazem uma dupla troca acontecer de verdade (precipitado, gás e...)?" resposta="3" dica="O terceiro é a formação de água." resolucao="Três: precipitado, gás ou água." />
+
+### Combustão
+
+É a reação de um **combustível** com o **oxigênio** (o comburente), que solta **calor e luz**. Para começar, ela precisa de uma faísca ou de calor: é o **triângulo do fogo**, formado por **combustível, comburente e calor**. Tirando qualquer um dos três, o fogo apaga.
+
+- **Completa** (com bastante oxigênio): forma **CO₂ e água**, e a chama costuma ser azulada. Exemplo do gás de cozinha (propano): C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O.
+- **Incompleta** (com pouco oxigênio): forma também **CO** (monóxido de carbono, muito tóxico) e **fuligem** (carbono). A chama fica amarelada e solta fumaça preta.
+
+Por isso, nunca se deve deixar um aquecedor a gás ou um motor ligado num lugar fechado: o CO não tem cheiro nem cor e pode matar.
+
+<ExemploResolvido titulo="Abafar uma panela com fogo usando a tampa apaga o fogo. Qual lado do triângulo foi retirado?">
+  <Passo>O triângulo tem combustível, comburente (oxigênio) e calor.</Passo>
+  <Passo>A tampa não tira o óleo nem esfria a panela de imediato, mas **impede a entrada de ar**.</Passo>
+  <Passo>Sem **oxigênio** (o comburente), a combustão para. Nunca jogue água em óleo quente: ela vira vapor de repente e espalha o óleo em chamas. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na combustão completa de 1 C₃H₈ formam-se 3 CO₂ e quantas moléculas de água?" resposta="4" dica="C₃H₈ tem 8 H; cada H₂O leva 2." resolucao="8 ÷ 2 = 4 moléculas de água." />
+
+<ClassificarCasos
+  titulo="Que tipo de reação é?"
+  categorias={['Síntese', 'Decomposição', 'Simples troca', 'Dupla troca']}
+  casos={[
+    { nome: 'CaCO₃ → CaO + CO₂', certa: 1, explica: 'Uma substância vira duas: decomposição (por calor).' },
+    { nome: 'N₂ + 3 H₂ → 2 NH₃', certa: 0, explica: 'Duas substâncias viram uma: síntese da amônia.' },
+    { nome: 'Fe + CuSO₄ → FeSO₄ + Cu', certa: 2, explica: 'O ferro toma o lugar do cobre: simples troca.' },
+    { nome: 'AgNO₃ + NaCl → AgCl + NaNO₃', certa: 3, explica: 'Os íons trocam de par: dupla troca, com precipitado.' },
+    { nome: '2 H₂O₂ → 2 H₂O + O₂', certa: 1, explica: 'A água oxigenada se quebra: decomposição (pela luz).' },
+    { nome: 'HCl + NaOH → NaCl + H₂O', certa: 3, explica: 'Neutralização também é uma dupla troca, que forma água.' },
+    { nome: 'Zn + 2 HCl → ZnCl₂ + H₂', certa: 2, explica: 'O zinco desloca o hidrogênio do ácido.' },
+  ]}
+/>
+
+<Exercicio enunciado="A reação 2 Na + Cl₂ → 2 NaCl é de síntese (1), decomposição (2) ou simples troca (3)?" resposta="1" dica="Quantas substâncias há do lado dos produtos?" resolucao="Síntese (1): duas substâncias formam uma." />
+
+## Reações no dia a dia
+
+- **Ferrugem:** o ferro reage com oxigênio e água e forma óxido de ferro. Tinta, graxa e galvanização (cobrir com zinco) protegem.
+- **Fermento químico:** o bicarbonato reage com ácidos da massa e solta CO₂, que faz o bolo crescer.
+- **Comprimido efervescente:** bicarbonato e ácido cítrico, secos, não reagem; na água, reagem e soltam gás.
+- **Fotossíntese e respiração:** são reações químicas dentro dos seres vivos (veja as cápsulas de Biologia).
+- **Airbag:** uma decomposição rapidíssima solta gás e enche a bolsa em centésimos de segundo.
+
+<Exercicio enunciado="O comprimido efervescente só solta gás quando entra na água. Isso é um sinal de reação química (1) ou só de mudança de estado (2)?" resposta="1" dica="O gás é uma substância nova, que não existia no comprimido." resolucao="Reação química (1): bicarbonato e ácido formam gás carbônico." />
+
+<Aprofundar titulo="Por que as reações acontecem: a teoria das colisões">
+
+Para reagir, as partículas precisam **se chocar**. Mas não basta qualquer batida: o choque precisa ter **energia suficiente** (a energia de ativação) para quebrar as ligações antigas, e as partículas precisam se encontrar na **posição certa**. É como tentar abrir uma porta trancada com a chave: precisa acertar a fechadura e girar com força.
+
+Por isso, aquecer, triturar ou concentrar os reagentes costuma acelerar as reações: há mais choques e choques mais fortes. Esse assunto continua na cápsula **Velocidade e catalisadores**.
+
+</Aprofundar>
+
+<Aprofundar titulo="A massa se conserva mesmo? Um detalhe de Einstein">
+
+Pela relatividade de Einstein, energia e massa estão ligadas (E = mc²). Numa reação que solta calor, uma quantidade minúscula de massa vira energia. Mas é tão pequena que nenhuma balança de laboratório consegue medir: na queima de 1 kg de carvão, a "perda" seria de bilionésimos de grama. Para a química do dia a dia, a lei de Lavoisier vale perfeitamente. Só nas reações **nucleares**, como nas usinas e no Sol, a diferença de massa fica grande o bastante para importar.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Cozinha:** dourar a carne, fazer caramelo e assar pão são reações químicas.
+- **Indústria:** a síntese da amônia (N₂ + 3 H₂ → 2 NH₃) produz fertilizantes que alimentam bilhões de pessoas.
+- **Bombeiros:** os extintores atacam um dos lados do triângulo do fogo.
+- **Metalurgia:** o ferro é obtido do minério por reações em altos-fornos.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que acontece com os átomos numa reação química?',
+    opcoes: ['Continuam os mesmos, mas se rearrumam', 'Desaparecem e surgem outros', 'Viram energia'],
+    correta: 0,
+    explicacao: 'As ligações mudam; os átomos se conservam.',
+  },
+  {
+    enunciado: 'Qual destes é um fenômeno químico?',
+    opcoes: ['A ferrugem num prego', 'O gelo derretendo', 'Rasgar uma folha'],
+    correta: 0,
+    explicacao: 'A ferrugem é uma substância nova, o óxido de ferro.',
+  },
+  {
+    enunciado: 'Na equação 3 H₂O, o número 3 é:',
+    opcoes: ['O coeficiente: três moléculas', 'O índice: três átomos de H', 'A massa'],
+    correta: 0,
+    explicacao: 'Coeficiente na frente, índice embaixo.',
+  },
+  {
+    enunciado: 'O que diz a lei de Lavoisier?',
+    opcoes: ['Em sistema fechado, a massa dos reagentes é igual à dos produtos', 'A massa sempre diminui', 'Os gases não têm massa'],
+    correta: 0,
+    explicacao: '"Nada se cria, nada se perde, tudo se transforma."',
+  },
+  {
+    enunciado: 'Por que a cinza pesa menos que a madeira?',
+    opcoes: ['Parte da massa virou gases que foram para o ar', 'O fogo destrói a matéria', 'A cinza é oca'],
+    correta: 0,
+    explicacao: 'Gás carbônico e vapor de água escaparam com a fumaça.',
+  },
+  {
+    enunciado: 'O que diz a lei de Proust?',
+    opcoes: ['Uma substância tem sempre a mesma proporção em massa de seus elementos', 'Toda reação solta calor', 'Os gases ocupam o mesmo volume'],
+    correta: 0,
+    explicacao: 'A água tem sempre 1 g de H para 8 g de O.',
+  },
+  {
+    enunciado: 'A reação CaCO₃ → CaO + CO₂ é de:',
+    opcoes: ['Decomposição', 'Síntese', 'Dupla troca'],
+    correta: 0,
+    explicacao: 'Uma substância se quebra em duas.',
+  },
+  {
+    enunciado: 'Um prego de ferro num copo de sulfato de cobre fica avermelhado. Por quê?',
+    opcoes: ['O ferro, mais reativo, desloca o cobre, que se deposita', 'O ferro enferruja na hora', 'O copo solta tinta'],
+    correta: 0,
+    explicacao: 'É uma simples troca: Fe + CuSO₄ → FeSO₄ + Cu.',
+  },
+  {
+    enunciado: 'Por que o ouro não reage com ácido clorídrico?',
+    opcoes: ['Ele é menos reativo que o hidrogênio', 'Porque é muito pesado', 'Porque é amarelo'],
+    correta: 0,
+    explicacao: 'O ouro está no fim da fila de reatividade.',
+  },
+  {
+    enunciado: 'Uma dupla troca só acontece de verdade se formar:',
+    opcoes: ['Precipitado, gás ou água', 'Qualquer sal', 'Somente luz'],
+    correta: 0,
+    explicacao: 'Sem isso, os íons continuam soltos na água.',
+  },
+  {
+    enunciado: 'O que forma a combustão incompleta, além de CO₂ e água?',
+    opcoes: ['Monóxido de carbono e fuligem', 'Oxigênio puro', 'Sal de cozinha'],
+    correta: 0,
+    explicacao: 'O CO é tóxico e não tem cheiro.',
+  },
+  {
+    enunciado: '27 g de alumínio reagem com 24 g de oxigênio, sem sobras. Quanto óxido se forma?',
+    opcoes: ['51 g', '3 g', '27 g'],
+    correta: 0,
+    explicacao: 'Lei de Lavoisier: 27 + 24 = 51 g.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Reação química:** substâncias viram outras; os átomos se conservam e as ligações mudam.
+- **Sinais:** mudança de cor, gás, precipitado, calor ou luz, cheiro.
+- **Equação:** reagentes → produtos. Coeficientes contam moléculas; índices contam átomos em cada molécula; (s), (l), (g), (aq) dão o estado.
+- **Lavoisier:** em sistema fechado, a massa se conserva.
+- **Proust:** cada substância tem uma proporção fixa de elementos; o que passar da proporção sobra.
+- **Tipos:** síntese (A + B → AB), decomposição (AB → A + B), simples troca (segue a fila de reatividade), dupla troca (precisa formar precipitado, gás ou água) e combustão (combustível + oxigênio, com calor e luz).
+- **Triângulo do fogo:** combustível, comburente e calor. Tire um e o fogo apaga.
+
+**Um pouco de história.** A teoria do flogisto explicava o fogo como algo que escapava. Lavoisier, com a ajuda da esposa Marie-Anne, pesou tudo em frascos fechados e mostrou que queimar é combinar com o oxigênio e que a massa se conserva (1789). Proust mostrou em 1797 que as proporções são fixas.
+
+</Resumo>
+
+Se os átomos não somem, uma equação precisa ter o mesmo número de cada átomo dos dois lados. Acertar esses números é o **balanceamento**. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

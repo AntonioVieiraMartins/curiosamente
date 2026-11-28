@@ -1,0 +1,471 @@
+import EstiraoDeCrescimento from '../../../components/simulacoes/EstiraoDeCrescimento'
+import CicloMenstrual from '../../../components/simulacoes/CicloMenstrual'
+import CrescimentoNaGestacao from '../../../components/simulacoes/CrescimentoNaGestacao'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Puberty, Menstrual cycle, Fertilisation, Human embryonic development, Prenatal development, Twin, Combined oral contraceptive pill, In vitro fertilisation, Sexually transmitted infection, HPV vaccine; Ministério da Saúde). Curvas e tamanhos das simulações são médias aproximadas, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Entre os 8 e os 14 anos, mais ou menos, o corpo começa a mudar sem pedir licença: a altura dispara, a voz muda, aparecem pelos e espinhas, e as emoções ficam mais intensas. Muita gente acha que algo está "errado". Não está: um relógio interno, guardado desde o nascimento, simplesmente tocou.
+
+E toda essa mudança prepara o corpo para algo extraordinário: duas células, uma de cada pessoa, que se juntam e se tornam um ser humano novo, com trilhões de células, em cerca de nove meses.
+
+<Palpite
+  chave="inicial"
+  pergunta="Uma menina de 12 anos está mais alta que quase todos os meninos da turma. O que é mais provável?"
+  opcoes={['Ela vai ser sempre mais alta que eles', 'O estirão de crescimento dela começou antes; os meninos costumam ter o deles uns 2 anos depois', 'Ela tem algum problema hormonal']}
+/>
+
+Nesta cápsula você vai entender a **puberdade** e os hormônios que a comandam, conhecer os **sistemas genitais**, ver como funciona o **ciclo menstrual**, como acontecem a **fecundação** e a **gestação**, e aprender os cuidados de **saúde**: higiene, prevenção da gravidez e das infecções sexualmente transmissíveis.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Durante muito tempo, ninguém sabia de onde vinha um bebê. A resposta foi montada com microscópios, ouriços-do-mar e muita discussão.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Século 4 a.C.', texto: 'Aristóteles acha que o sêmen dá a "forma" e o sangue menstrual dá a "matéria" do bebê.' },
+  { ano: '1677', texto: 'Antonie van Leeuwenhoek vê espermatozoides no microscópio pela primeira vez.' },
+  { ano: '1827', texto: 'Karl Ernst von Baer descobre o óvulo dos mamíferos.' },
+  { ano: '1876', texto: 'Oscar Hertwig observa um espermatozoide entrando num óvulo de ouriço-do-mar: é a fecundação.' },
+  { ano: '1960', texto: 'A primeira pílula anticoncepcional é aprovada nos Estados Unidos.' },
+  { ano: '1978', texto: 'Nasce Louise Brown, na Inglaterra, o primeiro bebê concebido por fertilização in vitro.' },
+  { ano: '1984', texto: 'Nasce Anna Paula Caldeira, o primeiro bebê de proveta do Brasil.' },
+  { ano: '2014', texto: 'A vacina contra o HPV entra no calendário do SUS para meninas; em 2017, também para meninos.' },
+]} />
+
+## Os "bichinhos" do microscópio
+
+Em 1677, o holandês **Antonie van Leeuwenhoek**, um comerciante de tecidos que fabricava as próprias lentes, olhou uma gota de sêmen no microscópio e viu milhares de "animálculos" nadando com caudas. Eram os **espermatozoides**. Por muito tempo, alguns cientistas acreditaram que dentro de cada um havia um homenzinho completo e minúsculo, que só precisava crescer. Outros diziam que o bebê já estava pronto dentro do óvulo. Os dois estavam errados.
+
+## O ouriço-do-mar transparente
+
+Os óvulos humanos são difíceis de ver, mas os de **ouriço-do-mar** são grandes e transparentes, e a fecundação acontece na água. Em **1876**, o alemão **Oscar Hertwig** observou um espermatozoide entrar no óvulo e os **dois núcleos se fundirem**. Ficou claro que o novo ser vem **das duas células**, cada uma com metade da informação, como você viu na cápsula de divisão celular.
+
+## O bebê de proveta
+
+Algumas pessoas não conseguem ter filhos porque o óvulo e o espermatozoide não se encontram. Em **1978**, os ingleses Robert Edwards e Patrick Steptoe juntaram os dois **num recipiente de laboratório** e colocaram o embrião no útero da mãe. Nasceu **Louise Brown**, o primeiro "bebê de proveta". Hoje, milhões de pessoas no mundo nasceram por **fertilização in vitro**, e Edwards ganhou o Nobel de Medicina em 2010.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O relógio da puberdade
+
+A <Termo cor="azul">puberdade</Termo> é a fase em que o corpo de criança vira um corpo capaz de se reproduzir. Ela começa no **cérebro**: o hipotálamo passa a mandar sinais para a hipófise, que estimula os **ovários** (nas meninas) e os **testículos** (nos meninos) a produzir hormônios sexuais.
+
+- Nas meninas, costuma começar entre **8 e 13 anos**, com o broto dos seios.
+- Nos meninos, entre **9 e 14 anos**, com o aumento dos testículos.
+
+Cada pessoa tem o **seu tempo**, e começar um pouco antes ou depois dos colegas é normal. A <Termo cor="verde">adolescência</Termo> é um período maior, que inclui a puberdade e também as mudanças no jeito de pensar, sentir e se relacionar.
+
+<Brincando titulo="Puberdade: a obra de reforma da casa">
+
+Imagine uma casa que vai ser reformada para receber mais gente. O **engenheiro-chefe** (o hipotálamo) dá a ordem, o **mestre de obras** (a hipófise) chama as equipes, e as equipes (ovários e testículos) começam o trabalho com seus materiais (os hormônios).
+
+Durante a obra, tudo fica meio bagunçado: o corpo cresce em partes diferentes em tempos diferentes, a pele fica oleosa, o humor oscila. É normal. Cada casa tem o seu cronograma, e a reforma termina em alguns anos.
+
+</Brincando>
+
+## 2. Duas células, metade cada
+
+Na reprodução humana, cada pessoa contribui com uma célula especial, o <Termo cor="coral">gameta</Termo>: o **espermatozoide** e o **óvulo**. Cada gameta tem **metade** dos cromossomos (23), feito por meiose. Quando os dois se unem, na **fecundação**, formam o **zigoto**, com 46 cromossomos: a primeira célula de um novo ser.
+
+<Brincando titulo="Gametas: duas metades de um mapa do tesouro">
+
+Pense num mapa do tesouro rasgado ao meio. Uma metade está com uma pessoa, a outra metade com outra. Sozinha, nenhuma metade leva ao tesouro. Juntas, o mapa fica completo.
+
+O espermatozoide e o óvulo são essas metades: 23 cromossomos cada. Só juntos, com 46, eles têm a "receita" inteira para construir uma pessoa. E, como cada gameta leva uma metade sorteada, irmãos nunca recebem o mesmo mapa (a não ser os gêmeos idênticos).
+
+</Brincando>
+
+## 3. Um ciclo que se repete
+
+No corpo da mulher, mais ou menos todo mês, um óvulo amadurece e o útero se prepara para receber um possível embrião. Se não houver gravidez, a camada preparada do útero se desfaz e sai: é a **menstruação**, e o ciclo recomeça.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Em média, quem tem o estirão de crescimento mais cedo: meninas ou meninos?"
+  opcoes={['Os meninos, uns 2 anos antes', 'As meninas, uns 2 anos antes', 'Os dois ao mesmo tempo']}
+  correta={1}
+  explicacao="A puberdade das meninas costuma começar antes, e o pico de crescimento delas vem perto dos 12 anos. O dos meninos vem perto dos 14, e costuma ser um pouco mais forte e mais longo."
+>
+
+Mexa na idade e compare a velocidade de crescimento de meninas e meninos:
+
+<EstiraoDeCrescimento />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Ela vai ser sempre mais alta que eles', 'O estirão de crescimento dela começou antes; os meninos costumam ter o deles uns 2 anos depois', 'Ela tem algum problema hormonal']}
+  correta={1}
+  seAcertou="Isso: o estirão das meninas vem antes, e os meninos alcançam (e muitas vezes passam) depois."
+  seErrou="É só uma questão de tempo: o estirão das meninas vem uns 2 anos antes. Os meninos costumam alcançá-las depois."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## As mudanças da puberdade
+
+| Nas meninas (estrogênio e progesterona) | Nos meninos (testosterona) | Nos dois |
+|---|---|---|
+| crescimento dos seios | aumento dos testículos e do pênis | estirão de crescimento |
+| alargamento do quadril | voz mais grossa (a laringe cresce, e aparece o "pomo de adão") | pelos nas axilas e no púbis |
+| primeira menstruação, a **menarca** (em média perto dos 12 anos) | barba e pelos no corpo | pele e cabelo mais oleosos, espinhas |
+| mais gordura no quadril e nas coxas | ombros mais largos e mais músculo | mais suor e cheiro nas axilas |
+| | primeira ejaculação, às vezes durante o sono (a **polução noturna**) | mudanças de humor e novos interesses |
+
+A **acne** (espinhas) acontece porque os hormônios aumentam a produção de óleo da pele, que entope os poros. Lavar o rosto com sabonete suave ajuda; espremer espinhas machuca a pele e pode deixar marcas.
+
+<ExemploResolvido titulo="Por que a voz dos meninos 'falha' na puberdade?">
+  <Passo>A testosterona faz a **laringe** crescer e as **pregas vocais** ficarem mais compridas e grossas.</Passo>
+  <Passo>Pregas mais grossas vibram mais devagar, e o som fica mais **grave**.</Passo>
+  <Passo>Enquanto elas crescem, o cérebro ainda está aprendendo a controlá-las, e a voz alterna entre fina e grossa. Com o tempo, ela se firma. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Que hormônio comanda o crescimento dos seios na puberdade? Digite 1 para estrogênio, 2 para testosterona ou 3 para adrenalina." resposta="1" dica="É produzido nos ovários." resolucao="O estrogênio (1)." />
+
+<Exercicio enunciado="Se o estirão de uma menina foi aos 12 anos e o de um menino costuma vir 2 anos depois, com que idade se espera o dele?" resposta="14" dica="12 + 2." resolucao="12 + 2 = 14 anos." />
+
+## O sistema genital masculino
+
+- **Testículos:** ficam na **bolsa escrotal**, fora do abdome, porque os espermatozoides precisam de uma temperatura uns 2 a 3 °C **mais baixa** que a do corpo. Produzem os **espermatozoides** e a **testosterona**.
+- **Epidídimo:** um tubo enrolado sobre cada testículo, onde os espermatozoides amadurecem e ficam guardados.
+- **Ductos deferentes:** levam os espermatozoides até a uretra. São eles que se cortam na **vasectomia**.
+- **Glândulas** (vesículas seminais e próstata): fazem o líquido que, junto com os espermatozoides, forma o **sêmen**. O líquido nutre e protege os espermatozoides.
+- **Uretra e pênis:** a uretra leva para fora a urina ou o sêmen (nunca os dois ao mesmo tempo).
+
+A partir da puberdade, os testículos produzem **milhões de espermatozoides por dia**, por toda a vida. Cada ejaculação tem dezenas a centenas de milhões deles.
+
+## O sistema genital feminino
+
+- **Ovários:** dois, um de cada lado do útero. Guardam os óvulos e produzem **estrogênio** e **progesterona**. Uma menina já nasce com todos os óvulos imaturos que terá na vida (cerca de 1 a 2 milhões ao nascer, que vão diminuindo). Só cerca de 400 amadurecem ao longo dos anos férteis.
+- **Tubas uterinas:** dois canais que levam o óvulo do ovário ao útero. É nelas que costuma acontecer a **fecundação**. São cortadas ou amarradas na **laqueadura**.
+- **Útero:** um órgão muscular, do tamanho de uma pera, onde o bebê se desenvolve. Sua camada interna, o **endométrio**, engrossa todo mês.
+- **Vagina:** canal que liga o útero ao exterior. Por ela sai a menstruação e passa o bebê no parto normal.
+- **Vulva:** a parte externa, que inclui os lábios e o clitóris.
+
+<Brincando titulo="Óvulos e espermatozoides: o barco e as lanchas">
+
+O óvulo é como um **barco grande** e lento, cheio de mantimentos: é a maior célula do corpo humano, do tamanho de um grão de areia fino (cerca de 0,1 mm), e quase não se mexe. Ele carrega a comida para os primeiros dias do embrião.
+
+Os espermatozoides são **milhões de lanchas** minúsculas, rápidas, com quase nada além do motor (o flagelo) e a carga (os 23 cromossomos). Só uma lancha consegue atracar no barco. As outras ficam pelo caminho.
+
+</Brincando>
+
+<ExemploResolvido titulo="Por que os testículos ficam fora do abdome?">
+  <Passo>A produção de espermatozoides precisa de uma temperatura **mais baixa** que os 37 °C do corpo.</Passo>
+  <Passo>Na bolsa escrotal, fora do abdome, os testículos ficam uns 2 a 3 °C mais frios.</Passo>
+  <Passo>No frio, a bolsa se contrai e aproxima os testículos do corpo; no calor, relaxa e os afasta. É um termostato natural. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Se o corpo está a 37 °C e os testículos ficam 2 °C mais frios, qual a temperatura deles, em °C?" resposta="35" dica="37 − 2." resolucao="37 − 2 = 35 °C." />
+
+<Exercicio enunciado="Quantos cromossomos tem um espermatozoide humano?" resposta="23" dica="É metade de 46." resolucao="23, metade dos 46 das outras células." />
+
+<ClassificarCasos
+  titulo="Órgão masculino ou feminino? E o que faz?"
+  categorias={['Produz gametas', 'Leva os gametas', 'Abriga o bebê', 'Faz líquido do sêmen']}
+  casos={[
+    { nome: 'Testículo', certa: 0, explica: 'Produz espermatozoides e testosterona.' },
+    { nome: 'Ovário', certa: 0, explica: 'Guarda e amadurece os óvulos, e produz estrogênio e progesterona.' },
+    { nome: 'Tuba uterina', certa: 1, explica: 'Leva o óvulo ao útero, e é onde costuma acontecer a fecundação.' },
+    { nome: 'Útero', certa: 2, explica: 'O embrião se implanta no endométrio e cresce ali durante a gestação.' },
+    { nome: 'Ducto deferente', certa: 1, explica: 'Leva os espermatozoides do epidídimo até a uretra.' },
+    { nome: 'Próstata', certa: 3, explica: 'Faz parte do líquido que forma o sêmen.' },
+  ]}
+/>
+
+## O ciclo menstrual
+
+O <Termo cor="coral">ciclo menstrual</Termo> conta do **primeiro dia de uma menstruação** até o dia antes da próxima. Dura em média **28 dias**, mas ciclos de **21 a 35 dias** são normais, e nos primeiros anos depois da menarca é comum ele ser irregular. Em resumo:
+
+1. **Menstruação** (dias 1 a 5, mais ou menos): o endométrio que não recebeu um embrião se desfaz e sai com um pouco de sangue.
+2. **Fase folicular:** um folículo amadurece no ovário e produz **estrogênio**, que engrossa de novo o endométrio.
+3. **Ovulação** (perto do dia 14, num ciclo de 28): um pico do hormônio **LH**, da hipófise, faz o ovário soltar o óvulo.
+4. **Fase lútea:** o folículo vazio vira o **corpo-lúteo** e produz **progesterona**, que mantém o endométrio pronto. Se não houver gravidez, ele se desfaz em uns 14 dias, a progesterona cai e vem a menstruação.
+
+Mexa no dia do ciclo e acompanhe os hormônios:
+
+<CicloMenstrual />
+
+<Brincando titulo="Ciclo menstrual: arrumar o quarto para uma visita">
+
+Todo mês, o útero arruma um **quarto de hóspedes** caprichado, com um colchão macio (o endométrio grosso), para o caso de chegar um embrião. Se a visita não vem, o colchão é **jogado fora** (a menstruação), e no mês seguinte um colchão novo é montado.
+
+O estrogênio é quem monta o colchão; a progesterona é quem o mantém arrumado. Quando a progesterona cai, é o sinal de que a visita não veio.
+
+</Brincando>
+
+O óvulo vive cerca de **24 horas** depois da ovulação, e os espermatozoides podem sobreviver **até 5 dias** dentro do corpo da mulher. Por isso o **período fértil** vai de uns 5 dias antes até 1 dia depois da ovulação.
+
+<ExemploResolvido titulo="Num ciclo de 32 dias, em que dia deve acontecer a ovulação?">
+  <Passo>A fase lútea tem duração quase fixa: uns **14 dias**. O que varia de um ciclo para outro é a fase folicular.</Passo>
+  <Passo>Então a ovulação vem uns 14 dias **antes** da próxima menstruação.</Passo>
+  <Passo>32 − 14 = **dia 18**. Num ciclo de 28 dias seria o dia 14. Isso mostra por que "contar dias" engana: basta o ciclo variar para a ovulação mudar de lugar. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num ciclo de 30 dias, com fase lútea de 14 dias, em que dia acontece a ovulação?" resposta="16" dica="30 − 14." resolucao="30 − 14 = 16. Ovulação perto do dia 16." />
+
+<Exercicio enunciado="Se a ovulação foi no dia 14 e os espermatozoides vivem até 5 dias, qual é o primeiro dia do período fértil?" resposta="9" dica="14 − 5." resolucao="14 − 5 = 9. O período fértil vai mais ou menos do dia 9 ao 15." />
+
+### Saúde menstrual
+
+Cólicas leves são comuns: o útero se contrai para expulsar o endométrio. Bolsa de água morna e remédios indicados por um adulto ou médico ajudam. Absorventes externos, internos ou coletores menstruais devem ser trocados com regularidade. Procure um médico se a menstruação for muito forte (encharcar absorventes em menos de 1 a 2 horas), se a dor impedir as atividades ou se o ciclo continuar muito irregular depois dos primeiros anos.
+
+## Fecundação e os primeiros dias
+
+Na relação sexual, os espermatozoides são depositados na vagina e nadam pelo útero até as tubas. De **centenas de milhões**, só algumas centenas chegam perto do óvulo, e **apenas um** entra. Assim que isso acontece, a membrana do óvulo muda e **bloqueia** os outros. Os núcleos se juntam: é a <Termo cor="verde">fecundação</Termo>, e o zigoto tem 46 cromossomos.
+
+Nos dias seguintes, enquanto desce pela tuba, o zigoto se divide: 2, 4, 8, 16 células... Por volta do **6º dia**, o embrião, já com algumas centenas de células, chega ao útero e se **implanta** no endométrio. A partir daí começa a gravidez, e o embrião passa a produzir o hormônio **hCG**, que é o que os **testes de gravidez** detectam.
+
+<ExemploResolvido titulo="Quantas células tem o embrião depois de 5 divisões, partindo do zigoto?">
+  <Passo>Cada divisão **dobra** o número de células.</Passo>
+  <Passo>1 → 2 → 4 → 8 → 16 → 32.</Passo>
+  <Passo>Depois de 5 divisões: 2⁵ = **32 células**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Partindo do zigoto, quantas células tem o embrião depois de 4 divisões?" resposta="16" dica="2⁴." resolucao="2 × 2 × 2 × 2 = 16 células." />
+
+### Menino ou menina?
+
+O sexo cromossômico é decidido na fecundação. O óvulo **sempre** leva um cromossomo **X**. O espermatozoide pode levar um **X** ou um **Y**. Se for X, o zigoto será **XX** (menina); se for Y, **XY** (menino). Como metade dos espermatozoides tem X e metade tem Y, a chance é de cerca de 50% para cada.
+
+<Exercicio enunciado="Qual é a chance, em porcentagem, de um bebê ser XY (menino)?" resposta="50" dica="Metade dos espermatozoides leva Y." resolucao="Cerca de 50%." />
+
+### Gêmeos
+
+- **Gêmeos idênticos** (univitelinos): **um** zigoto se divide em dois embriões nos primeiros dias. Têm o **mesmo DNA** e, portanto, o mesmo sexo.
+- **Gêmeos fraternos** (bivitelinos): **dois** óvulos são soltos e fecundados por **dois** espermatozoides. São tão parecidos quanto irmãos comuns e podem ser de sexos diferentes.
+
+<ClassificarCasos
+  titulo="Idênticos ou fraternos?"
+  categorias={['Idênticos', 'Fraternos', 'Pode ser os dois']}
+  casos={[
+    { nome: 'Um menino e uma menina gêmeos', certa: 1, explica: 'Idênticos têm o mesmo DNA, então o mesmo sexo. Sexos diferentes só podem ser fraternos.' },
+    { nome: 'Gêmeos com o mesmo tipo sanguíneo e o mesmo DNA', certa: 0, explica: 'DNA igual só acontece quando vieram do mesmo zigoto.' },
+    { nome: 'Duas meninas gêmeas', certa: 2, explica: 'Podem ter vindo de um zigoto só ou de dois óvulos que, por acaso, deram duas meninas.' },
+    { nome: 'Gêmeos vindos de dois óvulos', certa: 1, explica: 'Dois óvulos e dois espermatozoides: gêmeos fraternos.' },
+  ]}
+/>
+
+## A gestação
+
+A gravidez dura cerca de **40 semanas** (280 dias), contadas a partir do primeiro dia da última menstruação, ou uns **38 semanas** desde a fecundação. Até a **8ª semana**, o novo ser é chamado de **embrião**: é quando os órgãos se formam. Depois, passa a ser **feto**, e o trabalho principal é **crescer e amadurecer**.
+
+<CrescimentoNaGestacao />
+
+O feto não respira ar nem come. Tudo passa pela <Termo cor="amarelo">placenta</Termo>, um órgão que se forma junto com o embrião e se prende ao útero. Pelo **cordão umbilical**, o sangue do feto vai até a placenta, onde **troca** substâncias com o sangue da mãe **sem se misturar** com ele: recebe oxigênio, nutrientes e anticorpos e devolve gás carbônico e restos. Em volta do feto, a **bolsa amniótica**, cheia de líquido, amortece batidas e mantém a temperatura.
+
+<Brincando titulo="Placenta: o porto de trocas">
+
+Imagine dois navios lado a lado, presos por uma rede: um é o da mãe, o outro é o do bebê. Os marinheiros **passam caixas** pela rede (oxigênio e comida para um lado, lixo para o outro), mas ninguém pula de um navio para o outro. Os dois sangues ficam separados.
+
+O problema é que algumas "caixas" ruins também passam pela rede: álcool, nicotina, certos remédios e alguns vírus. Por isso a gestante não deve beber nem fumar, e só deve tomar remédios com orientação médica.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um bebê nasceu com 36 semanas. Ele é prematuro?">
+  <Passo>Considera-se **a termo** o bebê que nasce entre 37 e 42 semanas.</Passo>
+  <Passo>36 semanas é **menos** que 37.</Passo>
+  <Passo>É **prematuro**, mas por pouco. Bebês com 36 semanas geralmente vão bem, às vezes precisando de cuidados por alguns dias. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma gestação completa tem cerca de 40 semanas. Quantos dias são, se cada semana tem 7 dias?" resposta="280" dica="40 × 7." resolucao="40 × 7 = 280 dias." />
+
+<Exercicio enunciado="O sangue da mãe e o do feto se misturam na placenta? Digite 1 para sim ou 2 para não." resposta="2" dica="Pense nos dois navios presos pela rede." resolucao="Não (2): as substâncias passam de um sangue para o outro, mas os sangues ficam separados." />
+
+### O parto
+
+No fim da gestação, a **ocitocina** faz o útero se contrair em ondas cada vez mais fortes e próximas (a retroalimentação positiva que você viu em Hormônios). O colo do útero se abre, a bolsa se rompe e o bebê passa pela vagina: é o **parto normal**. Quando há algum risco para a mãe ou o bebê, os médicos fazem a **cesariana**, uma cirurgia pela barriga. Depois do nascimento, o **leite materno** é o alimento ideal: tem tudo de que o bebê precisa e ainda leva **anticorpos** da mãe.
+
+## Prevenir a gravidez
+
+Os **métodos contraceptivos** impedem que o espermatozoide encontre o óvulo ou que o embrião se implante. Os principais:
+
+- **Camisinha (preservativo) masculina ou feminina:** barreira que impede o encontro. É o **único** método que também protege das **infecções sexualmente transmissíveis**. É distribuída de graça no SUS.
+- **Pílula anticoncepcional** e **injeção:** hormônios que **impedem a ovulação**. Precisam de receita médica e, no caso da pílula, de uso todos os dias.
+- **DIU** (dispositivo intrauterino): uma pecinha colocada no útero pelo médico, que dura anos.
+- **Implante:** uma haste pequena sob a pele do braço, que solta hormônio por até 3 anos.
+- **Pílula do dia seguinte:** é de **emergência** (quando a camisinha rompeu, por exemplo), não um método para usar sempre. Quanto antes for tomada, melhor funciona.
+- **Vasectomia e laqueadura:** cirurgias que cortam os ductos deferentes ou as tubas. São consideradas definitivas.
+- **"Tabelinha" e coito interrompido:** falham muito, porque a ovulação muda de dia e pode haver espermatozoides antes da ejaculação.
+
+<ClassificarCasos
+  titulo="Esse método protege contra infecções sexualmente transmissíveis?"
+  categorias={['Protege da gravidez e das ISTs', 'Só da gravidez', 'Falha muito']}
+  casos={[
+    { nome: 'Camisinha', certa: 0, explica: 'É uma barreira: impede o contato com o sêmen e com a pele e as mucosas, e por isso protege também das ISTs.' },
+    { nome: 'Pílula anticoncepcional', certa: 1, explica: 'Impede a ovulação, mas não cria barreira nenhuma contra vírus e bactérias.' },
+    { nome: 'DIU', certa: 1, explica: 'Evita a gravidez por anos, mas não protege das ISTs.' },
+    { nome: 'Tabelinha', certa: 2, explica: 'A ovulação muda de dia, principalmente em ciclos irregulares, e o método falha muito.' },
+    { nome: 'Implante no braço', certa: 1, explica: 'É muito eficaz contra a gravidez, mas não protege das ISTs.' },
+  ]}
+/>
+
+<Exercicio enunciado="Um implante anticoncepcional dura até 3 anos. Quantos meses são?" resposta="36" dica="3 × 12." resolucao="3 × 12 = 36 meses." />
+
+## Infecções sexualmente transmissíveis (ISTs)
+
+São infecções que passam de uma pessoa para outra principalmente pelo contato sexual sem proteção. Algumas não dão sintoma nenhum por muito tempo, e a pessoa transmite sem saber.
+
+- **HIV:** vírus que ataca os linfócitos T auxiliares e, sem tratamento, leva à aids. Não tem cura, mas o tratamento gratuito controla o vírus.
+- **Sífilis:** bactéria; começa com uma ferida que não dói e some sozinha, mas a doença continua. Tem cura com antibiótico. Na gravidez, pode passar ao bebê, e por isso as gestantes fazem o teste.
+- **HPV:** vírus muito comum, que causa verrugas e pode levar ao **câncer do colo do útero** e a outros cânceres. Há **vacina** no SUS para meninas e meninos de 9 a 14 anos.
+- **Gonorreia e clamídia:** bactérias; causam corrimento e ardor, mas muitas vezes não dão sintomas. Sem tratamento, podem causar infertilidade.
+- **Herpes genital** e **hepatite B:** vírus; a hepatite B também tem vacina.
+
+Prevenção: **camisinha** em toda relação, **vacinas** (HPV e hepatite B), **testes** regulares (o SUS faz testes rápidos de graça) e tratamento das pessoas infectadas e de seus parceiros.
+
+<ExemploResolvido titulo="Uma pessoa não tem nenhum sintoma. Ela pode ter uma IST?">
+  <Passo>Várias ISTs, como clamídia, HPV, sífilis no começo e HIV, podem ficar **sem sintomas** por meses ou anos.</Passo>
+  <Passo>Durante esse tempo, a pessoa pode **transmitir** a infecção sem saber.</Passo>
+  <Passo>Sim, pode. Só o **teste** responde com certeza, e por isso ele é recomendado para quem tem vida sexual ativa. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A vacina contra o HPV no SUS é para meninas e meninos de 9 a quantos anos?" resposta="14" dica="Vai até o início da adolescência." resolucao="De 9 a 14 anos." />
+
+## Respeito, consentimento e proteção
+
+A puberdade traz curiosidade e novos sentimentos, e isso é natural. Também traz responsabilidades. Algumas ideias importantes:
+
+- O **corpo é de cada pessoa**. Ninguém pode tocar você sem o seu consentimento, e você não pode tocar ninguém sem o consentimento dela. "Não" é uma resposta completa.
+- Se alguém (inclusive um adulto conhecido) fizer você se sentir desconfortável, pedir segredo ou tocar suas partes íntimas, **conte a um adulto de confiança**. No Brasil, o **Disque 100** recebe denúncias de violência contra crianças e adolescentes, de graça e sem precisar se identificar.
+- **Não existe idade "certa"** para todo mundo começar a vida sexual, e ninguém deve ser pressionado. Esperar estar pronto e bem informado é uma escolha válida.
+- A **gravidez na adolescência** traz riscos para a saúde da jovem e do bebê e muda muito os planos de vida. Informação e acesso a métodos ajudam a evitá-la.
+
+<Aprofundar titulo="Reprodução sexuada e assexuada na natureza">
+
+Os seres humanos têm **reprodução sexuada**: dois gametas se juntam e o filho mistura os genes dos dois. Muitos seres se reproduzem de forma **assexuada**, sem gametas: uma bactéria se divide em duas, uma estrela-do-mar regenera um braço que vira outro animal, uma batata brota e vira uma planta nova. É mais rápido e não precisa de parceiro, mas os filhos são **cópias** do pai ou da mãe.
+
+A vantagem da reprodução sexuada é a **variedade**: cada filho é uma combinação nova. Se aparece uma doença nova, é provável que alguns da população resistam. Por isso, mesmo sendo mais "trabalhosa", ela é muito comum entre animais e plantas.
+
+</Aprofundar>
+
+<Aprofundar titulo="Por que a menina nasce com todos os óvulos?">
+
+Os óvulos começam a ser feitos ainda no **feto**, antes do nascimento. Por volta do 5º mês de gestação, uma menina tem uns 6 a 7 milhões de células que podem virar óvulos. Ao nascer, restam cerca de 1 a 2 milhões, e na puberdade, uns 300 a 400 mil. A cada ciclo, vários começam a amadurecer, mas em geral só um é solto. Quando a reserva quase acaba, por volta dos 45 a 55 anos, a menstruação para: é a **menopausa**. Já os homens produzem espermatozoides novos a vida toda, embora a quantidade e a qualidade diminuam com a idade.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Consultas:** o hebiatra (médico de adolescentes), o ginecologista e o urologista cuidam dessa fase.
+- **Pré-natal:** as consultas e exames da gestante, no SUS, acompanham a saúde da mãe e do bebê.
+- **Caderneta de vacinação:** confira a do HPV e a da hepatite B.
+- **Testes rápidos:** HIV, sífilis e hepatites são testados de graça nas unidades de saúde.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Onde começa a puberdade?',
+    opcoes: ['No cérebro: o hipotálamo manda a hipófise estimular ovários e testículos', 'Nos ossos', 'Na pele'],
+    correta: 0,
+    explicacao: 'O hipotálamo dá a ordem, e os hormônios sexuais fazem as mudanças.',
+  },
+  {
+    enunciado: 'Qual hormônio engrossa a voz e faz crescer a barba?',
+    opcoes: ['Testosterona', 'Estrogênio', 'Insulina'],
+    correta: 0,
+    explicacao: 'A testosterona faz a laringe crescer e estimula os pelos.',
+  },
+  {
+    enunciado: 'Por que os testículos ficam na bolsa escrotal?',
+    opcoes: ['Os espermatozoides precisam de temperatura mais baixa que a do corpo', 'Para ficarem mais protegidos', 'Por acaso'],
+    correta: 0,
+    explicacao: 'Ficam uns 2 a 3 °C mais frios que o abdome.',
+  },
+  {
+    enunciado: 'Onde costuma acontecer a fecundação?',
+    opcoes: ['Na tuba uterina', 'No ovário', 'Na vagina'],
+    correta: 0,
+    explicacao: 'O óvulo é fecundado na tuba e depois desce até o útero.',
+  },
+  {
+    enunciado: 'O que é a menstruação?',
+    opcoes: ['A saída do endométrio que se preparou e não recebeu embrião', 'Uma doença', 'A saída do óvulo fecundado'],
+    correta: 0,
+    explicacao: 'É parte normal do ciclo, e acontece mais ou menos todo mês.',
+  },
+  {
+    enunciado: 'Num ciclo de 28 dias, a ovulação costuma ser perto de que dia?',
+    opcoes: ['Dia 14', 'Dia 1', 'Dia 28'],
+    correta: 0,
+    explicacao: 'Cerca de 14 dias antes da próxima menstruação.',
+  },
+  {
+    enunciado: 'Quantos cromossomos tem o zigoto humano?',
+    opcoes: ['46', '23', '92'],
+    correta: 0,
+    explicacao: '23 do espermatozoide + 23 do óvulo.',
+  },
+  {
+    enunciado: 'Quem define o sexo cromossômico do bebê?',
+    opcoes: ['O espermatozoide, que pode levar X ou Y', 'O óvulo, que pode levar X ou Y', 'A alimentação da mãe'],
+    correta: 0,
+    explicacao: 'O óvulo sempre leva X. Se o espermatozoide levar Y, será XY.',
+  },
+  {
+    enunciado: 'Gêmeos de sexos diferentes são:',
+    opcoes: ['Fraternos', 'Idênticos', 'Podem ser os dois'],
+    correta: 0,
+    explicacao: 'Idênticos têm o mesmo DNA e, por isso, o mesmo sexo.',
+  },
+  {
+    enunciado: 'Qual é a função da placenta?',
+    opcoes: ['Trocar substâncias entre o sangue da mãe e o do feto, sem misturá-los', 'Misturar os dois sangues', 'Produzir o óvulo'],
+    correta: 0,
+    explicacao: 'Passam oxigênio e nutrientes para o feto e gás carbônico e restos para a mãe.',
+  },
+  {
+    enunciado: 'Qual método protege da gravidez e também das ISTs?',
+    opcoes: ['A camisinha', 'A pílula', 'O DIU'],
+    correta: 0,
+    explicacao: 'É o único que forma uma barreira contra os micróbios.',
+  },
+  {
+    enunciado: 'Num ciclo de 34 dias, com fase lútea de 14 dias, em que dia deve ser a ovulação?',
+    opcoes: ['Dia 20', 'Dia 14', 'Dia 17'],
+    correta: 0,
+    explicacao: '34 − 14 = 20. Por isso a "tabelinha" baseada no dia 14 falha.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Puberdade:** o hipotálamo e a hipófise acordam os ovários e os testículos. Nas meninas costuma começar entre 8 e 13 anos; nos meninos, entre 9 e 14. O estirão das meninas vem uns 2 anos antes.
+- **Gametas:** espermatozoide e óvulo têm 23 cromossomos cada; o zigoto tem 46.
+- **Sistema masculino:** testículos (espermatozoides e testosterona), epidídimo, ductos deferentes, glândulas, uretra e pênis.
+- **Sistema feminino:** ovários (óvulos, estrogênio e progesterona), tubas, útero, vagina e vulva.
+- **Ciclo menstrual:** cerca de 28 dias (21 a 35 é normal). Ovulação uns 14 dias antes da próxima menstruação. Período fértil de uns 5 dias antes a 1 depois da ovulação.
+- **Gestação:** cerca de 40 semanas. Embrião até a 8ª semana, depois feto. A placenta troca substâncias sem misturar os sangues.
+- **Prevenção:** só a camisinha protege da gravidez e das ISTs. Vacinas contra HPV e hepatite B, e testes rápidos de graça no SUS.
+- **Respeito:** o corpo é de cada um, e consentimento é obrigatório.
+
+**Um pouco de história.** Leeuwenhoek viu espermatozoides em 1677, von Baer descobriu o óvulo dos mamíferos em 1827, e Hertwig viu a fecundação num ouriço-do-mar em 1876. Em 1978, nasceu Louise Brown, o primeiro bebê de proveta, e o Brasil teve o seu em 1984.
+
+</Resumo>
+
+Você viu como uma célula vira uma pessoa. As plantas também têm flores, gametas e sementes, com truques próprios. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

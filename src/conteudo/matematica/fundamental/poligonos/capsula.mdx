@@ -188,6 +188,80 @@ Essa prova só funciona na geometria plana (a do papel). Numa esfera, como a sup
 
 </Aprofundar>
 
+### Ângulo externo do triângulo
+
+O <Termo cor="amarelo">ângulo externo</Termo> é o que fica do lado de fora, entre um lado e o prolongamento do lado vizinho. Ele mede a **soma dos dois ângulos internos que não estão encostados nele**.
+
+Por quê? O ângulo externo e o interno do mesmo vértice somam 180° (formam uma reta). Os três internos também somam 180°. Então o externo "ocupa o lugar" dos outros dois.
+
+<ExemploResolvido titulo="Ângulos internos de 40° e 65°: quanto mede o externo do terceiro vértice?">
+  <Passo>O ângulo externo do terceiro vértice é a soma dos dois que não encostam nele: 40° + 65° = **105°**.</Passo>
+  <Passo>Confira pelo outro caminho: o terceiro ângulo interno é 180° − 105° = 75°.</Passo>
+  <Passo>Interno (75°) + externo (105°) = 180°, formam uma reta. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num triângulo, dois ângulos internos medem 30° e 85°. Quanto mede o ângulo externo do terceiro vértice, em graus?" resposta="115" dica="Some os dois internos que não encostam nele." resolucao="30 + 85 = 115 graus." />
+
+## Pontos notáveis do triângulo
+
+Todo triângulo esconde **quatro pontos especiais**. Cada um aparece quando traçamos três linhas do mesmo tipo, uma saindo de cada lado ou vértice. O curioso é que as três linhas **sempre se encontram num ponto só**.
+
+| Linhas | O que cada uma faz | Ponto onde se cruzam | Para que serve |
+|---|---|---|---|
+| **Medianas** | ligam um vértice ao meio do lado oposto | <Termo cor="azul">baricentro</Termo> | é o ponto de equilíbrio (centro de gravidade) |
+| **Bissetrizes** | dividem cada ângulo ao meio | <Termo cor="verde">incentro</Termo> | centro do círculo que cabe dentro, tocando os 3 lados |
+| **Mediatrizes** | cortam cada lado ao meio, em ângulo reto | <Termo cor="coral">circuncentro</Termo> | centro do círculo que passa pelos 3 vértices |
+| **Alturas** | saem do vértice e caem em ângulo reto no lado oposto | <Termo cor="amarelo">ortocentro</Termo> | marca onde as três alturas se cruzam |
+
+<Brincando titulo="Pontos notáveis: o triângulo na ponta do lápis">
+
+Recorte um triângulo de papelão. Ligue cada canto ao **meio** do lado da frente: as três linhas se cruzam num ponto. Coloque a ponta de um lápis nesse ponto e o triângulo fica **equilibrado**, sem cair para nenhum lado. É o baricentro.
+
+Agora imagine três casas nos cantos do triângulo, e a prefeitura quer cavar um poço **à mesma distância das três**. O lugar certo é o circuncentro. Se em vez disso fosse um chafariz redondo, o maior possível dentro de uma praça triangular, o centro dele seria o incentro.
+
+</Brincando>
+
+### O baricentro divide a mediana em 2 por 1
+
+O baricentro fica **mais perto do lado** do que do vértice. Ele divide cada mediana em duas partes: a parte do vértice é **o dobro** da parte do lado. Ou seja, fica a **2/3** do caminho, saindo do vértice.
+
+<ExemploResolvido titulo="Uma mediana mede 12 cm. Onde fica o baricentro?">
+  <Passo>A mediana é dividida em 3 partes iguais: 12 ÷ 3 = 4 cm cada.</Passo>
+  <Passo>Do vértice até o baricentro: 2 partes = **8 cm**.</Passo>
+  <Passo>Do baricentro até o meio do lado: 1 parte = **4 cm**.</Passo>
+  <Passo>Confira: 8 é o dobro de 4, e 8 + 4 = 12. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma mediana de um triângulo mede 18 cm. Qual é a distância, em cm, do vértice até o baricentro?" resposta="12" dica="O baricentro fica a 2/3 da mediana, saindo do vértice." resolucao="18 ÷ 3 = 6. Duas partes: 2 × 6 = 12 cm." />
+
+<Exercicio enunciado="Num triângulo, a distância do baricentro ao meio de um lado é 5 cm. Quanto mede essa mediana inteira, em cm?" resposta="15" dica="Essa é a parte menor (1 de 3 partes)." resolucao="Uma parte vale 5, então a mediana tem 3 × 5 = 15 cm." />
+
+### Onde fica cada ponto
+
+- No triângulo **equilátero**, os quatro pontos são **o mesmo ponto** (as linhas coincidem).
+- O **incentro** e o **baricentro** ficam sempre **dentro** do triângulo.
+- No triângulo **retângulo**, o circuncentro fica **no meio da hipotenusa**, e o ortocentro fica **no vértice do ângulo reto**.
+- No triângulo **obtusângulo**, o circuncentro e o ortocentro ficam **fora** do triângulo.
+
+<ExemploResolvido titulo="Triângulo retângulo de catetos 6 e 8: qual o raio do círculo que passa pelos 3 vértices?">
+  <Passo>A hipotenusa, por Pitágoras: 6² + 8² = 36 + 64 = 100, então ela mede 10.</Passo>
+  <Passo>No triângulo retângulo, o circuncentro é o meio da hipotenusa.</Passo>
+  <Passo>O raio é a distância do meio da hipotenusa até um vértice: metade de 10 = **5**.</Passo>
+  <Passo>Confira: o meio da hipotenusa fica a 5 das duas pontas dela, e o vértice do ângulo reto também fica a 5 desse ponto (a mediana até a hipotenusa vale metade dela). ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um triângulo retângulo tem hipotenusa de 26 cm. Qual é o raio, em cm, da circunferência que passa pelos três vértices?" resposta="13" dica="O circuncentro fica no meio da hipotenusa." resolucao="O raio é metade da hipotenusa: 26 ÷ 2 = 13 cm." />
+
+<Aprofundar titulo="Por que as três mediatrizes se encontram num ponto só">
+
+Cada ponto da mediatriz de AB está à **mesma distância** de A e de B (é por isso que ela é traçada com o compasso). Pegue o ponto O onde as mediatrizes de AB e de BC se cruzam.
+
+Como O está na mediatriz de AB, OA = OB. Como está na mediatriz de BC, OB = OC. Então OA = OC, e isso quer dizer que O também está na mediatriz de AC. As três passam por O.
+
+Para as bissetrizes, a ideia é a mesma, trocando "distância aos vértices" por "distância aos lados". Em 1765, Euler mostrou ainda que o baricentro, o circuncentro e o ortocentro de qualquer triângulo ficam **na mesma reta** (a reta de Euler), com o baricentro entre os outros dois.
+
+</Aprofundar>
+
 ## Quadriláteros: uma família
 
 <Termo cor="azul">Quadriláteros</Termo> são polígonos de 4 lados. Existe uma "árvore genealógica": o **paralelogramo** tem lados opostos paralelos; o **retângulo** é um paralelogramo com 4 ângulos retos; o **losango** é um paralelogramo com 4 lados iguais; o **quadrado** é os dois ao mesmo tempo; e o **trapézio** tem só um par de lados paralelos.

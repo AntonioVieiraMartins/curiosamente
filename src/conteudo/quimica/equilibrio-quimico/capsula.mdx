@@ -1,0 +1,379 @@
+import VaiEVemDoEquilibrio from '../../../components/simulacoes/VaiEVemDoEquilibrio'
+import TuboDeNO2 from '../../../components/simulacoes/TuboDeNO2'
+import QuocienteEK from '../../../components/simulacoes/QuocienteEK'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Chemical equilibrium, Dynamic equilibrium, Equilibrium constant, Law of mass action, Le Chatelier's principle, Claude Louis Berthollet, Haber process, Dinitrogen tetroxide, Speleothem, Effects of high altitude on humans). O valor de K usado na simulação do HI é aproximado. */}
+
+<Etapa id="gancho">
+
+Abra uma garrafa de refrigerante: **psssst**. Feche de novo e espere. As bolhas param de subir, mas o gás não sumiu de dentro do líquido. Lá dentro, o gás carbônico continua **saindo** do líquido e **voltando** para ele o tempo todo, na mesma velocidade. Parece que nada acontece, mas tudo está acontecendo.
+
+Muitas reações são assim: andam para a frente e para trás ao mesmo tempo, até chegar a um **empate**. Esse empate se chama **equilíbrio químico**, e saber "empurrá-lo" para um lado ou para o outro alimenta metade da humanidade.
+
+<Palpite
+  chave="inicial"
+  pergunta="Quando uma reação reversível chega ao equilíbrio, o que acontece com as moléculas?"
+  opcoes={['A reação para completamente', 'A reação continua nos dois sentidos, na mesma velocidade', 'Todos os reagentes viram produto']}
+/>
+
+Nesta cápsula você vai entender o que é uma **reação reversível**, por que o equilíbrio é **dinâmico**, como se calcula a **constante de equilíbrio K**, e como o **princípio de Le Chatelier** prevê para onde o equilíbrio vai quando mexemos na concentração, na pressão ou na temperatura.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A ideia de que uma reação pode "voltar" surgiu às margens de um lago salgado no deserto.
+
+<LinhaDoTempo marcos={[
+  { ano: '1798 a 1801', texto: 'Claude Berthollet, na expedição de Napoleão ao Egito, vê uma reação de laboratório acontecendo ao contrário nos lagos salgados.' },
+  { ano: '1803', texto: 'Berthollet propõe que a quantidade de cada substância influi no rumo de uma reação.' },
+  { ano: '1864', texto: 'Os noruegueses Cato Guldberg e Peter Waage, cunhados, publicam a lei da ação das massas.' },
+  { ano: '1884', texto: 'Henry Le Chatelier enuncia o princípio que prevê como um equilíbrio reage a uma mudança.' },
+  { ano: '1909', texto: 'Fritz Haber produz amônia em laboratório usando alta pressão e um catalisador.' },
+  { ano: '1913', texto: 'Carl Bosch leva o processo para a indústria, e a produção de fertilizantes muda o mundo.' },
+]} />
+
+## Os lagos de natrão do Egito
+
+Em 1798, Napoleão invadiu o Egito e levou junto um grupo de cientistas. Um deles era o químico **Claude Berthollet**. Ele visitou lagos salgados onde se formava **natrão** (carbonato de sódio) nas margens. Isso o intrigou: no laboratório, o carbonato de sódio reage com o cloreto de cálcio e forma **calcário e sal**. Nos lagos, acontecia o **contrário**: muito sal de cozinha em contato com o calcário das rochas formava carbonato de sódio.
+
+Berthollet concluiu que as reações **não têm um sentido só**: quando há **muito** de uma substância, ela "empurra" a reação. Era a semente da ideia de equilíbrio.
+
+## Os cunhados de Oslo
+
+Sessenta anos depois, em 1864, dois professores noruegueses, **Cato Guldberg** e **Peter Waage**, que eram cunhados, mediram com cuidado várias reações reversíveis. Mostraram que, no equilíbrio, existe uma **razão fixa** entre as concentrações de produtos e reagentes. Chamaram isso de **lei da ação das massas**. O artigo saiu em norueguês e quase ninguém leu; só anos depois, traduzido, a ideia se espalhou e virou a base da **constante de equilíbrio**.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Reações que vão e voltam
+
+Numa reação **irreversível**, como a queima de papel, os produtos não voltam a formar os reagentes. Numa reação <Termo cor="azul">reversível</Termo>, os produtos também reagem entre si e refazem os reagentes. Escreve-se com **duas setas**:
+
+**N₂ + 3 H₂ ⇌ 2 NH₃**
+
+A reação para a direita é a **direta**; para a esquerda, a **inversa**.
+
+## 2. O equilíbrio é dinâmico
+
+No começo, só há reagentes, e a reação direta é rápida. Conforme os produtos aparecem, a reação inversa começa e vai acelerando. Num certo momento, as duas ficam com a **mesma velocidade**. A partir daí:
+
+- As **concentrações param de mudar** (mas não ficam iguais entre si!).
+- As reações **não param**: as moléculas continuam virando produto e voltando a ser reagente, só que no mesmo ritmo.
+
+Isso é o <Termo cor="verde">equilíbrio químico</Termo>. Por ser um movimento que não para, chama-se **equilíbrio dinâmico**.
+
+<Brincando titulo="Equilíbrio dinâmico: a escada rolante">
+
+Imagine alguém **subindo uma escada rolante que desce**, no mesmo ritmo dela. Visto de fora, a pessoa parece parada no mesmo degrau. Mas as pernas não param, e a escada também não.
+
+Ou pense numa festa com duas salas ligadas por uma porta. Uma hora, o número de pessoas em cada sala fica constante, mas gente continua passando pela porta nos dois sentidos: quantas vão, tantas voltam. As salas não precisam ter o mesmo número de pessoas; o que se iguala é o **movimento**.
+
+</Brincando>
+
+## 3. Dá para empurrar
+
+Se você muda alguma coisa num sistema em equilíbrio (acrescenta um reagente, aperta, esquenta), o equilíbrio **reage** e se desloca para **diminuir** o efeito da mudança. É o **princípio de Le Chatelier**, a ferramenta mais útil desta cápsula.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Numa reação A ⇌ B que começa só com A, como ficam as concentrações no equilíbrio?"
+  opcoes={['Iguais: metade de A e metade de B', 'Constantes, mas não necessariamente iguais', 'Tudo vira B']}
+  correta={1}
+  explicacao="No equilíbrio, as velocidades da ida e da volta é que ficam iguais. As concentrações param de mudar, mas a proporção entre elas depende da reação (do valor de K)."
+>
+
+Veja o vaivém chegar ao equilíbrio e depois acrescente mais reagente:
+
+<VaiEVemDoEquilibrio />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['A reação para completamente', 'A reação continua nos dois sentidos, na mesma velocidade', 'Todos os reagentes viram produto']}
+  correta={1}
+  seAcertou="Isso: o equilíbrio é dinâmico. Ida e volta continuam, na mesma velocidade, e por isso as concentrações não mudam."
+  seErrou="A reação não para: ela continua nos dois sentidos, na mesma velocidade. Por isso, vista de fora, parece parada. É o equilíbrio dinâmico."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## A constante de equilíbrio
+
+Para uma reação genérica **a A + b B ⇌ c C + d D**, no equilíbrio, vale:
+
+**K = ([C]ᶜ × [D]ᵈ) ÷ ([A]ᵃ × [B]ᵇ)**
+
+Ou seja: **produtos em cima, reagentes embaixo**, cada concentração (em mol/L) elevada ao seu **coeficiente**. Regras:
+
+- **Sólidos** e **líquidos puros** (como a água, quando é o solvente) **não entram** na expressão: a "concentração" deles não muda.
+- O valor de **K** é fixo para cada reação **numa certa temperatura**. Só a temperatura muda o K.
+
+<ExemploResolvido titulo="Escreva a expressão de K para N₂ + 3 H₂ ⇌ 2 NH₃.">
+  <Passo>Produto em cima, elevado ao coeficiente: **[NH₃]²**.</Passo>
+  <Passo>Reagentes embaixo: **[N₂]¹ × [H₂]³**.</Passo>
+  <Passo>**K = [NH₃]² ÷ ([N₂] × [H₂]³)**. ✓</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Em A ⇌ B, no equilíbrio, [A] = 0,2 mol/L e [B] = 0,6 mol/L. Qual o K?">
+  <Passo>K = [B] ÷ [A].</Passo>
+  <Passo>K = 0,6 ÷ 0,2 = **3**.</Passo>
+  <Passo>K maior que 1: no equilíbrio, há mais produto que reagente. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na reação A ⇌ 2 B, no equilíbrio, [A] = 0,5 mol/L e [B] = 1 mol/L. Qual o valor de K?" resposta="2" dica="K = [B]² ÷ [A]." resolucao="K = 1² ÷ 0,5 = 2." />
+
+<Exercicio enunciado="Na reação H₂ + I₂ ⇌ 2 HI, no equilíbrio, [H₂] = [I₂] = 0,1 mol/L e [HI] = 0,7 mol/L. Qual o K?" resposta="49" dica="K = [HI]² ÷ ([H₂] × [I₂])." resolucao="0,49 ÷ 0,01 = 49." />
+
+<Exercicio enunciado="Na decomposição CaCO₃(s) ⇌ CaO(s) + CO₂(g), quantas substâncias aparecem na expressão de K?" resposta="1" dica="Sólidos não entram." resolucao="Só o CO₂: K = [CO₂]." />
+
+### O que o valor de K conta
+
+- **K muito grande** (milhares ou mais): no equilíbrio, quase tudo é **produto**. A reação "vai quase até o fim".
+- **K perto de 1:** quantidades parecidas de reagentes e produtos.
+- **K muito pequeno:** quase tudo continua como **reagente**. A reação mal acontece.
+
+<Brincando titulo="O valor de K: o placar do jogo">
+
+Pense em K como o placar de um jogo entre o time dos produtos e o dos reagentes, no fim do campeonato. K = 1.000 é uma goleada dos produtos. K = 0,001 é uma goleada dos reagentes. K = 1 é um empate.
+
+O placar não diz **quanto tempo** o jogo durou. Uma reação pode ter K enorme e demorar anos para chegar lá (a velocidade é outra história, assunto da cápsula de velocidade).
+
+</Brincando>
+
+<Exercicio enunciado="Uma reação tem K = 0,0001. No equilíbrio, predominam os reagentes (1) ou os produtos (2)?" resposta="1" dica="K muito pequeno." resolucao="Os reagentes (1): a reação mal acontece." />
+
+## Já chegou? Compare Q com K
+
+Com as concentrações de **qualquer momento** (não só do equilíbrio), calcula-se o **quociente Q**, com a mesma fórmula do K. Comparando:
+
+- **Q menor que K:** falta produto. A reação anda para a **direita**.
+- **Q igual a K:** está em equilíbrio.
+- **Q maior que K:** sobra produto. A reação anda para a **esquerda**.
+
+<QuocienteEK />
+
+<ExemploResolvido titulo="Para H₂ + I₂ ⇌ 2 HI (K = 50), uma mistura tem [H₂] = [I₂] = 0,2 e [HI] = 0,4 mol/L. Para que lado ela vai?">
+  <Passo>Q = 0,4² ÷ (0,2 × 0,2) = 0,16 ÷ 0,04 = **4**.</Passo>
+  <Passo>Q = 4 é **menor** que K = 50.</Passo>
+  <Passo>Falta produto: a reação anda para a **direita**, formando HI. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma reação tem K = 10. Num certo momento, Q = 25. Ela vai para a direita (1) ou para a esquerda (2)?" resposta="2" dica="Q maior que K: sobra produto." resolucao="Esquerda (2): o produto em excesso volta a formar reagente." />
+
+<Exercicio enunciado="Para A ⇌ B com K = 4, uma mistura tem [A] = 0,5 e [B] = 2 mol/L. Qual o valor de Q?" resposta="4" dica="Q = [B] ÷ [A]." resolucao="Q = 2 ÷ 0,5 = 4. Como Q = K, a mistura já está em equilíbrio." />
+
+## O princípio de Le Chatelier
+
+Em 1884, o francês **Henry Le Chatelier** resumiu o comportamento dos equilíbrios numa regra: **quando um sistema em equilíbrio sofre uma perturbação, ele se desloca no sentido de diminuir essa perturbação**.
+
+<Brincando titulo="Le Chatelier: o vizinho do contra">
+
+Imagine um vizinho que sempre faz o contrário do que você faz, para "compensar". Você aumenta o som, ele fecha a janela. Você apaga a luz, ele acende a dele. O equilíbrio químico é esse vizinho.
+
+Colocou mais reagente? Ele consome reagente (vai para a direita). Tirou produto? Ele faz mais produto. Esquentou? Ele vai para o lado que "gasta" calor. Ele nunca anula totalmente a sua mudança, mas sempre tenta diminuí-la.
+
+</Brincando>
+
+### Mudando a concentração
+
+- **Acrescentar reagente** ou **retirar produto:** o equilíbrio vai para a **direita** (forma mais produto).
+- **Acrescentar produto** ou **retirar reagente:** vai para a **esquerda**.
+
+Na indústria, é comum **retirar o produto** continuamente: o equilíbrio nunca se acomoda e continua produzindo. Na síntese da amônia, ela é resfriada até virar líquido e sai do reator.
+
+### Mudando a pressão (só com gases)
+
+Aumentar a pressão favorece o lado com **menos moléculas de gás** (menos mols), porque assim o sistema ocupa menos espaço e a pressão cai um pouco. Diminuir a pressão favorece o lado com **mais** moléculas. Se os dois lados têm o mesmo número de mols de gás, a pressão não desloca nada.
+
+### Mudando a temperatura
+
+Esta é a única mudança que **altera o valor de K**:
+
+- **Esquentar** favorece a reação **endotérmica** (a que absorve calor).
+- **Esfriar** favorece a reação **exotérmica** (a que libera calor).
+
+Veja isso na cor de um gás castanho:
+
+<TuboDeNO2 />
+
+### E o catalisador?
+
+O catalisador **não desloca** o equilíbrio: ele acelera a ida e a volta na **mesma** proporção. A mistura só chega ao equilíbrio **mais depressa**.
+
+<ExemploResolvido titulo="N₂ + 3 H₂ ⇌ 2 NH₃ (ΔH negativo, exotérmica). O que favorece a formação de amônia?">
+  <Passo>**Pressão:** à esquerda há 1 + 3 = 4 mols de gás; à direita, 2. Aumentar a pressão favorece o lado com menos mols: a **direita**.</Passo>
+  <Passo>**Temperatura:** a direta é exotérmica. **Esfriar** favorece a direta.</Passo>
+  <Passo>**Concentração:** acrescentar N₂ ou H₂, ou retirar NH₃, também empurra para a direita.</Passo>
+  <Passo>Mas no frio a reação fica **lenta demais**. Por isso a indústria usa uma temperatura intermediária (uns 400 a 450 °C), pressão alta (umas 150 a 250 atm) e um catalisador de ferro. É um acordo entre "quanto" e "quão rápido". ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na reação 2 SO₂ + O₂ ⇌ 2 SO₃ (todos gases), quantos mols de gás há do lado dos reagentes?" resposta="3" dica="2 + 1." resolucao="2 + 1 = 3 mols de gás. Do lado dos produtos há 2." />
+
+<Exercicio enunciado="Nessa mesma reação (3 mols de gás à esquerda e 2 à direita), aumentar a pressão desloca o equilíbrio para a direita (1) ou para a esquerda (2)?" resposta="1" dica="Para o lado com menos mols de gás." resolucao="Direita (1): há menos moléculas de gás desse lado." />
+
+<Exercicio enunciado="Uma reação direta é endotérmica. Esquentar desloca o equilíbrio para a direita (1) ou para a esquerda (2)?" resposta="1" dica="Esquentar favorece o lado que absorve calor." resolucao="Direita (1): a reação direta é a que absorve calor." />
+
+<Exercicio enunciado="Na reação H₂ + I₂ ⇌ 2 HI (todos gases), há 2 mols de gás de cada lado. Aumentar a pressão desloca para a direita (1), para a esquerda (2) ou não desloca (3)?" resposta="3" dica="Compare o número de mols de gás." resolucao="Não desloca (3): os dois lados têm 2 mols de gás." />
+
+<ClassificarCasos
+  titulo="Para que lado o equilíbrio se desloca? (N₂ + 3 H₂ ⇌ 2 NH₃, exotérmica)"
+  categorias={['Para a direita (mais NH₃)', 'Para a esquerda (menos NH₃)', 'Não se desloca']}
+  casos={[
+    { nome: 'Acrescentar N₂', certa: 0, explica: 'Mais reagente: o sistema consome o excesso formando produto.' },
+    { nome: 'Retirar NH₃ do reator', certa: 0, explica: 'Tirou produto: o sistema repõe.' },
+    { nome: 'Aumentar a pressão', certa: 0, explica: 'A direita tem 2 mols de gás contra 4: menos moléculas.' },
+    { nome: 'Esquentar', certa: 1, explica: 'A direta é exotérmica; esquentar favorece a inversa, que absorve calor.' },
+    { nome: 'Usar catalisador', certa: 2, explica: 'Acelera ida e volta igualmente: só chega mais rápido ao mesmo equilíbrio.' },
+    { nome: 'Diminuir a pressão', certa: 1, explica: 'Favorece o lado com mais mols de gás: os reagentes.' },
+  ]}
+/>
+
+## Equilíbrios em toda parte
+
+- **Refrigerante:** CO₂(g) + H₂O ⇌ H₂CO₃. Fechada e sob pressão, a garrafa mantém o gás dissolvido. Aberta, a pressão cai, o equilíbrio vai para a esquerda e o gás escapa. Quente, perde gás mais rápido.
+- **Hemoglobina e altitude:** Hb + O₂ ⇌ HbO₂. No alto da montanha, há menos oxigênio no ar, e o equilíbrio se desloca para a esquerda: o sangue leva menos oxigênio. Com semanas na altitude, o corpo produz mais hemoglobina (mais "reagente"), e o equilíbrio volta a favorecer o transporte. É por isso que atletas treinam em lugares altos.
+- **Cavernas:** CaCO₃(s) + CO₂ + H₂O ⇌ Ca²⁺ + 2 HCO₃⁻. A água com CO₂ dissolve o calcário; quando a gota pinga no teto da caverna e perde CO₂, o equilíbrio volta para a esquerda e o calcário se deposita, formando **estalactites** e **estalagmites** ao longo de milhares de anos.
+- **Água e pH:** a própria água vive em equilíbrio, H₂O ⇌ H⁺ + OH⁻, e é dele que vem a regra pH + pOH = 14.
+
+<ExemploResolvido titulo="Por que o refrigerante 'choca' mais rápido aberto e quente?">
+  <Passo>O equilíbrio é CO₂(gás) + H₂O ⇌ CO₂ dissolvido (que forma ácido carbônico).</Passo>
+  <Passo>**Aberto:** a pressão do CO₂ acima do líquido cai muito. O equilíbrio se desloca para o lado do **gás**, e ele escapa.</Passo>
+  <Passo>**Quente:** a dissolução do gás é exotérmica; esquentar favorece o sentido que absorve calor, a saída do gás. Os dois efeitos se somam. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No alto de uma montanha, com menos oxigênio no ar, o equilíbrio Hb + O₂ ⇌ HbO₂ se desloca para a direita (1) ou para a esquerda (2)?" resposta="2" dica="Diminuiu um dos reagentes." resolucao="Esquerda (2): com menos O₂, forma-se menos HbO₂." />
+
+<Exercicio enunciado="Na caverna, a gota que perde CO₂ desloca o equilíbrio CaCO₃ + CO₂ + H₂O ⇌ Ca²⁺ + 2 HCO₃⁻ para qual lado? Digite 1 para direita ou 2 para esquerda." resposta="2" dica="Tirou um reagente." resolucao="Esquerda (2): forma-se CaCO₃ sólido, que cresce como estalactite." />
+
+<Aprofundar titulo="Ácidos fracos também estão em equilíbrio">
+
+Lembra dos ácidos fracos, como o do vinagre, que só se ionizam um pouco? Eles estão em equilíbrio: CH₃COOH ⇌ H⁺ + CH₃COO⁻. A constante desse equilíbrio se chama **Ka** (constante de acidez). Para o ácido acético, Ka é cerca de 1,8 × 10⁻⁵: um número pequeno, que mostra que quase todo o ácido fica inteiro. Quanto **maior** o Ka, **mais forte** o ácido. É também um equilíbrio que explica as **soluções-tampão** do sangue: o par ácido carbônico e bicarbonato "absorve" H⁺ ou OH⁻ deslocando o equilíbrio, e o pH quase não muda.
+
+</Aprofundar>
+
+<Aprofundar titulo="O pão e a guerra: o lado sombrio de Haber">
+
+O processo Haber-Bosch tirou o nitrogênio do ar e o transformou em amônia para fertilizantes. Estima-se que cerca de **metade** das pessoas vivas hoje dependam de alimentos cultivados com esse adubo. Mas a mesma amônia serve para fazer **explosivos**, e a Alemanha a usou na Primeira Guerra Mundial. O próprio **Fritz Haber** comandou o uso de **gás cloro** como arma química em 1915. Ele ganhou o Nobel de Química de 1918 pela síntese da amônia, numa premiação muito criticada. Sua história lembra que a ciência pode alimentar ou destruir, conforme as escolhas de quem a usa.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Fertilizantes:** o processo Haber-Bosch é uma aplicação direta do princípio de Le Chatelier.
+- **Mergulho e altitude:** o oxigênio no sangue depende do equilíbrio com a hemoglobina.
+- **Bebidas gaseificadas:** pressão e temperatura controlam o gás dissolvido.
+- **Cavernas e corais:** o equilíbrio do carbonato de cálcio constrói estalactites e conchas, e a acidificação do mar o desloca contra os corais.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que caracteriza o equilíbrio químico?',
+    opcoes: ['As velocidades da reação direta e da inversa ficam iguais', 'A reação para', 'As concentrações ficam todas iguais'],
+    correta: 0,
+    explicacao: 'As concentrações ficam constantes, mas não necessariamente iguais.',
+  },
+  {
+    enunciado: 'Por que o equilíbrio é chamado de dinâmico?',
+    opcoes: ['As reações continuam acontecendo nos dois sentidos', 'Porque muda de cor', 'Porque é rápido'],
+    correta: 0,
+    explicacao: 'Parece parado, mas as moléculas continuam reagindo.',
+  },
+  {
+    enunciado: 'Na expressão de K, o que fica no numerador?',
+    opcoes: ['Os produtos, elevados aos coeficientes', 'Os reagentes', 'Os sólidos'],
+    correta: 0,
+    explicacao: 'Produtos em cima, reagentes embaixo.',
+  },
+  {
+    enunciado: 'Sólidos puros entram na expressão de K?',
+    opcoes: ['Não', 'Sim, sempre', 'Só se forem produtos'],
+    correta: 0,
+    explicacao: 'A "concentração" deles não muda.',
+  },
+  {
+    enunciado: 'Um K muito grande indica:',
+    opcoes: ['No equilíbrio, há muito mais produto que reagente', 'Que a reação é rápida', 'Que não há reação'],
+    correta: 0,
+    explicacao: 'K fala de "quanto", não de "quão rápido".',
+  },
+  {
+    enunciado: 'Se Q < K, a reação:',
+    opcoes: ['Anda para a direita', 'Anda para a esquerda', 'Já está em equilíbrio'],
+    correta: 0,
+    explicacao: 'Falta produto para chegar ao equilíbrio.',
+  },
+  {
+    enunciado: 'O que diz o princípio de Le Chatelier?',
+    opcoes: ['O equilíbrio se desloca para diminuir a perturbação', 'O equilíbrio nunca muda', 'A reação sempre vai para a direita'],
+    correta: 0,
+    explicacao: 'Ele "compensa" a mudança.',
+  },
+  {
+    enunciado: 'Retirar um produto de um sistema em equilíbrio desloca a reação para:',
+    opcoes: ['A direita', 'A esquerda', 'Lugar nenhum'],
+    correta: 0,
+    explicacao: 'O sistema repõe o produto retirado.',
+  },
+  {
+    enunciado: 'Aumentar a pressão favorece o lado com:',
+    opcoes: ['Menos mols de gás', 'Mais mols de gás', 'Mais sólidos'],
+    correta: 0,
+    explicacao: 'Assim o sistema ocupa menos espaço.',
+  },
+  {
+    enunciado: 'Qual mudança altera o valor de K?',
+    opcoes: ['A temperatura', 'A pressão', 'O catalisador'],
+    correta: 0,
+    explicacao: 'Concentração e pressão deslocam o equilíbrio, mas K só muda com a temperatura.',
+  },
+  {
+    enunciado: 'Um catalisador num equilíbrio:',
+    opcoes: ['Faz chegar mais rápido ao mesmo equilíbrio', 'Desloca para a direita', 'Aumenta o K'],
+    correta: 0,
+    explicacao: 'Acelera ida e volta igualmente.',
+  },
+  {
+    enunciado: 'Em A ⇌ B, no equilíbrio, [A] = 0,1 e [B] = 0,5 mol/L. Qual o K?',
+    opcoes: ['5', '0,2', '0,05'],
+    correta: 0,
+    explicacao: 'K = [B] ÷ [A] = 0,5 ÷ 0,1 = 5.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Reversível:** os produtos também reagem e refazem os reagentes. Escreve-se com ⇌.
+- **Equilíbrio dinâmico:** as velocidades da direta e da inversa se igualam; as concentrações ficam constantes (não iguais).
+- **Constante K:** produtos em cima, reagentes embaixo, cada um elevado ao coeficiente. Sólidos e líquidos puros ficam de fora. K só muda com a temperatura.
+- **Valor de K:** grande, quase tudo é produto; pequeno, quase tudo é reagente.
+- **Q x K:** Q < K vai para a direita; Q > K, para a esquerda; Q = K, equilíbrio.
+- **Le Chatelier:** o equilíbrio se desloca para diminuir a perturbação. Mais reagente ou menos produto: direita. Mais pressão: lado com menos mols de gás. Esquentar: lado endotérmico.
+- **Catalisador:** não desloca, só acelera a chegada.
+
+**Um pouco de história.** Berthollet viu nos lagos de natrão do Egito, por volta de 1800, uma reação acontecer ao contrário. Guldberg e Waage descobriram em 1864 a razão fixa das concentrações, e Le Chatelier enunciou seu princípio em 1884. Haber e Bosch o usaram para produzir amônia em escala industrial a partir de 1913.
+
+</Resumo>
+
+Um tipo de reação muito especial troca **elétrons** entre os reagentes, e é ele que faz funcionar pilhas e baterias. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

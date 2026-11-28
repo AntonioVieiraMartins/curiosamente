@@ -1,0 +1,368 @@
+import ChuvaAcidaNoMarmore from '../../../components/simulacoes/ChuvaAcidaNoMarmore'
+import OzonioECfc from '../../../components/simulacoes/OzonioECfc'
+import Eutrofizacao from '../../../components/simulacoes/Eutrofizacao'
+import GasesEstufa from '../../../components/simulacoes/GasesEstufa'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Acid rain, Robert Angus Smith, Ozone depletion, Ozone layer, Chlorofluorocarbon, Montreal Protocol, Mario Molina, Joseph Farman, Minamata disease, Cubatão, Eutrophication, Green chemistry, Mariana dam disaster, Brumadinho dam disaster). Os modelos das simulações são ilustrativos, e o texto avisa. */}
+
+<Etapa id="gancho">
+
+Em 1985, cientistas que mediam o ozônio na Antártida olharam os números e acharam que o aparelho estava quebrado: a camada de ozônio sobre o polo, na primavera, tinha perdido **um terço** da espessura. Não era defeito. Era um **buraco**, causado por gases de geladeiras e de sprays.
+
+Dois anos depois, quase todos os países do mundo assinaram um acordo para parar de usar esses gases. Hoje, a camada está **se recuperando**. É uma das melhores provas de que a química pode criar um problema enorme e também resolvê-lo.
+
+<Palpite
+  chave="inicial"
+  pergunta="Um átomo de cloro que chega à alta atmosfera, vindo de um CFC, destrói quantas moléculas de ozônio?"
+  opcoes={['Uma só, e acaba', 'Umas dez', 'Milhares, porque ele sai da reação inteiro e continua']}
+/>
+
+Nesta cápsula você vai entender a química de grandes problemas ambientais: a **chuva ácida**, o **buraco na camada de ozônio**, o **efeito estufa**, a poluição da **água** e do **solo** por metais e nutrientes, e as ideias da **química verde**, que tenta evitar esses problemas desde o começo.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A poluição química é antiga, mas medir e entender os seus efeitos é coisa dos últimos dois séculos.
+
+<LinhaDoTempo marcos={[
+  { ano: '1872', texto: 'Robert Angus Smith, estudando a fumaça das fábricas inglesas, usa a expressão "chuva ácida".' },
+  { ano: '1956', texto: 'É reconhecida a doença de Minamata, no Japão, causada por mercúrio despejado no mar por uma fábrica.' },
+  { ano: '1974', texto: 'Mario Molina e Sherwood Rowland mostram que os CFCs podem destruir a camada de ozônio.' },
+  { ano: 'Anos 1980', texto: 'Cubatão (SP) fica conhecida como "Vale da Morte" pela poluição das indústrias; começa um programa de controle.' },
+  { ano: '1985', texto: 'Joseph Farman e colegas publicam a descoberta do buraco de ozônio sobre a Antártida.' },
+  { ano: '1987', texto: 'É assinado o Protocolo de Montreal, para eliminar os CFCs.' },
+  { ano: '1995', texto: 'Molina, Rowland e Paul Crutzen ganham o Nobel de Química pelo estudo do ozônio.' },
+  { ano: '1998', texto: 'Paul Anastas e John Warner publicam os 12 princípios da química verde.' },
+]} />
+
+## O mexicano e o buraco no céu
+
+Os **CFCs** (clorofluorcarbonos) pareciam perfeitos: não pegam fogo, não são tóxicos e quase não reagem. Por isso eram usados em geladeiras, aparelhos de ar-condicionado, espumas e sprays. Em 1974, o químico mexicano **Mario Molina**, que trabalhava com **Sherwood Rowland** na Califórnia, se perguntou: se quase nada destrói os CFCs aqui embaixo, para onde eles vão?
+
+A resposta: eles sobem, devagar, até a **estratosfera**. Lá, a luz ultravioleta forte do Sol os quebra e solta **átomos de cloro**. E cada átomo de cloro destrói **milhares** de moléculas de ozônio. A indústria reagiu com desconfiança, mas, em 1985, as medições na Antártida mostraram o buraco. Molina ganhou o Nobel em 1995, o primeiro mexicano a ganhar um Nobel de ciências.
+
+## O Vale da Morte que voltou a respirar
+
+No começo dos anos 1980, **Cubatão**, no pé da Serra do Mar, em São Paulo, concentrava dezenas de indústrias químicas, siderúrgicas e de fertilizantes. A fumaça cobria a cidade, a chuva ácida matava a vegetação da serra, as encostas desabavam, e a imprensa mundial passou a chamar o lugar de "Vale da Morte". A partir de 1983, um programa de controle obrigou as fábricas a instalar filtros e mudar processos. Em poucos anos, a poluição caiu muito, e a mata da serra voltou a crescer. É um exemplo brasileiro de que dá para recuperar.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O planeta é um sistema químico
+
+O ar, a água, o solo e os seres vivos trocam substâncias o tempo todo (os ciclos do carbono, do nitrogênio e da água que você viu em Biologia). A **poluição** acontece quando colocamos substâncias no ambiente **mais depressa** do que a natureza consegue absorver ou transformar, ou quando colocamos substâncias **novas**, que a natureza não sabe desfazer.
+
+## 2. Um mesmo gás pode ser herói ou vilão
+
+Depende de **onde** ele está:
+
+- O **ozônio** (O₃) lá no alto, na **estratosfera**, entre uns 15 e 35 km de altura, forma uma camada que **filtra** a radiação ultravioleta do Sol. É o nosso protetor solar.
+- O mesmo ozônio **perto do chão**, formado pela poluição dos carros no sol, **irrita** os olhos e os pulmões. É um poluente.
+
+<Brincando titulo="Ozônio: o guarda-sol e o gás de pimenta">
+
+Imagine um **guarda-sol** enorme, lá em cima, protegendo a praia: é o ozônio da estratosfera. Agora imagine o mesmo material, mas em forma de **spray de pimenta**, solto na rua onde as pessoas respiram: é o ozônio perto do chão.
+
+A substância é a mesma. No lugar certo, ela protege; no lugar errado, faz mal. Por isso se fala, ao mesmo tempo, em "proteger a camada de ozônio" e em "reduzir o ozônio da poluição".
+
+</Brincando>
+
+## 3. Pequenas quantidades, grandes efeitos
+
+Muitos poluentes agem em concentrações **minúsculas**, de partes por milhão ou até por bilhão. E alguns se **acumulam** nos seres vivos ao longo da cadeia alimentar (a biomagnificação), como o mercúrio nos peixes grandes. Por isso a química ambiental mede quantidades muito pequenas com aparelhos muito sensíveis.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Depois de o Protocolo de Montreal banir os CFCs, em 1987, quando a camada de ozônio começou a voltar ao normal?"
+  opcoes={['No ano seguinte', 'Só décadas depois, porque o cloro que já estava lá em cima demora a sumir', 'Nunca vai voltar']}
+  correta={1}
+  explicacao="Os CFCs duram dezenas de anos na atmosfera. Mesmo depois de parar de usá-los, o cloro continuou agindo por um tempo. A recuperação começou a aparecer neste século e deve se completar ao longo das próximas décadas."
+>
+
+Mude o ano e compare o mundo com e sem o acordo:
+
+<OzonioECfc />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Uma só, e acaba', 'Umas dez', 'Milhares, porque ele sai da reação inteiro e continua']}
+  correta={2}
+  seAcertou="Isso: o cloro age como um catalisador. Ele destrói um ozônio, se regenera e ataca o próximo, milhares de vezes."
+  seErrou="O cloro funciona como um catalisador: destrói uma molécula de ozônio, sai inteiro da reação e ataca a próxima. Por isso um só átomo destrói milhares."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## A chuva ácida
+
+Toda chuva é um pouco ácida: o **CO₂** do ar forma ácido carbônico, e o pH da chuva "limpa" fica perto de **5,6**. A **chuva ácida** é a que fica **abaixo** disso, por causa de dois tipos de poluentes:
+
+- **Óxidos de enxofre (SO₂ e SO₃):** vêm da queima de carvão e de combustíveis com enxofre. Com a água, formam **ácido sulfuroso** e **ácido sulfúrico**.
+- **Óxidos de nitrogênio (NOx):** formados nos motores e nas caldeiras, pelo nitrogênio do próprio ar em altas temperaturas. Com a água, formam **ácido nítrico**.
+
+Efeitos: acidifica **lagos** e mata peixes, danifica **florestas** (tira nutrientes do solo e solta alumínio tóxico), corrói **metais** e desgasta **monumentos** de mármore e calcário.
+
+<ChuvaAcidaNoMarmore />
+
+<ExemploResolvido titulo="Uma chuva tem pH 4,6. Ela tem quantas vezes mais H⁺ que a chuva normal (pH 5,6)?">
+  <Passo>A diferença é de **1 ponto** de pH.</Passo>
+  <Passo>Cada ponto de pH vale **10 vezes** (você viu na cápsula de pH).</Passo>
+  <Passo>A chuva de pH 4,6 tem **10 vezes** mais H⁺. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma chuva tem pH 3,6. Quantas vezes mais H⁺ que a chuva normal (pH 5,6) ela tem?" resposta="100" dica="São 2 pontos de diferença." resolucao="10 × 10 = 100 vezes." />
+
+<Exercicio enunciado="O dióxido de enxofre (SO₂) na chuva forma um ácido (1) ou uma base (2)?" resposta="1" dica="É um óxido de não metal." resolucao="Ácido (1): é um óxido ácido." />
+
+Soluções: **filtros** nas chaminés que retiram o enxofre (com calcário), **combustíveis com menos enxofre** (o diesel vendido hoje tem muito menos que há algumas décadas), **catalisadores** nos carros, que transformam os NOx em nitrogênio, e trocar fontes de energia.
+
+<Exercicio enunciado="Os óxidos de nitrogênio formam na chuva qual ácido? Digite 1 para nítrico, 2 para clorídrico ou 3 para acético." resposta="1" dica="Nitrogênio, nítrico." resolucao="Ácido nítrico (1)." />
+
+## A camada de ozônio
+
+Na estratosfera, o ozônio se forma e se desfaz continuamente com a luz ultravioleta, num equilíbrio que mantém a camada. Os **CFCs** atrapalham esse equilíbrio:
+
+1. A luz UV quebra o CFC e solta um átomo de **cloro** (Cl).
+2. Cl + O₃ → ClO + O₂ (o cloro destrói um ozônio).
+3. ClO + O → Cl + O₂ (o cloro é **liberado de novo**).
+4. O mesmo cloro volta ao passo 2... e repete, **milhares** de vezes.
+
+O cloro é um **catalisador** da destruição do ozônio: participa e sai inteiro. Sobre a **Antártida**, nuvens geladas muito especiais, que só se formam no frio extremo do inverno polar, ajudam a soltar o cloro de uma vez quando o sol volta na primavera: daí o **buraco**.
+
+Com menos ozônio, chega mais radiação **ultravioleta**, que aumenta os casos de **câncer de pele** e de **catarata**, e prejudica plantas e o plâncton.
+
+<Brincando titulo="O cloro: o vândalo que não se cansa">
+
+Imagine um vândalo numa rua cheia de janelas (as moléculas de ozônio). Ele quebra uma janela com uma pedra, pega a mesma pedra de volta do chão e quebra a próxima. E a próxima. Uma pedra só quebra a rua inteira.
+
+O átomo de cloro é esse vândalo com uma pedra que nunca se perde. O Protocolo de Montreal foi como parar de entregar pedras novas: os vândalos que já estavam na rua ainda quebraram janelas por um tempo, mas, sem pedras novas, a rua começou a se consertar.
+
+</Brincando>
+
+<ExemploResolvido titulo="Os CFCs foram banidos em 1987. Por que o buraco ainda aparecia nos anos 2000?">
+  <Passo>Os CFCs levam anos para subir até a estratosfera e **duram décadas** lá em cima.</Passo>
+  <Passo>O cloro é catalisador: cada átomo continua destruindo ozônio por muito tempo.</Passo>
+  <Passo>Por isso a recuperação é lenta. As avaliações da ONU preveem a volta aos níveis de 1980 por volta de **2040** na maior parte do mundo e perto de **2066** sobre a Antártida. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em que ano foi assinado o Protocolo de Montreal?" resposta="1987" dica="Dois anos depois da descoberta do buraco." resolucao="1987." />
+
+<Exercicio enunciado="No ciclo de destruição do ozônio, o cloro é consumido (1) ou se regenera como um catalisador (2)?" resposta="2" dica="Ele sai inteiro no passo 3." resolucao="Regenera (2): é um catalisador." />
+
+<Exercicio enunciado="Pelas avaliações da ONU, a camada sobre a Antártida deve voltar aos níveis de 1980 perto de que ano?" resposta="2066" dica="Mais de 60 anos depois do ano 2000." resolucao="Perto de 2066." />
+
+## Efeito estufa e o CO₂
+
+Alguns gases da atmosfera (gás carbônico, metano, óxido nitroso e vapor de água) deixam passar a luz do Sol, mas **seguram** parte do calor que a Terra emite. Sem eles, a Terra seria gelada; com eles **demais**, ela esquenta. A queima de **combustíveis fósseis** e o **desmatamento** aumentaram o CO₂ do ar de uns 280 ppm, antes da Revolução Industrial, para mais de **420 ppm** hoje. Cada gás tem um poder de aquecimento diferente:
+
+<GasesEstufa />
+
+A química tem papel nas soluções: **combustíveis renováveis**, baterias melhores, **captura de carbono**, fertilizantes que soltam menos óxido nitroso e plásticos de fontes renováveis. O assunto completo está na cápsula **Efeito estufa e clima**.
+
+<Exercicio enunciado="O CO₂ do ar subiu de cerca de 280 para cerca de 420 ppm. Quantos ppm a mais são?" resposta="140" dica="420 − 280." resolucao="140 ppm a mais, um aumento de 50%." />
+
+<Exercicio enunciado="O aumento de 280 para 420 ppm de CO₂ corresponde a quantos por cento a mais?" resposta="50" dica="140 ÷ 280." resolucao="140 ÷ 280 = 0,5 = 50%." />
+
+## Água e solo
+
+### Nutrientes demais: a eutrofização
+
+**Esgoto** sem tratamento e **adubo** levado pela chuva carregam **fósforo** e **nitrogênio** para rios e lagos. Esses nutrientes fazem as **algas** crescerem demais; depois, elas morrem, e as bactérias que as decompõem **consomem o oxigênio** da água. Os peixes morrem asfixiados. É a <Termo cor="verde">eutrofização</Termo>.
+
+<Eutrofizacao />
+
+### Metais pesados
+
+**Mercúrio, chumbo, cádmio** e **arsênio** são tóxicos mesmo em pequenas quantidades e **não se degradam**: ficam no ambiente e se **acumulam** nos seres vivos.
+
+- **Minamata (Japão):** de 1932 a 1968, uma fábrica jogou resíduos com mercúrio no mar. O mercúrio se acumulou nos peixes, e milhares de pessoas que os comiam tiveram graves danos no sistema nervoso. A doença, reconhecida em 1956, ganhou o nome da cidade.
+- **Garimpo na Amazônia:** o mercúrio usado para separar o ouro contamina rios, peixes e as populações ribeirinhas e indígenas.
+- **Chumbo:** era adicionado à gasolina para melhorar a octanagem. O Brasil foi um dos primeiros países a tirá-lo, no fim dos anos 1980, usando o **etanol** no lugar.
+- **Rejeitos de mineração:** os rompimentos das barragens de **Mariana** (2015) e de **Brumadinho** (2019), em Minas Gerais, mataram centenas de pessoas e cobriram rios com lama de rejeitos.
+
+<ExemploResolvido titulo="Por que o atum, um peixe grande, tem mais mercúrio que uma sardinha?">
+  <Passo>O mercúrio entra na cadeia nas algas e no plâncton, em quantidades pequenas.</Passo>
+  <Passo>A sardinha come muito plâncton e **acumula** o mercúrio no corpo, porque ele não sai fácil.</Passo>
+  <Passo>O atum come muitas sardinhas e acumula o mercúrio de todas: a concentração **aumenta** a cada nível. É a biomagnificação, vista em Cadeias alimentares. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um peixe pequeno tem 0,1 ppm de mercúrio, e o peixe grande que o come tem 10 vezes mais. Quantos ppm tem o peixe grande?" resposta="1" dica="0,1 × 10." resolucao="0,1 × 10 = 1 ppm." />
+
+<ClassificarCasos
+  titulo="Qual problema este poluente causa?"
+  categorias={['Chuva ácida', 'Destruição do ozônio', 'Eutrofização', 'Intoxicação por metal']}
+  casos={[
+    { nome: 'SO₂ da queima de carvão', certa: 0, explica: 'Forma ácido sulfúrico na chuva.' },
+    { nome: 'CFC de geladeiras antigas', certa: 1, explica: 'Solta cloro na estratosfera.' },
+    { nome: 'Fósforo do esgoto', certa: 2, explica: 'Alimenta algas em excesso.' },
+    { nome: 'Mercúrio do garimpo', certa: 3, explica: 'Acumula-se nos peixes e afeta o sistema nervoso.' },
+    { nome: 'NOx do escapamento', certa: 0, explica: 'Forma ácido nítrico na chuva (e ozônio perto do chão).' },
+    { nome: 'Adubo nitrogenado levado pela chuva', certa: 2, explica: 'Nitrogênio em excesso também alimenta as algas.' },
+  ]}
+/>
+
+<Exercicio enunciado="Na eutrofização, o oxigênio da água aumenta (1) ou diminui (2)?" resposta="2" dica="As bactérias que decompõem as algas mortas o consomem." resolucao="Diminui (2)." />
+
+## A química verde
+
+E se, em vez de limpar a sujeira depois, a química não sujasse? É a proposta da **química verde**, organizada em **12 princípios** por **Paul Anastas** e **John Warner**, em 1998. Alguns deles:
+
+- **Prevenir** o resíduo é melhor que tratá-lo depois.
+- **Economia de átomos:** fazer reações em que a maior parte dos átomos dos reagentes vá para o produto, e não para o lixo.
+- Usar **substâncias menos tóxicas** e **solventes mais seguros** (como água, em vez de solventes que poluem).
+- Usar **matérias-primas renováveis** (cana, óleos vegetais) em vez de petróleo.
+- Usar **catalisadores**, que gastam menos energia e não viram lixo.
+- Criar produtos que **se degradem** depois do uso.
+- **Economizar energia**, fazendo reações em temperatura e pressão ambientes sempre que possível.
+
+<Brincando titulo="Química verde: cozinhar sem sujar a cozinha">
+
+Há dois jeitos de ter a cozinha limpa: sujar tudo e passar horas lavando depois, ou cozinhar de um jeito esperto, que suja menos panelas, desperdiça menos comida e gasta menos gás. A química verde é o segundo jeito.
+
+Em vez de gastar com filtros e aterros para os resíduos, ela repensa a "receita" da reação, para que quase todos os ingredientes virem o produto, e o pouco que sobra seja inofensivo.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma reação usa 100 g de reagentes e forma 80 g do produto desejado. Qual a economia de átomos?">
+  <Passo>Economia de átomos = massa do produto desejado ÷ massa total dos reagentes.</Passo>
+  <Passo>80 ÷ 100 = **0,8**, ou **80%**.</Passo>
+  <Passo>Os outros 20 g viraram subprodutos. Uma reação mais "verde" teria uma porcentagem maior. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma reação usa 200 g de reagentes e forma 150 g do produto desejado. Qual a economia de átomos, em porcentagem?" resposta="75" dica="150 ÷ 200." resolucao="150 ÷ 200 = 0,75 = 75%." />
+
+<Exercicio enunciado="Quantos princípios tem a química verde de Anastas e Warner?" resposta="12" dica="Uma dúzia." resolucao="Doze princípios." />
+
+<Aprofundar titulo="Por que o Protocolo de Montreal deu certo?">
+
+O Protocolo de Montreal é considerado o acordo ambiental mais bem-sucedido da história: foi o primeiro tratado da ONU a ser ratificado por **todos** os países-membros. Alguns motivos: havia **substitutos** para os CFCs (outros gases para geladeiras e sprays); a ciência era **clara** e as medições mostravam o problema; o acordo previa **ajuda financeira** aos países em desenvolvimento; e as regras foram ficando mais rígidas com o tempo, conforme a ciência avançava. Há ainda um bônus: como os CFCs também são gases de efeito estufa fortíssimos, bani-los também ajudou a frear o aquecimento global. Uma lição para os acordos sobre o clima.
+
+</Aprofundar>
+
+<Aprofundar titulo="Os POPs: poluentes que viajam o mundo">
+
+Alguns poluentes orgânicos, como o **DDT** (um inseticida antigo) e os **PCBs** (usados em transformadores elétricos), são muito estáveis, se acumulam na gordura dos animais e viajam pelo ar e pelas correntes marinhas. Foram encontrados até em ursos-polares e em pinguins, muito longe de onde foram usados. São os **poluentes orgânicos persistentes** (POPs). A **Convenção de Estocolmo**, de 2001, proibiu ou restringiu vários deles no mundo todo. O DDT ainda é permitido em casos específicos de combate a mosquitos da malária, sob regras estritas.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Ar:** o catalisador do carro, o diesel com menos enxofre e os filtros das indústrias.
+- **Proteção solar:** o índice UV da previsão do tempo depende da camada de ozônio.
+- **Água:** as estações de tratamento de esgoto removem parte do fósforo e do nitrogênio.
+- **Consumo:** descartar pilhas, lâmpadas e eletrônicos em pontos de coleta evita metais no solo.
+- **Profissões:** químicos ambientais monitoram, tratam e previnem a poluição.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual é o pH aproximado da chuva "limpa", sem poluição?',
+    opcoes: ['5,6', '7,0', '2,0'],
+    correta: 0,
+    explicacao: 'O CO₂ do ar forma ácido carbônico. Chuva ácida fica abaixo disso.',
+  },
+  {
+    enunciado: 'Quais poluentes causam a chuva ácida?',
+    opcoes: ['Óxidos de enxofre e de nitrogênio', 'Oxigênio e nitrogênio do ar', 'Vapor de água'],
+    correta: 0,
+    explicacao: 'Formam ácidos sulfúrico, sulfuroso e nítrico.',
+  },
+  {
+    enunciado: 'Por que a chuva ácida desgasta estátuas de mármore?',
+    opcoes: ['O ácido reage com o carbonato de cálcio', 'Porque a água esfria a pedra', 'Porque o mármore é solúvel em qualquer água'],
+    correta: 0,
+    explicacao: 'CaCO₃ + 2 H⁺ → Ca²⁺ + H₂O + CO₂.',
+  },
+  {
+    enunciado: 'Para que serve a camada de ozônio?',
+    opcoes: ['Filtrar a radiação ultravioleta do Sol', 'Produzir oxigênio para respirar', 'Segurar o calor da Terra'],
+    correta: 0,
+    explicacao: 'Menos ozônio, mais câncer de pele e catarata.',
+  },
+  {
+    enunciado: 'Quais gases destruíram a camada de ozônio?',
+    opcoes: ['CFCs, que soltam cloro na estratosfera', 'CO₂', 'Vapor de água'],
+    correta: 0,
+    explicacao: 'Eram usados em geladeiras, sprays e espumas.',
+  },
+  {
+    enunciado: 'Por que um átomo de cloro destrói milhares de moléculas de ozônio?',
+    opcoes: ['Ele age como catalisador e se regenera', 'Porque é muito grande', 'Porque é radioativo'],
+    correta: 0,
+    explicacao: 'Cl + O₃ → ClO + O₂, e depois ClO + O → Cl + O₂.',
+  },
+  {
+    enunciado: 'O ozônio perto do chão, formado pela poluição, é:',
+    opcoes: ['Um poluente que irrita olhos e pulmões', 'Um protetor contra UV', 'Inofensivo'],
+    correta: 0,
+    explicacao: 'O mesmo gás, no lugar errado.',
+  },
+  {
+    enunciado: 'O que é eutrofização?',
+    opcoes: ['Excesso de nutrientes que leva à falta de oxigênio na água', 'A acidificação do solo', 'A destruição do ozônio'],
+    correta: 0,
+    explicacao: 'Algas em excesso morrem, e a decomposição consome o oxigênio.',
+  },
+  {
+    enunciado: 'A doença de Minamata foi causada por qual metal?',
+    opcoes: ['Mercúrio', 'Ferro', 'Alumínio'],
+    correta: 0,
+    explicacao: 'O mercúrio se acumulou nos peixes que a população comia.',
+  },
+  {
+    enunciado: 'O que é a química verde?',
+    opcoes: ['Planejar processos que evitam resíduos e substâncias perigosas desde o início', 'Química só com plantas', 'Pintar fábricas de verde'],
+    correta: 0,
+    explicacao: '12 princípios propostos por Anastas e Warner em 1998.',
+  },
+  {
+    enunciado: 'Uma chuva tem pH 4,6. Quantas vezes mais ácida que a normal (5,6)?',
+    opcoes: ['10', '1', '100'],
+    correta: 0,
+    explicacao: 'Um ponto de pH = 10 vezes.',
+  },
+  {
+    enunciado: 'Por que o Protocolo de Montreal é considerado um sucesso?',
+    opcoes: ['Todos os países aderiram e a camada de ozônio está se recuperando', 'Porque acabou com o efeito estufa', 'Porque baniu o petróleo'],
+    correta: 0,
+    explicacao: 'A recuperação completa deve ocorrer nas próximas décadas.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Chuva ácida:** pH abaixo de 5,6, por óxidos de enxofre e nitrogênio. Ataca lagos, florestas, metais e mármore. Soluções: filtros, combustíveis com menos enxofre, catalisadores.
+- **Ozônio:** na estratosfera, filtra o UV; perto do chão, é poluente.
+- **CFCs:** soltam cloro, que destrói o ozônio como catalisador. O Protocolo de Montreal (1987) os baniu, e a camada está se recuperando.
+- **Efeito estufa:** CO₂ de cerca de 280 para mais de 420 ppm, por combustíveis fósseis e desmatamento.
+- **Água:** eutrofização (fósforo e nitrogênio demais tiram o oxigênio); metais pesados (mercúrio, chumbo) se acumulam nas cadeias alimentares.
+- **Química verde:** prevenir resíduos, economia de átomos, substâncias e solventes mais seguros, matérias-primas renováveis, catalisadores.
+
+**Um pouco de história.** Robert Angus Smith falou em "chuva ácida" em 1872. Molina e Rowland alertaram em 1974 que os CFCs destruíam o ozônio, Farman mediu o buraco em 1985, e o Protocolo de Montreal veio em 1987. No Brasil, Cubatão, o "Vale da Morte" dos anos 1980, mostrou que dá para controlar a poluição e recuperar a natureza.
+
+</Resumo>
+
+Com isso, você percorreu a química do átomo até o planeta. Para continuar explorando as ligações com a biologia e a física, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

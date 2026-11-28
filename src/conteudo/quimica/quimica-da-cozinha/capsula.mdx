@@ -1,0 +1,377 @@
+import FermentoNoBolo from '../../../components/simulacoes/FermentoNoBolo'
+import DouradoNoForno from '../../../components/simulacoes/DouradoNoForno'
+import MacaQueEscurece from '../../../components/simulacoes/MacaQueEscurece'
+import PanelaDePressao from '../../../components/simulacoes/PanelaDePressao'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Maillard reaction, Caramelization, Baking powder, Sodium bicarbonate, Yeast in baking, Enzymatic browning, Mayonnaise, Emulsion, Starch gelatinization, Nicolas Appert, Food preservation, Popcorn, Syn-Propanethial-S-oxide, Molecular gastronomy). As temperaturas e velocidades das simulações são aproximadas. */}
+
+<Etapa id="gancho">
+
+Por que o pão de forno tem casca dourada e cheirosa, e o pão cozido no vapor fica branco? Por que a maçã cortada escurece, o bolo cresce, a cebola faz chorar e o milho de pipoca estoura? Por que a maionese, que é óleo com gema, não se separa como água e óleo?
+
+Toda cozinha é um **laboratório de química**. Cozinhar é provocar reações de propósito: quebrar e formar moléculas, desnaturar proteínas, soltar gases, controlar a temperatura, o pH e o tempo.
+
+<Palpite
+  chave="inicial"
+  pergunta="Por que a carne cozida na água fica cinza, e a carne na frigideira fica dourada?"
+  opcoes={['Porque a água lava o tempero', 'Na água a temperatura não passa de 100 °C; na frigideira passa, e acontece a reação que doura', 'Porque o óleo tem cor dourada']}
+/>
+
+Nesta cápsula você vai conhecer a **reação de Maillard** e a **caramelização**, a química dos **fermentos**, o **escurecimento** das frutas, as **emulsões** como a maionese, o que acontece com o **amido** e as **proteínas** no fogo, e a química de **conservar** alimentos.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Cozinheiros praticavam química há milhares de anos sem saber. A ciência chegou à cozinha aos poucos.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Há milhares de anos', texto: 'Egípcios fazem pão fermentado e cerveja usando leveduras, sem saber que eram seres vivos.' },
+  { ano: '1810', texto: 'Nicolas Appert publica o método de conservar alimentos fervidos em potes fechados.' },
+  { ano: '1843', texto: 'Alfred Bird cria na Inglaterra um fermento químico em pó.' },
+  { ano: '1857 a 1860', texto: 'Louis Pasteur mostra que a fermentação é feita por micróbios vivos.' },
+  { ano: '1912', texto: 'Louis-Camille Maillard descreve a reação entre açúcares e aminoácidos que doura os alimentos.' },
+  { ano: '1988', texto: 'O físico Nicholas Kurti e o químico Hervé This criam a expressão "gastronomia molecular".' },
+]} />
+
+## O prêmio de Napoleão
+
+No fim do século XVIII, os exércitos de Napoleão sofriam mais com a fome e com a comida estragada do que com o inimigo. O governo francês ofereceu um prêmio a quem inventasse um jeito de conservar alimentos. O confeiteiro **Nicolas Appert** passou anos testando: colocava comida em **potes de vidro**, fechava com rolha e cera e **fervia** os potes por horas. A comida durava meses. Ele ganhou o prêmio e publicou o método em **1810**.
+
+Appert não sabia **por que** funcionava. Meio século depois, **Pasteur** mostrou que a comida estraga por causa de **micróbios**, e que o calor os mata. Nascia a ciência das **conservas**, das latas e, mais tarde, da pasteurização do leite.
+
+## O químico que estudava o pão torrado
+
+Em **1912**, o médico e químico francês **Louis-Camille Maillard** misturou açúcares com aminoácidos (as peças das proteínas) e aqueceu. A mistura ficou **marrom** e soltou cheiros de comida assada. Ele estava interessado nas reações dentro do corpo, mas descobriu a química do sabor: a **reação de Maillard** é a responsável pela casca do pão, o dourado da carne, o café torrado e o chocolate.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Cozinhar é química e física
+
+Na cozinha acontecem os dois tipos de fenômeno:
+
+- **Físicos:** a substância muda de estado ou de forma, mas continua a mesma. Derreter manteiga, ferver água, dissolver açúcar no café.
+- **Químicos:** surgem substâncias novas. Dourar a carne, caramelizar o açúcar, o bolo crescendo, o ovo cozinhando, o leite azedando.
+
+## 2. Os três controles do cozinheiro
+
+Quase toda receita mexe em três coisas, as mesmas que controlam qualquer reação química:
+
+- **Temperatura:** decide **quais** reações acontecem e **quão rápido** (lembra de Velocidade das reações?).
+- **Tempo:** quanto a reação anda.
+- **Acidez (pH):** limão, vinagre e iogurte mudam o resultado de quase tudo.
+
+<Brincando titulo="O fogão: o painel de controle do laboratório">
+
+Pense no fogão como o **painel de controle** de um laboratório. O botão da chama é o controle de temperatura: chama baixa, as reações vão devagar; chama alta, elas aceleram e outras começam. O relógio é o controle de tempo. E o pote de limão e vinagre ao lado é o controle de pH.
+
+Um bom cozinheiro é um químico que aprendeu, na prática, a mexer nesses três botões. Uma receita é um protocolo de laboratório que deu certo.
+
+</Brincando>
+
+## 3. A água segura a temperatura
+
+Enquanto há **água líquida**, a comida não passa muito de **100 °C** (a água ferve e leva o calor embora). Só quando a superfície **seca**, a temperatura sobe e começam as reações de dourar. É por isso que se seca a carne antes de selar, e por que fritura e forno douram, e cozimento na água não.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="A partir de que temperatura, mais ou menos, a reação de Maillard começa a dourar bem os alimentos?"
+  opcoes={['Uns 60 °C', 'Uns 100 °C', 'Uns 140 °C ou mais']}
+  correta={2}
+  explicacao="A reação acontece devagar em temperaturas menores, mas ganha força acima de uns 140 °C. Na água fervendo, a 100 °C, quase não doura."
+>
+
+Aqueça a superfície do pão e acompanhe as etapas:
+
+<DouradoNoForno />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Porque a água lava o tempero', 'Na água a temperatura não passa de 100 °C; na frigideira passa, e acontece a reação que doura', 'Porque o óleo tem cor dourada']}
+  correta={1}
+  seAcertou="Isso: a reação de Maillard precisa de mais de 100 °C, que a água não deixa passar. Na frigideira seca e quente, ela acontece."
+  seErrou="A água segura a temperatura em 100 °C. A reação de Maillard, que doura, precisa de bem mais calor, como o da frigideira ou do forno."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Maillard e caramelização
+
+- A **reação de Maillard** acontece entre **açúcares** e **aminoácidos** (das proteínas), quando a superfície está **seca** e acima de uns 140 °C. Forma centenas de moléculas de **cor marrom** e de **aroma**: casca de pão, carne grelhada, café, chocolate, batata frita.
+- A **caramelização** é a decomposição do **açúcar sozinho**, sem proteína, a partir de uns 160 °C. O açúcar derrete, fica âmbar e ganha gosto doce-amargo: é o caramelo do pudim.
+- Passando do ponto, as duas viram **carvão** e substâncias amargas. Torrar demais não é bom para a saúde.
+
+Dicas que vêm da química: **secar** a carne antes de selar; **não lotar** a frigideira (os pedaços soltam água e "cozinham" em vez de dourar); pincelar **gema** no pão (proteína + açúcar) para dourar mais.
+
+<ExemploResolvido titulo="Por que a batata frita fica dourada e a batata cozida, não?">
+  <Passo>Na água, a batata fica a no máximo **100 °C**. Não há Maillard nem caramelização.</Passo>
+  <Passo>No óleo, a uns **170 a 180 °C**, a superfície **seca** rapidamente (a água vira vapor, as bolhas do óleo).</Passo>
+  <Passo>Com a superfície seca e quente, açúcares e aminoácidos da batata fazem a **reação de Maillard**: cor dourada e cheiro de fritura. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O caramelo do pudim é feito só de açúcar. Ele vem da reação de Maillard (1) ou da caramelização (2)?" resposta="2" dica="Maillard precisa de aminoácidos." resolucao="Caramelização (2): é o açúcar sozinho se decompondo no calor." />
+
+<Exercicio enunciado="Enquanto ainda há água líquida na panela, a comida passa muito de qual temperatura, em °C, ao nível do mar?" resposta="100" dica="É o ponto de ebulição da água." resolucao="100 °C: a água ferve e segura a temperatura." />
+
+## Fermentos: bolhas de gás
+
+Bolos e pães crescem porque **bolhas de gás carbônico** ficam presas na massa e se expandem no calor. Há dois jeitos de produzir esse gás:
+
+- **Fermento químico** (o "fermento em pó"): mistura de **bicarbonato de sódio** (uma base) com um **ácido em pó**. Quando a massa fica úmida e esquenta, eles reagem e soltam **CO₂**. É rápido: bolos, biscoitos.
+- **Fermento biológico**: são **leveduras**, fungos microscópicos vivos. Elas comem os açúcares da massa e fazem **fermentação**, soltando **CO₂ e um pouco de álcool** (que evapora no forno). É lento (a massa precisa "descansar") e dá sabor: pães, pizza.
+
+<FermentoNoBolo />
+
+<Brincando titulo="Fermento: os balões dentro da massa">
+
+Imagine a massa como uma esponja feita de chiclete: elástica, capaz de segurar bolhas. O fermento é uma máquina que **enche balõezinhos** de gás lá dentro. No forno, o calor faz os balões **crescerem** (os gases se expandem, lembra da lei de Charles?), e a massa vai junto.
+
+Quando a massa esquenta o bastante, as proteínas e o amido **endurecem** e o bolo fica com os buraquinhos "congelados" no lugar. Se você abre o forno cedo, o ar frio murcha os balões antes de a massa firmar, e o bolo "sola".
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma receita de bolo com iogurte leva só bicarbonato, sem fermento em pó. Por que funciona?">
+  <Passo>O bicarbonato é uma **base** e precisa de um **ácido** para soltar CO₂ de forma eficiente.</Passo>
+  <Passo>O **iogurte** é ácido (tem ácido lático, feito pelas bactérias do leite).</Passo>
+  <Passo>Bicarbonato + ácido do iogurte → sal + água + **CO₂**. O iogurte faz o papel do ácido que viria no fermento em pó. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O fermento biológico é formado por seres vivos? Digite 1 para sim ou 2 para não." resposta="1" dica="São leveduras." resolucao="Sim (1): leveduras, fungos microscópicos." />
+
+<Exercicio enunciado="Na fermentação do pão, as leveduras comem açúcar e soltam gás carbônico e qual outra substância? Digite 1 para álcool, 2 para sal ou 3 para óleo." resposta="1" dica="É a mesma reação que faz a cerveja." resolucao="Álcool (1), que evapora no forno." />
+
+## Por que a maçã escurece
+
+Ao cortar maçã, banana, batata ou abacate, as células se rompem. Uma **enzima** (a polifenoloxidase) encontra substâncias da fruta e o **oxigênio** do ar e forma **pigmentos marrons**. É o **escurecimento enzimático**. Para retardar, ataque um dos ingredientes da reação:
+
+<MacaQueEscurece />
+
+<ExemploResolvido titulo="Por que o guacamole escurece menos com caroço e limão?">
+  <Passo>O escurecimento precisa do **oxigênio** do ar e da **enzima** ativa.</Passo>
+  <Passo>O **limão** deixa o meio ácido, o que atrapalha a enzima, e a vitamina C reage com o oxigênio antes.</Passo>
+  <Passo>O caroço só protege a parte que ele **cobre** (ali não chega ar). Cobrir tudo com filme plástico encostado funciona melhor. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Ferver a maçã por um minuto impede o escurecimento porque o calor desnatura qual coisa? Digite 1 para a enzima, 2 para o açúcar ou 3 para a água." resposta="1" dica="Enzimas são proteínas." resolucao="A enzima (1)." />
+
+## Ovo, carne e as proteínas no fogo
+
+Com o calor, as proteínas **desnaturam**: se desenrolam e depois se **embolam** umas nas outras, prendendo água. A clara do ovo começa a firmar perto de **62 °C**, e a gema, perto de **65 a 70 °C**. Por isso dá para fazer um ovo com a clara firme e a gema mole, controlando o tempo.
+
+Na carne, o calor desnatura as proteínas dos músculos e a carne fica firme e solta água. O **colágeno** dos cortes duros (como o músculo e a costela), cozido devagar e por muito tempo, vira **gelatina**: é por isso que o cozido longo deixa essas carnes macias.
+
+Ácidos também desnaturam proteínas: o **ceviche** "cozinha" o peixe no limão, e o leite talha quando recebe vinagre.
+
+<ExemploResolvido titulo="Como fazer um ovo com a clara firme e a gema mole?">
+  <Passo>A clara começa a firmar perto de **62 °C**; a gema, perto de **65 a 70 °C**.</Passo>
+  <Passo>Na água fervendo, o calor entra de fora para dentro: a clara, por fora, esquenta primeiro.</Passo>
+  <Passo>Tirando o ovo depois de uns **6 minutos** e esfriando logo em água fria, a clara já passou do ponto de firmar, mas o centro da gema ainda não. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A clara do ovo começa a firmar perto de quantos graus Celsius?" resposta="62" dica="Um pouco acima de 60." resolucao="Perto de 62 °C." />
+
+## Amido: o espessante
+
+O amido (de farinha, maisena, batata) vem em **grãozinhos**. Na água fria, eles não se dissolvem. Aquecidos com água, a uns 60 a 80 °C, os grãos **absorvem água, incham e estouram**, e o líquido engrossa: é a **gelatinização**. É o que acontece no mingau, no molho branco e no pudim. Esfriando, as cadeias do amido se reorganizam, e o pão fica duro: é o pão "dormido".
+
+<Exercicio enunciado="O mingau engrossa porque o amido absorve água e incha. Esse fenômeno se chama gelatinização (1) ou caramelização (2)?" resposta="1" dica="Caramelização é com açúcar." resolucao="Gelatinização (1)." />
+
+## Emulsões: misturando o que não se mistura
+
+Água e óleo não se misturam: o óleo é apolar. Mas, com uma ajudinha, dá para espalhar gotinhas de um dentro do outro: é uma **emulsão**. A ajudinha é um **emulsificante**, uma molécula com uma ponta que gosta de água e outra que gosta de gordura, como os sabões.
+
+- **Maionese:** óleo espalhado em gotinhas na água do limão e da gema. O emulsificante é a **lecitina** da gema.
+- **Leite:** gotinhas de gordura espalhadas na água, protegidas por proteínas.
+- **Molho vinagrete:** sem emulsificante, se separa logo; a mostarda ajuda a segurar.
+
+<Brincando titulo="Emulsificante: o tradutor da festa">
+
+Imagine uma festa com dois grupos que falam línguas diferentes: o grupo "água" e o grupo "óleo". Eles ficam em cantos separados da sala. Aí chegam alguns **tradutores** que falam as duas línguas: cada um segura a mão de alguém de cada grupo.
+
+Com tradutores suficientes, os grupos se misturam em rodinhas pela sala toda. Na maionese, a lecitina da gema é o tradutor: segura o óleo com uma ponta e a água com a outra.
+
+</Brincando>
+
+<ExemploResolvido titulo="Por que a maionese 'desanda' se o óleo for colocado rápido demais?">
+  <Passo>Cada gotinha de óleo precisa ser envolvida pelo emulsificante (lecitina) antes da próxima.</Passo>
+  <Passo>Com óleo demais de uma vez, as gotas ficam grandes e não há emulsificante na superfície de todas.</Passo>
+  <Passo>As gotas se juntam, e o óleo se separa da água: a maionese **desanda**. A solução é recomeçar com outra gema e ir pingando a maionese desandada aos poucos. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na maionese, a lecitina da gema age como emulsificante (1) ou como fermento (2)?" resposta="1" dica="Ela mistura óleo e água." resolucao="Emulsificante (1)." />
+
+## Panela de pressão e pipoca
+
+A **panela de pressão** prende o vapor: a pressão sobe e a água só ferve a uns **120 °C**. Mais quente, a comida cozinha mais rápido. Em cidades altas, onde a água ferve abaixo de 100 °C, ela faz ainda mais diferença.
+
+<PanelaDePressao />
+
+A **pipoca** é uma pequena panela de pressão: o grão tem um pouco de **água** dentro de uma casca dura. Aquecida, a água vira vapor, a pressão sobe muito, até que, perto de 180 °C, a casca **estoura**. O amido gelatinizado lá dentro se expande de repente, formando a espuma branca, que esfria e endurece.
+
+<Exercicio enunciado="Na panela de pressão, a água ferve a uma temperatura maior (1) ou menor (2) que 100 °C?" resposta="1" dica="A pressão é maior que a do ar." resolucao="Maior (1): cerca de 120 °C." />
+
+<Exercicio enunciado="Se o milho de pipoca tem cerca de 14% de água, quantos gramas de água há em 100 g de milho?" resposta="14" dica="14% de 100." resolucao="14 g." />
+
+## Conservar: frear as reações
+
+Os alimentos estragam por **micróbios** e por **reações** (como a oxidação das gorduras, que deixa o óleo rançoso). Conservar é **frear** tudo isso:
+
+- **Frio:** geladeira e freezer deixam as reações e os micróbios lentos.
+- **Calor:** ferver, pasteurizar e esterilizar matam os micróbios (o método de Appert).
+- **Sal e açúcar em grande quantidade:** puxam a água dos micróbios por **osmose** (charque, bacalhau, doces de fruta).
+- **Acidez:** vinagre e limão (picles, conservas) deixam o pH baixo demais para muitos micróbios.
+- **Tirar o oxigênio ou a água:** embalagem a vácuo, desidratar, liofilizar.
+- **Fermentação controlada:** bactérias "do bem" ocupam o lugar e acidificam: iogurte, queijo, chucrute.
+
+<ClassificarCasos
+  titulo="Fenômeno físico ou químico na cozinha?"
+  categorias={['Físico', 'Químico']}
+  casos={[
+    { nome: 'Derreter manteiga', certa: 0, explica: 'Só muda de estado; esfriando, volta a ser manteiga sólida.' },
+    { nome: 'Dourar a carne', certa: 1, explica: 'A reação de Maillard forma substâncias novas.' },
+    { nome: 'Dissolver açúcar no café', certa: 0, explica: 'O açúcar continua sendo açúcar, só espalhado.' },
+    { nome: 'O bolo crescendo com fermento', certa: 1, explica: 'Bicarbonato e ácido reagem e formam gás carbônico.' },
+    { nome: 'Ferver a água do macarrão', certa: 0, explica: 'Mudança de estado.' },
+    { nome: 'Leite azedando', certa: 1, explica: 'Bactérias transformam a lactose em ácido lático.' },
+    { nome: 'Fazer caramelo', certa: 1, explica: 'O açúcar se decompõe em novas substâncias.' },
+  ]}
+/>
+
+<Exercicio enunciado="O charque dura muito porque o sal puxa a água dos micróbios. Esse processo se chama osmose (1) ou combustão (2)?" resposta="1" dica="Lembre da cápsula Membrana e osmose." resolucao="Osmose (1)." />
+
+<Exercicio enunciado="Picles duram muito porque o vinagre deixa o pH baixo (1) ou alto (2) demais para os micróbios?" resposta="1" dica="O vinagre é ácido." resolucao="Baixo (1): meio ácido." />
+
+<Aprofundar titulo="Por que a cebola faz chorar?">
+
+A cebola guarda, separados dentro das células, compostos de enxofre e uma enzima. Ao cortar, as células se rompem, a enzima age sobre esses compostos e, em segundos, forma um gás irritante (o óxido de sin-propanotial). Ele chega aos olhos, reage com a umidade e irrita os nervos, e as glândulas soltam lágrimas para lavar. Truques que funcionam pela química: usar faca bem afiada (rompe menos células), gelar a cebola antes (a enzima fica lenta e o gás evapora menos) e cortar perto de uma corrente de ar.
+
+</Aprofundar>
+
+<Aprofundar titulo="Gastronomia molecular">
+
+Em 1988, o físico Nicholas Kurti e o químico Hervé This começaram a estudar a cozinha com os métodos da ciência, e chamaram isso de **gastronomia molecular**. Alguns chefs passaram a usar técnicas de laboratório: nitrogênio líquido para sorvetes instantâneos, "esferas" que parecem caviar feitas com alginato (de algas) e cálcio, espumas leves e cozimento a temperaturas exatas, em banho-maria controlado. Mas a ideia mais importante é simples: entender **por que** uma receita funciona ajuda a não errar e a inventar novas.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Pão de cada dia:** fermentação, gelatinização e Maillard numa receita só.
+- **Rótulos:** "fermento químico", "emulsificante lecitina de soja", "acidulante ácido cítrico".
+- **Segurança:** conservas caseiras mal feitas podem ter a bactéria do botulismo; latas estufadas devem ser descartadas.
+- **Saúde:** fritar demais e tostar demais formam substâncias indesejadas; comida dourada, sim, queimada, não.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é a reação de Maillard?',
+    opcoes: ['A reação entre açúcares e aminoácidos que doura os alimentos', 'O derretimento da manteiga', 'A fermentação do pão'],
+    correta: 0,
+    explicacao: 'Descrita por Louis-Camille Maillard em 1912.',
+  },
+  {
+    enunciado: 'Por que a carne cozida na água não doura?',
+    opcoes: ['A água segura a temperatura em uns 100 °C', 'Porque a água tem sal', 'Porque a carne absorve a água'],
+    correta: 0,
+    explicacao: 'A reação de Maillard precisa de mais calor e de superfície seca.',
+  },
+  {
+    enunciado: 'A caramelização acontece com:',
+    opcoes: ['Açúcar sozinho, no calor', 'Proteína e água', 'Sal e vinagre'],
+    correta: 0,
+    explicacao: 'A partir de uns 160 °C.',
+  },
+  {
+    enunciado: 'Qual gás faz o bolo crescer?',
+    opcoes: ['Gás carbônico', 'Oxigênio', 'Hidrogênio'],
+    correta: 0,
+    explicacao: 'Vem do fermento químico ou da fermentação das leveduras.',
+  },
+  {
+    enunciado: 'O fermento em pó contém:',
+    opcoes: ['Bicarbonato de sódio e um ácido', 'Leveduras vivas', 'Sal e açúcar'],
+    correta: 0,
+    explicacao: 'O fermento biológico é que tem leveduras.',
+  },
+  {
+    enunciado: 'Por que a maçã cortada escurece?',
+    opcoes: ['Uma enzima reage substâncias da fruta com o oxigênio do ar', 'Porque apodrece na hora', 'Porque a faca solta ferro'],
+    correta: 0,
+    explicacao: 'É o escurecimento enzimático.',
+  },
+  {
+    enunciado: 'Qual ação retarda o escurecimento da maçã?',
+    opcoes: ['Passar suco de limão', 'Deixar no sol', 'Cortar em pedaços menores'],
+    correta: 0,
+    explicacao: 'O ácido e a vitamina C atrapalham a enzima.',
+  },
+  {
+    enunciado: 'Na maionese, quem segura o óleo misturado à água?',
+    opcoes: ['A lecitina da gema, um emulsificante', 'O sal', 'O vinagre sozinho'],
+    correta: 0,
+    explicacao: 'Uma ponta gosta de água e a outra de gordura.',
+  },
+  {
+    enunciado: 'O que acontece com a clara do ovo no calor?',
+    opcoes: ['Suas proteínas desnaturam e se embolam', 'Ela vira gordura', 'Ela evapora'],
+    correta: 0,
+    explicacao: 'A clara começa a firmar perto de 62 °C.',
+  },
+  {
+    enunciado: 'O mingau engrossa porque:',
+    opcoes: ['O amido absorve água e incha (gelatinização)', 'O leite evapora todo', 'O açúcar carameliza'],
+    correta: 0,
+    explicacao: 'Acontece entre uns 60 e 80 °C.',
+  },
+  {
+    enunciado: 'Por que o sal conserva o charque?',
+    opcoes: ['Puxa a água dos micróbios por osmose', 'Mata os micróbios com calor', 'Tira o oxigênio'],
+    correta: 0,
+    explicacao: 'Sem água, os micróbios não se multiplicam.',
+  },
+  {
+    enunciado: 'Quem inventou a conserva em potes fervidos, ganhando um prêmio de Napoleão?',
+    opcoes: ['Nicolas Appert', 'Louis Pasteur', 'Louis-Camille Maillard'],
+    correta: 0,
+    explicacao: 'Publicou o método em 1810. Pasteur explicou depois por que funcionava.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Cozinha é laboratório:** fenômenos físicos (derreter, ferver, dissolver) e químicos (dourar, fermentar, caramelizar). Os controles são temperatura, tempo e pH.
+- **Maillard:** açúcares + aminoácidos, superfície seca, acima de uns 140 °C: cor e aroma. **Caramelização:** açúcar sozinho, a partir de uns 160 °C.
+- **Fermentos:** químico (bicarbonato + ácido → CO₂, rápido) e biológico (leveduras: CO₂ e álcool, lento).
+- **Escurecimento enzimático:** enzima + oxigênio; limão, água, frio e calor retardam.
+- **Proteínas:** desnaturam no calor e nos ácidos (ovo, carne, ceviche). O colágeno vira gelatina no cozimento longo.
+- **Amido:** gelatiniza no calor com água e engrossa molhos.
+- **Emulsões:** óleo em água com emulsificante (lecitina da gema na maionese).
+- **Conservação:** frio, calor, sal e açúcar (osmose), acidez, sem oxigênio ou sem água.
+
+**Um pouco de história.** Appert conservou alimentos em potes fervidos e ganhou um prêmio de Napoleão em 1810, e Pasteur mostrou depois que a fermentação e o estrago são obra de micróbios. Maillard descreveu em 1912 a reação que doura os alimentos, e em 1988 Kurti e This lançaram a gastronomia molecular.
+
+</Resumo>
+
+A química da cozinha mexe com pequenas quantidades. A da indústria, dos carros e das cidades mexe com o planeta inteiro. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

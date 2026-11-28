@@ -1,0 +1,408 @@
+import ContarNox from '../../../components/simulacoes/ContarNox'
+import PilhaDeDaniell from '../../../components/simulacoes/PilhaDeDaniell'
+import PilhaDeLimoes from '../../../components/simulacoes/PilhaDeLimoes'
+import FilaDeReatividade from '../../../components/simulacoes/FilaDeReatividade'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Redox, Oxidation state, Galvanic cell, Daniell cell, Alessandro Volta, Voltaic pile, Standard electrode potential (data page), Lead–acid battery, Lithium-ion battery, Electrolysis, Hall–Héroult process, Galvanization, Cathodic protection). Os potenciais são valores de tabela a 25 °C. */}
+
+<Etapa id="gancho">
+
+Seu celular, o controle remoto, o carro, o marca-passo de um coração: todos funcionam com uma **reação química** que acontece dentro de uma pilha ou bateria. Ela empurra **elétrons** por um fio, e elétrons em movimento são **corrente elétrica**.
+
+O mesmo tipo de reação faz o ferro **enferrujar**, a maçã escurecer, o fogo queimar e o seu corpo tirar energia da comida. Em todas, alguém **perde elétrons** e alguém **ganha**.
+
+<Palpite
+  chave="inicial"
+  pergunta="Numa pilha feita com um limão, um prego de zinco e uma moeda de cobre, de onde vem a energia?"
+  opcoes={['Do suco do limão, que é cheio de energia', 'Do zinco, que perde elétrons ao reagir', 'Da moeda de cobre, que se gasta']}
+/>
+
+Nesta cápsula você vai aprender o que são **oxidação** e **redução**, calcular o **número de oxidação**, entender como uma **pilha** transforma química em eletricidade, prever a **voltagem** com os potenciais, e ver o caminho contrário, a **eletrólise**, além da **corrosão** e de como evitá-la.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A pilha nasceu de uma briga entre dois italianos sobre pernas de rã.
+
+<LinhaDoTempo marcos={[
+  { ano: '1780 a 1791', texto: 'Luigi Galvani vê pernas de rã se contraírem ao tocar dois metais diferentes e fala em "eletricidade animal".' },
+  { ano: '1800', texto: 'Alessandro Volta empilha discos de zinco e cobre separados por pano com salmoura: a primeira pilha.' },
+  { ano: '1807', texto: 'Humphry Davy usa pilhas enormes para separar o sódio e o potássio por eletrólise.' },
+  { ano: '1836', texto: 'John Daniell cria uma pilha estável de zinco e cobre, usada nos telégrafos.' },
+  { ano: '1859', texto: 'Gaston Planté inventa a bateria de chumbo e ácido, a primeira recarregável.' },
+  { ano: '1886', texto: 'Charles Hall e Paul Héroult, cada um por seu lado, criam o método de produzir alumínio por eletrólise.' },
+  { ano: '1991', texto: 'Chegam ao mercado as baterias de íons de lítio; seus criadores ganham o Nobel de Química de 2019.' },
+]} />
+
+## As rãs de Galvani
+
+Na década de 1780, em Bolonha, o médico **Luigi Galvani** dissecava rãs e notou algo assombroso: quando tocava o nervo da perna com um instrumento de dois metais diferentes, a perna **se contraía**, como se estivesse viva. Galvani concluiu que os animais tinham uma "**eletricidade animal**" própria, guardada nos músculos.
+
+## A resposta de Volta
+
+O físico **Alessandro Volta**, de Pavia, desconfiou. Para ele, a eletricidade não vinha da rã: vinha do **contato entre os dois metais diferentes**, e a perna só servia de detector. Para provar, ele montou, em **1800**, uma coluna de discos alternados de **zinco** e **cobre**, separados por pedaços de pano ou papelão molhados em água salgada. A coluna produzia corrente elétrica contínua, sem rã nenhuma. Era a **pilha**, e o nome vem justamente do "empilhamento". Em homenagem a ele, a unidade de tensão elétrica se chama **volt**.
+
+Os dois estavam parcialmente certos: os nervos de fato usam sinais elétricos (você viu isso em Sistema nervoso), mas a corrente da experiência de Galvani vinha dos metais, como dizia Volta.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Perder e ganhar elétrons
+
+Numa reação de <Termo cor="coral">oxirredução</Termo> (ou "redox"), elétrons passam de uma substância para outra:
+
+- **Oxidação** é **perder** elétrons.
+- **Redução** é **ganhar** elétrons.
+
+As duas acontecem **sempre juntas**: se alguém perde elétrons, outro alguém os recebe. Elétron não fica "solto" sobrando.
+
+Exemplo: o ferro do prego no sulfato de cobre (a simples troca que você viu em Reações químicas). O ferro **perde** 2 elétrons e vira Fe²⁺ (oxidação); o Cu²⁺ **ganha** esses 2 elétrons e vira cobre metálico (redução).
+
+<Brincando titulo="Oxidação e redução: o jogo de passar a bola">
+
+Imagine dois jogadores e uma bola (o elétron). Quando um **passa** a bola, ele "perde"; o outro "ganha". Não existe passe sem alguém do outro lado para receber.
+
+Para lembrar quem é quem, uma dica que muita gente usa: **"PERDE-OXIDA, GANHA-REDUZ"**. A palavra "redução" faz sentido por causa da carga: ao ganhar elétrons, que são negativos, a carga do átomo **diminui** (é "reduzida").
+
+</Brincando>
+
+## 2. Oxidante e redutor
+
+Os nomes dos "papéis" confundem, porque são o contrário do que parecem:
+
+- O **agente redutor** é quem **se oxida**: ele "provoca" a redução do outro, entregando elétrons.
+- O **agente oxidante** é quem **se reduz**: ele "provoca" a oxidação do outro, roubando elétrons.
+
+No exemplo, o ferro é o **redutor** e o Cu²⁺ é o **oxidante**.
+
+## 3. A pilha separa os dois
+
+Se o ferro e o cobre se encontram no mesmo copo, os elétrons passam direto, e a energia vira só um pouco de calor. A grande ideia da **pilha** é **separar** as duas metades em lugares diferentes e obrigar os elétrons a passarem por um **fio**. No caminho, eles fazem trabalho: acendem uma lâmpada, tocam uma música, movem um carro.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Numa pilha com zinco e cobre, qual metal perde elétrons e se desgasta?"
+  opcoes={['O cobre', 'O zinco', 'Os dois igualmente']}
+  correta={1}
+  explicacao="O zinco é mais reativo (tem menor potencial de redução): ele oxida, perde elétrons e se desgasta. O cobre recebe os elétrons."
+>
+
+Escolha dois metais e monte a pilha:
+
+<PilhaDeDaniell />
+
+Agora uma pilha caseira: quantos limões para acender um LED?
+
+<PilhaDeLimoes />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Do suco do limão, que é cheio de energia', 'Do zinco, que perde elétrons ao reagir', 'Da moeda de cobre, que se gasta']}
+  correta={1}
+  seAcertou="Isso: o zinco oxida e entrega os elétrons. O limão só fornece os íons que deixam a corrente fechar o circuito."
+  seErrou="O limão só é o meio que conduz os íons. A energia vem do zinco, que oxida e solta elétrons. Uma batata ou água com sal também servem."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O número de oxidação (Nox)
+
+Para saber quem perdeu e quem ganhou elétrons, os químicos usam o **número de oxidação** (Nox): uma carga "de mentirinha" que cada átomo teria se as ligações fossem todas iônicas. As regras principais:
+
+1. **Substância simples** (O₂, Fe, H₂, Cl₂): Nox **0**.
+2. **Íon de um átomo só:** Nox igual à **carga** (Na⁺ é +1, Cl⁻ é −1, Fe³⁺ é +3).
+3. **Hidrogênio** nas substâncias: geralmente **+1**.
+4. **Oxigênio**: geralmente **−2** (na água oxigenada, H₂O₂, é −1).
+5. Metais dos **grupos 1 e 2**: **+1** e **+2**.
+6. A **soma** dos Nox de uma substância é **0**; num íon, é a **carga** do íon.
+
+<ExemploResolvido titulo="Qual o Nox do enxofre (S) no ácido sulfúrico, H₂SO₄?">
+  <Passo>Hidrogênio: 2 átomos × (+1) = **+2**.</Passo>
+  <Passo>Oxigênio: 4 átomos × (−2) = **−8**.</Passo>
+  <Passo>A soma precisa dar zero: +2 + x − 8 = 0, então **x = +6**. ✓</Passo>
+</ExemploResolvido>
+
+<ContarNox />
+
+<Exercicio enunciado="Qual o Nox do carbono no CO₂?" resposta="4" dica="x + 2 × (−2) = 0." resolucao="x − 4 = 0, x = +4." />
+
+<Exercicio enunciado="Qual o Nox do nitrogênio na amônia, NH₃?" resposta="-3" dica="x + 3 × (+1) = 0." resolucao="x + 3 = 0, x = −3." />
+
+<Exercicio enunciado="Qual o Nox do ferro no Fe₂O₃?" resposta="3" dica="2x + 3 × (−2) = 0." resolucao="2x = 6, x = +3." />
+
+<Exercicio enunciado="Qual o Nox do oxigênio na água oxigenada, H₂O₂?" resposta="-1" dica="2 × (+1) + 2x = 0." resolucao="2 + 2x = 0, x = −1. É a exceção à regra do −2." />
+
+### Achando quem oxida e quem reduz
+
+Compare o Nox de cada elemento **antes** e **depois** da reação:
+
+- O Nox **aumentou**: o elemento **perdeu** elétrons, **oxidou**.
+- O Nox **diminuiu**: **ganhou** elétrons, **reduziu**.
+
+<ExemploResolvido titulo="Na reação Zn + Cu²⁺ → Zn²⁺ + Cu, quem oxida, quem reduz, quem é o agente redutor?">
+  <Passo>**Zinco:** Nox de 0 para +2. Aumentou: **oxidou** (perdeu 2 elétrons).</Passo>
+  <Passo>**Cobre:** Nox de +2 para 0. Diminuiu: **reduziu** (ganhou 2 elétrons).</Passo>
+  <Passo>O **agente redutor** é quem oxida: o **zinco**. O **agente oxidante** é quem reduz: o **Cu²⁺**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na reação 2 Na + Cl₂ → 2 NaCl, o Nox do cloro passa de 0 para −1. O cloro oxidou (1) ou reduziu (2)?" resposta="2" dica="O Nox diminuiu." resolucao="Reduziu (2): ganhou um elétron. O sódio oxidou." />
+
+<ClassificarCasos
+  titulo="Oxidação ou redução?"
+  categorias={['Oxidação (perde elétrons)', 'Redução (ganha elétrons)']}
+  casos={[
+    { nome: 'Fe → Fe²⁺ + 2 e⁻', certa: 0, explica: 'O ferro soltou 2 elétrons: o Nox subiu de 0 para +2.' },
+    { nome: 'Cu²⁺ + 2 e⁻ → Cu', certa: 1, explica: 'O íon recebeu 2 elétrons e virou metal.' },
+    { nome: 'Cl₂ + 2 e⁻ → 2 Cl⁻', certa: 1, explica: 'Cada cloro ganhou um elétron.' },
+    { nome: 'Zn → Zn²⁺ + 2 e⁻', certa: 0, explica: 'O zinco perdeu elétrons: é o que acontece no ânodo da pilha.' },
+    { nome: 'Ag⁺ + e⁻ → Ag', certa: 1, explica: 'A prata se depositou como metal: ganhou um elétron.' },
+    { nome: 'O ferro enferrujando', certa: 0, explica: 'O ferro metálico perde elétrons para o oxigênio e vira óxido de ferro.' },
+  ]}
+/>
+
+## A pilha de Daniell
+
+Em 1836, **John Daniell** montou uma pilha que funcionava por muito mais tempo que a de Volta:
+
+- Num copo, uma placa de **zinco** numa solução de sulfato de zinco.
+- Noutro copo, uma placa de **cobre** numa solução de sulfato de cobre.
+- Um **fio** liga as duas placas, e uma **ponte salina** (um tubo com solução de sal) liga as duas soluções.
+
+O que acontece:
+
+- No **zinco**, que é o **ânodo** (polo **negativo**): Zn → Zn²⁺ + 2 e⁻. A placa se **desgasta**.
+- Os elétrons andam pelo **fio** até o cobre.
+- No **cobre**, que é o **cátodo** (polo **positivo**): Cu²⁺ + 2 e⁻ → Cu. A placa **engrossa**, e a solução azul vai **descorando**.
+- A **ponte salina** deixa íons passarem entre os copos e mantém as soluções eletricamente neutras. Sem ela, a pilha para em instantes.
+
+<Brincando titulo="Pilha: o escorregador de elétrons">
+
+Imagine os elétrons como crianças num parquinho. No zinco, eles estão no alto de um **escorregador**, "querendo" descer. No cobre está o pé do escorregador. O fio é o escorregador: as crianças descem por ele e, no caminho, podem girar um catavento (a lâmpada).
+
+A **voltagem** é a **altura** do escorregador: quanto maior a diferença entre os dois metais, mais "empurrão" cada elétron tem. E a ponte salina é o caminho por onde os adultos (os íons) andam por baixo, para o parquinho não ficar todo de um lado só.
+
+</Brincando>
+
+### Prevendo a voltagem
+
+Cada metal tem um **potencial padrão de redução** (E°), medido em volts, que diz o quanto ele "gosta" de **ganhar** elétrons. Alguns valores (a 25 °C):
+
+| Semirreação | E° (V) |
+|---|---|
+| Li⁺ + e⁻ → Li | −3,04 |
+| Mg²⁺ + 2 e⁻ → Mg | −2,37 |
+| Al³⁺ + 3 e⁻ → Al | −1,66 |
+| Zn²⁺ + 2 e⁻ → Zn | −0,76 |
+| Fe²⁺ + 2 e⁻ → Fe | −0,44 |
+| 2 H⁺ + 2 e⁻ → H₂ | 0,00 |
+| Cu²⁺ + 2 e⁻ → Cu | +0,34 |
+| Ag⁺ + e⁻ → Ag | +0,80 |
+
+Numa pilha, quem tem **maior** E° se **reduz** (cátodo); quem tem **menor**, se **oxida** (ânodo). A voltagem (a diferença de potencial, ou **ddp**) é:
+
+**ddp = E° do cátodo − E° do ânodo**
+
+<ExemploResolvido titulo="Qual a ddp da pilha de zinco e cobre?">
+  <Passo>Cobre: +0,34 V (maior: cátodo). Zinco: −0,76 V (menor: ânodo).</Passo>
+  <Passo>ddp = 0,34 − (−0,76) = 0,34 + 0,76.</Passo>
+  <Passo>ddp = **1,10 V**. É a voltagem de uma pilha de Daniell. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a ddp, em volts, de uma pilha de magnésio (−2,37 V) e prata (+0,80 V)?" resposta="3,17" dica="Cátodo menos ânodo." resolucao="0,80 − (−2,37) = 3,17 V." />
+
+<Exercicio enunciado="Numa pilha de ferro (−0,44 V) e cobre (+0,34 V), qual metal é o ânodo? Digite 1 para ferro ou 2 para cobre." resposta="1" dica="O ânodo tem o menor potencial." resolucao="O ferro (1): ele oxida. A ddp é 0,78 V." />
+
+A tabela de potenciais é a mesma **fila de reatividade** que você já conhece, agora com números: quem fica mais embaixo na tabela (potencial mais negativo) é mais reativo.
+
+<FilaDeReatividade />
+
+<Exercicio enunciado="Numa pilha de Daniell, a placa de zinco perde massa (1) ou ganha massa (2)?" resposta="1" dica="O zinco é o ânodo." resolucao="Perde massa (1): Zn vira Zn²⁺ e vai para a solução." />
+
+## Pilhas e baterias do dia a dia
+
+- **Pilha alcalina (AA, AAA):** zinco e dióxido de manganês, com um meio básico. Cerca de **1,5 V**. Não é recarregável.
+- **Bateria de carro (chumbo e ácido):** placas de chumbo e de óxido de chumbo em ácido sulfúrico. Cada célula dá cerca de **2 V**; seis em série dão **12 V**. É recarregável: o alternador do carro faz a reação andar ao contrário.
+- **Bateria de íons de lítio (celular, notebook, carro elétrico):** o lítio é o metal mais leve e tem o potencial mais negativo, o que dá muita energia em pouco peso. Cada célula tem cerca de **3,6 a 3,7 V**.
+
+Uma "bateria" é, na verdade, um **conjunto de pilhas** (células) ligadas. Em **série**, as voltagens **se somam**.
+
+<ExemploResolvido titulo="Quantas células de 2 V são necessárias para fazer uma bateria de 12 V?">
+  <Passo>Em série, as tensões se somam.</Passo>
+  <Passo>12 ÷ 2 = **6 células**.</Passo>
+  <Passo>É por isso que a bateria do carro tem seis "tampinhas" ou compartimentos. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um controle remoto usa 2 pilhas AA de 1,5 V em série. Qual a tensão total, em volts?" resposta="3" dica="Em série, some." resolucao="1,5 + 1,5 = 3 V." />
+
+### Descarte de pilhas e baterias
+
+Pilhas e baterias têm metais como **zinco, manganês, níquel, cádmio, chumbo e lítio**. No lixo comum, podem contaminar o solo e a água, e baterias de lítio danificadas podem **pegar fogo** em caminhões de lixo. No Brasil, a lei obriga fabricantes e lojas a recolher pilhas e baterias usadas: leve-as aos **pontos de coleta** de supermercados e lojas de eletrônicos.
+
+<Exercicio enunciado="Quantas células de íons de lítio de 3,7 V em série são precisas para chegar perto de 11 V?" resposta="3" dica="11 ÷ 3,7." resolucao="3 × 3,7 = 11,1 V: três células." />
+
+## Eletrólise: a pilha ao contrário
+
+Na pilha, uma reação **espontânea** produz corrente. Na <Termo cor="amarelo">eletrólise</Termo>, é o contrário: uma **corrente elétrica** de fora força uma reação **não espontânea** a acontecer.
+
+- **Alumínio:** é tirado do minério (a bauxita) por eletrólise do óxido de alumínio derretido. Gasta **muita** eletricidade, e por isso reciclar latinhas economiza muita energia.
+- **Galvanoplastia:** cobrir um objeto com uma camada fina de outro metal (cromo, níquel, ouro, prata). O objeto é ligado ao polo negativo, e os íons do metal se depositam sobre ele.
+- **Cloro e soda cáustica:** são produzidos pela eletrólise da água salgada.
+- **Hidrogênio verde:** a eletrólise da água com eletricidade de fontes renováveis produz gás hidrogênio sem emitir CO₂.
+
+<Exercicio enunciado="Na eletrólise, a corrente elétrica provoca uma reação espontânea (1) ou não espontânea (2)?" resposta="2" dica="É o contrário da pilha." resolucao="Não espontânea (2): a energia elétrica de fora força a reação." />
+
+## Corrosão: a pilha que ninguém quer
+
+A **ferrugem** é uma oxirredução: o **ferro** perde elétrons (oxida) e o **oxigênio**, com a ajuda da **água**, os recebe. É como uma pilha minúscula funcionando na superfície do metal. Por isso o ferro enferruja mais rápido em lugares úmidos e perto do mar (o sal deixa a água conduzir melhor).
+
+Como proteger:
+
+- **Barreira:** tinta, verniz, graxa, plástico. Impedem o contato com água e oxigênio.
+- **Galvanização:** cobrir o ferro com **zinco**. O zinco forma uma camada protetora e, se arranhar, ele, que é mais reativo, oxida **no lugar** do ferro.
+- **Metal de sacrifício:** em cascos de navios e tubulações enterradas, prendem-se blocos de **zinco ou magnésio**. Eles oxidam primeiro e protegem o aço, e de tempos em tempos são trocados.
+
+<ExemploResolvido titulo="Por que se prende magnésio no casco de aço de um navio?">
+  <Passo>O magnésio (−2,37 V) tem potencial muito menor que o ferro (−0,44 V): é muito mais reativo.</Passo>
+  <Passo>Ligados, os dois formam uma pilha em que o magnésio é o **ânodo**: ele oxida e entrega elétrons ao ferro.</Passo>
+  <Passo>O ferro vira o **cátodo** e fica protegido. O magnésio se "sacrifica" e é trocado de tempos em tempos. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Para proteger o ferro como metal de sacrifício, serve um metal mais reativo (1) ou menos reativo (2) que ele?" resposta="1" dica="Ele precisa oxidar no lugar do ferro." resolucao="Mais reativo (1), como zinco ou magnésio." />
+
+<Aprofundar titulo="Balanceando equações de oxirredução">
+
+Em reações redox complicadas, como a do permanganato com o ferro, as tentativas não bastam. O método: (1) ache o Nox de todos os elementos; (2) veja quem oxida e quem reduz e **quantos elétrons** cada átomo troca; (3) multiplique cada espécie para que o **total de elétrons perdidos seja igual ao de ganhos**; (4) complete o balanceamento dos outros átomos, e em meio ácido use H⁺ e H₂O para acertar o hidrogênio e o oxigênio.
+
+Exemplo: MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺ (em meio ácido). O Mn vai de +7 a +2: ganha 5 elétrons. O Fe vai de +2 a +3: perde 1. Para igualar, são precisos 5 Fe²⁺ para cada MnO₄⁻: MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O. Confira as cargas: +17 à esquerda (−1 + 10 + 8) e +17 à direita (2 + 15).
+
+</Aprofundar>
+
+<Aprofundar titulo="Por que a bateria do celular perde capacidade?">
+
+Numa bateria de íons de lítio, os íons de lítio viajam de um eletrodo para o outro, entrando e saindo das camadas do material, como carros entrando e saindo de vagas num estacionamento. A cada carga e descarga, algumas "vagas" se estragam e um pouco de lítio fica preso em camadas que não participam mais. Com centenas de ciclos, a capacidade cai. Calor excessivo e deixar a bateria sempre em 100% ou em 0% aceleram esse desgaste. Por isso alguns celulares param de carregar em 80% durante a noite.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Pilhas e baterias:** do relógio ao carro elétrico.
+- **Bafômetro:** um tipo usa uma pilha em que o álcool do ar soprado oxida e gera uma corrente proporcional à quantidade de álcool.
+- **Reciclagem de alumínio:** economiza a enorme energia da eletrólise.
+- **Joias e peças cromadas:** galvanoplastia.
+- **Corpo humano:** a respiração celular é uma longa série de oxirreduções, em que a glicose oxida e o oxigênio se reduz.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é oxidação?',
+    opcoes: ['Perder elétrons', 'Ganhar elétrons', 'Ganhar oxigênio sempre'],
+    correta: 0,
+    explicacao: 'Redução é ganhar elétrons.',
+  },
+  {
+    enunciado: 'O agente redutor é a espécie que:',
+    opcoes: ['Se oxida, entregando elétrons', 'Se reduz', 'Não participa'],
+    correta: 0,
+    explicacao: 'Ele provoca a redução do outro.',
+  },
+  {
+    enunciado: 'Qual o Nox de uma substância simples, como O₂ ou Fe?',
+    opcoes: ['0', '+2', '−2'],
+    correta: 0,
+    explicacao: 'Átomos do mesmo elemento não "puxam" elétrons um do outro.',
+  },
+  {
+    enunciado: 'Qual o Nox do nitrogênio em HNO₃?',
+    opcoes: ['+5', '+3', '−3'],
+    correta: 0,
+    explicacao: '+1 + x − 6 = 0, x = +5.',
+  },
+  {
+    enunciado: 'Se o Nox de um elemento aumenta numa reação, ele:',
+    opcoes: ['Oxidou', 'Reduziu', 'Não mudou'],
+    correta: 0,
+    explicacao: 'Perdeu elétrons.',
+  },
+  {
+    enunciado: 'Na pilha de zinco e cobre, qual é o ânodo?',
+    opcoes: ['O zinco', 'O cobre', 'A ponte salina'],
+    correta: 0,
+    explicacao: 'O zinco oxida e é o polo negativo.',
+  },
+  {
+    enunciado: 'Para que serve a ponte salina?',
+    opcoes: ['Deixar passar íons e manter as soluções neutras', 'Levar os elétrons', 'Aquecer a pilha'],
+    correta: 0,
+    explicacao: 'Os elétrons vão pelo fio; os íons, pela ponte.',
+  },
+  {
+    enunciado: 'Qual a ddp de uma pilha de zinco (−0,76 V) e prata (+0,80 V)?',
+    opcoes: ['1,56 V', '0,04 V', '0,80 V'],
+    correta: 0,
+    explicacao: '0,80 − (−0,76) = 1,56 V.',
+  },
+  {
+    enunciado: 'Uma bateria de carro de 12 V é feita de quantas células de 2 V em série?',
+    opcoes: ['6', '12', '2'],
+    correta: 0,
+    explicacao: '12 ÷ 2 = 6.',
+  },
+  {
+    enunciado: 'O que é eletrólise?',
+    opcoes: ['Uma reação não espontânea forçada por corrente elétrica', 'Uma pilha comum', 'A ferrugem'],
+    correta: 0,
+    explicacao: 'É o caminho inverso da pilha. Produz, por exemplo, o alumínio.',
+  },
+  {
+    enunciado: 'Por que o ferro galvanizado (coberto de zinco) demora a enferrujar?',
+    opcoes: ['O zinco, mais reativo, oxida no lugar do ferro', 'Porque o zinco é mais duro', 'Porque o zinco é impermeável ao calor'],
+    correta: 0,
+    explicacao: 'O zinco funciona como metal de sacrifício.',
+  },
+  {
+    enunciado: 'Quem inventou a primeira pilha, em 1800?',
+    opcoes: ['Alessandro Volta', 'Luigi Galvani', 'John Daniell'],
+    correta: 0,
+    explicacao: 'Discos de zinco e cobre separados por pano com salmoura. Daí o nome "volt".',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Oxirredução:** oxidação é perder elétrons; redução é ganhar. As duas acontecem juntas.
+- **Agentes:** o redutor se oxida; o oxidante se reduz.
+- **Nox:** substância simples 0; H +1; O −2; soma zero (ou a carga do íon). Nox subiu: oxidou; desceu: reduziu.
+- **Pilha:** separa a oxidação (ânodo, polo −) da redução (cátodo, polo +); os elétrons vão pelo fio e os íons pela ponte salina.
+- **ddp:** E° do cátodo − E° do ânodo. Zinco e cobre: 1,10 V. Em série, as voltagens se somam.
+- **Baterias:** alcalina (1,5 V), chumbo e ácido (2 V por célula, 12 V no carro), íons de lítio (cerca de 3,7 V).
+- **Eletrólise:** corrente elétrica força reações não espontâneas (alumínio, galvanoplastia, hidrogênio verde).
+- **Corrosão:** o ferro oxida com oxigênio e água. Proteção: barreiras, galvanização e metal de sacrifício.
+
+**Um pouco de história.** Galvani viu pernas de rã se mexerem com dois metais nos anos 1780, e Volta mostrou em 1800, com sua coluna de discos, que a eletricidade vinha dos metais. Daniell criou a pilha estável em 1836, Planté a bateria recarregável em 1859, e as baterias de íons de lítio chegaram em 1991.
+
+</Resumo>
+
+Os seres vivos usam oxirredução o tempo todo, e são feitos quase todos de um elemento especial: o **carbono**. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

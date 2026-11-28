@@ -19,6 +19,9 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'regra', frente: 'Qual o ângulo externo de um polígono regular de n lados?', verso: '360° ÷ n. Interno + externo = 180°.' },
   { tipo: 'por quê', frente: 'Por que só triângulo, quadrado e hexágono regulares ladrilham o plano?', verso: 'Porque o ângulo interno de cada um divide 360° exatamente (60°, 90° e 120°).' },
   { tipo: 'história', frente: 'Quem provou em 1999 que o hexágono é a divisão mais econômica?', verso: 'Thomas Hales, resolvendo a conjectura do favo de mel que vinha desde Papo de Alexandria.' },
+  { tipo: 'definição', frente: 'Quais são os 4 pontos notáveis do triângulo?', verso: 'Baricentro (medianas), incentro (bissetrizes), circuncentro (mediatrizes) e ortocentro (alturas).' },
+  { tipo: 'conta', frente: 'Como o baricentro divide a mediana?', verso: 'Na razão 2 para 1: fica a 2/3 do caminho, saindo do vértice.' },
+  { tipo: 'conta', frente: 'Quanto mede o ângulo externo de um triângulo?', verso: 'A soma dos dois ângulos internos que não encostam nele.' },
 ]
 
 export default cartoes

@@ -1,0 +1,399 @@
+import TesteDoIodo from '../../../components/simulacoes/TesteDoIodo'
+import GorduraNoFrio from '../../../components/simulacoes/GorduraNoFrio'
+import DobrarAProteina from '../../../components/simulacoes/DobrarAProteina'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Biomolecule, Composition of the human body, Carbohydrate, Lipid, Trans fat, Protein, Amino acid, Denaturation (biochemistry), Vitamin, James Lind, Casimir Funk, Gerardus Johannes Mulder, Friedrich Miescher, Iodine test, Lactose intolerance). As temperaturas de fusão e de desnaturação nas simulações são aproximadas. */}
+
+<Etapa id="gancho">
+
+Se você pudesse separar todos os átomos do seu corpo, encontraria basicamente **seis** elementos: oxigênio, carbono, hidrogênio, nitrogênio, cálcio e fósforo, que somam perto de 99% da massa. Os mesmos átomos que existem no ar, nas pedras e na água.
+
+O que faz desse punhado de átomos um ser vivo é a **organização**: eles formam quatro grandes famílias de moléculas, as **biomoléculas**, que dão energia, constroem o corpo, aceleram reações e guardam a informação da vida.
+
+<Palpite
+  chave="inicial"
+  pergunta="Por que a clara do ovo fica branca e dura na frigideira e não volta a ser transparente quando esfria?"
+  opcoes={['A água da clara evapora toda', 'As proteínas da clara perdem a forma (desnaturam) e se embolam, e isso não se desfaz', 'O calor transforma a proteína em gordura']}
+/>
+
+Nesta cápsula você vai conhecer a **água** e os **sais minerais** do corpo, os **carboidratos**, os **lipídios**, as **proteínas** e os **ácidos nucleicos**, as **vitaminas**, e testes simples para descobrir o que há num alimento.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Saber do que a comida e o corpo são feitos levou séculos, e ajudou a vencer doenças que matavam marinheiros e crianças.
+
+<LinhaDoTempo marcos={[
+  { ano: '1747', texto: 'James Lind testa, num navio britânico, que laranjas e limões curam o escorbuto.' },
+  { ano: '1827', texto: 'William Prout divide os alimentos em três grupos: açúcares, gorduras e "albuminosos" (as proteínas).' },
+  { ano: '1838', texto: 'Gerardus Mulder usa a palavra "proteína", sugerida por Berzelius, "de primeira importância".' },
+  { ano: '1869', texto: 'Friedrich Miescher descobre a "nucleína", hoje chamada de ácido nucleico, no pus de bandagens.' },
+  { ano: '1902', texto: 'Emil Fischer e Franz Hofmeister propõem que as proteínas são correntes de aminoácidos.' },
+  { ano: '1912', texto: 'Casimir Funk cria a palavra "vitamina" para nutrientes que faltam nas doenças de carência.' },
+  { ano: '1953', texto: 'Watson e Crick, com dados de Rosalind Franklin, propõem a dupla hélice do DNA.' },
+]} />
+
+## O primeiro experimento controlado
+
+No século XVIII, o **escorbuto** matava mais marinheiros do que as batalhas: gengivas sangrando, dentes caindo, feridas que não cicatrizavam, morte. Em 1747, o médico escocês **James Lind**, a bordo do navio *Salisbury*, separou 12 marinheiros doentes em **seis duplas** e deu a cada dupla um "remédio" diferente: sidra, vinagre, água do mar, um tipo de elixir ácido, uma pasta de ervas e **duas laranjas e um limão por dia**.
+
+Em poucos dias, os que comeram as frutas estavam bem melhores. Foi um dos primeiros **experimentos controlados** da medicina. Só no século XX se descobriu o porquê: as frutas cítricas têm **vitamina C**, que o corpo usa para fabricar o **colágeno**, a proteína que segura a pele, a gengiva e os vasos.
+
+## A palavra "vitamina"
+
+No começo do século XX, sabia-se que algumas doenças, como o escorbuto, o **beribéri** e o **raquitismo**, apareciam em quem comia sempre a mesma coisa. Em 1912, o bioquímico polonês **Casimir Funk** propôs que faltava nesses casos uma substância "vital", que ele achava ser uma **amina**, e juntou as palavras: *vital* + *amina* = **vitamina**. Depois se viu que nem todas as vitaminas são aminas, mas o nome ficou.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Os elementos e a água
+
+Cerca de **60%** do corpo de um adulto é **água**, onde acontecem quase todas as reações da vida. O resto é feito, principalmente, de moléculas de **carbono**. Os elementos mais abundantes, em massa, são:
+
+- **Oxigênio** (cerca de 65%), **carbono** (18%), **hidrogênio** (10%), **nitrogênio** (3%);
+- **Cálcio** e **fósforo** (ossos e dentes), e em pequenas quantidades potássio, enxofre, sódio, cloro, magnésio, ferro, iodo e outros.
+
+Os **sais minerais** são essas substâncias inorgânicas: o **cálcio** dos ossos, o **ferro** da hemoglobina, o **iodo** da tireoide, o **sódio** e o **potássio** dos nervos.
+
+## 2. As quatro famílias
+
+As biomoléculas orgânicas se dividem em quatro grupos:
+
+| Família | Peças (monômeros) | Para que serve |
+|---|---|---|
+| **Carboidratos** | açúcares simples (glicose) | energia rápida, reserva, estrutura das plantas |
+| **Lipídios** | ácidos graxos e glicerol (não formam polímeros) | reserva de energia, membranas, hormônios |
+| **Proteínas** | 20 tipos de aminoácidos | estrutura, enzimas, transporte, defesa |
+| **Ácidos nucleicos** | nucleotídeos | guardar e usar a informação genética |
+
+<Brincando titulo="Biomoléculas: a casa e a família">
+
+Imagine o corpo como uma casa sendo construída e habitada. Os **carboidratos** são o **gás do fogão** e a **lenha**: dão energia rápida. Os **lipídios** são o **botijão de reserva** guardado no porão e também as **paredes** que separam os cômodos (as membranas).
+
+As **proteínas** são os **tijolos** e também os **trabalhadores** (as enzimas) que fazem tudo acontecer. E os **ácidos nucleicos** são a **planta da casa**, o projeto que diz como cada parte deve ser feita.
+
+</Brincando>
+
+## 3. A forma importa
+
+Quase todas as biomoléculas grandes funcionam pela **forma**: uma enzima encaixa o seu alvo como chave e fechadura; o DNA se enrola em hélice; a celulose forma fibras retas. Mudar a forma (com calor, ácido, sal) pode destruir a função.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Ao aquecer uma enzima humana a 80 °C, o que acontece com o trabalho dela?"
+  opcoes={['Fica muito mais rápido', 'Para: a proteína perde a forma', 'Não muda']}
+  correta={1}
+  explicacao="Acima de uns 45 a 60 °C, a maioria das proteínas humanas se desenrola (desnatura). A enzima perde o encaixe e para de funcionar."
+>
+
+Mude a temperatura e o pH e veja a proteína perder a forma:
+
+<DobrarAProteina />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['A água da clara evapora toda', 'As proteínas da clara perdem a forma (desnaturam) e se embolam, e isso não se desfaz', 'O calor transforma a proteína em gordura']}
+  correta={1}
+  seAcertou="Isso: a albumina da clara desnatura e as cadeias se embolam umas nas outras, prendendo a água. Esfriar não desfaz o nó."
+  seErrou="A clara cozida ainda tem bastante água. O que mudou foram as proteínas: elas se desenrolaram (desnaturaram) e se embolaram umas nas outras. Esfriar não as dobra de volta."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Carboidratos
+
+Os <Termo cor="amarelo">carboidratos</Termo> (ou glicídios, ou açúcares) são feitos de **carbono, hidrogênio e oxigênio**. São a principal fonte de **energia rápida**. Dividem-se pelo tamanho:
+
+- **Monossacarídeos** (uma peça só): **glicose** (o combustível das células), **frutose** (das frutas e do mel), **galactose** (do leite), **ribose** e **desoxirribose** (do RNA e do DNA).
+- **Dissacarídeos** (duas peças): **sacarose** (açúcar de mesa: glicose + frutose), **lactose** (açúcar do leite: glicose + galactose), **maltose** (glicose + glicose, do malte).
+- **Polissacarídeos** (milhares de peças de glicose):
+  - **Amido:** reserva das **plantas** (arroz, batata, mandioca, trigo).
+  - **Glicogênio:** reserva dos **animais**, guardada no fígado e nos músculos.
+  - **Celulose:** forma a **parede** das células vegetais. Os humanos **não digerem** a celulose; ela é a **fibra** que ajuda o intestino. Bois e cupins só a digerem graças a micróbios que vivem neles.
+
+Teste o amido com iodo:
+
+<TesteDoIodo />
+
+<ExemploResolvido titulo="Por que pessoas com intolerância à lactose sentem desconforto ao tomar leite?">
+  <Passo>A lactose é um **dissacarídeo**: precisa ser quebrada em glicose e galactose para ser absorvida.</Passo>
+  <Passo>Quem faz isso é uma enzima, a **lactase**. Muitas pessoas produzem pouca lactase depois da infância.</Passo>
+  <Passo>A lactose não quebrada chega ao intestino grosso, onde **bactérias** a fermentam, produzindo **gases** e puxando água: daí os gases, a barriga inchada e a diarreia. Os produtos "zero lactose" já vêm com a lactose quebrada. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A sacarose é formada por quantos monossacarídeos?" resposta="2" dica="É um dissacarídeo." resolucao="Dois: glicose e frutose." />
+
+<Exercicio enunciado="Qual é a reserva de carboidrato dos animais, guardada no fígado? Digite 1 para amido, 2 para glicogênio ou 3 para celulose." resposta="2" dica="O amido é das plantas." resolucao="Glicogênio (2)." />
+
+<ExemploResolvido titulo="Um pão tem 30 g de carboidratos. Quanta energia eles fornecem?">
+  <Passo>Carboidratos fornecem cerca de **4 kcal por grama**.</Passo>
+  <Passo>30 × 4 = **120 kcal**.</Passo>
+  <Passo>É mais ou menos a energia de uns 25 minutos de caminhada. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantas kcal fornecem 50 g de carboidratos (4 kcal/g)?" resposta="200" dica="50 × 4." resolucao="50 × 4 = 200 kcal." />
+
+## Lipídios
+
+Os <Termo cor="coral">lipídios</Termo> são as gorduras, os óleos e seus parentes. A marca deles é **não se misturar com água** (são apolares). Principais tipos:
+
+- **Triglicerídeos:** as gorduras e os óleos dos alimentos. São formados por **glicerol** ligado a **três ácidos graxos**. Guardam **muita energia** (cerca de 9 kcal por grama, mais que o dobro dos carboidratos) e isolam o corpo do frio.
+- **Fosfolipídios:** têm uma "cabeça" que gosta de água e "caudas" que fogem dela. Formam a **membrana** de todas as células, numa camada dupla.
+- **Esteroides:** com anéis de carbono. O **colesterol**, que faz parte das membranas e é matéria-prima de hormônios como o estrogênio, a testosterona e o cortisol, e da vitamina D.
+- **Ceras:** a película que impermeabiliza folhas, frutos e penas.
+
+### Saturadas, insaturadas e trans
+
+- **Gorduras saturadas** têm cadeias **retas** (só ligações simples), que se empilham bem: são **sólidas** na temperatura ambiente. Predominam nas gorduras de origem animal (manteiga, banha) e no coco.
+- **Gorduras insaturadas** têm **ligações duplas**, que fazem **dobras** nas cadeias: se empilham mal e são **líquidas** (os óleos vegetais e o azeite).
+- **Gorduras trans:** surgiam quando a indústria transformava óleos em gordura sólida (a hidrogenação parcial). Fazem mal ao coração, e muitos países, inclusive o Brasil, restringiram fortemente o seu uso nos alimentos.
+
+<GorduraNoFrio />
+
+<Brincando titulo="Saturadas e insaturadas: lápis e clipes">
+
+Gorduras saturadas são como **lápis**: retinhos, dá para guardar bem apertados numa caixa, formando um bloco firme. Gorduras insaturadas são como **clipes entortados**: cada um tem uma dobra, e eles não se encaixam direito, ficando soltos.
+
+Bloco apertado é sólido (manteiga); peças soltas escorregam umas sobre as outras, como um líquido (óleo). Por isso o óleo de soja não endurece nem na geladeira.
+
+</Brincando>
+
+<ExemploResolvido titulo="Por que o sabão e o detergente conseguem tirar gordura do prato?">
+  <Passo>A gordura é apolar e não se mistura com a água.</Passo>
+  <Passo>A molécula de sabão tem uma ponta que gosta de água e uma cauda que gosta de gordura, como os fosfolipídios.</Passo>
+  <Passo>As caudas entram na gordura e as pontas ficam para fora, na água. Forma-se uma bolinha (a micela) que a água leva embora. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um triglicerídeo tem quantos ácidos graxos ligados ao glicerol?" resposta="3" dica="O nome diz: 'tri'." resolucao="Três." />
+
+<Exercicio enunciado="O óleo de soja, líquido na temperatura ambiente, é rico em gorduras saturadas (1) ou insaturadas (2)?" resposta="2" dica="As dobras impedem o empilhamento." resolucao="Insaturadas (2)." />
+
+<Exercicio enunciado="Quantas kcal fornecem 10 g de gordura (9 kcal/g)?" resposta="90" dica="10 × 9." resolucao="10 × 9 = 90 kcal." />
+
+## Proteínas
+
+As <Termo cor="verde">proteínas</Termo> são correntes de **aminoácidos**. Existem **20 tipos** de aminoácidos nas proteínas, e a ordem deles, ditada pelo DNA, define cada proteína, como as letras definem as palavras. Os aminoácidos se ligam pela **ligação peptídica**, liberando uma molécula de água a cada ligação (uma condensação, como você viu em Polímeros).
+
+A corrente então se **dobra** numa forma tridimensional precisa. É essa forma que dá a função:
+
+- **Enzimas:** aceleram reações (a amilase da saliva, a pepsina do estômago).
+- **Transporte:** a **hemoglobina** leva oxigênio no sangue.
+- **Estrutura:** o **colágeno** (pele, tendões), a **queratina** (cabelo, unhas).
+- **Defesa:** os **anticorpos**.
+- **Movimento:** a actina e a miosina dos músculos.
+- **Mensagens:** hormônios como a insulina.
+
+Quando o calor, um ácido forte ou sal demais desmancham a forma, a proteína é **desnaturada**: a sequência de aminoácidos continua lá, mas a função se perde. É o que acontece ao cozinhar um ovo, ao fazer ceviche (o limão "cozinha" o peixe) ou com a febre muito alta, que ameaça as proteínas do corpo.
+
+<ExemploResolvido titulo="Uma proteína tem 300 aminoácidos em fila. Quantas ligações peptídicas ela tem?">
+  <Passo>Numa fila, há uma ligação entre cada par de vizinhos.</Passo>
+  <Passo>300 aminoácidos têm **299 ligações**.</Passo>
+  <Passo>E a formação liberou **299 moléculas de água**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos tipos de aminoácidos formam as proteínas dos seres vivos?" resposta="20" dica="É um número redondo." resolucao="Vinte." />
+
+<Exercicio enunciado="Uma corrente de 50 aminoácidos tem quantas ligações peptídicas?" resposta="49" dica="Uma a menos que o número de aminoácidos." resolucao="50 − 1 = 49." />
+
+<ExemploResolvido titulo="Por que o ceviche, feito com peixe cru no limão, fica com cara de cozido?">
+  <Passo>O suco de limão é bem **ácido** (pH perto de 2).</Passo>
+  <Passo>O ácido desmancha a forma das proteínas do peixe: elas **desnaturam**, como no calor.</Passo>
+  <Passo>A carne fica branca e firme, como cozida, mas sem fogo. (Isso não mata todos os micróbios como o cozimento, por isso o peixe precisa ser bem fresco.) ✓</Passo>
+</ExemploResolvido>
+
+## Ácidos nucleicos
+
+O **DNA** e o **RNA** são polímeros de **nucleotídeos**. Cada nucleotídeo tem um **açúcar** (desoxirribose no DNA, ribose no RNA), um **fosfato** e uma **base nitrogenada** (A, T, C, G no DNA; no RNA, o U entra no lugar do T). A sequência das bases é a **informação genética**, que diz a ordem dos aminoácidos de cada proteína. Os detalhes estão em **DNA e genes**.
+
+<Exercicio enunciado="Quantas bases nitrogenadas diferentes existem no DNA (A, T, C e...)?" resposta="4" dica="A quarta é o G." resolucao="Quatro: A, T, C e G." />
+
+<ClassificarCasos
+  titulo="De que família é esta molécula?"
+  categorias={['Carboidrato', 'Lipídio', 'Proteína', 'Ácido nucleico']}
+  casos={[
+    { nome: 'Amido do arroz', certa: 0, explica: 'Polissacarídeo de glicose: reserva das plantas.' },
+    { nome: 'Colesterol', certa: 1, explica: 'Um esteroide, que faz parte das membranas.' },
+    { nome: 'Hemoglobina', certa: 2, explica: 'Proteína que transporta oxigênio.' },
+    { nome: 'DNA', certa: 3, explica: 'Polímero de nucleotídeos que guarda a informação genética.' },
+    { nome: 'Celulose do algodão', certa: 0, explica: 'Polissacarídeo que forma a parede das células vegetais.' },
+    { nome: 'Azeite de oliva', certa: 1, explica: 'Triglicerídeos insaturados.' },
+    { nome: 'Queratina do cabelo', certa: 2, explica: 'Proteína estrutural.' },
+    { nome: 'Lactose', certa: 0, explica: 'Dissacarídeo do leite.' },
+  ]}
+/>
+
+## Vitaminas
+
+As **vitaminas** são moléculas orgânicas que o corpo precisa em **quantidades pequenas** e, em geral, **não consegue fabricar** (ou não o bastante). Muitas ajudam as enzimas a funcionar. Dividem-se em dois grupos:
+
+- **Hidrossolúveis** (dissolvem na água): **C** e as do **complexo B**. O corpo guarda pouco delas, e o excesso sai na urina: é preciso consumi-las sempre.
+- **Lipossolúveis** (dissolvem na gordura): **A, D, E e K**. Ficam guardadas na gordura do corpo; em excesso, podem fazer mal.
+
+| Vitamina | Para que serve | Falta causa | Onde está |
+|---|---|---|---|
+| **A** | visão no escuro, pele | cegueira noturna | cenoura, abóbora, fígado |
+| **B1** | uso da energia dos açúcares | beribéri | cereais integrais, feijão |
+| **C** | fabricar colágeno, defesa | escorbuto | laranja, acerola, goiaba |
+| **D** | absorver cálcio | raquitismo (ossos fracos) | a pele fabrica com o sol; peixes |
+| **K** | coagulação do sangue | sangramentos | folhas verdes |
+
+<ClassificarCasos
+  titulo="Hidrossolúvel ou lipossolúvel?"
+  categorias={['Hidrossolúvel', 'Lipossolúvel']}
+  casos={[
+    { nome: 'Vitamina C', certa: 0, explica: 'Dissolve na água; o excesso sai na urina.' },
+    { nome: 'Vitamina D', certa: 1, explica: 'É parente do colesterol e fica guardada na gordura.' },
+    { nome: 'Vitamina A', certa: 1, explica: 'Por isso cenoura refogada em um pouco de óleo é melhor aproveitada.' },
+    { nome: 'Vitamina B12', certa: 0, explica: 'Faz parte do complexo B, hidrossolúvel.' },
+    { nome: 'Vitamina K', certa: 1, explica: 'Faz parte do grupo A, D, E e K.' },
+  ]}
+/>
+
+<Exercicio enunciado="O escorbuto é causado pela falta de qual vitamina? Digite 1 para A, 2 para C ou 3 para D." resposta="2" dica="Lind curou com laranjas e limões." resolucao="Vitamina C (2)." />
+
+<Exercicio enunciado="Quantas vitaminas são lipossolúveis (A, D, E e...)?" resposta="4" dica="Falta a K." resolucao="Quatro: A, D, E e K." />
+
+## Testes para descobrir o que há num alimento
+
+Alguns testes simples revelam as biomoléculas pela **mudança de cor**:
+
+- **Iodo:** fica **azul-escuro** com **amido**.
+- **Reagente de Benedict:** aquecido com **açúcares simples** (glicose, frutose), fica **laranja-tijolo**.
+- **Biureto:** fica **violeta** com **proteínas**.
+- **Papel:** uma mancha de **gordura** deixa o papel **translúcido** (dá para ver a luz através dela) mesmo depois de seco.
+
+<Exercicio enunciado="O reagente de biureto fica violeta na presença de qual biomolécula? Digite 1 para amido, 2 para proteína ou 3 para gordura." resposta="2" dica="Ele reage com as ligações peptídicas." resolucao="Proteína (2)." />
+
+<Aprofundar titulo="Por que o corpo guarda gordura, e não açúcar?">
+
+Gordura e glicogênio são as duas reservas de energia, mas com uma grande diferença. O glicogênio guarda **4 kcal por grama** e ainda prende muita água junto (uns 3 g de água para cada grama), enquanto a gordura guarda **9 kcal por grama**, quase sem água. Para guardar a energia de 10 kg de gordura em forma de glicogênio, uma pessoa precisaria carregar dezenas de quilos a mais. Por isso o corpo usa o glicogênio como uma "carteira" de energia rápida (que dura algumas horas de jejum) e a gordura como a "poupança" de longo prazo.
+
+</Aprofundar>
+
+<Aprofundar titulo="Aminoácidos essenciais e o arroz com feijão">
+
+Dos 20 aminoácidos, o corpo humano consegue fabricar alguns, mas **nove** precisam vir da comida: são os **essenciais**. As proteínas animais (carne, ovo, leite) têm todos. As vegetais costumam ter pouco de algum: o arroz tem pouca **lisina**, e o feijão tem pouca **metionina**. Juntos, um compensa o que falta no outro. O tradicional **arroz com feijão** dos brasileiros é uma combinação de proteínas muito boa, mesmo sem saber disso.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Rótulos:** carboidratos, proteínas, gorduras totais, saturadas e trans, fibras e sódio.
+- **Cozinha:** desnaturar proteínas (ovo, carne), gelatinizar o amido (mingau), emulsionar gorduras (maionese).
+- **Saúde:** diabetes (açúcar no sangue), colesterol, intolerância à lactose, deficiência de vitaminas.
+- **Esporte:** carboidratos para energia rápida, proteínas para reconstruir músculos.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Qual substância forma cerca de 60% do corpo de um adulto?',
+    opcoes: ['Água', 'Proteína', 'Gordura'],
+    correta: 0,
+    explicacao: 'É nela que acontecem as reações da vida.',
+  },
+  {
+    enunciado: 'Qual é a reserva de energia das plantas?',
+    opcoes: ['Amido', 'Glicogênio', 'Colesterol'],
+    correta: 0,
+    explicacao: 'O glicogênio é a reserva dos animais.',
+  },
+  {
+    enunciado: 'Por que os humanos não aproveitam a energia da celulose?',
+    opcoes: ['Não temos enzimas para quebrá-la', 'Porque ela não tem energia', 'Porque ela é gordura'],
+    correta: 0,
+    explicacao: 'Ela vira fibra, que ajuda o intestino.',
+  },
+  {
+    enunciado: 'A lactose é formada por:',
+    opcoes: ['Glicose e galactose', 'Glicose e frutose', 'Só glicose'],
+    correta: 0,
+    explicacao: 'Glicose + frutose é a sacarose.',
+  },
+  {
+    enunciado: 'Por que a manteiga é sólida e o óleo é líquido?',
+    opcoes: ['A manteiga tem mais gordura saturada, de cadeias retas que se empilham', 'Porque o óleo tem água', 'Porque a manteiga é proteína'],
+    correta: 0,
+    explicacao: 'As ligações duplas das insaturadas criam dobras.',
+  },
+  {
+    enunciado: 'O que forma a membrana das células?',
+    opcoes: ['Uma camada dupla de fosfolipídios', 'Amido', 'DNA'],
+    correta: 0,
+    explicacao: 'Cabeças voltadas para a água, caudas para dentro.',
+  },
+  {
+    enunciado: 'Proteínas são correntes de:',
+    opcoes: ['Aminoácidos', 'Nucleotídeos', 'Glicose'],
+    correta: 0,
+    explicacao: 'São 20 tipos de aminoácidos.',
+  },
+  {
+    enunciado: 'O que acontece com uma proteína desnaturada?',
+    opcoes: ['Perde a forma e a função, mas mantém a sequência de aminoácidos', 'Vira gordura', 'Se divide em átomos'],
+    correta: 0,
+    explicacao: 'Como a clara do ovo cozida.',
+  },
+  {
+    enunciado: 'Qual é uma vitamina lipossolúvel?',
+    opcoes: ['Vitamina D', 'Vitamina C', 'Vitamina B1'],
+    correta: 0,
+    explicacao: 'A, D, E e K são lipossolúveis.',
+  },
+  {
+    enunciado: 'O que James Lind mostrou em 1747?',
+    opcoes: ['Que frutas cítricas curam o escorbuto', 'Que o DNA é uma hélice', 'Que a proteína tem aminoácidos'],
+    correta: 0,
+    explicacao: 'Foi um dos primeiros experimentos controlados da medicina.',
+  },
+  {
+    enunciado: 'O iodo fica azul-escuro na presença de:',
+    opcoes: ['Amido', 'Proteína', 'Gordura'],
+    correta: 0,
+    explicacao: 'O biureto é que detecta proteínas.',
+  },
+  {
+    enunciado: 'Quantas ligações peptídicas tem uma proteína de 120 aminoácidos em fila?',
+    opcoes: ['119', '120', '240'],
+    correta: 0,
+    explicacao: 'Uma a menos que o número de aminoácidos.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Elementos:** oxigênio, carbono, hidrogênio e nitrogênio formam quase toda a massa; cálcio e fósforo vêm a seguir. Cerca de 60% do corpo é água.
+- **Carboidratos:** energia rápida. Monossacarídeos (glicose), dissacarídeos (sacarose, lactose) e polissacarídeos (amido, glicogênio, celulose).
+- **Lipídios:** reserva (9 kcal/g), membranas (fosfolipídios), hormônios (esteroides). Saturadas sólidas, insaturadas líquidas, trans prejudiciais.
+- **Proteínas:** correntes de 20 tipos de aminoácidos; a forma dá a função (enzimas, transporte, estrutura, defesa). Calor e ácido desnaturam.
+- **Ácidos nucleicos:** DNA e RNA, de nucleotídeos; guardam a informação genética.
+- **Vitaminas:** hidrossolúveis (C e B) e lipossolúveis (A, D, E, K); a falta causa doenças como escorbuto e raquitismo.
+- **Testes:** iodo (amido), Benedict (açúcares simples), biureto (proteínas), papel translúcido (gordura).
+
+**Um pouco de história.** Lind curou o escorbuto com laranjas e limões em 1747, Mulder batizou as proteínas em 1838 e Miescher descobriu a "nucleína" em 1869. Funk criou a palavra "vitamina" em 1912, e em 1953 a dupla hélice do DNA foi revelada.
+
+</Resumo>
+
+As biomoléculas estão em tudo o que comemos, e a cozinha é um grande laboratório de química. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>

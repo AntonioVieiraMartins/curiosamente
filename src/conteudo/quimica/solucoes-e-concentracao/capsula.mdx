@@ -1,0 +1,382 @@
+import ConcentracaoNoCopo from '../../../components/simulacoes/ConcentracaoNoCopo'
+import CurvaDeSolubilidade from '../../../components/simulacoes/CurvaDeSolubilidade'
+import DiluirOSuco from '../../../components/simulacoes/DiluirOSuco'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Solution (chemistry), Solubility, Solubility table, Concentration, Molar concentration, Saline (medicine), Oral rehydration therapy, Dilip Mahalanabis, Colligative properties, Parts-per notation). Os valores de solubilidade são de tabela, arredondados. */}
+
+<Etapa id="gancho">
+
+Na farmácia, o **soro fisiológico** traz no rótulo: "cloreto de sódio 0,9%". Se fosse 9%, colocar no nariz arderia muito; numa veia, poderia matar. Se fosse 0,09%, também faria mal: as células do sangue incham e estouram. Uma vírgula fora do lugar muda tudo.
+
+Saber **quanto** de uma substância está dissolvido num líquido é uma das contas mais importantes da química: está nos remédios, na comida, na piscina, na água que você bebe.
+
+<Palpite
+  chave="inicial"
+  pergunta="Você tem 1 copo de suco concentrado e completa com água até ficar com 5 copos. O que acontece com a quantidade de açúcar?"
+  opcoes={['Fica 5 vezes menor', 'Continua a mesma, só fica espalhada num volume 5 vezes maior', 'Fica 5 vezes maior']}
+/>
+
+Nesta cápsula você vai aprender o que é uma **solução**, até onde uma substância consegue se **dissolver**, os jeitos de medir a **concentração** (g/L, porcentagem, ppm e mol/L) e como fazer contas de **diluição** e de **mistura**.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Saber misturar na dose certa salvou milhões de vidas. A história mais impressionante envolve **sal, açúcar e água**.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Antiguidade', texto: 'Farmacêuticos e cozinheiros dosam ingredientes em proporções, sem ainda saber o que acontece dentro do líquido.' },
+  { ano: '1887', texto: 'Svante Arrhenius explica que sais dissolvidos se separam em íons.' },
+  { ano: '1880 a 1890', texto: 'François Raoult e Jacobus van \'t Hoff estudam como o soluto muda o ponto de fervura e de congelamento da água.' },
+  { ano: '1960', texto: 'Cientistas descobrem que a glicose ajuda o intestino a absorver sal e água.' },
+  { ano: '1971', texto: 'Na guerra de independência de Bangladesh, o médico Dilip Mahalanabis trata refugiados com cólera usando solução de reidratação oral.' },
+  { ano: '1978', texto: 'A revista médica The Lancet diz que a reidratação oral pode ser o avanço médico mais importante do século XX.' },
+]} />
+
+## O soro que cabia num saquinho
+
+A **cólera** e outras diarreias matam porque o corpo perde **água e sais** depressa demais. O tratamento clássico era soro na veia, mas ele exige agulhas, profissionais treinados e bolsas estéreis, coisas que faltam em lugares pobres e em emergências.
+
+Nos anos 1960, pesquisadores descobriram algo simples e poderoso: o intestino absorve sal **muito melhor** quando há **glicose** junto, e a água vai atrás. Bastava uma solução de água com **sal e açúcar na concentração certa**, bebida em goles.
+
+Em 1971, durante a guerra de independência de Bangladesh, milhares de refugiados com cólera se amontoavam em campos na Índia, e o soro na veia acabou. O médico **Dilip Mahalanabis** resolveu dar a solução para beber, preparada em grandes tambores. A mortalidade caiu de cerca de 30% para perto de 3%. A **reidratação oral** se espalhou pelo mundo e, segundo estimativas, já salvou dezenas de milhões de vidas, principalmente de crianças. O segredo está numa palavra: **concentração**.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Soluto e solvente
+
+Uma <Termo cor="azul">solução</Termo> é uma **mistura homogênea**: você não consegue ver as partes. Ela tem dois papéis:
+
+- O **soluto** é o que se dissolve (o sal, o açúcar, o gás do refrigerante).
+- O **solvente** é o que dissolve, geralmente o que está em maior quantidade. A **água** é o solvente mais comum, e por isso é chamada de "solvente universal", embora não dissolva tudo (óleo, por exemplo).
+
+Existem soluções **líquidas** (água com sal), **gasosas** (o ar, uma mistura de gases) e **sólidas** (ligas metálicas, como o bronze e o aço).
+
+## 2. Concentração: quanto soluto em quanto espaço
+
+A <Termo cor="coral">concentração</Termo> diz **quanto soluto** há numa certa quantidade de solução. Um copo de suco "forte" tem concentração alta; um suco "aguado", baixa. A quantidade de açúcar pode ser a mesma, mas espalhada em mais ou menos água.
+
+<Brincando titulo="Concentração: pessoas numa sala">
+
+Imagine 20 pessoas numa sala pequena: está **lotado**. As mesmas 20 pessoas num ginásio: quase vazio. O número de pessoas é o mesmo; o que mudou foi o **espaço**.
+
+A concentração é o "quão cheia" está a solução: quantas partículas de soluto há em cada pedacinho de líquido. Por isso ela sempre é uma **divisão**: quantidade de soluto dividida pela quantidade de solução.
+
+</Brincando>
+
+## 3. Tem limite
+
+Coloque açúcar num copo de água e mexa. Ele some. Coloque mais, e mais... uma hora, o açúcar **para de se dissolver** e fica no fundo. A água chegou ao **limite** do quanto consegue dissolver: é a **solubilidade**. E esse limite muda com a **temperatura**: é por isso que o açúcar dissolve melhor no café quente que no suco gelado.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Ao esquentar a água, a quantidade de nitrato de potássio que se dissolve em 100 g de água:"
+  opcoes={['Diminui', 'Aumenta muito', 'Não muda']}
+  correta={1}
+  explicacao="Para a maioria dos sólidos, a solubilidade aumenta com a temperatura. O nitrato de potássio vai de uns 13 g a 0 °C para mais de 240 g a 100 °C. Já o sal de cozinha quase não muda."
+>
+
+Mude a temperatura e a quantidade de sal e veja quando sobra no fundo:
+
+<CurvaDeSolubilidade />
+
+Agora dilua um suco concentrado:
+
+<DiluirOSuco />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Fica 5 vezes menor', 'Continua a mesma, só fica espalhada num volume 5 vezes maior', 'Fica 5 vezes maior']}
+  correta={1}
+  seAcertou="Isso: a água não tira açúcar. A quantidade é a mesma; a concentração é que fica 5 vezes menor."
+  seErrou="A água não leva açúcar embora. A quantidade de açúcar continua a mesma; ela só se espalha num volume 5 vezes maior, e a concentração (açúcar por copo) cai para um quinto."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Solubilidade e os três tipos de solução
+
+O <Termo cor="amarelo">coeficiente de solubilidade</Termo> é a quantidade máxima de soluto que se dissolve numa certa quantidade de solvente, a uma certa temperatura. Costuma ser dado em **gramas de soluto por 100 g de água**. O sal de cozinha, por exemplo, tem cerca de 36 g por 100 g de água a 20 °C.
+
+Comparando a quantidade dissolvida com esse limite, há três tipos de solução:
+
+- **Insaturada:** tem **menos** soluto que o limite. Ainda dá para dissolver mais.
+- **Saturada:** tem **exatamente** o limite. Se colocar mais, o excesso fica no fundo (o **corpo de fundo**).
+- **Supersaturada:** tem **mais** que o limite, mas tudo dissolvido. É instável: um cristalzinho, um toque ou uma batida e o excesso **cristaliza de repente**. As "bolsas de calor instantâneo" de acetato de sódio funcionam assim: aperta-se um disquinho de metal, a solução supersaturada cristaliza e solta calor.
+
+Para gases, é o contrário: eles se dissolvem **menos** em água quente. Um refrigerante quente perde o gás mais depressa, e peixes sofrem em rios aquecidos, porque há menos oxigênio dissolvido.
+
+<ExemploResolvido titulo="A 20 °C, o coeficiente de solubilidade do sal é 36 g por 100 g de água. Colocam-se 50 g de sal em 100 g de água a 20 °C. O que acontece?">
+  <Passo>O limite é 36 g. Foram colocados 50 g.</Passo>
+  <Passo>Dissolvem-se **36 g**, e a solução fica **saturada**.</Passo>
+  <Passo>Os outros 50 − 36 = **14 g** ficam no fundo, como corpo de fundo. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A 20 °C, cabem 36 g de sal em 100 g de água. Quantos gramas cabem em 300 g de água, na mesma temperatura?" resposta="108" dica="Três vezes mais água." resolucao="3 × 36 = 108 g." />
+
+<Exercicio enunciado="Uma solução tem 20 g de soluto dissolvidos, e o limite naquela temperatura é 30 g. Ela é insaturada (1), saturada (2) ou supersaturada (3)?" resposta="1" dica="Ainda cabe mais?" resolucao="Insaturada (1): ainda dá para dissolver 10 g." />
+
+<ClassificarCasos
+  titulo="Que tipo de solução é?"
+  categorias={['Insaturada', 'Saturada', 'Supersaturada']}
+  casos={[
+    { nome: 'Uma colher de açúcar num copo de água, tudo dissolvido', certa: 0, explica: 'Bem abaixo do limite: ainda dá para dissolver muito mais.' },
+    { nome: 'Água com sal e um montinho de sal no fundo que não some', certa: 1, explica: 'Chegou ao limite: o excesso fica como corpo de fundo.' },
+    { nome: 'Calda que esfriou com açúcar demais e cristalizou de repente ao ser mexida', certa: 2, explica: 'Tinha mais açúcar dissolvido que o limite da temperatura fria. Um toque fez o excesso cristalizar.' },
+    { nome: '30 g de KNO₃ em 100 g de água a 40 °C (limite: 64 g)', certa: 0, explica: '30 é menos que 64.' },
+    { nome: 'Bolsa de calor instantâneo antes de apertar o disquinho', certa: 2, explica: 'Solução supersaturada de acetato de sódio, que cristaliza e solta calor.' },
+  ]}
+/>
+
+## Concentração comum (g/L)
+
+A forma mais simples: **gramas de soluto por litro de solução**.
+
+**C = massa do soluto (g) ÷ volume da solução (L)**
+
+<ExemploResolvido titulo="Dissolvem-se 18 g de sal em água até completar 2 litros de solução. Qual a concentração?">
+  <Passo>C = massa ÷ volume.</Passo>
+  <Passo>C = 18 g ÷ 2 L = **9 g/L**.</Passo>
+  <Passo>É a concentração do soro fisiológico: 9 g de sal em cada litro. ✓</Passo>
+</ExemploResolvido>
+
+Atenção a um erro comum: o volume é o da **solução** (soluto + solvente), e não só o da água. Por isso, nos laboratórios, coloca-se o soluto num balão e **completa-se** com água até a marca do volume desejado.
+
+<Exercicio enunciado="Qual a concentração, em g/L, de 30 g de açúcar dissolvidos em água até 500 mL de solução?" resposta="60" dica="500 mL = 0,5 L." resolucao="30 ÷ 0,5 = 60 g/L." />
+
+<Exercicio enunciado="Quantos gramas de sal há em 250 mL de soro fisiológico (9 g/L)?" resposta="2,25" dica="250 mL = 0,25 L." resolucao="9 × 0,25 = 2,25 g." />
+
+### Concentração não é densidade
+
+As duas se medem em g/L ou g/mL e confundem muita gente. A **densidade** é a massa **total** da solução dividida pelo volume; a **concentração** é só a massa **do soluto** dividida pelo volume. Um litro de soro pesa cerca de 1.005 g (densidade perto de 1,005 g/mL), mas só 9 g disso são sal (concentração de 9 g/L).
+
+<Exercicio enunciado="Um litro de soro pesa cerca de 1.005 g e tem 9 g de sal. Qual a concentração de sal, em g/L?" resposta="9" dica="Conte só o soluto." resolucao="9 g ÷ 1 L = 9 g/L. Os 1.005 g/L são a densidade, que conta tudo." />
+
+## Porcentagem e ppm
+
+Outra maneira de dizer a concentração é em **partes**:
+
+- **Porcentagem em massa:** gramas de soluto em **100 g** de solução. O soro a **0,9%** tem 0,9 g de sal em cada 100 g.
+- **Porcentagem em volume:** usada para líquidos, como o álcool. Álcool **70%** (o "70 °INPM" do rótulo) tem 70 partes de álcool em 100 partes da solução. Bebidas também trazem o teor alcoólico em porcentagem de volume.
+- **ppm (partes por milhão):** para quantidades muito pequenas. 1 ppm é **1 mg por kg** (ou, na água, cerca de 1 mg por litro). O flúor na água de abastecimento fica perto de **0,7 ppm**.
+
+<Brincando titulo="ppm: uma gota numa banheira">
+
+1% já é pouco: 1 grão vermelho num pacote de 100 grãos de feijão. Mas 1 ppm é **1 grão num milhão**: imagine um saco enorme com um milhão de grãos de feijão, e só um deles é vermelho.
+
+Ou pense numa gota de corante pingada numa piscina de criança cheia d'água. É tão diluído que parece nada, mas, para algumas substâncias, como o chumbo e o mercúrio, poucos ppm já fazem mal. Por isso as leis de água potável usam essa unidade.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma água tem 2 ppm de flúor. Quantos miligramas de flúor há em 3 litros dela?">
+  <Passo>Na água, 1 ppm é cerca de 1 mg por litro. Então 2 ppm = **2 mg/L**.</Passo>
+  <Passo>Em 3 litros: 3 × 2 = **6 mg**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos gramas de álcool puro há em 500 g de uma solução de álcool a 70% em massa?" resposta="350" dica="70% de 500." resolucao="0,7 × 500 = 350 g." />
+
+<Exercicio enunciado="Um soro tem 5% de glicose em massa. Quantos gramas de glicose há em 200 g dele?" resposta="10" dica="5% de 200." resolucao="0,05 × 200 = 10 g." />
+
+## Concentração em mol por litro
+
+Para fazer contas de reações, os químicos preferem contar em **mol**:
+
+**concentração (mol/L) = quantidade de soluto (mol) ÷ volume da solução (L)**
+
+Se você tem a massa, primeiro converte para mol, dividindo pela massa molar.
+
+<ConcentracaoNoCopo />
+
+<ExemploResolvido titulo="Qual a concentração em mol/L de 117 g de NaCl dissolvidos até 2 L de solução? (NaCl = 58,5 g/mol)">
+  <Passo>Mols de NaCl: 117 ÷ 58,5 = **2 mol**.</Passo>
+  <Passo>Divida pelo volume: 2 mol ÷ 2 L = **1 mol/L**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos mols de soluto há em 3 L de uma solução 0,5 mol/L?" resposta="1,5" dica="mol = concentração × volume." resolucao="0,5 × 3 = 1,5 mol." />
+
+<Exercicio enunciado="Qual a concentração, em mol/L, de 40 g de NaOH (40 g/mol) em água até 500 mL de solução?" resposta="2" dica="40 g é 1 mol; 500 mL = 0,5 L." resolucao="1 mol ÷ 0,5 L = 2 mol/L." />
+
+## Diluição
+
+Diluir é **acrescentar solvente**. A quantidade de soluto **não muda**; só o volume aumenta, e a concentração cai na mesma proporção. Por isso vale:
+
+**C₁ × V₁ = C₂ × V₂**
+
+(concentração e volume antes) = (concentração e volume depois).
+
+<Brincando titulo="Diluição: o mesmo dinheiro dividido por mais gente">
+
+Um prêmio de 100 reais dividido entre 2 pessoas dá 50 para cada. Entre 4 pessoas, dá 25. O prêmio não mudou; mudou por quantos ele foi dividido.
+
+Na diluição, o soluto é o prêmio, e o volume é o número de pessoas. Dobrou o volume? A concentração cai pela metade. É isso que a fórmula C₁ × V₁ = C₂ × V₂ diz: o "prêmio" (concentração × volume) é sempre o mesmo.
+
+</Brincando>
+
+<ExemploResolvido titulo="Você tem 200 mL de uma solução de 8 g/L e acrescenta água até 800 mL. Qual a nova concentração?">
+  <Passo>Antes: C₁ = 8 g/L, V₁ = 200 mL. Depois: V₂ = 800 mL.</Passo>
+  <Passo>C₁ × V₁ = C₂ × V₂: 8 × 200 = C₂ × 800.</Passo>
+  <Passo>C₂ = 1.600 ÷ 800 = **2 g/L**. O volume ficou 4 vezes maior, e a concentração, 4 vezes menor. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanta água (em mL) é preciso acrescentar a 100 mL de uma solução 10 g/L para que ela fique com 2 g/L?" resposta="400" dica="Primeiro ache o volume final, depois subtraia os 100 mL." resolucao="10 × 100 = 2 × V₂, então V₂ = 500 mL. Acrescentam-se 500 − 100 = 400 mL de água." />
+
+### Misturando duas soluções do mesmo soluto
+
+Quando se misturam duas soluções do **mesmo** soluto, somam-se as quantidades de soluto e os volumes:
+
+**C final = (C₁ × V₁ + C₂ × V₂) ÷ (V₁ + V₂)**
+
+<ExemploResolvido titulo="Misturam-se 1 L de suco com 20 g/L de açúcar e 3 L com 40 g/L. Qual a concentração final?">
+  <Passo>Açúcar total: 20 × 1 + 40 × 3 = 20 + 120 = **140 g**.</Passo>
+  <Passo>Volume total: 1 + 3 = **4 L**.</Passo>
+  <Passo>C = 140 ÷ 4 = **35 g/L**. Fica entre 20 e 40, mais perto de 40, porque há mais da solução de 40. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Misturam-se 2 L de uma solução 6 g/L com 2 L de outra 10 g/L. Qual a concentração final, em g/L?" resposta="8" dica="Volumes iguais: a média simples." resolucao="(12 + 20) ÷ 4 = 32 ÷ 4 = 8 g/L." />
+
+## O soro caseiro
+
+A solução de reidratação oral pode ser feita em casa, em emergências, até chegar ao serviço de saúde. Ela leva **1 litro de água** filtrada ou fervida (já fria), com **sal** e **açúcar** em medidas pequenas e exatas. A concentração importa: sal demais pode piorar a desidratação, e açúcar demais pode causar mais diarreia. Por isso os postos de saúde distribuem uma **colher-medida** própria para o soro caseiro, e, havendo, o melhor são os **envelopes de sais de reidratação** prontos, que já vêm na dose certa para misturar com a água.
+
+<Exercicio enunciado="Um envelope de sais de reidratação deve ser dissolvido em 1 litro de água. Se a pessoa usar 2 litros, a concentração fica 2 vezes maior (1) ou 2 vezes menor (2)?" resposta="2" dica="Mesma quantidade de sais, volume maior." resolucao="2 vezes menor (2): por isso é importante seguir o volume indicado." />
+
+<Aprofundar titulo="Propriedades coligativas: por que o sal no gelo derrete a neve">
+
+Dissolver algo na água muda o ponto de fervura e de congelamento dela, e o efeito depende só do **número de partículas** dissolvidas, não do tipo delas. São as **propriedades coligativas**:
+
+- A água com sal **ferve acima de 100 °C** e **congela abaixo de 0 °C**. Em países frios, jogam sal nas ruas para o gelo derreter mesmo abaixo de zero. Nos radiadores dos carros, o aditivo (etilenoglicol) evita que a água congele no inverno e ferva no verão.
+- A **pressão osmótica**: a água passa de onde há menos soluto para onde há mais, através de uma membrana. É por isso que o soro precisa ter a concentração do sangue (é **isotônico**). Uma solução mais concentrada que o sangue (hipertônica) puxa água das hemácias, que murcham; uma menos concentrada (hipotônica) faz as hemácias incharem e estourarem. Você viu isso na cápsula Membrana e osmose.
+
+O sal conta em dobro: cada NaCl vira duas partículas (Na⁺ e Cl⁻), enquanto o açúcar fica como uma só.
+
+</Aprofundar>
+
+<Aprofundar titulo="A regra 'semelhante dissolve semelhante'">
+
+Por que a água dissolve o sal e o açúcar, mas não o óleo? A água é uma molécula **polar** (tem um lado mais negativo e outro mais positivo) e "abraça" partículas também polares ou com carga, como os íons do sal e as moléculas de açúcar. O óleo é **apolar** e não é atraído pela água. Ele se dissolve em solventes apolares, como a gasolina e a aguarrás. É por isso que tinta a óleo se limpa com aguarrás, e não com água. Esse assunto está na cápsula Moléculas e polaridade.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Remédios:** a dose de xarope depende da concentração (mg por mL) escrita no rótulo.
+- **Piscinas:** o cloro é mantido em poucos ppm.
+- **Agricultura:** adubos e defensivos são diluídos seguindo a concentração indicada.
+- **Cozinha:** salmoura, calda de açúcar e café forte ou fraco são questões de concentração.
+- **Exames de sangue:** glicose em mg/dL, sódio em mmol/L.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Na água com sal, quem é o soluto?',
+    opcoes: ['O sal', 'A água', 'O copo'],
+    correta: 0,
+    explicacao: 'O soluto é o que se dissolve; a água é o solvente.',
+  },
+  {
+    enunciado: 'O que é uma solução saturada?',
+    opcoes: ['A que tem exatamente o máximo de soluto que se dissolve naquela temperatura', 'A que tem pouco soluto', 'Qualquer solução com sal'],
+    correta: 0,
+    explicacao: 'Colocando mais, o excesso fica no fundo.',
+  },
+  {
+    enunciado: 'Para a maioria dos sólidos, aquecer a água faz a solubilidade:',
+    opcoes: ['Aumentar', 'Diminuir', 'Zerar'],
+    correta: 0,
+    explicacao: 'Para gases, é o contrário: diminui.',
+  },
+  {
+    enunciado: 'Por que o refrigerante quente perde o gás mais rápido?',
+    opcoes: ['Gases se dissolvem menos em líquidos quentes', 'Porque o açúcar ferve', 'Porque a garrafa dilata'],
+    correta: 0,
+    explicacao: 'A solubilidade dos gases cai com a temperatura.',
+  },
+  {
+    enunciado: 'Qual a concentração de 20 g de sal em 4 L de solução?',
+    opcoes: ['5 g/L', '80 g/L', '24 g/L'],
+    correta: 0,
+    explicacao: '20 ÷ 4 = 5.',
+  },
+  {
+    enunciado: 'O soro fisiológico a 0,9% tem quantos gramas de sal por litro?',
+    opcoes: ['9 g', '0,9 g', '90 g'],
+    correta: 0,
+    explicacao: '0,9 g em 100 g é cerca de 9 g por litro.',
+  },
+  {
+    enunciado: '1 ppm de uma substância na água é, aproximadamente:',
+    opcoes: ['1 mg por litro', '1 g por litro', '1% da água'],
+    correta: 0,
+    explicacao: 'Uma parte por milhão: 1 mg em cerca de 1 kg (1 L) de água.',
+  },
+  {
+    enunciado: 'Qual a concentração em mol/L de 2 mol de soluto em 4 L de solução?',
+    opcoes: ['0,5 mol/L', '8 mol/L', '2 mol/L'],
+    correta: 0,
+    explicacao: '2 ÷ 4 = 0,5.',
+  },
+  {
+    enunciado: 'Na diluição, o que permanece igual?',
+    opcoes: ['A quantidade de soluto', 'A concentração', 'O volume'],
+    correta: 0,
+    explicacao: 'Por isso C₁ × V₁ = C₂ × V₂.',
+  },
+  {
+    enunciado: '100 mL de uma solução de 12 g/L são diluídos até 300 mL. Nova concentração?',
+    opcoes: ['4 g/L', '36 g/L', '12 g/L'],
+    correta: 0,
+    explicacao: '12 × 100 = C₂ × 300, C₂ = 4.',
+  },
+  {
+    enunciado: 'Misturam-se 1 L com 10 g/L e 1 L com 30 g/L do mesmo soluto. Concentração final?',
+    opcoes: ['20 g/L', '40 g/L', '15 g/L'],
+    correta: 0,
+    explicacao: '(10 + 30) ÷ 2 = 20.',
+  },
+  {
+    enunciado: 'Por que a reidratação oral leva açúcar além do sal?',
+    opcoes: ['A glicose ajuda o intestino a absorver o sal, e a água vai junto', 'Para ficar gostoso', 'Para matar a bactéria'],
+    correta: 0,
+    explicacao: 'Essa descoberta, nos anos 1960, salvou milhões de vidas.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Solução:** mistura homogênea de soluto (o que dissolve) e solvente (o que dissolve, geralmente a água).
+- **Solubilidade:** o máximo que se dissolve numa temperatura. Insaturada (abaixo), saturada (no limite, com corpo de fundo se passar), supersaturada (acima, instável).
+- **Temperatura:** a solubilidade da maioria dos sólidos sobe no quente; a dos gases cai.
+- **g/L:** massa do soluto ÷ volume da solução. Soro fisiológico: 9 g/L (0,9%).
+- **Porcentagem e ppm:** partes em 100 e em um milhão. 1 ppm na água ≈ 1 mg/L.
+- **mol/L:** mols de soluto ÷ volume em litros.
+- **Diluição:** o soluto não muda; C₁ × V₁ = C₂ × V₂. Misturas do mesmo soluto: some soluto e volumes.
+- **Concentração não é densidade:** uma conta só o soluto, a outra conta tudo.
+
+**Um pouco de história.** Arrhenius explicou em 1887 que os sais dissolvidos se separam em íons. Nos anos 1960 descobriu-se que a glicose ajuda o intestino a absorver sal e água, e em 1971 Dilip Mahalanabis usou a reidratação oral em campos de refugiados, reduzindo muito as mortes por cólera.
+
+</Resumo>
+
+E os gases? O ar que respiramos é uma solução de gases, e eles têm leis próprias de pressão, volume e temperatura. Para continuar, siga por estas estações:
+
+<Conexoes />
+
+</Etapa>
