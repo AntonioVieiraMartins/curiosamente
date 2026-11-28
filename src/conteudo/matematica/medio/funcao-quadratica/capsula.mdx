@@ -4,6 +4,7 @@ import SimetriaDaParabola from '../../../../components/simulacoes/SimetriaDaPara
 import QuantasRaizes from '../../../../components/simulacoes/QuantasRaizes'
 import LucroMaximo from '../../../../components/simulacoes/LucroMaximo'
 import TresFormas from '../../../../components/simulacoes/TresFormas'
+import SinalDaParabola from '../../../../components/simulacoes/SinalDaParabola'
 
 {/* Fatos conferidos na Wikipedia em inglês (Quadratic function, Parabola e Projectile motion), listadas no meta.ts. A página de movimento de projéteis traz aviso de revisão pendente, então só usamos o que é conhecido e conferido por cálculo (g arredondado para 10 m/s² nas contas). O modelo de lucro é de exemplo; a fórmula de Bhaskara e a relação entre soma e produto das raízes são conteúdo geral da BNCC, conferidos por cálculo. */}
 
@@ -316,6 +317,43 @@ Para saber **quando a bola chega ao chão**, resolva h(t) = 0. Se h(t) = -5t² +
 
 <Exercicio enunciado="Em h(t) = -5t² + 20t, quanto tempo (s) a bola fica no ar? (número)" resposta="4" dica="Raiz diferente de zero." resolucao="4 s." />
 
+## Imagem, estudo do sinal e inequações do 2º grau
+
+O **vértice** decide a <Termo cor="verde">imagem</Termo>: se a parábola abre para cima (a &gt; 0), o menor valor é o y do vértice, e a imagem é **y ≥ yᵥ**. Se abre para baixo (a &lt; 0), a imagem é **y ≤ yᵥ**. O yᵥ pode ser calculado como f(xᵥ) ou pela fórmula yᵥ = −Δ ÷ (4a).
+
+O **estudo do sinal** diz onde a função é positiva ou negativa. Basta saber duas coisas: **as raízes** (onde a curva cruza o eixo) e **a concavidade** (para onde ela abre).
+
+<SinalDaParabola />
+
+<Brincando titulo="Sinal da parábola: o sorriso e a ponte">
+
+Com a &gt; 0, a parábola é um **sorriso**: as pontas ficam para cima e só o meio afunda. Então ela é **negativa entre as raízes** (a parte afundada) e **positiva fora delas** (as pontas).
+
+Com a &lt; 0, ela é uma **ponte**: o meio fica alto e as pontas descem. Aí é **positiva entre as raízes** e **negativa fora**. Se não há raízes, o sorriso flutua inteiro acima do eixo (sempre positivo) e a ponte fica toda embaixo (sempre negativa).
+
+</Brincando>
+
+<ExemploResolvido titulo="Imagem de f(x) = x² − 4x + 1">
+  <Passo>xᵥ = −b ÷ (2a) = 4 ÷ 2 = 2.</Passo>
+  <Passo>yᵥ = f(2) = 4 − 8 + 1 = **−3**. (Pela fórmula: Δ = 16 − 4 = 12, e −12 ÷ 4 = −3.)</Passo>
+  <Passo>Como a = 1 &gt; 0, a parábola abre para cima: a imagem é **y ≥ −3**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Três inequações do 2º grau">
+  <Passo>**x² − 5x + 6 &lt; 0**: raízes 2 e 3, a &gt; 0 (sorriso). Negativa entre as raízes: **2 &lt; x &lt; 3**.</Passo>
+  <Passo>**x² − 4 ≥ 0**: raízes −2 e 2, a &gt; 0. Positiva (ou zero) fora: **x ≤ −2 ou x ≥ 2**.</Passo>
+  <Passo>**−x² + 2x + 3 &gt; 0**: raízes −1 e 3, a &lt; 0 (ponte). Positiva entre as raízes: **−1 &lt; x &lt; 3**.</Passo>
+  <Passo>**x² + 1 &gt; 0**: Δ = −4, sem raízes, a &gt; 0. Vale para **todo x**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o menor valor da imagem de f(x) = x² − 6x + 5?" resposta="-4" dica="xᵥ = 3." resolucao="f(3) = 9 − 18 + 5 = −4. A imagem é y ≥ −4." />
+
+<Exercicio enunciado="Quantos números inteiros satisfazem x² − 7x + 10 &lt; 0?" resposta="2" dica="Raízes 2 e 5; negativo entre elas." resolucao="2 &lt; x &lt; 5: os inteiros 3 e 4." />
+
+<Exercicio enunciado="Qual o maior valor da imagem de f(x) = −x² + 4x?" resposta="4" dica="a &lt; 0: o vértice é o ponto mais alto." resolucao="xᵥ = 2 e f(2) = −4 + 8 = 4. A imagem é y ≤ 4." />
+
+<Exercicio enunciado="Quantos números inteiros NÃO satisfazem x² − 9 &gt; 0?" resposta="7" dica="x² − 9 &gt; 0 vale fora de −3 e 3." resolucao="Não satisfazem os x de −3 a 3 (inclusive): −3, −2, −1, 0, 1, 2, 3. São 7." />
+
 </Etapa>
 
 <Etapa id="desafio">
@@ -392,6 +430,18 @@ Para saber **quando a bola chega ao chão**, resolva h(t) = 0. Se h(t) = -5t² +
     opcoes: ['A parábola reflete o que chega paralelo ao eixo para o foco (e vice-versa)', 'Porque é mais bonita', 'Porque é mais barata'],
     correta: 0,
     explicacao: 'É a propriedade refletora da parábola, usada em antenas, microfones e refletores de faróis.',
+  },
+  {
+    enunciado: 'Para f(x) = x² − 5x + 6 (raízes 2 e 3), onde f(x) é negativa?',
+    opcoes: ['Para x < 2 ou x > 3', 'Para 2 < x < 3', 'Nunca'],
+    correta: 1,
+    explicacao: 'Com a > 0 a parábola é um sorriso: negativa só entre as raízes.',
+  },
+  {
+    enunciado: 'Qual a imagem de f(x) = −x² + 2x + 3?',
+    opcoes: ['y ≤ 4', 'y ≥ 4', 'todos os reais'],
+    correta: 0,
+    explicacao: 'xᵥ = 1 e f(1) = 4. Como a < 0, o vértice é o ponto mais alto: y ≤ 4.',
   },
 ]} />
 

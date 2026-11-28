@@ -13,6 +13,7 @@ const meta: MetaCapsula = {
   conexoes: ['progressoes', 'amortizacao', 'porcentagem'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Present value (valor presente), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Present_value' },
     { titulo: 'Interest, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Interest' },
     { titulo: 'Compound interest, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Compound_interest' },
     { titulo: 'Time value of money, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Time_value_of_money' },

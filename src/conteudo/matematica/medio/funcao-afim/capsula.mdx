@@ -314,6 +314,43 @@ Quando b = 0, f(x) = ax: a reta passa pela **origem**, e a função é **linear*
 
 <Exercicio enunciado="As retas y = 2x + 1 e y = 2x + 7 se cruzam? (sim ou nao)" resposta="nao" dica="Mesma inclinação." resolucao="Não: são paralelas, porque têm o mesmo a." />
 
+## Inequações do 1º grau e o gráfico
+
+Uma <Termo cor="amarelo">inequação</Termo> pergunta **para quais x** a função fica acima (ou abaixo) de zero. Com o gráfico da reta, a resposta aparece na hora: ache a raiz e veja de que lado a reta está acima do eixo x.
+
+Resolvendo na mão, as regras são as de uma equação, com um cuidado só: **ao multiplicar ou dividir por um número negativo, o sinal da desigualdade vira**.
+
+<Brincando titulo="Inequação: a balança desequilibrada">
+
+Uma equação é uma balança **equilibrada**; a inequação é uma balança **pendendo para um lado**. Você pode tirar ou pôr o mesmo peso dos dois pratos que ela continua pendendo para o mesmo lado.
+
+Mas multiplicar por um número negativo é como **virar a balança de cabeça para baixo**: o prato que estava mais pesado passa a ser o mais leve. Por isso o sinal troca de sentido.
+
+</Brincando>
+
+<ExemploResolvido titulo="Duas inequações">
+  <Passo>**3x − 6 &gt; 0**: 3x &gt; 6, então **x &gt; 2**. No gráfico de y = 3x − 6, a reta sobe e fica acima do eixo depois da raiz 2.</Passo>
+  <Passo>**−2x + 8 ≥ 0**: −2x ≥ −8. Dividindo por −2, o sinal vira: **x ≤ 4**.</Passo>
+  <Passo>Confira o segundo com x = 0: −2 · 0 + 8 = 8 ≥ 0. ✓ E com x = 5: −2 dá negativo, fora da resposta. ✓</Passo>
+</ExemploResolvido>
+
+### Inequações-produto e o quadro de sinais
+
+E se forem **duas** funções afins multiplicadas, como (x − 2)(x + 3) &gt; 0? Um produto é positivo quando os dois fatores têm **o mesmo sinal**. Monte um **quadro de sinais**: marque as raízes (2 e −3) numa reta e veja o sinal de cada fator em cada trecho.
+
+<ExemploResolvido titulo="Resolvendo (x − 2)(x + 3) &gt; 0">
+  <Passo>Raízes: x = 2 (do primeiro fator) e x = −3 (do segundo).</Passo>
+  <Passo>Para x &lt; −3: os dois fatores são negativos, o produto é **positivo**.</Passo>
+  <Passo>Entre −3 e 2: (x − 2) é negativo e (x + 3) é positivo, o produto é **negativo**.</Passo>
+  <Passo>Para x &gt; 2: os dois são positivos, o produto é **positivo**. Resposta: **x &lt; −3 ou x &gt; 2**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o menor número inteiro que satisfaz 5x − 12 &gt; 0?" resposta="3" dica="x &gt; 12/5 = 2,4." resolucao="x &gt; 2,4. O menor inteiro é 3." />
+
+<Exercicio enunciado="Qual o maior número inteiro que satisfaz −3x + 7 ≥ 1?" resposta="2" dica="−3x ≥ −6; o sinal vira ao dividir por −3." resolucao="x ≤ 2. O maior inteiro é 2." />
+
+<Exercicio enunciado="Quantos números inteiros satisfazem (x − 1)(x − 5) &lt; 0?" resposta="3" dica="O produto é negativo entre as raízes." resolucao="1 &lt; x &lt; 5: os inteiros 2, 3 e 4." />
+
 </Etapa>
 
 <Etapa id="desafio">
@@ -390,6 +427,12 @@ Quando b = 0, f(x) = ax: a reta passa pela **origem**, e a função é **linear*
     opcoes: ['René Descartes', 'Euler', 'Newton'],
     correta: 0,
     explicacao: 'O sistema cartesiano leva o nome de Descartes, que o publicou em 1637 (Fermat o descobriu à parte, sem publicar).',
+  },
+  {
+    enunciado: 'Resolvendo −4x + 8 > 0, qual a resposta?',
+    opcoes: ['x > 2', 'x < 2', 'x > −2'],
+    correta: 1,
+    explicacao: '−4x > −8. Dividindo por −4 o sinal vira: x < 2.',
   },
 ]} />
 

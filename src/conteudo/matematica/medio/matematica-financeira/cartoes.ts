@@ -18,6 +18,8 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'regra', frente: 'Por que R$ 100 hoje valem mais que R$ 100 daqui a um ano?', verso: 'Porque hoje podem render juros, e porque a inflação reduz o poder de compra do dinheiro parado.' },
   { tipo: 'conta', frente: 'Aportes de R$ 100 no fim de cada mês, a 10% ao mês, por 3 meses. Montante?', verso: 'M = 100·(1,1³ − 1) ÷ 0,1 = R$ 331 (é a soma de uma PG: 121 + 110 + 100).' },
   { tipo: 'regra', frente: 'O que é a regra dos 72?', verso: 'Aproximação: o tempo para dobrar um valor a juros compostos é 72 ÷ (taxa em % por período).' },
+  { tipo: 'regra', frente: 'Taxas equivalentes ao mês e ao ano?', verso: '(1 + anual) = (1 + mensal)¹². Ex.: 1% ao mês ≈ 12,68% ao ano.' },
+  { tipo: 'regra', frente: 'Fórmula do valor presente?', verso: 'VP = VF ÷ (1 + i)ⁿ: quanto um valor futuro vale hoje.' },
 ]
 
 export default cartoes

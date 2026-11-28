@@ -340,6 +340,50 @@ Por isso se fala em rendimento **real**: o que sobra depois de descontar a infla
 
 <Exercicio enunciado="Com inflação de 10% ao ano, quanto passa a custar em 1 ano o que hoje custa R$ 50? (em reais)" resposta="55" dica="Multiplique por 1,1." resolucao="50 × 1,1 = 55." />
 
+## Taxas equivalentes: mês ou ano?
+
+Uma taxa de **1% ao mês** não é 12% ao ano, porque os juros de cada mês rendem juros nos meses seguintes. Duas taxas são <Termo cor="azul">equivalentes</Termo> quando produzem o mesmo montante no mesmo tempo:
+
+<Formula>
+  <Linha>(1 + taxa anual) = (1 + taxa mensal)¹²</Linha>
+</Formula>
+
+<ExemploResolvido titulo="De mensal para anual e de anual para mensal">
+  <Passo>1% ao mês: 1,01¹² ≈ 1,1268. A taxa anual equivalente é **12,68%**, e não 12%.</Passo>
+  <Passo>2% ao mês: 1,02¹² ≈ 1,2682, ou seja, **26,82% ao ano**.</Passo>
+  <Passo>Ao contrário: 10% ao ano dá 1,1^(1/12) ≈ 1,00797 ao mês, ou seja, cerca de **0,80% ao mês**.</Passo>
+  <Passo>É por isso que juros "pequenos" ao mês, como os do cartão, viram juros enormes ao ano.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma aplicação rende 3% ao mês. Qual a taxa equivalente em 2 meses, em porcentagem? (duas casas decimais)" resposta="6,09" dica="1,03² = ?" resolucao="1,03² = 1,0609: 6,09% em 2 meses, e não 6%." />
+
+## Valor presente: trazer o dinheiro para hoje
+
+Receber R$ 1.000 **hoje** vale mais que receber R$ 1.000 **daqui a um ano**, porque o dinheiro de hoje pode render. Para comparar valores em datas diferentes, "trazemos" todos para hoje dividindo pelo fator de juros. Esse é o <Termo cor="verde">valor presente</Termo>:
+
+<Formula>
+  <Linha>valor presente = valor futuro ÷ (1 + i)ⁿ</Linha>
+</Formula>
+
+<Brincando titulo="Valor presente: a semente e a árvore">
+
+Dinheiro aplicado é como uma **semente**: plantada hoje, vira uma árvore maior daqui a um tempo. O valor futuro é a árvore; o valor presente é a pergunta "**que semente eu precisaria plantar hoje** para ter essa árvore lá na frente?".
+
+Por isso dividimos: andar para o futuro multiplica pelo crescimento, voltar para o presente divide por ele.
+
+</Brincando>
+
+<ExemploResolvido titulo="À vista ou em duas vezes?">
+  <Passo>Um produto custa **R$ 1.000 à vista** ou **2 parcelas de R$ 550** (em 30 e 60 dias). Seu dinheiro rende **5% ao mês**.</Passo>
+  <Passo>Valor presente da 1ª parcela: 550 ÷ 1,05 ≈ 523,81. Da 2ª: 550 ÷ 1,05² ≈ 498,87.</Passo>
+  <Passo>Soma: ≈ **R$ 1.022,68**, mais que os R$ 1.000 à vista.</Passo>
+  <Passo>Mesmo rendendo 5% ao mês, parcelar sai mais caro: vale **pagar à vista**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto você precisa aplicar hoje, a 10% ao ano, para ter R$ 1.210 daqui a 2 anos? (em reais)" resposta="1000" dica="1.210 ÷ 1,1²." resolucao="1.210 ÷ 1,21 = R$ 1.000." />
+
+<Exercicio enunciado="Uma dívida de R$ 2.000 vence em 1 ano. Com juros de 25% ao ano, qual o valor presente dela, em reais?" resposta="1600" dica="2.000 ÷ 1,25." resolucao="2.000 ÷ 1,25 = R$ 1.600." />
+
 ## Erros comuns
 
 - **Somar porcentagens** de períodos seguidos. As taxas se multiplicam: 10% três vezes dá 33,1%.

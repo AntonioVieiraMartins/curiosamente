@@ -18,6 +18,8 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'conta', frente: 'Uma bola segue h(t) = -5t² + 20t. Quando volta ao chão e qual é a altura máxima?', verso: 'Raízes t = 0 e t = 4. O vértice fica em t = 2 e h(2) = 20 m. Sobe 2 s e desce 2 s.' },
   { tipo: 'história', frente: 'Quem deu o nome parábola e o que Galileu mostrou em 1638?', verso: 'Apolônio deu o nome (séc. 3 a.C.). Galileu mostrou que a trajetória de um projétil é uma parábola (movimento composto).' },
   { tipo: 'história', frente: 'Por que Newton usou um espelho esférico no telescópio em 1668?', verso: 'Porque espelhos parabólicos eram difíceis de fabricar. A propriedade refletora da parábola explica antenas parabólicas e faróis.' },
+  { tipo: 'regra', frente: 'Estudo do sinal da quadrática com duas raízes?', verso: 'a > 0: negativa entre as raízes, positiva fora. a < 0: positiva entre as raízes, negativa fora.' },
+  { tipo: 'regra', frente: 'Imagem da função quadrática?', verso: 'a > 0: y ≥ yᵥ. a < 0: y ≤ yᵥ. yᵥ = f(xᵥ) = −Δ ÷ (4a).' },
 ]
 
 export default cartoes

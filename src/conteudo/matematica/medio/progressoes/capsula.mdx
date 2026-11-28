@@ -380,6 +380,34 @@ A PG engana porque é lenta no início e explosiva no fim. Quando a conta aparec
 
 <Exercicio enunciado="Quantos grãos de arroz há na casa 11 do tabuleiro (1 na casa 1, dobrando a cada casa)?" resposta="1024" dica="Casa n tem 2 elevado a n − 1." resolucao="2¹⁰ = 1.024 grãos." />
 
+## Interpolar: preencher os termos do meio
+
+**Interpolar** é inserir termos entre dois números dados para formar uma PA ou uma PG. A chave é contar quantos termos a sequência terá **no total** e usar o termo geral para achar a razão.
+
+<Brincando titulo="Interpolar: os degraus de uma escada">
+
+Você sabe a altura do primeiro degrau e a do último, e quer colocar alguns degraus no meio. Numa **PA**, todos os degraus têm a mesma altura: basta dividir o desnível total pelo número de "pulos". Numa **PG**, cada degrau multiplica a altura pelo mesmo fator, como uma escada que vai ficando mais íngreme.
+
+Atenção para contar os **pulos**, e não os degraus: com 4 degraus no meio, são 5 pulos do primeiro ao último.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quatro meios aritméticos entre 3 e 23">
+  <Passo>A PA terá 4 + 2 = **6 termos**: a₁ = 3 e a₆ = 23.</Passo>
+  <Passo>a₆ = a₁ + 5r: 23 = 3 + 5r, então **r = 4**.</Passo>
+  <Passo>A PA é **3, 7, 11, 15, 19, 23**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Dois meios geométricos entre 3 e 81">
+  <Passo>A PG terá 4 termos: a₁ = 3 e a₄ = 81.</Passo>
+  <Passo>a₄ = a₁ · q³: 81 = 3q³, então q³ = 27 e **q = 3**.</Passo>
+  <Passo>A PG é **3, 9, 27, 81**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Inserindo 3 meios aritméticos entre 10 e 30, qual é a razão da PA?" resposta="5" dica="São 5 termos e 4 pulos." resolucao="30 = 10 + 4r, então r = 5: 10, 15, 20, 25, 30." />
+
+<Exercicio enunciado="Inserindo 3 meios geométricos (positivos) entre 2 e 162, qual é a razão da PG?" resposta="3" dica="162 = 2 · q⁴." resolucao="q⁴ = 81, então q = 3: 2, 6, 18, 54, 162." />
+
 ## Erros comuns
 
 - **Usar n em vez de n − 1** no termo geral. Para o 10º termo, são 9 passos.

@@ -18,6 +18,8 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'conta', frente: 'Triângulo (0,0), (4,0), (0,3): qual a área?', verso: '|0 + 4 · 3 + 0| ÷ 2 = 6.' },
   { tipo: 'história', frente: 'Quem publicou La Géométrie e quando?', verso: 'René Descartes, em 1637. Fermat chegou a ideias parecidas na mesma época.' },
   { tipo: 'por quê', frente: 'Por que o produto das inclinações perpendiculares é −1?', verso: 'Girar uma reta 90° troca subida e passo lateral e inverte um dos sinais: (a ÷ b) vira (−b ÷ a).' },
+  { tipo: 'regra', frente: 'Como achar centro e raio de x² + y² + Dx + Ey + F = 0?', verso: 'Complete os quadrados em x e em y até chegar em (x − a)² + (y − b)² = r².' },
+  { tipo: 'regra', frente: 'Posição de uma reta em relação a uma circunferência?', verso: 'Compare a distância d do centro à reta com o raio r: d < r secante, d = r tangente, d > r externa.' },
 ]
 
 export default cartoes
