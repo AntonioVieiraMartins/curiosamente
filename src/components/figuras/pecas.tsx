@@ -48,3 +48,31 @@ export function Rotulo({ x, y, texto, ancora = 'middle', ate }: { x: number; y: 
     </g>
   )
 }
+
+// Seta reta com ponta triangular (sem precisar de <marker>, que dá trabalho com cores do tema)
+export function Seta({ x1, y1, x2, y2, c = cor.texto, largura = 2 }: { x1: number; y1: number; x2: number; y2: number; c?: string; largura?: number }) {
+  const a = Math.atan2(y2 - y1, x2 - x1)
+  const t = 5 + largura * 1.5
+  const p1 = [x2 - t * Math.cos(a - 0.45), y2 - t * Math.sin(a - 0.45)]
+  const p2 = [x2 - t * Math.cos(a + 0.45), y2 - t * Math.sin(a + 0.45)]
+  return (
+    <g>
+      <line x1={x1} y1={y1} x2={x2 - (t - 1) * Math.cos(a)} y2={y2 - (t - 1) * Math.sin(a)} stroke={c} strokeWidth={largura} />
+      <polygon points={`${x2},${y2} ${p1[0]},${p1[1]} ${p2[0]},${p2[1]}`} fill={c} />
+    </g>
+  )
+}
+
+// Caixa arredondada com uma ou duas linhas de texto centralizadas
+export function Caixa({ x, y, w, h, linhas, borda = cor.azul, fundo = cor.superficie }: { x: number; y: number; w: number; h: number; linhas: string[]; borda?: string; fundo?: string }) {
+  const passo = 15
+  const y0 = y + h / 2 - ((linhas.length - 1) * passo) / 2 + 4
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={10} fill={fundo} stroke={borda} strokeWidth={2} />
+      {linhas.map((l, i) => (
+        <text key={l} x={x + w / 2} y={y0 + i * passo} fontSize={12} textAnchor="middle" fill={cor.texto}>{l}</text>
+      ))}
+    </g>
+  )
+}

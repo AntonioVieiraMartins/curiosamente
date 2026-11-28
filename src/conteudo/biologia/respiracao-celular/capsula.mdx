@@ -3,6 +3,8 @@ import ComOuSemOxigenio from '../../../components/simulacoes/ComOuSemOxigenio'
 import CicloDoATP from '../../../components/simulacoes/CicloDoATP'
 import UsinaMitocondria from '../../../components/simulacoes/UsinaMitocondria'
 import EsforcoEEnergia from '../../../components/simulacoes/EsforcoEEnergia'
+import EtapasRespiracao from '../../../components/figuras/EtapasRespiracao'
+import Mitocondria from '../../../components/figuras/Mitocondria'
 
 {/* Fatos históricos conferidos na Wikipedia em inglês (Cellular respiration, Adenosine triphosphate, Glycolysis, Citric acid cycle, Fermentation, Mitochondrion, Antoine Lavoisier, Hans Adolf Krebs), listadas no meta.ts. */}
 
@@ -169,6 +171,10 @@ A ligação entre o segundo e o terceiro fosfato do ATP é "tensa", como uma mol
 
 A respiração aeróbia tem **três etapas**, cada uma num lugar:
 
+<Figura legenda="As três etapas, em ordem, com o lugar onde cada uma acontece e o que entra e sai.">
+  <EtapasRespiracao />
+</Figura>
+
 - **Glicólise** (no citoplasma): a glicose, de 6 carbonos, é cortada em **duas moléculas de piruvato**, de 3 carbonos cada. Não usa oxigênio. Rende **2 ATP** (saldo).
 - **Ciclo de Krebs** (na matriz da mitocôndria): o piruvato é "desmontado" e todo o carbono sai como **CO₂**. Rende **2 ATP** e, principalmente, muitas moléculas carregadoras de energia.
 - **Cadeia respiratória** (na membrana interna da mitocôndria): as moléculas carregadoras entregam a energia numa fila de proteínas. O **oxigênio** recebe os elétrons no fim e vira **água**. Rende cerca de **26 ATP**.
@@ -196,6 +202,10 @@ Imagine uma usina de reciclagem de carros. Primeiro, um guindaste **corta o carr
 ## A mitocôndria: a usina por dentro
 
 A mitocôndria tem **duas membranas**. A de fora é lisa. A de dentro é **dobrada em cristas**, que aumentam a área, como pregas numa cortina. Entre as duas, há um espaço estreito. No meio, a **matriz**. A cadeia respiratória fica nas cristas, e o ciclo de Krebs, na matriz.
+
+<Figura legenda="A mitocôndria em corte. As dobras da membrana interna (cristas) aumentam o espaço para a produção de ATP.">
+  <Mitocondria />
+</Figura>
 
 <UsinaMitocondria />
 

@@ -3,6 +3,8 @@ import ArvoreDosBronquios from '../../../components/simulacoes/ArvoreDosBronquio
 import RapidaOuProfunda from '../../../components/simulacoes/RapidaOuProfunda'
 import AlturaEOxigenio from '../../../components/simulacoes/AlturaEOxigenio'
 import SegurarOFolego from '../../../components/simulacoes/SegurarOFolego'
+import Pulmoes from '../../../components/figuras/Pulmoes'
+import Alveolo from '../../../components/figuras/Alveolo'
 
 {/* Fatos conferidos na Wikipedia em inglês (Respiratory system, Breathing, Pulmonary alveolus, Lung, Thoracic diaphragm, Boyle's law, Hemoglobin, Iron lung, Atmospheric pressure), listadas no meta.ts. As curvas e valores das simulações (pressão com a altitude, CO₂ ao segurar o fôlego, espaço morto) são aproximações ilustrativas, e o texto avisa. */}
 
@@ -134,6 +136,10 @@ Volte ao palpite do começo: quanto oxigênio tem o ar que sai?
 
 Os pulmões ficam na **caixa torácica**, protegidos pelas **costelas**, e cada um é envolvido por uma membrana dupla, a **pleura**, com um líquido que reduz o atrito quando eles se movem. O **pulmão direito** tem **3 lobos**, e o **esquerdo** tem **2**, para deixar espaço para o coração.
 
+<Figura legenda="O caminho do ar: traqueia, dois brônquios e tubinhos cada vez mais finos dentro dos pulmões. O diafragma fica embaixo.">
+  <Pulmoes />
+</Figura>
+
 Cada brônquio se divide e se divide de novo, **cerca de 23 vezes**, até chegar aos **alvéolos**. É uma conta de **potências de 2**: depois de 1 divisão há 2 tubos, de 2 divisões há 4, e de 10 divisões há mais de mil. Um pulmão tem **de 300 a 500 milhões de alvéolos**.
 
 <ExemploResolvido titulo="A árvore que se divide">
@@ -152,6 +158,10 @@ Cada brônquio se divide e se divide de novo, **cerca de 23 vezes**, até chegar
 ## O alvéolo: onde a troca acontece
 
 Um alvéolo é um **saquinho minúsculo** de parede finíssima (menor que 1 micrômetro), **envolto por capilares**. O ar de um lado e o sangue do outro ficam separados por quase nada. A troca acontece por **difusão**: as moléculas se movem de onde há **mais** delas para onde há **menos**.
+
+<Figura legenda="No alvéolo, o oxigênio passa do ar para o sangue e o gás carbônico faz o caminho contrário.">
+  <Alveolo />
+</Figura>
 
 - O **oxigênio** é abundante no ar do alvéolo e pouco no sangue que chega, então ele **passa para o sangue**, onde se liga à **hemoglobina** das hemácias.
 - O **gás carbônico** é abundante no sangue que chega e pouco no ar do alvéolo, então ele **passa para o ar** e sai quando você expira.

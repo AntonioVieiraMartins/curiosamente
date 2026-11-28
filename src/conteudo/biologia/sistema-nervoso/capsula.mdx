@@ -3,6 +3,8 @@ import ArcoReflexo from '../../../components/simulacoes/ArcoReflexo'
 import LimiarDoNeuronio from '../../../components/simulacoes/LimiarDoNeuronio'
 import VelocidadeDoImpulso from '../../../components/simulacoes/VelocidadeDoImpulso'
 import MapaDoCerebro from '../../../components/simulacoes/MapaDoCerebro'
+import Neuronio from '../../../components/figuras/Neuronio'
+import Sinapse from '../../../components/figuras/Sinapse'
 
 {/* Fatos conferidos na Wikipedia em inglês (Nervous system, Neuron, Action potential, Myelin, Synapse, Reflex arc, Phineas Gage, Santiago Ramón y Cajal, Suzana Herculano-Houzel), listadas no meta.ts. Velocidades, voltagens e tempos das simulações são valores típicos e ilustrativos, e o texto avisa. */}
 
@@ -148,6 +150,10 @@ Se um cabo é cortado, aquela parte da cidade fica sem comunicação, mesmo com 
 
 Em repouso, o neurônio tem a parte de **dentro** da membrana **negativa** em relação à de **fora**: cerca de **−70 mV** (milivolts). Quando um estímulo chega e **passa de um limiar** (perto de −55 mV), canais da membrana se abrem. Entra **sódio**, a voltagem sobe até uns **+40 mV** e logo depois o **potássio** sai e a voltagem volta ao repouso. Esse pico rápido, de uns 1 a 2 milésimos de segundo, é o **potencial de ação**. Ele se propaga pelo axônio como uma **onda**.
 
+<Figura legenda="As partes de um neurônio. O sinal elétrico entra pelos dendritos, passa pelo corpo celular e corre pelo axônio até os terminais.">
+  <Neuronio />
+</Figura>
+
 A regra é **tudo ou nada**: se o estímulo é **fraco demais**, nada acontece. Se passa do limiar, o pico é **sempre o mesmo**, seja o estímulo forte ou muito forte. O que muda é **quantos picos por segundo**. Um estímulo mais forte, por exemplo, uma luz mais forte, dispara mais picos por segundo, e é assim que o cérebro sabe da **intensidade**.
 
 <LimiarDoNeuronio />
@@ -217,6 +223,10 @@ O cérebro é avisado **ao mesmo tempo**, mas a reação já ocorreu. Exemplos: 
 ## A sinapse e os neurotransmissores
 
 Cada neurônio faz **milhares de sinapses**. Lá, o primeiro neurônio libera **neurotransmissores**, que se encaixam em receptores do segundo, como uma **chave numa fechadura**. Alguns **excitam** (empurram o neurônio a disparar) e outros **inibem** (o seguram). Exemplos:
+
+<Figura legenda="Na sinapse, o neurônio que envia solta moléculas na fenda, e elas se encaixam nos receptores do neurônio que recebe.">
+  <Sinapse />
+</Figura>
 
 - **Acetilcolina:** manda os músculos se contraírem.
 - **Dopamina:** ligada ao movimento, à motivação e à sensação de recompensa. Na doença de **Parkinson**, os neurônios que a fazem em uma região do cérebro morrem aos poucos.

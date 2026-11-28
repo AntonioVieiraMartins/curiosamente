@@ -3,6 +3,8 @@ import DebitoDoCoracao from '../../../components/simulacoes/DebitoDoCoracao'
 import FluxoNosVasos from '../../../components/simulacoes/FluxoNosVasos'
 import PressaoArterial from '../../../components/simulacoes/PressaoArterial'
 import TiposSanguineos from '../../../components/simulacoes/TiposSanguineos'
+import Coracao from '../../../components/figuras/Coracao'
+import CirculacaoDupla from '../../../components/figuras/CirculacaoDupla'
 
 {/* Fatos conferidos na Wikipedia em inglês (Circulatory system, Heart, William Harvey, Blood pressure, ABO blood group system, Blood, Capillary, Cardiac output, Christiaan Barnard), listadas no meta.ts. Áreas dos vasos, vazão e faixas de pressão das simulações são aproximações de livros de fisiologia, e o texto avisa. */}
 
@@ -136,6 +138,10 @@ Volte ao palpite do começo: quantas batidas por dia?
 
 O sangue entra no coração pelos **átrios** e sai pelos **ventrículos**. Cada lado tem dois "andares":
 
+<Figura legenda="O coração em esquema: o lado direito (azul) cuida do sangue com pouco oxigênio e o esquerdo (coral), do sangue com oxigênio.">
+  <Coracao />
+</Figura>
+
 - **Lado direito:** o **átrio direito** recebe o sangue pobre em oxigênio vindo do corpo (pelas **veias cavas**). O **ventrículo direito** o manda para os **pulmões**, pela **artéria pulmonar**.
 - **Lado esquerdo:** o **átrio esquerdo** recebe o sangue rico em oxigênio dos pulmões (pelas **veias pulmonares**). O **ventrículo esquerdo** o lança pela **aorta**, a maior artéria, para o corpo.
 
@@ -230,6 +236,10 @@ Um rio largo e rápido chega à foz e se **espalha em centenas de braços**, cad
 ## Pequena e grande circulação
 
 O sangue faz **dois circuitos**, e passa pelo coração duas vezes a cada volta completa. Por isso a nossa circulação é chamada de **dupla**. E o sangue com muito oxigênio não se mistura com o pobre em oxigênio: ela é **completa**.
+
+<Figura legenda="Dois circuitos, uma bomba: o coração manda o sangue aos pulmões e, depois, ao resto do corpo.">
+  <CirculacaoDupla />
+</Figura>
 
 - **Pequena circulação** (pulmonar): ventrículo direito → artéria pulmonar → **pulmões** (o sangue solta gás carbônico e pega oxigênio) → veias pulmonares → átrio esquerdo.
 - **Grande circulação** (sistêmica): ventrículo esquerdo → artéria aorta → **corpo todo** (o sangue entrega oxigênio e recolhe gás carbônico) → veias cavas → átrio direito.

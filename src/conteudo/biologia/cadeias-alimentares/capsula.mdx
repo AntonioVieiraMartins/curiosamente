@@ -3,6 +3,8 @@ import PiramideDeEnergia from '../../../components/simulacoes/PiramideDeEnergia'
 import TeiaERemocao from '../../../components/simulacoes/TeiaERemocao'
 import LobosEVegetacao from '../../../components/simulacoes/LobosEVegetacao'
 import Bioacumulacao from '../../../components/simulacoes/Bioacumulacao'
+import CadeiaAlimentar from '../../../components/figuras/CadeiaAlimentar'
+import PiramideDeEnergiaDesenho from '../../../components/figuras/PiramideDeEnergiaDesenho'
 
 {/* Fatos históricos conferidos na Wikipedia em inglês (Food chain, Food web, Trophic level, Ecological pyramid, Trophic cascade, Wolves in Yellowstone, Biomagnification, Silent Spring, Raymond Lindeman), listadas no meta.ts. A regra dos 10% é uma média aproximada. Os números das simulações são inventados. */}
 
@@ -134,6 +136,10 @@ Volte ao palpite do começo: o que acontece com o capim se os sapos sumirem?
 
 Os três papéis juntos fecham o circuito:
 
+<Figura legenda="Uma cadeia alimentar de cinco elos. A seta aponta de quem é comido para quem come.">
+  <CadeiaAlimentar />
+</Figura>
+
 - **Produtores** transformam luz em alimento. Sem eles, quase nada sobreviveria (no fundo do mar, perto de fontes quentes, alguns microrganismos fazem isso com a energia de substâncias químicas, num processo chamado **quimiossíntese**).
 - **Consumidores** são **herbívoros** (comem plantas), **carnívoros** (comem animais) e **onívoros** (comem os dois, como nós). Um **predador** caça uma **presa**.
 - **Decompositores** fecham o ciclo. Sem eles, os corpos se acumulariam, e os nutrientes ficariam presos nos restos. Eles os devolvem ao solo e à água. Há ainda os **detritívoros**, como minhocas e besouros, que comem restos e ajudam os fungos.
@@ -147,6 +153,10 @@ Num rio do Pantanal, por exemplo: o **capim** é comido pela **capivara**, e a c
 ## Pirâmides ecológicas
 
 Os biólogos desenham a ordem dos níveis em **pirâmides**, com os produtores na base. Há três tipos:
+
+<Figura legenda="Pirâmide de energia com números de exemplo: a cada andar, só cerca de um décimo da energia passa para o de cima.">
+  <PiramideDeEnergiaDesenho />
+</Figura>
 
 - **Pirâmide de números:** quantos indivíduos há em cada nível. Em geral, muitos produtores e poucos predadores. (Pode ser **invertida**: um só pé de árvore sustenta milhares de insetos.)
 - **Pirâmide de biomassa:** a massa total de seres vivos em cada nível.

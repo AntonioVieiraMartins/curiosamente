@@ -3,6 +3,7 @@ import PressaoNoMergulho from '../../../components/simulacoes/PressaoNoMergulho'
 import PrensaHidraulica from '../../../components/simulacoes/PrensaHidraulica'
 import EmpuxoNoBloco from '../../../components/simulacoes/EmpuxoNoBloco'
 import NavioDeAco from '../../../components/simulacoes/NavioDeAco'
+import FlutuaOuAfunda from '../../../components/figuras/FlutuaOuAfunda'
 
 {/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Pressure, Archimedes' principle, Pascal's law, Atmospheric pressure, Torricelli, Magdeburg hemispheres). Nos exemplos usamos g = 10 m/s²; nas simulações, 9,8. */}
 
@@ -247,6 +248,10 @@ Quando você entra na banheira, a água sobe: você ocupou o lugar de uma certa 
 ## Flutua ou afunda?
 
 Compare a **densidade** do corpo com a do líquido:
+
+<Figura legenda="Flutua quando o empuxo (E) iguala o peso (P). Afunda quando o peso é maior que o empuxo.">
+  <FlutuaOuAfunda />
+</Figura>
 
 - **Menor** que a do líquido: o corpo **flutua**, com uma fração submersa igual à razão das densidades.
 - **Maior**: afunda.
