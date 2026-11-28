@@ -4,6 +4,7 @@ import GraficoDeLinha from '../../../../components/simulacoes/GraficoDeLinha'
 import GraficoDePizza from '../../../../components/simulacoes/GraficoDePizza'
 import EixoQueEnganta from '../../../../components/simulacoes/EixoQueEnganta'
 import MediaModaMediana from '../../../../components/simulacoes/MediaModaMediana'
+import ChanceNoSaco from '../../../../components/simulacoes/ChanceNoSaco'
 
 {/* Fatos conferidos na Wikipedia em inglês (Bar chart e Misleading graph), listadas no meta.ts. A tabela de frequência, o gráfico de linhas e de setores e a média, a mediana e a moda são conteúdo escolar geral da BNCC, conferidos por cálculo. Os dados dos exemplos são inventados, para a conta. */}
 
@@ -268,6 +269,38 @@ Uma pequena **pesquisa** tem quatro passos: **1) perguntar** algo claro ("qual �
 <Exercicio enunciado="Entre 20 alunos, 8 vêm de ônibus. Quanto por cento são? (número)" resposta="40" dica="8 ÷ 20." resolucao="8 ÷ 20 = 0,4 = 40%." />
 
 <Exercicio enunciado="Entre 20 alunos, 6 vêm a pé. Quanto por cento são? (número)" resposta="30" dica="6 ÷ 20." resolucao="6 ÷ 20 = 0,3 = 30%." />
+
+## Chance: certo, possível ou impossível?
+
+Além de contar o que já aconteceu, a matemática ajuda a pensar no que **pode** acontecer. Antes de sortear alguma coisa, dá para dizer se um resultado é:
+
+- **Certo**: vai acontecer com certeza. Tirar uma bola azul de um saco que só tem bolas azuis.
+- **Impossível**: não pode acontecer. Tirar 7 num dado comum, que vai de 1 a 6.
+- **Possível**: pode acontecer ou não. Tirar 5 num dado.
+
+E entre os possíveis, uns são **mais prováveis** que outros. Num saco com 3 bolas azuis e 1 vermelha, sai azul com mais facilidade, porque há mais azuis lá dentro.
+
+<ChanceNoSaco />
+
+<ExemploResolvido titulo="Um saco com 5 bolinhas">
+  <Passo>No saco há 4 bolinhas verdes e 1 amarela. Pegamos uma sem olhar.</Passo>
+  <Passo>Sair verde é **possível** e **mais provável**: há 4 verdes contra 1 amarela.</Passo>
+  <Passo>Sair amarela é **possível**, mas **menos provável**.</Passo>
+  <Passo>Sair roxa é **impossível**: não há nenhuma roxa no saco. A chance de sair verde é de **4 em 5**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Lançando um dado">
+  <Passo>Um dado comum tem as faces 1, 2, 3, 4, 5 e 6.</Passo>
+  <Passo>Sair um número **menor que 7** é **certo**: todas as faces servem.</Passo>
+  <Passo>Sair um número **par** (2, 4 ou 6) tem **3 chances em 6**, a mesma chance de sair ímpar.</Passo>
+  <Passo>Sair o **6** tem só **1 chance em 6**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num saco há 2 bolinhas azuis e 6 vermelhas. Em quantas chances de 8 sai uma azul?" resposta="2" dica="Conte as azuis." resolucao="São 2 azuis num total de 8: 2 chances em 8." />
+
+<Exercicio enunciado="Num dado comum, quantas faces mostram um número maior que 4?" resposta="2" dica="Quais números passam de 4?" resolucao="O 5 e o 6: duas faces, ou 2 chances em 6." />
+
+<Exercicio enunciado="Uma roleta tem 10 partes iguais: 7 verdes e 3 brancas. Em quantas partes de 10 ela para no branco?" resposta="3" dica="Conte as partes brancas." resolucao="3 partes em 10: é menos provável que o verde (7 em 10)." />
 
 ## Erros comuns (e como fugir deles)
 

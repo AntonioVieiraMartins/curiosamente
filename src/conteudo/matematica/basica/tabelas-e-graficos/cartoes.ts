@@ -23,6 +23,7 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'conta', frente: 'Entre 20 alunos, 8 vêm de ônibus e 6 a pé. Quantos por cento cada?', verso: '8 ÷ 20 = 40% e 6 ÷ 20 = 30%.' },
   { tipo: 'história', frente: 'Quem inventou o gráfico de barras e o que veio antes?', verso: 'William Playfair, em O Atlas Comercial e Político (exportações e importações da Escócia). Cerca de 300 anos antes, diagramas de A Latitude das Formas já eram "proto gráficos de barras".' },
   { tipo: 'história', frente: 'Que livro de 1954 ensina como gráficos enganam?', verso: 'Como mentir com estatística, de Darrell Huff, o trabalho mais antigo citado sobre gráficos enganosos.' },
+  { tipo: 'definição', frente: 'O que é um resultado certo, possível e impossível?', verso: 'Certo: acontece com certeza. Impossível: não pode acontecer. Possível: pode acontecer ou não, e pode ser mais ou menos provável.' },
 ]
 
 export default cartoes

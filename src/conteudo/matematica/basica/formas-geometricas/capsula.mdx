@@ -240,6 +240,38 @@ Um **sólido geométrico** ocupa espaço. Os que têm só **faces planas** são 
 Nos **poliedros** vale uma relação muito bonita: **V − A + F = 2** (vértices menos arestas mais faces é sempre 2). No cubo: 8 − 12 + 6 = 2. Na pirâmide de base quadrada: 5 − 8 + 5 = 2. No prisma triangular: 6 − 9 + 5 = 2. Ela vale para os poliedros "comuns" (sem buracos) e é atribuída ao matemático **Leonhard Euler**, o mesmo que usou pela primeira vez a notação f(x). Você pode usá-la para **conferir** se contou direito: se a conta não der 2, falta ou sobra uma aresta, um vértice ou uma face.
 </Aprofundar>
 
+## Na malha quadriculada: localizar e mover
+
+Uma **malha quadriculada** é como o papel de caderno de matemática, cheio de quadradinhos iguais. Ela serve para **localizar** coisas e para **descrever caminhos**, como num mapa ou num jogo de tabuleiro.
+
+Para dizer onde algo está, usamos uma **letra para a coluna** e um **número para a linha**, como no jogo de batalha naval: "o tesouro está em C4". Para descrever um caminho, contamos quadradinhos e direções: "ande 3 para a direita e 2 para cima".
+
+<ExemploResolvido titulo="O caminho do robô">
+  <Passo>Um robô está na casa **B2** de uma malha. Ele recebe a ordem: "2 para a direita, 3 para cima".</Passo>
+  <Passo>Andando 2 colunas para a direita, sai da coluna B e chega na **D**.</Passo>
+  <Passo>Andando 3 linhas para cima, sai da linha 2 e chega na **5**.</Passo>
+  <Passo>O robô termina na casa **D5**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um robô está na linha 3 e anda 4 casas para cima. Em que linha ele termina?" resposta="7" dica="3 + 4." resolucao="3 + 4 = 7: ele termina na linha 7." />
+
+## Ampliar e reduzir figuras
+
+Numa malha, dá para desenhar uma figura **maior** ou **menor** sem mudar a forma dela: basta multiplicar ou dividir **todos os lados pelo mesmo número**. É o que acontece quando você amplia uma foto: tudo cresce junto, e a imagem não fica esticada.
+
+Se um lado da figura mede 2 quadradinhos e você **dobra** a figura, esse lado passa a medir 4. Os **ângulos** (as "pontas") continuam iguais.
+
+<ExemploResolvido titulo="Dobrando um retângulo">
+  <Passo>Um retângulo tem 3 quadradinhos de largura e 2 de altura.</Passo>
+  <Passo>Para **dobrar** o tamanho, multiplicamos os dois lados por 2: largura 6 e altura 4.</Passo>
+  <Passo>A forma continua a de um retângulo "deitado", só que maior.</Passo>
+  <Passo>Repare: o retângulo pequeno ocupa 6 quadradinhos, e o grande ocupa 24, ou seja, **4 vezes mais**. Dobrar os lados quadruplica a área.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um quadrado tem lado de 5 quadradinhos. Reduzindo a figura pela metade, quanto mede o lado novo? (pode usar vírgula)" resposta="2,5" dica="5 ÷ 2." resolucao="5 ÷ 2 = 2,5 quadradinhos." />
+
+<Exercicio enunciado="Um triângulo tem um lado de 4 quadradinhos. Triplicando a figura, quanto mede esse lado?" resposta="12" dica="4 × 3." resolucao="4 × 3 = 12 quadradinhos." />
+
 ## Formas no dia a dia
 
 <FormaDoObjeto />
