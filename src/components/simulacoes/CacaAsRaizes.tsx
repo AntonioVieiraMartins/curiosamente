@@ -27,7 +27,7 @@ const valor = (coef: number[], x: number) => coef.reduce((acc, c) => acc * x + c
 export default function CacaAsRaizes() {
   const [i, setI] = useState(0)
   const [testadas, setTestadas] = useState<number[]>([])
-  const { nome, coef, candidatas } = POLIS[i]
+  const { coef, candidatas } = POLIS[i]
   const ultima = testadas.length ? testadas[testadas.length - 1] : null
   const raizesAchadas = candidatas.filter((c) => testadas.includes(c.v) && Math.abs(valor(coef, c.v)) < 1e-9)
   const mudar = (k: number) => { setI(k); setTestadas([]) }
