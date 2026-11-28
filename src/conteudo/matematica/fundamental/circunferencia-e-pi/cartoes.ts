@@ -18,6 +18,8 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'história', frente: 'Quem prendeu o π entre 223/71 e 22/7?', verso: 'Arquimedes, por volta de 250 a.C., com polígonos de 96 lados.' },
   { tipo: 'história', frente: 'Quem deu a 355/113 como aproximação do π?', verso: 'Zu Chongzhi, na China, por volta do ano 480.' },
   { tipo: 'problema', frente: 'No experimento das agulhas de Buffon, qual a chance de cruzar (agulha do tamanho do espaçamento)?', verso: '2 ÷ π, cerca de 63,7%. Por isso π ≈ 2 × total ÷ cruzaram.' },
+  { tipo: 'regra', frente: 'Relação entre ângulo inscrito e ângulo central?', verso: 'No mesmo arco, o inscrito vale a metade do central. Inscrito num semicírculo: 90°.' },
+  { tipo: 'definição', frente: 'Reta secante, tangente e externa?', verso: 'Secante corta em 2 pontos (d < r), tangente encosta em 1 ponto (d = r) e é perpendicular ao raio, externa não toca (d > r).' },
 ]
 
 export default cartoes

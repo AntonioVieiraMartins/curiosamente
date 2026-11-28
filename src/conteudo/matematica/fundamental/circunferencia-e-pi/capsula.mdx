@@ -4,6 +4,7 @@ import FatiasDaPizza from '../../../../components/simulacoes/FatiasDaPizza'
 import PizzaGrandeOuDuas from '../../../../components/simulacoes/PizzaGrandeOuDuas'
 import ArcoESetor from '../../../../components/simulacoes/ArcoESetor'
 import AgulhasDeBuffon from '../../../../components/simulacoes/AgulhasDeBuffon'
+import AnguloInscrito from '../../../../components/simulacoes/AnguloInscrito'
 
 {/* Fatos históricos conferidos na Wikipedia em inglês (Pi, Approximations of π, Archimedes, Buffon's needle problem), listadas no meta.ts. */}
 
@@ -270,6 +271,58 @@ Então, em vez de decorar duas fórmulas novas, basta lembrar: **fração da fat
 <Exercicio enunciado="Use π = 3,14. Quanto mede o arco de 60° numa circunferência de raio 6 cm, em cm?" resposta="6,28" dica="60 ÷ 360 = 1/6 do comprimento total (2 × 3,14 × 6)." resolucao="Comprimento total = 37,68 cm. Um sexto: 6,28 cm." />
 
 <Exercicio enunciado="Use π = 3,14. Qual é a área de um semicírculo (180°) de raio 10 cm, em cm²?" resposta="157" dica="Metade da área do círculo (314)." resolucao="Metade de 314 = 157 cm²." />
+
+## Ângulo central e ângulo inscrito
+
+Dois ângulos "moram" numa circunferência. O <Termo cor="azul">ângulo central</Termo> tem o vértice **no centro**; o <Termo cor="coral">ângulo inscrito</Termo> tem o vértice **em cima da circunferência**. Quando os dois "olham" para o mesmo arco, vale uma regra surpreendente:
+
+<Formula>
+  <Linha>ângulo inscrito = ângulo central ÷ 2</Linha>
+</Formula>
+
+E mais: o vértice do inscrito pode andar pela circunferência (sem entrar no arco) que o ângulo **não muda**.
+
+<AnguloInscrito />
+
+<Brincando titulo="Ângulo inscrito: o gol visto da arquibancada redonda">
+
+Imagine um estádio redondo e um gol preso na borda. Quem está **no centro do campo** vê o gol abrir um certo ângulo. Quem está **sentado na arquibancada**, na própria borda, vê o mesmo gol abrir **metade** desse ângulo, porque está mais longe.
+
+E o curioso: em qualquer cadeira da arquibancada (do lado de fora do gol), o ângulo de visão é o mesmo. Todos os torcedores da borda veem o gol "do mesmo tamanho".
+
+</Brincando>
+
+Um caso famoso: quando o arco é **meia circunferência** (o ângulo central é 180°, um diâmetro), o inscrito vale 180° ÷ 2 = **90°**. Todo triângulo desenhado com um lado no diâmetro e o terceiro vértice na circunferência é **retângulo**. Esse fato é atribuído a Tales.
+
+<ExemploResolvido titulo="Usando a regra da metade">
+  <Passo>Um ângulo central mede **110°**. O ângulo inscrito no mesmo arco mede 110° ÷ 2 = **55°**.</Passo>
+  <Passo>Ao contrário: um inscrito de **35°** "enxerga" um arco cujo central mede 35° × 2 = **70°**.</Passo>
+  <Passo>Um triângulo tem um lado igual ao diâmetro e o outro vértice na circunferência: o ângulo nesse vértice mede **90°**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um ângulo central mede 140°. Quanto mede um ângulo inscrito no mesmo arco? (em graus)" resposta="70" dica="Metade." resolucao="140 ÷ 2 = 70°." />
+
+<Exercicio enunciado="Um ângulo inscrito mede 42°. Quanto mede o ângulo central correspondente? (em graus)" resposta="84" dica="O dobro." resolucao="42 × 2 = 84°." />
+
+<Exercicio enunciado="Num triângulo inscrito, um lado é o diâmetro e outro ângulo mede 35°. Quanto mede o terceiro ângulo? (em graus)" resposta="55" dica="Um dos ângulos é 90°." resolucao="O ângulo oposto ao diâmetro mede 90°. 180 − 90 − 35 = 55°." />
+
+## Reta e circunferência: três posições
+
+Uma reta e uma circunferência podem se encontrar de três jeitos, comparando a **distância d** do centro até a reta com o **raio r**:
+
+- **Secante** (d &lt; r): a reta corta a circunferência em **dois** pontos.
+- **Tangente** (d = r): a reta só **encosta** num ponto. Nesse ponto, ela é **perpendicular ao raio**.
+- **Externa** (d &gt; r): a reta passa longe, sem tocar.
+
+Uma roda de bicicleta no chão é o exemplo clássico de tangente: o chão encosta na roda num ponto só, e o raio que chega nesse ponto fica em pé, a 90° do chão.
+
+<ExemploResolvido titulo="A distância até a tangente">
+  <Passo>Uma circunferência tem raio **5 cm**. Uma reta passa a **3 cm** do centro: como 3 &lt; 5, ela é **secante**.</Passo>
+  <Passo>A corda que ela forma tem metade igual a √(5² − 3²) = √16 = 4 cm (Pitágoras com o raio). A corda inteira mede **8 cm**.</Passo>
+  <Passo>Se a reta passar a **5 cm** do centro, ela é **tangente**; a **7 cm**, é **externa**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma circunferência de raio 10 cm é cortada por uma reta que passa a 6 cm do centro. Quanto mede a corda formada, em cm?" resposta="16" dica="Metade da corda: √(10² − 6²)." resolucao="√(100 − 36) = 8; a corda inteira mede 16 cm." />
 
 ## O π: um número sem fim
 

@@ -17,6 +17,7 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'pegadinha', frente: 'Triângulo com lados 5, 13 e 12: quem é a hipotenusa?', verso: '13, o maior lado. Confere: 5² + 12² = 25 + 144 = 169 = 13².' },
   { tipo: 'história', frente: 'Quem já conhecia o teorema antes de Pitágoras?', verso: 'Os babilônios (tábua Plimpton 322, c. 1800 a.C.), os egípcios (Papiro de Berlim) e, na Índia, o Sulba Sutra. Na China ele se chama Gougu.' },
   { tipo: 'história', frente: 'Quem deu a mais antiga prova axiomática e o que se sabe de Pitágoras?', verso: 'Euclides, nos Elementos (Livro I, Proposição 47), por volta de 300 a.C. Pitágoras nasceu c. 570 a.C., mas nenhum texto grego dos cinco séculos seguintes lhe atribui explicitamente o teorema.' },
+  { tipo: 'regra', frente: 'Relações métricas no triângulo retângulo?', verso: 'h² = m·n, b² = a·m, c² = a·n e a·h = b·c (a: hipotenusa; m e n: projeções; h: altura).' },
 ]
 
 export default cartoes

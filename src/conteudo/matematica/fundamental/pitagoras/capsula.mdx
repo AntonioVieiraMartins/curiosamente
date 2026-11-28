@@ -328,6 +328,39 @@ No espaço, a diagonal de uma caixa com lados a, b e c vale √(a² + b² + c²)
 
 </Aprofundar>
 
+## As relações métricas do triângulo retângulo
+
+Trace, num triângulo retângulo, a **altura h** que sai do ângulo reto e cai na hipotenusa. Ela divide a hipotenusa **a** em dois pedaços, **m** e **n**, chamados **projeções** dos catetos **b** e **c**. Aparecem três triângulos retângulos **semelhantes** (o grande e os dois pequenos), e da semelhança saem as relações:
+
+<Formula>
+  <Linha>h² = m · n</Linha>
+  <Linha>b² = a · m  ·  c² = a · n</Linha>
+  <Linha>a · h = b · c</Linha>
+</Formula>
+
+Somando b² + c² = a·m + a·n = a·(m + n) = a · a = a². É o próprio Teorema de Pitágoras saindo de dentro das relações.
+
+<Brincando titulo="Relações métricas: três fotos do mesmo triângulo">
+
+A altura corta o triângulo grande em dois menores, e os três têm **a mesma forma**: são como a mesma foto impressa em três tamanhos diferentes. Por isso as medidas de um "conversam" com as dos outros por proporção.
+
+h² = m · n diz que a altura é a "média" entre os dois pedaços da hipotenusa: ela fica no meio do caminho, de um jeito multiplicativo. E a · h = b · c é só a área do triângulo contada de dois jeitos (base a com altura h, ou base b com altura c).
+
+</Brincando>
+
+<ExemploResolvido titulo="O triângulo 3, 4, 5 por dentro">
+  <Passo>Catetos b = 3 e c = 4, hipotenusa a = 5.</Passo>
+  <Passo>Altura: a · h = b · c dá 5h = 12, então **h = 2,4**.</Passo>
+  <Passo>Projeções: b² = a · m dá 9 = 5m, **m = 1,8**; e c² = a · n dá 16 = 5n, **n = 3,2**.</Passo>
+  <Passo>Confira: m + n = 5 = a, e h² = 2,4² = 5,76 = 1,8 × 3,2. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num triângulo retângulo, a altura relativa à hipotenusa divide a hipotenusa em pedaços de 4 cm e 9 cm. Quanto mede a altura, em cm?" resposta="6" dica="h² = m · n." resolucao="h² = 4 × 9 = 36, então h = 6 cm." />
+
+<Exercicio enunciado="Um triângulo retângulo tem catetos 6 e 8 e hipotenusa 10. Quanto mede a altura relativa à hipotenusa? (use vírgula)" resposta="4,8" dica="a · h = b · c." resolucao="10h = 48, então h = 4,8." />
+
+<Exercicio enunciado="Num triângulo retângulo de hipotenusa 25, a projeção de um cateto mede 9. Quanto mede esse cateto?" resposta="15" dica="b² = a · m." resolucao="b² = 25 × 9 = 225, então b = 15." />
+
 ## Erros comuns
 
 - **Somar os lados** em vez dos quadrados: a + b = c está errado.

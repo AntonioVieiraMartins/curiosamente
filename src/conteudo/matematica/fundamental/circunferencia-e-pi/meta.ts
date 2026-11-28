@@ -13,6 +13,7 @@ const meta: MetaCapsula = {
   conexoes: ['areas-e-perimetros', 'volume', 'trigonometria'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Inscribed angle (ângulo inscrito), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Inscribed_angle' },
     { titulo: 'Pi, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Pi' },
     { titulo: 'Approximations of π (papiro de Rhind, Zu Chongzhi), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Approximations_of_%CF%80' },
     { titulo: 'Archimedes (aproximação do π com polígonos de 96 lados), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Archimedes' },

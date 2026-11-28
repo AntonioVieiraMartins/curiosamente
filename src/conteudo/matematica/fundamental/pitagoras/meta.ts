@@ -13,6 +13,7 @@ const meta: MetaCapsula = {
   conexoes: ['plano-cartesiano', 'angulos', 'equacoes-1-grau', 'geometria-analitica'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Geometric mean theorem (relações métricas), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Geometric_mean_theorem' },
     { titulo: 'Pythagorean theorem (Plimpton 322, Baudhayana, Zhoubi Suanjing, Euclides, Garfield, recíproco), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Pythagorean_theorem' },
     { titulo: 'Pythagorean triple (fórmula de Euclides, ternos primitivos), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Pythagorean_triple' },
     { titulo: 'Base Nacional Comum Curricular (BNCC), Matemática, anos finais', url: 'http://basenacionalcomum.mec.gov.br/abase/#fundamental/matematica' },
