@@ -72,6 +72,11 @@ A estrutura permite adicionar áreas novas sem refazer nada: crie a linha em `li
      - Título no formato "tema: a cena" (ex.: "Dois lados: dois escavadores num túnel"). Textos curtos, e a cena precisa ser **fiel à matemática** (confira a conta).
      - Sem XP, não é obrigatória. Todas as cápsulas novas devem ter; as antigas ganham aos poucos (já têm: Limites e toda a linha Fundamental, todo o Médio e toda a Computação; a Básica não precisa, a pedido do dono).
    - **Aprofundar é só o que passa do necessário** (pedido do dono): definições, regras, métodos, exemplos e exercícios do assunto ficam no texto normal, com título `##`/`###`. Só vão para `<Aprofundar>` provas, "por que funciona", curiosidades, história extra e variações avançadas. Nunca empilhe várias caixas no começo do Conteúdo.
+   - **Figuras** (pedido do dono, regra para toda cápsula nova): tudo o que a pessoa teria de imaginar (a forma de uma célula, as partes de um órgão, as etapas de um processo, um aparelho, um átomo) ganha um desenho com `<Figura legenda="…">`, logo abaixo do texto que descreve aquilo. Regras:
+     - Desenho em SVG num arquivo próprio em `src/components/figuras/`, só com cores do tema (`cor` de `figuras/pecas.tsx`), sem hex.
+     - Rótulos legíveis (fonte 12 ou mais no `viewBox`) e sem encostar uns nos outros; conferir no navegador em 375 px e 1280 px.
+     - O `aria-label` do SVG e a legenda descrevem o que o desenho mostra; o desenho precisa ser fiel à ciência (escala, número de partes, ordem das etapas).
+     - Não entra em gráficos ou contas que já têm simulação; é para estruturas e processos visuais.
    - **Sempre bastante conteúdo** (pedido do dono, repetido): nunca entregue uma cápsula "básica" ou "por cima". Se a contagem ficar abaixo da régua, complete antes de mostrar. Vale para toda cápsula nova, de qualquer linha (Básica, Fundamental, Médio e Computação).
 
 ## Estrutura de uma cápsula
