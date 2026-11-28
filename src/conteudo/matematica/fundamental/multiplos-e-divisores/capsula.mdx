@@ -190,6 +190,11 @@ Um número **a** é múltiplo de **b** quando a = b × k, com k inteiro. Dizemos
 Sobre números inteiros positivos: o menor múltiplo de b é o próprio b; já os divisores de b nunca passam de b.
 
 
+### Decomposição em fatores primos
+Todo número maior que 1 pode ser escrito como um produto de números primos, e esse jeito é **único** (fora a ordem). É como o "RG" do número.
+
+Para decompor, divida repetidamente pelo menor primo que divide:
+
 <Brincando titulo="Fatores primos: desmontar o número como um brinquedo de blocos">
 
 Todo número composto é como um **brinquedo montado** com blocos que não se quebram mais: os **primos**. Desmontar é descobrir quais blocos foram usados.
@@ -199,11 +204,6 @@ Pegue o 60. Ele quebra em 6 × 10. O 6 quebra em 2 × 3, e o 10 quebra em 2 × 5
 Qualquer caminho de desmontar chega **aos mesmos blocos**, como um brinquedo que sempre tem as mesmas peças. E com os blocos na mão, dá para achar o MMC e o MDC olhando o que dois números têm em comum.
 
 </Brincando>
-
-### Decomposição em fatores primos
-Todo número maior que 1 pode ser escrito como um produto de números primos, e esse jeito é **único** (fora a ordem). É como o "RG" do número.
-
-Para decompor, divida repetidamente pelo menor primo que divide:
 
 <ExemploResolvido titulo="Decomponha 60 em fatores primos.">
   <Passo>60 ÷ 2 = 30. Guardamos o 2.</Passo>
@@ -230,7 +230,7 @@ Exemplo com 12 = 2² × 3 e 18 = 2 × 3². O MDC fica 2¹ × 3¹ = **6**. O MMC 
 <Exercicio enunciado="Quantos divisores tem 36 = 2² × 3²? (Dica: some 1 a cada expoente e multiplique.)" resposta="9" dica="(2 + 1) × (2 + 1)." resolucao="Cada divisor usa o 2 de 0 a 2 vezes (3 opções) e o 3 de 0 a 2 vezes (3 opções): 3 × 3 = 9 divisores." />
 
 
-<Aprofundar titulo="Uma relação bonita">
+### Uma relação bonita
 
 Para dois números positivos, vale sempre:
 
@@ -242,7 +242,6 @@ Teste com 12 e 18: MDC = 6 e MMC = 36, e 6 × 36 = 216 = 12 × 18. Dá para acha
 
 <Exercicio enunciado="O MDC de 8 e 12 é 4. Qual é o MMC de 8 e 12?" resposta="24" dica="MMC = (8 × 12) ÷ MDC." resolucao="8 × 12 = 96. 96 ÷ 4 = 24." />
 
-</Aprofundar>
 
 ### Engrenagens
 
@@ -254,6 +253,10 @@ Duas rodas dentadas encaixadas só voltam à posição inicial, com os dois dent
 
 <Exercicio enunciado="Na mesma situação, quantas voltas dá a roda de 18 dentes?" resposta="2" dica="36 ÷ 18." resolucao="36 ÷ 18 = 2 voltas." />
 
+### O algoritmo de Euclides
+
+Para achar o MDC de dois números grandes, divida o maior pelo menor e olhe o **resto**. Troque: o menor passa a ser o maior, o resto passa a ser o menor. Repita até o resto ser zero. O último divisor é o MDC.
+
 <Brincando titulo="Euclides: cortar tábuas até não sobrar nada">
 
 Você tem uma tábua de **48 cm** e outra de **18 cm**, e quer cortar as duas em pedaços **iguais, os maiores possíveis**, sem sobra.
@@ -264,10 +267,6 @@ Quando a sobra zera, o último tamanho usado (**6 cm**) é o maior pedaço que c
 
 </Brincando>
 
-<Aprofundar titulo="O algoritmo de Euclides">
-
-Para achar o MDC de dois números grandes, divida o maior pelo menor e olhe o **resto**. Troque: o menor passa a ser o maior, o resto passa a ser o menor. Repita até o resto ser zero. O último divisor é o MDC.
-
 <ExemploResolvido titulo="MDC de 48 e 18 pelo método de Euclides">
   <Passo>48 ÷ 18 dá 2 e **resto 12**.</Passo>
   <Passo>Agora 18 ÷ 12 dá 1 e **resto 6**.</Passo>
@@ -276,7 +275,6 @@ Para achar o MDC de dois números grandes, divida o maior pelo menor e olhe o **
 
 Por que funciona? Quem divide 48 e 18 também divide o resto 12 (porque 12 = 48 − 2 × 18). Então a lista de divisores comuns não muda quando trocamos o par por (18, 12). E o par vai ficando cada vez menor. É o mesmo que cobrir o terreno de Euclides com quadrados.
 
-</Aprofundar>
 
 ### Somar frações
 
@@ -302,11 +300,10 @@ Já para o 4, basta olhar o final porque 100 é múltiplo de 4: tudo que está d
 
 </Aprofundar>
 
-<Aprofundar titulo="Números primos entre si">
+### Números primos entre si
 
 Dois números são **primos entre si** quando o único divisor comum é o 1, ou seja, MDC = 1. Eles não precisam ser primos: 8 e 15 não são primos, mas são primos entre si. Nesse caso, o MMC é o produto: MMC(8, 15) = 120.
 
-</Aprofundar>
 
 ## Erros comuns
 

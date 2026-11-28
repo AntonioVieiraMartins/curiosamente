@@ -152,14 +152,6 @@ No <Termo cor="coral">SAC</Termo>, a amortização é a **mesma todo mês**: A =
 
 Como o saldo cai V ÷ n por mês, os juros caem V·i ÷ n por mês, e a parcela também. As parcelas formam uma **progressão aritmética decrescente**, de razão −V·i ÷ n.
 
-<ExemploResolvido titulo="SAC: R$ 3.000, 10% ao mês, 3 parcelas">
-  <Passo>Amortização: 3.000 ÷ 3 = R$ 1.000 por mês.</Passo>
-  <Passo>Mês 1: juros 10% de 3.000 = 300. Parcela: 1.000 + 300 = **1.300**. Saldo: 2.000.</Passo>
-  <Passo>Mês 2: juros 10% de 2.000 = 200. Parcela: 1.200. Saldo: 1.000.</Passo>
-  <Passo>Mês 3: juros 10% de 1.000 = 100. Parcela: 1.100. Saldo: 0.</Passo>
-  <Passo>Total pago: 1.300 + 1.200 + 1.100 = **R$ 3.600**. Juros totais: R$ 600.</Passo>
-</ExemploResolvido>
-
 <Brincando titulo="SAC: pagar a mesma fatia de pizza">
 
 Você deve uma pizza de 12 fatias ao seu amigo, e combinam que você devolve 1 fatia por mês, mais uma "gorjeta" proporcional ao que ainda deve. No começo, você deve 12 fatias, então a gorjeta é grande. No fim, deve 1 fatia, então a gorjeta quase some.
@@ -167,6 +159,14 @@ Você deve uma pizza de 12 fatias ao seu amigo, e combinam que você devolve 1 f
 A parte fixa (1 fatia por mês) é a amortização. A gorjeta é o juro: cai porque a dívida cai. Por isso a parcela do SAC **diminui sempre**.
 
 </Brincando>
+
+<ExemploResolvido titulo="SAC: R$ 3.000, 10% ao mês, 3 parcelas">
+  <Passo>Amortização: 3.000 ÷ 3 = R$ 1.000 por mês.</Passo>
+  <Passo>Mês 1: juros 10% de 3.000 = 300. Parcela: 1.000 + 300 = **1.300**. Saldo: 2.000.</Passo>
+  <Passo>Mês 2: juros 10% de 2.000 = 200. Parcela: 1.200. Saldo: 1.000.</Passo>
+  <Passo>Mês 3: juros 10% de 1.000 = 100. Parcela: 1.100. Saldo: 0.</Passo>
+  <Passo>Total pago: 1.300 + 1.200 + 1.100 = **R$ 3.600**. Juros totais: R$ 600.</Passo>
+</ExemploResolvido>
 
 <Exercicio enunciado="No SAC de R$ 12.000 em 12 meses, quantos reais de amortização por mês?" resposta="1000" dica="V ÷ n." resolucao="12.000 ÷ 12 = 1.000." />
 
@@ -212,14 +212,6 @@ No <Termo cor="azul">Price</Termo>, as n parcelas são **iguais**. A conta para 
 
 O expoente negativo quer dizer "um dividido por (1 + i) elevado a n". Num financiamento, a parcela é constante, mas a composição muda: os **juros diminuem** e a **amortização cresce**, multiplicada por (1 + i) a cada mês.
 
-<ExemploResolvido titulo="Price: R$ 3.000, 10% ao mês, 3 parcelas">
-  <Passo>1,1⁻³ = 1 ÷ 1,331 ≈ 0,7513. Então 1 − 0,7513 = 0,2487.</Passo>
-  <Passo>Parcela: P = 3.000 × 0,10 ÷ 0,2487 ≈ **R$ 1.206,34**.</Passo>
-  <Passo>Mês 1: juros 300; amortiza 906,34; saldo 2.093,66.</Passo>
-  <Passo>Mês 2: juros 209,37; amortiza 996,98 (906,34 × 1,1); saldo 1.096,68.</Passo>
-  <Passo>Mês 3: juros 109,67; amortiza 1.096,68; saldo 0. Total pago ≈ R$ 3.619,03.</Passo>
-</ExemploResolvido>
-
 <Brincando titulo="Price: o passo igual na subida">
 
 Imagine caminhar numa subida cuja inclinação diminui aos poucos. Se você quer dar passos de **comprimento igual** (parcela fixa), no começo, com a subida íngreme (juros altos), quase todo o esforço é "vencer o terreno" e pouco avança o destino. Conforme a subida suaviza (juros menores), o mesmo passo avança mais.
@@ -227,6 +219,14 @@ Imagine caminhar numa subida cuja inclinação diminui aos poucos. Se você quer
 Por isso, no Price, a parcela é igual, mas **o quanto ela efetivamente amortiza cresce** com o tempo.
 
 </Brincando>
+
+<ExemploResolvido titulo="Price: R$ 3.000, 10% ao mês, 3 parcelas">
+  <Passo>1,1⁻³ = 1 ÷ 1,331 ≈ 0,7513. Então 1 − 0,7513 = 0,2487.</Passo>
+  <Passo>Parcela: P = 3.000 × 0,10 ÷ 0,2487 ≈ **R$ 1.206,34**.</Passo>
+  <Passo>Mês 1: juros 300; amortiza 906,34; saldo 2.093,66.</Passo>
+  <Passo>Mês 2: juros 209,37; amortiza 996,98 (906,34 × 1,1); saldo 1.096,68.</Passo>
+  <Passo>Mês 3: juros 109,67; amortiza 1.096,68; saldo 0. Total pago ≈ R$ 3.619,03.</Passo>
+</ExemploResolvido>
 
 <Exercicio enunciado="No Price, a 10% ao mês, a amortização do 1º mês foi R$ 1.000. Qual será a do 2º mês, em reais?" resposta="1100" dica="A amortização cresce multiplicada por 1,1." resolucao="1.000 × 1,1 = 1.100." />
 
@@ -252,13 +252,6 @@ Três diferenças que importam:
 
 <SaldoDevedorNoTempo />
 
-<ExemploResolvido titulo="Quanto de juros cada sistema cobra: R$ 12.000, 2% ao mês, 12 meses">
-  <Passo>SAC: juros totais = 0,02 × 12.000 × 13 ÷ 2 = R$ 1.560.</Passo>
-  <Passo>Price: parcela ≈ R$ 1.134,72, total ≈ 12 × 1.134,72 = R$ 13.616,58. Juros ≈ R$ 1.616,58.</Passo>
-  <Passo>A diferença é de cerca de R$ 57 a favor do SAC.</Passo>
-  <Passo>Mas a 1ª parcela do SAC é R$ 1.240, contra R$ 1.134,72 do Price.</Passo>
-</ExemploResolvido>
-
 <Brincando titulo="Qual escolher: o fôlego e a conta final">
 
 O Price é como correr uma maratona com **ritmo constante**: dá mais fôlego no começo, mas você demora mais para "diminuir a distância" e termina gastando mais energia no total. O SAC é como **largar forte** e ir aliviando: é mais pesado no início, mas você termina antes e gasta menos.
@@ -266,6 +259,13 @@ O Price é como correr uma maratona com **ritmo constante**: dá mais fôlego no
 Se seu orçamento aguenta a parcela inicial do SAC, ele sai mais barato. Se a parcela inicial precisa ser menor, o Price pode ser a saída, sabendo que o custo total será um pouco maior.
 
 </Brincando>
+
+<ExemploResolvido titulo="Quanto de juros cada sistema cobra: R$ 12.000, 2% ao mês, 12 meses">
+  <Passo>SAC: juros totais = 0,02 × 12.000 × 13 ÷ 2 = R$ 1.560.</Passo>
+  <Passo>Price: parcela ≈ R$ 1.134,72, total ≈ 12 × 1.134,72 = R$ 13.616,58. Juros ≈ R$ 1.616,58.</Passo>
+  <Passo>A diferença é de cerca de R$ 57 a favor do SAC.</Passo>
+  <Passo>Mas a 1ª parcela do SAC é R$ 1.240, contra R$ 1.134,72 do Price.</Passo>
+</ExemploResolvido>
 
 ## O prazo muda o custo
 

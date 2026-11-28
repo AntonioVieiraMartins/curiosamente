@@ -158,6 +158,16 @@ O número **b** é o fator: o que acontece com o valor a cada passo. Se **b > 1*
 
 Para modelar situações reais, use **x(t) = x₀ · bᵗ**: x₀ é o **valor inicial**, b o **fator por intervalo** e t o **número de intervalos**. Para um crescimento de **r% por período**, o fator é **b = 1 + r/100**. Para um **decaimento** de r%, b = 1 - r/100.
 
+<Brincando titulo="Expoente zero: descer a escada de volta ao começo">
+
+Pense numa escada onde cada degrau para **cima** multiplica por 2: 1, 2, 4, 8... O degrau 0 é o **começo**, antes de qualquer multiplicação. E o que você tem antes de multiplicar algo? Exatamente o valor inicial, que é 1.
+
+Outro jeito: descendo a escada, cada degrau **divide por 2**: 8, 4, 2, **1**. O degrau do zero cai em 1 porque 2 ÷ 2 = 1.
+
+É por isso que f(0) = 1 para qualquer base: no instante zero, nada foi multiplicado ainda.
+
+</Brincando>
+
 <ExemploResolvido titulo="Juros compostos: R$ 1.000 a 10% ao ano">
   <Passo>x₀ = 1.000 e b = 1 + 10/100 = **1,1**.</Passo>
   <Passo>Depois de t anos: x(t) = 1.000 · 1,1ᵗ.</Passo>
@@ -171,16 +181,6 @@ Para modelar situações reais, use **x(t) = x₀ · bᵗ**: x₀ é o **valor i
 
 <Exercicio enunciado="Qual é o fator de crescimento de 20% por período? (decimal, com vírgula)" resposta="1,2" dica="1 + 20/100." resolucao="1,2." />
 
-<Brincando titulo="Expoente zero: descer a escada de volta ao começo">
-
-Pense numa escada onde cada degrau para **cima** multiplica por 2: 1, 2, 4, 8... O degrau 0 é o **começo**, antes de qualquer multiplicação. E o que você tem antes de multiplicar algo? Exatamente o valor inicial, que é 1.
-
-Outro jeito: descendo a escada, cada degrau **divide por 2**: 8, 4, 2, **1**. O degrau do zero cai em 1 porque 2 ÷ 2 = 1.
-
-É por isso que f(0) = 1 para qualquer base: no instante zero, nada foi multiplicado ainda.
-
-</Brincando>
-
 <Aprofundar titulo="Por que f(0) é sempre 1">
 Em bˣ, f(0) = b⁰ = 1 para qualquer base b não nula. Isso não é uma convenção arbitrária: vem da regra de que, ao multiplicar potências de mesma base, **somam-se os expoentes**: b³ · b⁰ = b³⁺⁰ = b³. Para isso funcionar, b⁰ tem que ser 1, o "elemento neutro" da multiplicação. Em x(t) = x₀ · bᵗ, isso significa: em t = 0, o valor é exatamente o **inicial** x₀. Perfeito para um modelo.
 </Aprofundar>
@@ -188,6 +188,16 @@ Em bˣ, f(0) = b⁰ = 1 para qualquer base b não nula. Isso não é uma conven�
 ## Somar contra dobrar
 
 A diferença entre **linear** e **exponencial** é a diferença entre **somar** e **multiplicar**. Na tabela: +10 por dia dá 10, 20, 30, 40, 50, 60... Dobrando a partir de 1: 1, 2, 4, 8, 16, 32, 64... No começo, o linear ganha. No **dia 6**, o exponencial já passou (64 contra 60) e nunca mais é alcançado.
+
+<Brincando titulo="Somar contra dobrar: a corrida da lebre e do dobrador">
+
+Dois corredores largam juntos. A **lebre** soma 10 metros por minuto. O **dobrador** anda 1 metro no primeiro minuto, 2 no segundo, 4 no terceiro e assim por diante.
+
+No começo a lebre ganha de longe: 10, 20, 30, enquanto o dobrador faz 1, 2, 4. Mas o dobrador **nunca para de dobrar**. No minuto 6, ele anda 32 metros, e a lebre só 10. Os passos dele crescem a cada minuto, enquanto os da lebre ficam parados.
+
+Por isso a exponencial sempre vence no fim: qualquer ritmo que **só soma** é alcançado e ultrapassado por quem **multiplica**.
+
+</Brincando>
 
 <ExemploResolvido titulo="Quem vence em 10 dias?">
   <Passo>Plano A (+10 por dia): em 10 dias, 10 · 10 = **100**.</Passo>
@@ -199,16 +209,6 @@ A diferença entre **linear** e **exponencial** é a diferença entre **somar** 
 <Exercicio enunciado="Em 20 dias, quanto dá o plano A (+10 por dia)? (número)" resposta="200" dica="10 vezes 20." resolucao="200." />
 
 <Exercicio enunciado="Em quantos dias o plano B (dobra, começando em 1) passa do plano A (+10 por dia)? (número)" resposta="6" dica="64 contra 60." resolucao="No dia 6: 2⁶ = 64 e A = 60." />
-
-<Brincando titulo="Somar contra dobrar: a corrida da lebre e do dobrador">
-
-Dois corredores largam juntos. A **lebre** soma 10 metros por minuto. O **dobrador** anda 1 metro no primeiro minuto, 2 no segundo, 4 no terceiro e assim por diante.
-
-No começo a lebre ganha de longe: 10, 20, 30, enquanto o dobrador faz 1, 2, 4. Mas o dobrador **nunca para de dobrar**. No minuto 6, ele anda 32 metros, e a lebre só 10. Os passos dele crescem a cada minuto, enquanto os da lebre ficam parados.
-
-Por isso a exponencial sempre vence no fim: qualquer ritmo que **só soma** é alcançado e ultrapassado por quem **multiplica**.
-
-</Brincando>
 
 <Aprofundar titulo="Por que o exponencial sempre vence no fim">
 No longo prazo, o crescimento exponencial **ultrapassa** o linear e o polinomial. Intuição: no linear, o que você soma é **fixo**; no exponencial, o que você soma é uma **parte do que já tem**, e esse "já tem" não para de crescer. Dá para ver numa tabela de razão: no exponencial, y(t+1)/y(t) = b é **constante**; no linear (10, 20, 30, 40...), a razão y(t+1)/y(t) **diminui** com o tempo (20/10 = 2, 30/20 = 1,5, 40/30 ≈ 1,33...). Quando a razão constante é maior que 1, o exponencial vence todo mundo. Existem crescimentos **ainda mais rápidos** que o exponencial, como o fatorial.

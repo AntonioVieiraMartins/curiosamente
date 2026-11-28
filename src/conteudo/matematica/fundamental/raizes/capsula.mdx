@@ -125,6 +125,12 @@ Volte ao palpite do começo: dá para escrever √2 como fração?
 
 Sem calculadora, dá para estimar a raiz de um número **entre dois quadrados perfeitos**.
 
+<Brincando titulo="Estimar: a escada de quadrados">
+
+Imagine uma escada em que o **degrau n** fica na altura n². Os degraus são: 1, 4, 9, 16, 25, 36... Se você precisa achar a raiz de 20, olhe **entre quais degraus** o 20 está: entre o 4º (16) e o 5º (25). A raiz é a **posição do degrau**, e, como 20 está entre o 4º e o 5º, a raiz está entre 4 e 5. Quanto mais perto de um degrau, mais perto do número inteiro daquele degrau. Os degraus **se afastam** cada vez mais, então a conta de estimar fica mais "folgada" para números grandes.
+
+</Brincando>
+
 <ExemploResolvido titulo="Estimando √20">
   <Passo>Procure os quadrados perfeitos vizinhos: 16 = 4² e 25 = 5².</Passo>
   <Passo>20 fica entre 16 e 25, então √20 fica **entre 4 e 5**.</Passo>
@@ -139,12 +145,6 @@ Sem calculadora, dá para estimar a raiz de um número **entre dois quadrados pe
 <Exercicio enunciado="Um terreno quadrado tem área de 169 m². Quanto mede cada lado, em metros?" resposta="13" dica="Procure o número que vezes ele mesmo dá 169." resolucao="13 · 13 = 169, então o lado é 13 m." />
 
 <Exercicio enunciado="√30 está entre dois inteiros seguidos. Qual é o menor deles?" resposta="5" dica="25 = 5² e 36 = 6²." resolucao="25 é menor que 30, que é menor que 36. Então √30 fica entre 5 e 6, e o menor é 5." />
-
-<Brincando titulo="Estimar: a escada de quadrados">
-
-Imagine uma escada em que o **degrau n** fica na altura n². Os degraus são: 1, 4, 9, 16, 25, 36... Se você precisa achar a raiz de 20, olhe **entre quais degraus** o 20 está: entre o 4º (16) e o 5º (25). A raiz é a **posição do degrau**, e, como 20 está entre o 4º e o 5º, a raiz está entre 4 e 5. Quanto mais perto de um degrau, mais perto do número inteiro daquele degrau. Os degraus **se afastam** cada vez mais, então a conta de estimar fica mais "folgada" para números grandes.
-
-</Brincando>
 
 ## Raízes de decimais e frações
 
@@ -185,17 +185,23 @@ Cuidado! A regra do produto **não vale para a soma**. √(a + b) **não** é �
 
 Veja: √(9 + 16) = √25 = **5**. Mas √9 + √16 = 3 + 4 = **7**. Os valores são diferentes. O mesmo vale para a subtração. A raiz **não se distribui** sobre a soma, assim como o quadrado: (a + b)² também não é a² + b².
 
-<Exercicio enunciado="Quanto vale √(9 + 16)?" resposta="5" dica="Some primeiro, depois tire a raiz." resolucao="9 + 16 = 25, e √25 = 5. (E não 3 + 4 = 7.)" />
-
 <Brincando titulo="Raiz e soma: o desenho que não encaixa">
 
 Imagine dois quadrados, um de área 9 (lado 3) e outro de área 16 (lado 4). Se você juntar os **dois quadrados num só**, a área soma 25, e o lado do novo quadrado é 5. Mas, se alinhar os **lados** dos dois quadrados, o comprimento seria 3 + 4 = 7. Cinco **não é** sete. A raiz fala de **lados**, a soma dentro dela fala de **áreas**, e áreas e lados **não se somam do mesmo jeito**. É o teorema de Pitágoras escondido: 3² + 4² = 5².
 
 </Brincando>
 
+<Exercicio enunciado="Quanto vale √(9 + 16)?" resposta="5" dica="Some primeiro, depois tire a raiz." resolucao="9 + 16 = 25, e √25 = 5. (E não 3 + 4 = 7.)" />
+
 ## Simplificando raízes
 
 Uma raiz como √72 não é um quadrado perfeito, mas dá para **tirar parte dela** para fora. A ideia: encontrar o **maior quadrado perfeito que divide** o número, e usar a regra do produto.
+
+<Brincando titulo="Simplificar: tirar do saco">
+
+Pense na raiz como um **saco** de onde só sai quem **forma um par**. Dentro do saco de 72, estão os fatores 2 · 2 · 2 · 3 · 3. Cada **par igual** (2 e 2; 3 e 3) pode **sair do saco** como um único número (um 2 e um 3). Os que ficam **sem par** (um 2) permanecem dentro. Saem 2 e 3 (e 2 · 3 = 6), e fica √2 dentro. Resultado: 6√2. Dois iguais dentro viram um fora.
+
+</Brincando>
 
 <ExemploResolvido titulo="Simplificando √72">
   <Passo>Procure quadrados perfeitos que dividam 72: 4 divide (72 = 4 · 18), 9 divide (72 = 9 · 8), 36 divide (72 = 36 · 2). O **maior é 36**.</Passo>
@@ -211,12 +217,6 @@ Uma raiz como √72 não é um quadrado perfeito, mas dá para **tirar parte del
 <Exercicio enunciado="Simplificando, √72 = a√2. Qual é o valor de a?" resposta="6" dica="72 = 36 · 2." resolucao="√72 = √36 · √2 = 6√2, então a = 6." />
 
 <Exercicio enunciado="Simplificando, √12 = a√3. Qual é o valor de a?" resposta="2" dica="12 = 4 · 3." resolucao="√12 = √4 · √3 = 2√3, então a = 2." />
-
-<Brincando titulo="Simplificar: tirar do saco">
-
-Pense na raiz como um **saco** de onde só sai quem **forma um par**. Dentro do saco de 72, estão os fatores 2 · 2 · 2 · 3 · 3. Cada **par igual** (2 e 2; 3 e 3) pode **sair do saco** como um único número (um 2 e um 3). Os que ficam **sem par** (um 2) permanecem dentro. Saem 2 e 3 (e 2 · 3 = 6), e fica √2 dentro. Resultado: 6√2. Dois iguais dentro viram um fora.
-
-</Brincando>
 
 ## Raiz cúbica e outras raízes
 
@@ -352,12 +352,6 @@ O número √2 vale cerca de **1,41421356...**, com casas decimais que **nunca t
 <Exercicio enunciado="Pelo método dos babilônios para √2, com o chute x = 2, quanto dá a nova estimativa (x + 2 ÷ x) ÷ 2?" resposta="1,5" dica="2 ÷ 2 = 1, depois (2 + 1) ÷ 2." resolucao="2 ÷ 2 = 1, e (2 + 1) ÷ 2 = 1,5." />
 
 <Exercicio enunciado="Arredondando √2 para duas casas decimais, quanto dá?" resposta="1,41" dica="√2 vale cerca de 1,41421." resolucao="1,41421... arredondado para duas casas é 1,41." />
-
-<Aprofundar titulo="Raiz como potência de expoente fracionário">
-
-As regras de potência dão um jeito novo de escrever raízes. Como (a^(1/2))² = a^(1/2 · 2) = a¹ = a, o número a elevado a **1/2** é a raiz quadrada de a. Do mesmo modo, a elevado a **1/3** é a raiz cúbica, e a elevado a **1/n** é a raiz de índice n. Assim, 9 elevado a 1/2 = 3 e 8 elevado a 1/3 = 2. A ideia permite estender as regras das potências às raízes, e é a base das funções exponenciais com expoente real, que você verá no Ensino Médio.
-
-</Aprofundar>
 
 <Aprofundar titulo="Por que √2 não é fração">
 

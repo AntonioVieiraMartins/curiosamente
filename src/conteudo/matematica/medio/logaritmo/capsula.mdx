@@ -206,6 +206,16 @@ A propriedade do **produto** é a que transformou a astronomia: **multiplicar vi
 
 <ProdutoViraSoma />
 
+<Brincando titulo="Produto vira soma: juntar filas de dobras">
+
+Um papel dobrado **3 vezes** fica com 8 camadas. Outro dobrado **4 vezes** fica com 16. Se você **empilhar** os dois, o total de camadas multiplica: 8 × 16 = 128, e isso equivale a um papel dobrado **3 + 4 = 7 vezes**.
+
+O logaritmo conta **as dobras**. Multiplicar os tamanhos é juntar as dobras, e juntar é **somar**. Por isso log₂ (8 × 16) = log₂ 8 + log₂ 16 = 3 + 4 = 7.
+
+É o truque das tabelas antigas: transformar uma multiplicação difícil numa soma fácil.
+
+</Brincando>
+
 <ExemploResolvido titulo="Multiplicando 8 × 16 pelos logaritmos (base 2)">
   <Passo>log₂ 8 = 3 e log₂ 16 = 4.</Passo>
   <Passo>Some: 3 + 4 = 7.</Passo>
@@ -238,16 +248,6 @@ Com só dois valores, **log 2 ≈ 0,301** e **log 3 ≈ 0,477** (na base 10), d�
 
 <Exercicio enunciado="Usando log 2 ≈ 0,301, quanto vale log 50? (Três casas decimais.)" resposta="1,699" dica="50 = 100 ÷ 2." resolucao="log 100 − log 2 ≈ 2 − 0,301 = 1,699." />
 
-<Brincando titulo="Produto vira soma: juntar filas de dobras">
-
-Um papel dobrado **3 vezes** fica com 8 camadas. Outro dobrado **4 vezes** fica com 16. Se você **empilhar** os dois, o total de camadas multiplica: 8 × 16 = 128, e isso equivale a um papel dobrado **3 + 4 = 7 vezes**.
-
-O logaritmo conta **as dobras**. Multiplicar os tamanhos é juntar as dobras, e juntar é **somar**. Por isso log₂ (8 × 16) = log₂ 8 + log₂ 16 = 3 + 4 = 7.
-
-É o truque das tabelas antigas: transformar uma multiplicação difícil numa soma fácil.
-
-</Brincando>
-
 <Aprofundar titulo="Por que o produto vira soma">
 Veja o porquê com potências de 2. Se x = 2ᵐ e y = 2ⁿ, então x · y = 2ᵐ · 2ⁿ = 2ᵐ⁺ⁿ, pois ao multiplicar potências de mesma base **somam-se os expoentes**. Pegando o logaritmo de base 2: log₂(x · y) = m + n = log₂ x + log₂ y. A propriedade do quociente segue de modo parecido (subtraem-se os expoentes), e a da potência também: (2ᵐ)ᵏ = 2ᵐᵏ. Tudo isso vale em qualquer base, e com expoentes que não são inteiros. Esse fato, "o logaritmo transforma a operação de multiplicar na operação de somar", é a essência do artifício de Napier.
 </Aprofundar>
@@ -279,6 +279,14 @@ A base do logaritmo importa, e há três bases comuns:
 
 Para trocar de base, existe uma fórmula: **log_b x = log_k x / log_k b**. Assim, dá para calcular qualquer log com uma calculadora que só tenha log₁₀ ou ln. Por exemplo, log₂ 1.000 = log₁₀ 1.000 / log₁₀ 2 = 3 / 0,301 ≈ **9,97**.
 
+<Brincando titulo="Mudança de base: trocar a moeda de uma conta">
+
+Um preço em dólares pode ser escrito em reais: basta dividir pela cotação. A mudança de base faz o mesmo com logaritmos. A calculadora só "fala" base 10; para obter um log na base 2, você converte: log₂ x = log x ÷ log 2.
+
+O log 2 é a "cotação" entre as duas bases. Ele diz quantas "dobras" cabem em uma "multiplicação por 10": como log 2 ≈ 0,301, cada dobra vale cerca de 0,3 de um "fator 10".
+
+</Brincando>
+
 <ExemploResolvido titulo="Mudando de base: log₂ 1.000">
   <Passo>A calculadora tem log₁₀ (e ln). Use a fórmula: log₂ 1.000 = log₁₀ 1.000 / log₁₀ 2.</Passo>
   <Passo>log₁₀ 1.000 = 3. log₁₀ 2 ≈ 0,301.</Passo>
@@ -287,14 +295,6 @@ Para trocar de base, existe uma fórmula: **log_b x = log_k x / log_k b**. Assim
 </ExemploResolvido>
 
 <Exercicio enunciado="Aproximadamente, quanto é log₂ 1.000 (arredonde para inteiro)? (número)" resposta="10" dica="2¹⁰ = 1.024." resolucao="Cerca de 10 (9,97)." />
-
-<Brincando titulo="Mudança de base: trocar a moeda de uma conta">
-
-Um preço em dólares pode ser escrito em reais: basta dividir pela cotação. A mudança de base faz o mesmo com logaritmos. A calculadora só "fala" base 10; para obter um log na base 2, você converte: log₂ x = log x ÷ log 2.
-
-O log 2 é a "cotação" entre as duas bases. Ele diz quantas "dobras" cabem em uma "multiplicação por 10": como log 2 ≈ 0,301, cada dobra vale cerca de 0,3 de um "fator 10".
-
-</Brincando>
 
 A mudança de base também resolve logaritmos em que as duas bases são potências de um mesmo número, sem calculadora:
 
