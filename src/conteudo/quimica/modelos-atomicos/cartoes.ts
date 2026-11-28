@@ -17,6 +17,8 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'história', frente: 'Quem descobriu o elétron e quem descobriu o nêutron?', verso: 'Thomson (1897) o elétron; Chadwick (1932) o nêutron.' },
   { tipo: 'história', frente: 'Quem fez o experimento da folha de ouro?', verso: 'Geiger e Marsden (1909), no laboratório de Rutherford, que interpretou o resultado em 1911.' },
   { tipo: 'regra', frente: 'Por que a ciência troca de modelo?', verso: 'Quando surge um fato que o modelo antigo não explica. O novo modelo mantém o que o antigo explicava.' },
+  { tipo: 'regra', frente: 'Ordem do diagrama de Pauling?', verso: '1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p... Capacidades: s 2, p 6, d 10, f 14.' },
+  { tipo: 'conta', frente: 'Distribuição eletrônica do sódio (Z = 11)?', verso: '1s² 2s² 2p⁶ 3s¹: K = 2, L = 8, M = 1. Um elétron de valência.' },
 ]
 
 export default cartoes

@@ -17,6 +17,7 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'história', frente: 'O que fez Mendeleiev em 1869?', verso: 'Organizou os elementos por propriedades e deixou casas vazias, prevendo elementos desconhecidos (como o germânio).' },
   { tipo: 'história', frente: 'O que fez Moseley em 1913?', verso: 'Mostrou que a ordem correta é pelo número atômico (prótons), resolvendo as trocas estranhas de Mendeleiev.' },
   { tipo: 'definição', frente: 'Por que a massa atômica da tabela é um número quebrado?', verso: 'É a média das massas dos isótopos do elemento, ponderada pela abundância.' },
+  { tipo: 'regra', frente: 'Como a distribuição eletrônica localiza um elemento na tabela?', verso: 'A maior camada dá o período; o último subnível dá o bloco (s, p, d, f); os elétrons de valência ajudam a achar o grupo.' },
 ]
 
 export default cartoes

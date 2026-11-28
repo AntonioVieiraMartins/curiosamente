@@ -3,6 +3,7 @@ import FolhaDeOuro from '../../../components/simulacoes/FolhaDeOuro'
 import SaltoDoEletron from '../../../components/simulacoes/SaltoDoEletron'
 import TesteDeChama from '../../../components/simulacoes/TesteDeChama'
 import QualModeloExplica from '../../../components/simulacoes/QualModeloExplica'
+import DiagramaDePauling from '../../../components/simulacoes/DiagramaDePauling'
 
 {/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Atomic theory, Rutherford model, Geiger–Marsden experiment, Bohr model, Atomic orbital, Flame test). Valores de energia são do hidrogênio, em elétron-volts, e aproximados. */}
 
@@ -154,6 +155,12 @@ Resultados: **a maioria passa reta**, **algumas se desviam um pouco** e **cerca 
 
 <FolhaDeOuro />
 
+<Brincando titulo="Rutherford: bolinhas de gude num campo com uma árvore">
+
+Imagine um campo enorme e vazio, com uma única árvore bem grossa no meio. Você atira milhares de bolinhas de gude em linha reta, às cegas. A maioria passa longe da árvore e segue sem desvio. Algumas passam perto e desviam um pouco. Uma ou outra bate de frente e volta. Só olhando para onde as bolinhas vão, você descobre que há **uma coisa pequena e dura** no campo, sem nunca tê-la visto. Foi assim que o núcleo foi descoberto.
+
+</Brincando>
+
 <ExemploResolvido titulo="Em 40.000 disparos de partículas alfa contra uma folha de ouro, cerca de quantas voltariam, se a proporção é 1 em 8.000?">
   <Passo>Divida o total pela proporção: 40.000 ÷ 8.000.</Passo>
   <Passo>40.000 ÷ 8.000 = **5 partículas**.</Passo>
@@ -163,12 +170,6 @@ Resultados: **a maioria passa reta**, **algumas se desviam um pouco** e **cerca 
 <Exercicio enunciado="Em 16.000 disparos, quantas partículas voltariam, na proporção de 1 em 8.000?" resposta="2" dica="16.000 ÷ 8.000." resolucao="16.000 ÷ 8.000 = 2 partículas." />
 
 <Exercicio enunciado="Em 80.000 disparos, quantas partículas voltariam, na proporção de 1 em 8.000?" resposta="10" dica="80.000 ÷ 8.000." resolucao="80.000 ÷ 8.000 = 10 partículas." />
-
-<Brincando titulo="Rutherford: bolinhas de gude num campo com uma árvore">
-
-Imagine um campo enorme e vazio, com uma única árvore bem grossa no meio. Você atira milhares de bolinhas de gude em linha reta, às cegas. A maioria passa longe da árvore e segue sem desvio. Algumas passam perto e desviam um pouco. Uma ou outra bate de frente e volta. Só olhando para onde as bolinhas vão, você descobre que há **uma coisa pequena e dura** no campo, sem nunca tê-la visto. Foi assim que o núcleo foi descoberto.
-
-</Brincando>
 
 ## O problema do modelo de Rutherford
 
@@ -228,6 +229,12 @@ Luz **visível** tem comprimento de onda entre cerca de 380 nm (violeta) e 750 n
 
 <SaltoDoEletron />
 
+<Brincando titulo="Cores do hidrogênio: o carimbo do elemento">
+
+Cada elemento tem seus próprios degraus de energia, então só emite certos saltos, e portanto certas cores. Se você decompuser a luz do hidrogênio com um prisma, não vê um arco-íris contínuo, e sim **poucas linhas coloridas finas**, sempre nas mesmas posições. É como uma **impressão digital**: o conjunto de cores identifica o elemento. É assim que os astrônomos sabem de que são feitas estrelas a bilhões de quilômetros de distância.
+
+</Brincando>
+
 <ExemploResolvido titulo="O elétron do hidrogênio desce de n = 3 para n = 2. Qual a energia e a cor da luz emitida?">
   <Passo>ΔE = 13,6 × (1/4 − 1/9) = 13,6 × (9 − 4)/36 = 13,6 × 5/36 ≈ **1,89 eV**.</Passo>
   <Passo>λ = 1.240 ÷ 1,89 ≈ **656 nm**.</Passo>
@@ -243,12 +250,6 @@ Luz **visível** tem comprimento de onda entre cerca de 380 nm (violeta) e 750 n
 <Exercicio enunciado="Qual a energia, em eV, do fóton emitido quando o elétron do hidrogênio desce de n = 2 para n = 1?" resposta="10,2" dica="13,6 × (1 − 1/4)." resolucao="13,6 × 3/4 = 10,2 eV (luz ultravioleta)." />
 
 <Exercicio enunciado="Um fóton tem energia de 2,48 eV. Qual o seu comprimento de onda, em nm? (use λ = 1.240 ÷ E)" resposta="500" dica="1.240 ÷ 2,48." resolucao="1.240 ÷ 2,48 = 500 nm: luz verde-azulada." />
-
-<Brincando titulo="Cores do hidrogênio: o carimbo do elemento">
-
-Cada elemento tem seus próprios degraus de energia, então só emite certos saltos, e portanto certas cores. Se você decompuser a luz do hidrogênio com um prisma, não vê um arco-íris contínuo, e sim **poucas linhas coloridas finas**, sempre nas mesmas posições. É como uma **impressão digital**: o conjunto de cores identifica o elemento. É assim que os astrônomos sabem de que são feitas estrelas a bilhões de quilômetros de distância.
-
-</Brincando>
 
 ## O teste de chama
 
@@ -270,6 +271,53 @@ No modelo de Bohr e nos seguintes, os níveis são numerados n = 1, 2, 3, ... (t
 <Exercicio enunciado="Quantos elétrons cabem, no máximo, na camada n = 3?" resposta="18" dica="2n²." resolucao="2 × 9 = 18 elétrons." />
 
 <Exercicio enunciado="Quantos elétrons cabem, no máximo, na camada n = 4?" resposta="32" dica="2n²." resolucao="2 × 16 = 32 elétrons." />
+
+## Distribuição eletrônica: o diagrama de Pauling
+
+Cada camada do átomo se divide em **subníveis**, indicados pelas letras **s, p, d e f**. Cada tipo comporta um número máximo de elétrons:
+
+| Subnível | s | p | d | f |
+|---|---|---|---|---|
+| Máximo de elétrons | 2 | 6 | 10 | 14 |
+
+Os elétrons ocupam os subníveis em **ordem crescente de energia**, e essa ordem não é a mais óbvia: o 4s, por exemplo, enche **antes** do 3d. O químico Linus Pauling divulgou um desenho com diagonais que ajuda a lembrar a ordem:
+
+<Formula>
+  <Linha>1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p</Linha>
+</Formula>
+
+Para distribuir os elétrons, siga a ordem e vá enchendo cada subnível até acabarem os elétrons. Escreve-se o número de elétrons no alto: 1s² quer dizer "2 elétrons no subnível 1s".
+
+<DiagramaDePauling />
+
+<Brincando titulo="Diagrama de Pauling: o prédio de estacionamento">
+
+Imagine um prédio de estacionamento onde os carros (os elétrons) sempre ocupam a vaga **mais barata** disponível. As vagas mais baratas ficam embaixo, mas o preço não sobe andar por andar: algumas vagas do 4º andar (o 4s) custam menos que as do fundo do 3º (o 3d).
+
+O diagrama de Pauling é a **tabela de preços** que diz em que ordem as vagas são ocupadas. Cada setor tem tamanho fixo: o setor s tem 2 vagas, o p tem 6, o d tem 10 e o f tem 14.
+
+</Brincando>
+
+<ExemploResolvido titulo="Sódio (Z = 11) e ferro (Z = 26)">
+  <Passo>**Sódio**, 11 elétrons: 1s² 2s² 2p⁶ 3s¹. Confira: 2 + 2 + 6 + 1 = 11.</Passo>
+  <Passo>Por camada: K = 2, L = 8, M = 1. A camada de valência (a mais externa) tem **1 elétron**: por isso o sódio perde um elétron com facilidade e vira Na⁺.</Passo>
+  <Passo>**Ferro**, 26 elétrons: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶. Repare: o 4s encheu antes do 3d.</Passo>
+  <Passo>Por camada: K = 2, L = 8, M = 14 (3s² 3p⁶ 3d⁶) e N = 2. A camada mais externa do ferro é a N, com 2 elétrons.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na distribuição do cloro (Z = 17), quantos elétrons ficam no subnível 3p?" resposta="5" dica="1s² 2s² 2p⁶ 3s² 3p?" resolucao="2 + 2 + 6 + 2 = 12; faltam 5 para 17: 3p⁵." />
+
+<Exercicio enunciado="Quantos elétrons o cálcio (Z = 20) tem na camada de valência?" resposta="2" dica="Distribua até o 4s." resolucao="1s² 2s² 2p⁶ 3s² 3p⁶ 4s²: a camada N tem 2 elétrons." />
+
+<Exercicio enunciado="Qual é o último subnível preenchido no potássio (Z = 19)? Responda com o número da camada desse subnível." resposta="4" dica="Depois do 3p⁶ vem o 4s." resolucao="1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹: o último é o 4s, da camada 4." />
+
+<Exercicio enunciado="Quantos elétrons há no subnível 3d do zinco (Z = 30)?" resposta="10" dica="Depois do 4s² vem o 3d." resolucao="1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰: 10 elétrons no 3d (o d fica cheio)." />
+
+### Distribuição dos íons
+
+Para um **íon**, primeiro distribua o átomo neutro e depois tire ou acrescente elétrons **na camada mais externa**. O Na⁺ perde o 3s¹ e fica 1s² 2s² 2p⁶, igual ao gás nobre neônio. O Cl⁻ ganha um elétron no 3p e fica 3p⁶, igual ao argônio. Ficar com a camada externa "igual à de um gás nobre" é a ideia da **regra do octeto**.
+
+<Exercicio enunciado="Quantos elétrons tem o íon O²⁻ (o oxigênio tem Z = 8)?" resposta="10" dica="Ganhou 2 elétrons." resolucao="8 + 2 = 10 elétrons: 1s² 2s² 2p⁶, como o neônio." />
 
 ## O modelo atual: orbitais
 
@@ -399,6 +447,18 @@ Em 1925, Wolfgang Pauli mostrou que dois elétrons nunca ocupam exatamente o mes
     opcoes: ['Por moda', 'Porque novos experimentos mostram fatos que o modelo antigo não explica', 'Para complicar'],
     correta: 1,
     explicacao: 'Um modelo vale enquanto explica os fatos. Quando aparece um fato novo que não cabe, ele é aperfeiçoado ou trocado.',
+  },
+  {
+    enunciado: 'Pelo diagrama de Pauling, qual subnível é preenchido antes do 3d?',
+    opcoes: ['3p apenas', '4s', '4p'],
+    correta: 1,
+    explicacao: 'A ordem é ... 3s 3p 4s 3d 4p ...: o 4s tem menos energia e enche antes do 3d.',
+  },
+  {
+    enunciado: 'Quantos elétrons cabem, no máximo, num subnível p?',
+    opcoes: ['2', '6', '10'],
+    correta: 1,
+    explicacao: 's comporta 2, p comporta 6, d comporta 10 e f comporta 14.',
   },
 ]} />
 

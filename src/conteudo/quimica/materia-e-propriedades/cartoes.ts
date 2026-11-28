@@ -18,6 +18,7 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'conta', frente: 'Um bloco de 120 g ocupa 40 cm³. Qual a densidade?', verso: '120 ÷ 40 = 3 g/cm³.' },
   { tipo: 'conta', frente: 'Quanto pesam 50 cm³ de ferro (7,87 g/cm³)?', verso: '7,87 × 50 = 393,5 g.' },
   { tipo: 'história', frente: 'Qual é a lenda da coroa do rei Hierão e Arquimedes?', verso: 'Arquimedes teria usado o volume e a densidade para descobrir se a coroa era de ouro puro. É uma lenda, contada séculos depois.' },
+  { tipo: 'definição', frente: 'Fenômeno físico x fenômeno químico?', verso: 'Físico: a substância continua a mesma (derreter, rasgar, dissolver). Químico: surgem substâncias novas (queimar, enferrujar, assar). Sinais: cor, gás, sólido, luz, calor.' },
 ]
 
 export default cartoes
