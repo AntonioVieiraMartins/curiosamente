@@ -3,6 +3,7 @@ import MultiplicaPolinomios from '../../../../components/simulacoes/MultiplicaPo
 import DivisaoDeBriot from '../../../../components/simulacoes/DivisaoDeBriot'
 import RaizesEFatores from '../../../../components/simulacoes/RaizesEFatores'
 import TaylorDoSeno from '../../../../components/simulacoes/TaylorDoSeno'
+import CacaAsRaizes from '../../../../components/simulacoes/CacaAsRaizes'
 
 {/* Fatos históricos conferidos na Wikipedia (Polynomial, Fundamental theorem of algebra, Abel–Ruffini theorem, Ruffini's rule, Taylor series), listados no meta.ts. */}
 
@@ -279,6 +280,99 @@ Para o grau 5 em diante, **não existe** fórmula geral usando só soma, subtra�
 
 </Aprofundar>
 
+## Equações polinomiais: achando raízes de grau 3 ou mais
+
+Para o grau 2 existe Bhaskara. E para x³ − 6x² + 11x − 6 = 0? A estratégia do ensino médio tem três passos:
+
+1. **Adivinhar uma raiz** com uma lista curta de candidatas.
+2. **Dividir** o polinômio por (x − raiz), com Briot-Ruffini, e o grau cai um.
+3. **Repetir**, até chegar num grau 2, que se resolve com Bhaskara ou soma e produto.
+
+### A pesquisa de raízes racionais
+
+Para adivinhar, existe um teorema que corta o trabalho. Se um polinômio tem **coeficientes inteiros** e uma raiz **racional** p/q (fração já simplificada), então:
+
+- **p divide o termo independente** (o número sem x);
+- **q divide o coeficiente líder** (o número que acompanha a maior potência).
+
+Então as únicas candidatas a raiz racional são as frações **±(divisor do termo independente) ÷ (divisor do líder)**. Se nenhuma funcionar, o polinômio não tem raízes racionais.
+
+<Brincando titulo="Raízes racionais: a lista de suspeitos do detetive">
+
+Um detetive não interroga a cidade inteira: ele faz uma **lista curta de suspeitos** com quem estava na cena. O teorema faz essa lista: das infinitas frações que existem, só umas poucas podem ser raiz.
+
+Depois, é interrogar um por um: calcule o polinômio em cada candidata. Quem der zero é culpado, ou melhor, é raiz. E basta achar **um** culpado para o caso ficar bem mais fácil, porque a divisão reduz o grau.
+
+</Brincando>
+
+<CacaAsRaizes />
+
+<ExemploResolvido titulo="Resolvendo x³ − 6x² + 11x − 6 = 0">
+  <Passo>Líder 1 e termo independente −6. Candidatas: ±1, ±2, ±3, ±6.</Passo>
+  <Passo>Teste x = 1: 1 − 6 + 11 − 6 = **0**. Achamos uma raiz.</Passo>
+  <Passo>Briot-Ruffini por (x − 1): coeficientes 1, −6, 11, −6 viram 1, −5, 6 e resto 0. Sobra **x² − 5x + 6**.</Passo>
+  <Passo>x² − 5x + 6 = 0 tem raízes 2 e 3. Solução: **x = 1, 2 ou 3**, e o polinômio é (x − 1)(x − 2)(x − 3).</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Quando o líder não é 1: 2x³ − 3x² − 3x + 2 = 0">
+  <Passo>Divisores do termo independente (2): ±1, ±2. Do líder (2): 1 e 2. Candidatas: **±1, ±2, ±1/2**.</Passo>
+  <Passo>Teste x = 2: 16 − 12 − 6 + 2 = **0**. Raiz!</Passo>
+  <Passo>Briot-Ruffini por (x − 2): 2, −3, −3, 2 viram 2, 1, −1 e resto 0. Sobra **2x² + x − 1**.</Passo>
+  <Passo>2x² + x − 1 = 0: Δ = 1 + 8 = 9, x = (−1 ± 3) ÷ 4, ou seja, **1/2 e −1**. Raízes: 2, 1/2 e −1.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantas candidatas a raiz racional tem x³ + 2x² − 5x − 6, contando positivas e negativas?" resposta="8" dica="Divisores de 6: 1, 2, 3, 6." resolucao="±1, ±2, ±3, ±6: oito candidatas." />
+
+<Exercicio enunciado="Ache a raiz POSITIVA de x³ + 2x² − 5x − 6 = 0." resposta="2" dica="Teste as candidatas positivas." resolucao="p(2) = 8 + 8 − 10 − 6 = 0. As outras raízes são −1 e −3." />
+
+<Exercicio enunciado="Sabendo que 1 é raiz de x³ − 4x² + x + 2, qual a MAIOR das outras raízes? Responda com duas casas decimais." resposta="3,56" dica="Divida por (x − 1) e resolva o grau 2 que sobra." resolucao="Briot-Ruffini por (x − 1) dá 1, −3, −2: sobra x² − 3x − 2. Pela fórmula, x = (3 ± √17)/2, ou seja, cerca de 3,56 e −0,56. A maior é 3,56." />
+
+### Equações biquadradas
+
+Algumas equações de grau 4 só têm as potências **x⁴ e x²**, como x⁴ − 5x² + 4 = 0. São as **biquadradas**, e um truque as transforma em grau 2: chame **x² de y**.
+
+<ExemploResolvido titulo="Resolvendo x⁴ − 5x² + 4 = 0">
+  <Passo>Com y = x²: y² − 5y + 4 = 0, que tem raízes **y = 1** e **y = 4**.</Passo>
+  <Passo>Volte para x: x² = 1 dá x = ±1; x² = 4 dá x = ±2.</Passo>
+  <Passo>São **4 raízes**: −2, −1, 1 e 2. Grau 4, quatro raízes, como o teorema fundamental promete.</Passo>
+  <Passo>Se algum y desse negativo, como x² = −9, as raízes seriam complexas: x = ±3i.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a maior raiz real de x⁴ − 10x² + 9 = 0?" resposta="3" dica="y² − 10y + 9 = 0." resolucao="y = 1 ou y = 9; x² = 9 dá x = ±3. A maior é 3." />
+
+<Exercicio enunciado="Quantas raízes reais tem x⁴ − 3x² − 4 = 0?" resposta="2" dica="y² − 3y − 4 = 0 dá y = 4 ou y = −1." resolucao="x² = 4 dá ±2 (reais); x² = −1 dá ±i (não reais). São 2 raízes reais." />
+
+### Raízes complexas andam em pares
+
+Quando os coeficientes são **números reais**, as raízes não reais aparecem sempre **em pares conjugados**: se a + bi é raiz, então a − bi também é. O motivo: trocar i por −i não muda um polinômio de coeficientes reais, então, se ele zera em a + bi, também zera em a − bi.
+
+Duas consequências úteis:
+
+- Um polinômio de coeficientes reais e **grau ímpar** tem **pelo menos uma raiz real** (as não reais vêm de duas em duas e não dão conta de um número ímpar).
+- O número de raízes não reais é sempre **par**.
+
+<ExemploResolvido titulo="As três raízes de x³ − 1 = 0">
+  <Passo>x = 1 é raiz (1 − 1 = 0). Briot-Ruffini por (x − 1): sobra **x² + x + 1**.</Passo>
+  <Passo>Δ = 1 − 4 = −3. As raízes são **(−1 + i√3)/2** e **(−1 − i√3)/2**.</Passo>
+  <Passo>Elas são conjugadas, como o teorema prevê. As três raízes juntas são as **raízes cúbicas da unidade**, que formam um triângulo equilátero no plano complexo (veja a cápsula de números complexos).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um polinômio de grau 4 e coeficientes reais tem as raízes 3 e 2 + i. Quantas raízes reais ele pode ter, no máximo?" resposta="2" dica="2 − i também é raiz." resolucao="2 + i e 2 − i ocupam duas das quatro raízes. Sobram duas, que podem ser reais." />
+
+<Exercicio enunciado="Um polinômio de grau 3 com coeficientes reais tem as raízes 1 + 2i e 5. Qual o produto das três raízes?" resposta="25" dica="A terceira é 1 − 2i; (1 + 2i)(1 − 2i) = 1 + 4." resolucao="(1 + 2i)(1 − 2i) = 5, e 5 × 5 = 25." />
+
+<Aprofundar titulo="Girard para o grau 3, completo">
+
+Para ax³ + bx² + cx + d com raízes r₁, r₂ e r₃, abrindo a(x − r₁)(x − r₂)(x − r₃) aparecem três relações:
+
+- r₁ + r₂ + r₃ = −b ÷ a
+- r₁r₂ + r₁r₃ + r₂r₃ = c ÷ a (a soma dos produtos dois a dois)
+- r₁r₂r₃ = −d ÷ a
+
+Teste em x³ − 6x² + 11x − 6, de raízes 1, 2 e 3: soma 6 = −(−6); produtos dois a dois 2 + 3 + 6 = 11; produto 6 = −(−6). ✓
+
+</Aprofundar>
+
 ## Polinômios que imitam outras funções
 
 Aqui vem uma das maiores surpresas: **polinômios aproximam quase qualquer curva suave**. Uma calculadora não "sabe" o seno de um ângulo. O que ela faz é calcular um polinômio que **imita o seno** com muita precisão. Quanto mais termos, mais fiel e por mais tempo ele acompanha a curva.
@@ -394,6 +488,24 @@ Os termos de ordem alta pesam cada vez menos perto da origem, mas longe dela pod
     opcoes: ['foi criada por Bhaskara', 'foi provada impossível por Ruffini e Abel', 'é a mesma do 4º grau'],
     correta: 1,
     explicacao: 'Não existe uma fórmula geral por radicais para o 5º grau. Isso foi demonstrado no início do século 19.',
+  },
+  {
+    enunciado: 'Quais são as candidatas a raiz racional de 3x³ − x + 2?',
+    opcoes: ['±1, ±2', '±1, ±2, ±1/3, ±2/3', '±1, ±3'],
+    correta: 1,
+    explicacao: 'p divide 2 (±1, ±2) e q divide 3 (1, 3). As frações p/q dão ±1, ±2, ±1/3 e ±2/3.',
+  },
+  {
+    enunciado: 'Um polinômio de coeficientes reais tem a raiz 4 − 3i. Qual outra raiz ele certamente tem?',
+    opcoes: ['−4 + 3i', '4 + 3i', '3 − 4i'],
+    correta: 1,
+    explicacao: 'Com coeficientes reais, as raízes não reais vêm em pares conjugados: 4 − 3i e 4 + 3i.',
+  },
+  {
+    enunciado: 'Quantas raízes reais tem x⁴ − 13x² + 36 = 0?',
+    opcoes: ['2', '4', 'nenhuma'],
+    correta: 1,
+    explicacao: 'Com y = x²: y² − 13y + 36 = 0 dá y = 4 ou y = 9, e x = ±2 ou ±3. Quatro raízes reais.',
   },
 ]} />
 

@@ -13,6 +13,8 @@ const meta: MetaCapsula = {
   conexoes: ['volume', 'semelhanca', 'funcao-quadratica'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Frustum (tronco de pirâmide e de cone), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Frustum' },
+    { titulo: 'Space diagonal (diagonal de um bloco), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Space_diagonal' },
     { titulo: 'Platonic solid, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Platonic_solid' },
     { titulo: 'Euler characteristic, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Euler_characteristic' },
     { titulo: 'Polyhedron, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Polyhedron' },

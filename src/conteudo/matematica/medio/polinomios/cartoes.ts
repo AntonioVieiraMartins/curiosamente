@@ -18,6 +18,10 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'pegadinha', frente: 'Multiplicidade de uma raiz?', verso: 'Se (x − a) aparece k vezes na fatoração, a é raiz de multiplicidade k. A curva "toca" o eixo (k par) ou o "atravessa achatada" (k ímpar maior que 1).' },
   { tipo: 'história', frente: 'Existe fórmula geral para raízes de grau 5?', verso: 'Não, por radicais. Foi provado por Ruffini e Abel no início do séc. 19 e explicado por Galois.' },
   { tipo: 'história', frente: 'Quem provou que todo polinômio tem raiz complexa?', verso: 'Gauss, em 1799 (teorema fundamental da álgebra).' },
+  { tipo: 'regra', frente: 'Pesquisa de raízes racionais?', verso: 'Com coeficientes inteiros, uma raiz racional p/q tem p dividindo o termo independente e q dividindo o coeficiente líder.' },
+  { tipo: 'regra', frente: 'Como resolver uma equação de grau 3?', verso: 'Ache uma raiz entre as candidatas, divida por (x − raiz) com Briot-Ruffini e resolva o grau 2 que sobra.' },
+  { tipo: 'regra', frente: 'Raízes complexas de polinômios com coeficientes reais?', verso: 'Vêm em pares conjugados (a + bi e a − bi). Por isso todo polinômio real de grau ímpar tem pelo menos uma raiz real.' },
+  { tipo: 'conta', frente: 'Como resolver uma biquadrada, como x⁴ − 5x² + 4 = 0?', verso: 'Troque x² por y: y² − 5y + 4 = 0 dá y = 1 ou 4, então x = ±1 ou ±2.' },
 ]
 
 export default cartoes

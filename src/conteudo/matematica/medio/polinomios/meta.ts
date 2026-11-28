@@ -13,6 +13,8 @@ const meta: MetaCapsula = {
   conexoes: ['funcao-quadratica', 'numeros-complexos', 'combinatoria'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Rational root theorem (pesquisa de raízes racionais), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Rational_root_theorem' },
+    { titulo: 'Complex conjugate root theorem (raízes conjugadas), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Complex_conjugate_root_theorem' },
     { titulo: 'Polynomial, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Polynomial' },
     { titulo: 'Fundamental theorem of algebra, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Fundamental_theorem_of_algebra' },
     { titulo: 'Ruffini\'s rule, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Ruffini%27s_rule' },

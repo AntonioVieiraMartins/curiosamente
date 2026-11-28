@@ -18,6 +18,10 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'regra', frente: 'Princípio de Cavalieri?', verso: 'Dois sólidos com a mesma altura e seções iguais em cada nível têm o mesmo volume.' },
   { tipo: 'história', frente: 'O que Arquimedes pediu para gravar no seu túmulo?', verso: 'Uma esfera dentro de um cilindro, para lembrar que a esfera tem 2/3 do volume do cilindro.' },
   { tipo: 'história', frente: 'Quem associou os cinco sólidos aos elementos da natureza?', verso: 'Platão, no Timeu (cerca de 360 a.C.): fogo, terra, ar e água, e o dodecaedro para o cosmos.' },
+  { tipo: 'regra', frente: 'Diagonal de um paralelepípedo e de um cubo?', verso: 'd = √(a² + b² + c²). No cubo de aresta a: d = a√3.' },
+  { tipo: 'definição', frente: 'O que é o apótema de uma pirâmide?', verso: 'A altura de uma face lateral. Sai de Pitágoras: g² = h² + m², com h a altura da pirâmide e m o apótema da base.' },
+  { tipo: 'regra', frente: 'Volume de um tronco de pirâmide ou de cone?', verso: 'V = (h ÷ 3)(B + √(B·b) + b). Ou: sólido inteiro − pontinha cortada.' },
+  { tipo: 'regra', frente: 'Se os comprimentos se multiplicam por k, o que acontece com área e volume?', verso: 'Área multiplica por k², volume por k³.' },
 ]
 
 export default cartoes

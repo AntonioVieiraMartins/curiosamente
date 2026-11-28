@@ -3,6 +3,7 @@ import PoliedrosEuler from '../../../../components/simulacoes/PoliedrosEuler'
 import UmTercoDoPrisma from '../../../../components/simulacoes/UmTercoDoPrisma'
 import ConeEsferaCilindro from '../../../../components/simulacoes/ConeEsferaCilindro'
 import CaixaDeFolha from '../../../../components/simulacoes/CaixaDeFolha'
+import TroncoDeCone from '../../../../components/simulacoes/TroncoDeCone'
 
 {/* Fatos históricos conferidos na Wikipedia (Platonic solid, Euler characteristic, On the Sphere and Cylinder, Cavalieri's principle), listadas no meta.ts. As medidas da pirâmide de Quéops são aproximadas. */}
 
@@ -215,6 +216,26 @@ Em 1635, Bonaventura Cavalieri disse algo que parece óbvio e é muito poderoso:
 
 </Aprofundar>
 
+### A diagonal de um bloco
+
+A **diagonal** de um paralelepípedo liga dois cantos opostos, atravessando o sólido por dentro. Ela sai de **Pitágoras duas vezes**: primeiro na base (diagonal do retângulo, √(a² + b²)), depois no triângulo que essa diagonal forma com a altura.
+
+<Formula>
+  <Linha>paralelepípedo: d = √(a² + b² + c²)</Linha>
+  <Linha>cubo de aresta a: d = a·√3</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Cabe um cabo de vassoura na caixa?">
+  <Passo>Uma caixa mede 30 cm × 40 cm × 120 cm. Cabe um cabo de vassoura de 1,25 m deitado na diagonal?</Passo>
+  <Passo>Diagonal da base: √(30² + 40²) = √2.500 = 50 cm.</Passo>
+  <Passo>Diagonal do bloco: √(50² + 120²) = √(2.500 + 14.400) = √16.900 = **130 cm**.</Passo>
+  <Passo>130 cm é mais que 125 cm: o cabo cabe, atravessando a caixa de um canto ao canto oposto.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a diagonal de um paralelepípedo de 2 m × 3 m × 6 m, em metros?" resposta="7" dica="√(4 + 9 + 36)." resolucao="√49 = 7 m." />
+
+<Exercicio enunciado="Um cubo tem diagonal de 5√3 cm. Qual a aresta dele, em cm?" resposta="5" dica="d = a√3." resolucao="a√3 = 5√3, então a = 5 cm." />
+
 ## Pirâmides e cones
 
 A <Termo cor="amarelo">pirâmide</Termo> tem uma base poligonal e o topo num ponto só (o vértice). O <Termo cor="amarelo">cone</Termo> é parecido, com base circular. Os dois têm **um terço** do volume do prisma ou cilindro de mesma base e altura.
@@ -233,6 +254,34 @@ A <Termo cor="amarelo">pirâmide</Termo> tem uma base poligonal e o topo num pon
 </ExemploResolvido>
 
 <Exercicio enunciado="Uma pirâmide tem base de área 9 m² e altura 5 m. Qual o volume, em m³?" resposta="15" dica="V = (base × altura) ÷ 3." resolucao="9 × 5 ÷ 3 = 15." />
+
+### A superfície da pirâmide: o apótema
+
+Para revestir uma pirâmide (com papel, vidro ou telhas), é preciso a área das **faces triangulares**. A altura de cada triângulo lateral se chama <Termo cor="verde">apótema da pirâmide</Termo> (g). Ela sai de Pitágoras, num triângulo formado pela **altura** da pirâmide (h) e pelo **apótema da base** (m, a distância do centro da base até o meio de um lado):
+
+<Formula>
+  <Linha>g² = h² + m²</Linha>
+  <Linha>área lateral = soma das faces triangulares · área total = lateral + base</Linha>
+</Formula>
+
+<Brincando titulo="Apótema: a tenda de acampamento">
+
+Pense numa tenda em forma de pirâmide de base quadrada. O **mastro** no meio é a altura. Do pé do mastro até a borda do chão, no meio de um lado, vai uma linha reta: é o apótema da base.
+
+A lona desce do topo do mastro até esse ponto da borda: esse caminho inclinado é o apótema da pirâmide. Mastro, chão e lona formam um triângulo retângulo, e a lona é a hipotenusa. Por isso ela é sempre maior que o mastro.
+
+</Brincando>
+
+<ExemploResolvido titulo="Área total de uma pirâmide quadrada">
+  <Passo>Base quadrada de lado 6 cm e altura 4 cm. O apótema da base é metade do lado: m = 3 cm.</Passo>
+  <Passo>Apótema da pirâmide: g² = 4² + 3² = 25, então g = **5 cm**.</Passo>
+  <Passo>Cada face é um triângulo de base 6 e altura 5: 6 × 5 ÷ 2 = 15 cm². As 4 faces: **60 cm²**.</Passo>
+  <Passo>Base: 36 cm². Área total: 60 + 36 = **96 cm²**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma pirâmide de base quadrada tem lado da base 10 m e altura 12 m. Qual o apótema da pirâmide, em metros?" resposta="13" dica="m = 5; g² = 12² + 5²." resolucao="g² = 144 + 25 = 169, então g = 13 m." />
+
+<Exercicio enunciado="Na mesma pirâmide (lado 10 m, apótema 13 m), qual a área lateral, em m²?" resposta="260" dica="4 triângulos de base 10 e altura 13." resolucao="4 × (10 × 13 ÷ 2) = 4 × 65 = 260 m²." />
 
 <Aprofundar titulo="A Grande Pirâmide de Gizé">
 
@@ -273,6 +322,51 @@ No cone, a lateral é inclinada, e o comprimento dessa "ladeira" é a <Termo cor
   <Passo>Área lateral = π·r·g = 3 × 3 × 5 = **45 cm²** (com π ≈ 3).</Passo>
 </ExemploResolvido>
 
+## Troncos de pirâmide e de cone
+
+Corte a ponta de uma pirâmide ou de um cone com um plano **paralelo à base**. O pedaço de baixo, com duas bases paralelas de tamanhos diferentes, é um <Termo cor="coral">tronco</Termo>. Baldes, copos, vasos de planta, abajures e muitas embalagens têm essa forma.
+
+A ideia para o volume é simples: **tronco = sólido inteiro − pontinha que saiu**. A pontinha é uma pirâmide (ou cone) **semelhante** à original, e a semelhança dá as medidas que faltam.
+
+<TroncoDeCone />
+
+Fazendo essa conta em geral, chega-se a uma fórmula direta, com a área da base maior (B), a da base menor (b) e a altura do tronco (h):
+
+<Formula>
+  <Linha>V = (h ÷ 3) · (B + √(B · b) + b)</Linha>
+  <Linha>tronco de cone: V = (π · h ÷ 3) · (R² + R·r + r²)</Linha>
+</Formula>
+
+<Brincando titulo="Tronco: o balde é um cone sem a ponta">
+
+Pegue um balde e imagine as paredes dele continuando para baixo, por baixo do fundo. Elas se encontrariam num ponto: o balde é um **cone de casquinha de sorvete gigante** de cabeça para baixo, com a ponta serrada.
+
+Para saber quanta água cabe, calcule o cone inteiro e tire a ponta que foi serrada. A fórmula do tronco só faz essa subtração de uma vez.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quantos litros cabem num balde?">
+  <Passo>Um balde tem raio de **15 cm** na boca, **10 cm** no fundo e **30 cm** de altura. Use π ≈ 3,14.</Passo>
+  <Passo>R² + R·r + r² = 225 + 150 + 100 = 475.</Passo>
+  <Passo>V = 3,14 × 30 ÷ 3 × 475 = 31,4 × 475 ≈ **14.915 cm³**.</Passo>
+  <Passo>Como 1 litro = 1.000 cm³, cabem cerca de **15 litros**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Pela subtração, numa pirâmide">
+  <Passo>Uma pirâmide de base quadrada tem lado 6 m e altura 9 m. Corta-se a ponta na altura de 6 m, ou seja, a pontinha tem altura 3 m.</Passo>
+  <Passo>A pontinha é semelhante à pirâmide com razão 3/9 = 1/3: o lado da base dela é 6 ÷ 3 = 2 m.</Passo>
+  <Passo>Volumes: inteira = 36 × 9 ÷ 3 = 108 m³; pontinha = 4 × 3 ÷ 3 = 4 m³.</Passo>
+  <Passo>Tronco = 108 − 4 = **104 m³**. Pela fórmula: (6 ÷ 3) × (36 + √144 + 4) = 2 × 52 = 104. ✓</Passo>
+</ExemploResolvido>
+
+Um detalhe que a semelhança ensina: se as medidas de comprimento se multiplicam por **k**, as áreas se multiplicam por **k²** e os volumes por **k³**. A pontinha de razão 1/3 tem só 1/27 do volume da pirâmide inteira: 108 ÷ 27 = 4. ✓
+
+<Exercicio enunciado="Um tronco de pirâmide tem bases de área 16 cm² e 4 cm² e altura 6 cm. Qual o volume, em cm³?" resposta="56" dica="√(16 · 4) = 8." resolucao="(6 ÷ 3) × (16 + 8 + 4) = 2 × 28 = 56 cm³." />
+
+<Exercicio enunciado="Um cone é cortado na metade da altura por um plano paralelo à base. Que fração do volume total fica na pontinha de cima?" resposta="1/8" dica="Razão de semelhança 1/2; volume vai ao cubo." resolucao="(1/2)³ = 1/8. O tronco fica com os outros 7/8." />
+
+<Exercicio enunciado="Um copo tem raios de 4 cm (boca) e 3 cm (fundo) e altura 9 cm. Usando π = 3, qual o volume, em cm³?" resposta="333" dica="R² + Rr + r² = 16 + 12 + 9." resolucao="(3 × 9 ÷ 3) × 37 = 9 × 37 = 333 cm³ (cerca de 1/3 de litro)." />
+
 ## Esferas
 
 A <Termo cor="verde">esfera</Termo> é o conjunto de pontos a uma mesma distância (o raio) do centro. As fórmulas:
@@ -290,6 +384,18 @@ A <Termo cor="verde">esfera</Termo> é o conjunto de pontos a uma mesma distânc
 <Exercicio enunciado="Qual a área da superfície de uma esfera de raio 6 cm, usando π = 3, em cm²?" resposta="432" dica="A = 4·π·r²." resolucao="4 × 3 × 36 = 432." />
 
 <Exercicio enunciado="Qual o volume de uma esfera de raio 3 cm, usando π = 3, em cm³?" resposta="108" dica="V = 4/3·π·r³." resolucao="4/3 × 3 × 27 = 108." />
+
+### Cortando uma esfera
+
+Todo corte plano de uma esfera é um **círculo**. Se o corte passa a uma distância **d** do centro de uma esfera de raio **R**, o raio do círculo (r) sai de Pitágoras: **r² = R² − d²**. O corte pelo centro (d = 0) dá o maior círculo possível, o *círculo máximo*, como o Equador da Terra.
+
+<ExemploResolvido titulo="Os paralelos da Terra">
+  <Passo>Pense na Terra como uma esfera de raio R ≈ 6.400 km. O paralelo de 60° de latitude fica a uma distância d = R · sen 60° do plano do Equador.</Passo>
+  <Passo>r² = R² − R² · sen² 60° = R² · cos² 60°, então r = R · cos 60° = 6.400 × 0,5 = **3.200 km**.</Passo>
+  <Passo>A volta completa nesse paralelo mede 2π × 3.200 ≈ 20.100 km, metade da volta no Equador.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma esfera de raio 10 cm é cortada a 6 cm do centro. Qual o raio do círculo do corte, em cm?" resposta="8" dica="r² = 10² − 6²." resolucao="r² = 100 − 36 = 64, então r = 8 cm." />
 
 ## A descoberta de Arquimedes
 
@@ -447,6 +553,24 @@ Com V = π·r²·h, isso dá r³ = π·r²·h ÷ (2π) = r²·h ÷ 2, logo h = 2
     opcoes: ['Uma pirâmide', 'Uma esfera dentro de um cilindro', 'Um cubo'],
     correta: 1,
     explicacao: 'Ele se orgulhava de ter descoberto que a esfera ocupa 2/3 do cilindro que a envolve.',
+  },
+  {
+    enunciado: 'Qual a diagonal de um cubo de aresta 4 cm?',
+    opcoes: ['4√2 cm', '4√3 cm', '12 cm'],
+    correta: 1,
+    explicacao: 'd = a√3 = 4√3 ≈ 6,9 cm. (4√2 é a diagonal de uma face.)',
+  },
+  {
+    enunciado: 'Um cone é cortado na metade da altura, paralelo à base. O tronco que sobra embaixo tem que fração do volume?',
+    opcoes: ['1/2', '3/4', '7/8'],
+    correta: 2,
+    explicacao: 'A pontinha tem razão 1/2 e volume (1/2)³ = 1/8 do total. O tronco fica com 1 − 1/8 = 7/8.',
+  },
+  {
+    enunciado: 'Uma pirâmide quadrada tem lado da base 8 e altura 3. Quanto mede o apótema da pirâmide?',
+    opcoes: ['4', '5', '7'],
+    correta: 1,
+    explicacao: 'O apótema da base é 4. Por Pitágoras, g² = 3² + 4² = 25, então g = 5.',
   },
 ]} />
 
