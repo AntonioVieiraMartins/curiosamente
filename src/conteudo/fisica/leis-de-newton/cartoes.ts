@@ -17,6 +17,10 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'problema', frente: 'Qual o peso de uma pessoa de 60 kg na Terra (g = 10)?', verso: 'P = 60 × 10 = 600 N.' },
   { tipo: 'regra', frente: 'O que é a força normal?', verso: 'A força que a superfície faz sobre o corpo, perpendicular a ela. Sobre o chão plano, equilibra o peso.' },
   { tipo: 'história', frente: 'Quando e onde Newton publicou as três leis?', verso: 'Nos Principia, em 1687, no Reino Unido.' },
+  { tipo: 'regra', frente: 'O que a balança mostra num elevador acelerando para cima? E para baixo?', verso: 'Para cima: N = m·(g + a). Para baixo: N = m·(g − a). Em queda livre, zero.' },
+  { tipo: 'regra', frente: 'Como achar a tração em dois blocos ligados por um fio?', verso: 'a = F ÷ massa total; depois, no bloco que só o fio puxa, T = m · a.' },
+  { tipo: 'regra', frente: 'Polia fixa e polia móvel: qual a força para erguer um peso P?', verso: 'Fixa: F = P (só muda a direção). Cada móvel divide por 2: F = P ÷ 2ⁿ.' },
+  { tipo: 'conta', frente: 'Qual a lei de Hooke?', verso: 'F = k · x: a força da mola é proporcional à deformação x.' },
 ]
 
 export default cartoes

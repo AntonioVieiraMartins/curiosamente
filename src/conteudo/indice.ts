@@ -269,7 +269,7 @@ export const capsulas: ResumoCapsula[] = [
   fis('movimento-variado', 'Movimento uniformemente variado', 'Frear a tempo: a conta que salva vidas.', { grupo: 'Movimento', conexoes: ['funcao-quadratica'], estado: 'pronta', duracaoMin: 50 }),
   fis('queda-livre', 'Queda livre', 'Uma pena e um martelo caem juntos? Na Lua, sim.', { grupo: 'Movimento', estado: 'pronta', duracaoMin: 45 }),
   fis('lancamentos', 'Lançamentos', 'A parábola do chute de falta.', { grupo: 'Movimento', conexoes: ['funcao-quadratica', 'trigonometria'], estado: 'pronta', duracaoMin: 50 }),
-  fis('leis-de-newton', 'As leis de Newton', 'Por que o cinto de segurança salva vidas?', { grupo: 'Forças e energia', conexoes: ['atrito', 'gravitacao'], estado: 'pronta', duracaoMin: 55 }),
+  fis('leis-de-newton', 'As leis de Newton', 'Por que o cinto de segurança salva vidas?', { grupo: 'Forças e energia', conexoes: ['atrito', 'gravitacao'], estado: 'pronta', duracaoMin: 80 }),
   fis('atrito', 'Força de atrito', 'Sem atrito, você não conseguiria andar.', { grupo: 'Forças e energia', conexoes: ['gravitacao', 'trabalho-e-energia'], estado: 'pronta', duracaoMin: 55 }),
   fis('gravitacao', 'Gravitação', 'Por que a Lua não cai na Terra?', { grupo: 'Forças e energia', conexoes: ['trabalho-e-energia', 'lancamentos'], estado: 'pronta', duracaoMin: 55 }),
   fis('trabalho-e-energia', 'Trabalho e energia', 'O que gasta energia: empurrar a parede ou subir a escada?', { grupo: 'Forças e energia', conexoes: ['conservacao-de-energia', 'gravitacao'], estado: 'pronta', duracaoMin: 55 }),

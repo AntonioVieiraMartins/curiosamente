@@ -4,6 +4,9 @@ import ParDeAcaoEReacao from '../../../components/simulacoes/ParDeAcaoEReacao'
 import CabaDeGuerraDeForcas from '../../../components/simulacoes/CabaDeGuerraDeForcas'
 import PesoNosMundos from '../../../components/simulacoes/PesoNosMundos'
 import ForcasNoBloco from '../../../components/figuras/ForcasNoBloco'
+import BlocosLigadosPorFio from '../../../components/figuras/BlocosLigadosPorFio'
+import PoliaFixaEMovel from '../../../components/figuras/PoliaFixaEMovel'
+import MolaDeHooke from '../../../components/figuras/MolaDeHooke'
 
 {/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Newton's laws of motion, Principia, Isaac Newton, Inertia). Valores das simulações usam g = 9,8 m/s² e desprezam o atrito. */}
 
@@ -19,7 +22,7 @@ Esse "não querer mudar" tem nome e é a primeira de três leis simples que expl
   opcoes={['Vai diminuindo até parar', 'Continua a 1.000 km/h, em linha reta, para sempre', 'Acelera sozinha']}
 />
 
-Nesta cápsula você vai ver as **três leis do movimento**: a da **inércia**, a de **F = m × a** e a da **ação e reação**. Vai aprender a diferença entre **massa** e **peso**, a somar forças e a calcular acelerações.
+Nesta cápsula você vai ver as **três leis do movimento**: a da **inércia**, a de **F = m × a** e a da **ação e reação**. Vai aprender a diferença entre **massa** e **peso**, a somar forças (até as que apontam para lados diferentes) e a calcular acelerações. E vai usar tudo isso nos problemas clássicos: o peso aparente no elevador, fios e blocos ligados, polias, a máquina de Atwood e a força das molas.
 
 </Etapa>
 
@@ -284,6 +287,211 @@ Quando o elevador começa a subir, você sente o chão apertando os pés mais fo
 
 </Brincando>
 
+## Peso aparente: a balança no elevador
+
+A balança não mede o seu peso: ela mede a **força normal**, o quanto ela precisa empurrar você para cima. Essa força é o seu <Termo cor="amarelo">peso aparente</Termo>. Com o elevador acelerando, a 2ª lei dá N − P = m · a (para cima positivo). Os quatro casos:
+
+- **Parado ou com velocidade constante** (subindo ou descendo): a = 0, então **N = m · g**. A balança mostra o peso de verdade.
+- **Acelerando para cima** (arrancando para subir ou freando na descida): **N = m · (g + a)**. Você parece mais pesado.
+- **Acelerando para baixo** (arrancando para descer ou freando na subida): **N = m · (g − a)**. Você parece mais leve.
+- **Em queda livre** (o cabo arrebenta): a = g para baixo, então **N = 0**. A balança marca zero: é a sensação de "flutuar" dos astronautas, que estão caindo em volta da Terra o tempo todo.
+
+O que conta é o sentido da **aceleração**, e não o sentido do movimento. Freando na descida, o elevador vai para baixo, mas acelera para cima.
+
+<ExemploResolvido titulo="Uma pessoa de 60 kg está numa balança dentro de um elevador (g = 10 m/s²). Quanto a balança marca, em newtons, quando o elevador acelera a 2 m/s² para cima? E para baixo?">
+  <Passo>Para cima: N = m · (g + a) = 60 × (10 + 2) = **720 N**.</Passo>
+  <Passo>Para baixo: N = m · (g − a) = 60 × (10 − 2) = **480 N**.</Passo>
+  <Passo>Uma balança marcada em quilos divide por 10: mostraria 72 kg e 48 kg, embora a massa continue 60 kg.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma pessoa de 50 kg está numa balança num elevador que começa a descer acelerando a 3 m/s² (g = 10 m/s²). Quanto a balança marca, em newtons?" resposta="350" dica="Acelerando para baixo: N = m · (g − a)." resolucao="N = 50 × (10 − 3) = 50 × 7 = 350 N." />
+
+<Exercicio enunciado="O elevador está subindo, mas freando com aceleração de 2 m/s² para baixo. Quanto marca a balança de uma pessoa de 70 kg, em newtons? (g = 10 m/s²)" resposta="560" dica="O que importa é o sentido da aceleração, não o do movimento." resolucao="A aceleração aponta para baixo: N = 70 × (10 − 2) = 560 N." />
+
+<Exercicio enunciado="Se o cabo de um elevador arrebentasse e ele caísse em queda livre, quanto marcaria a balança, em newtons?" resposta="0" dica="Em queda livre, a = g." resolucao="N = m · (g − g) = 0. Pessoa e balança caem juntas, e a balança não precisa empurrar nada." />
+
+## Forças em direções diferentes
+
+Até aqui, as forças estavam numa mesma linha: no mesmo sentido, somam; em sentidos opostos, subtraem. Mas força é uma **seta** (um vetor): tem tamanho, direção e sentido. Quando duas forças são **perpendiculares**, a resultante é a diagonal do retângulo que elas formam, e o tamanho sai pelo **teorema de Pitágoras**:
+
+<Formula><Linha>R² = F₁² + F₂²</Linha></Formula>
+
+Para um ângulo qualquer entre as duas forças, a resultante fica sempre entre a diferença (F₁ − F₂, forças opostas) e a soma (F₁ + F₂, forças no mesmo sentido).
+
+<Brincando titulo="Resultante: a barcaça e os dois cavalos">
+
+Antigamente, barcaças eram puxadas por cavalos andando nas margens de um canal. Com um cavalo em cada margem, cada corda puxa um pouco para o lado e um pouco para a frente. Os puxões para o lado se cancelam (um vai para a esquerda, o outro para a direita) e os puxões para a frente se somam. A barcaça segue reto pelo meio do canal, na direção da resultante.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma caixa é puxada por uma força de 30 N para o leste e outra de 40 N para o norte. Qual a resultante?">
+  <Passo>As forças são perpendiculares: R² = 30² + 40² = 900 + 1.600 = 2.500.</Passo>
+  <Passo>R = √2.500 = **50 N**.</Passo>
+  <Passo>A resultante aponta na diagonal, entre o leste e o norte, mais perto do norte (a força maior).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Duas forças perpendiculares, de 6 N e 8 N, agem num corpo. Qual a resultante, em newtons?" resposta="10" dica="R² = 6² + 8²." resolucao="R² = 36 + 64 = 100, então R = 10 N." />
+
+<Exercicio enunciado="Duas forças perpendiculares de 5 N e 12 N agem num corpo de 2,6 kg. Qual a aceleração, em m/s²?" resposta="5" dica="Ache a resultante por Pitágoras e depois use a = F ÷ m." resolucao="R² = 25 + 144 = 169, então R = 13 N. a = 13 ÷ 2,6 = 5 m/s²." />
+
+<Exercicio enunciado="Duas forças de 7 N e 3 N podem formar qualquer ângulo entre si. Qual a MENOR resultante possível, em newtons?" resposta="4" dica="Quando elas ficam em sentidos opostos." resolucao="Opostas, a resultante é 7 − 3 = 4 N (a maior seria 7 + 3 = 10 N)." />
+
+## Tração: a força dos fios
+
+Quando um fio, corda ou cabo puxa alguma coisa, a força dele se chama <Termo cor="coral">tração</Termo> (T). Nos exercícios, o fio costuma ser **ideal**: não tem massa e não estica. Aí valem três regras:
+
+- O fio **só puxa**, nunca empurra (tente empurrar algo com uma corda).
+- A tração é a **mesma em todo o fio**, de uma ponta à outra.
+- Em cada ponta, a tração puxa **para dentro do fio**, em direção ao meio dele.
+
+<ExemploResolvido titulo="Uma luminária de 3 kg está pendurada, parada, por um fio (g = 10 m/s²). Qual a tração?">
+  <Passo>Forças na luminária: tração para cima e peso para baixo, P = 3 × 10 = 30 N.</Passo>
+  <Passo>Parada: equilíbrio, então T − P = 0.</Passo>
+  <Passo>T = **30 N**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um balde de 12 kg é erguido por uma corda, subindo com aceleração de 1 m/s² (g = 10 m/s²). Qual a tração, em newtons?" resposta="132" dica="T − P = m · a." resolucao="P = 120 N. T − 120 = 12 × 1, então T = 132 N." />
+
+## Blocos ligados por um fio
+
+Dois blocos, A e B, estão numa mesa lisa, ligados por um fio, e uma força F puxa o bloco B. O fio puxa A **para a frente** e puxa B **para trás**, com a mesma tração T.
+
+<Figura legenda="Dois blocos ligados por um fio numa mesa lisa. A força F puxa o bloco B; o fio puxa A para a frente e B para trás, com a mesma tração T.">
+  <BlocosLigadosPorFio />
+</Figura>
+
+O jeito mais rápido tem dois passos:
+
+1. **Olhe os dois blocos como um só.** As trações são forças internas e se cancelam; sobra só F, empurrando a massa total: a = F ÷ (m_A + m_B).
+2. **Olhe um bloco sozinho** para achar a tração. O mais simples é o A, que só sente T: T = m_A · a.
+
+<Brincando titulo="Tração: a locomotiva e os vagões">
+
+Uma locomotiva puxa três vagões iguais. O engate logo atrás da locomotiva precisa puxar os três vagões; o engate do meio puxa dois; o último engate puxa só o último vagão. Todos andam com a mesma aceleração, mas cada engate faz uma força diferente: quanto mais vagões atrás dele, maior a tração. É o T = m · a, com m sendo a massa que vem atrás do fio.
+
+</Brincando>
+
+<ExemploResolvido titulo="Na figura, m_A = 2 kg e m_B = 3 kg. A força F vale 20 N. Ache a aceleração e a tração.">
+  <Passo>Os dois juntos: a = 20 ÷ (2 + 3) = **4 m/s²**.</Passo>
+  <Passo>Bloco A sozinho (só a tração o puxa): T = 2 × 4 = **8 N**.</Passo>
+  <Passo>Conferindo no B: F − T = 20 − 8 = 12 N, e 3 × 4 = 12 N. Bate.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Dois blocos numa mesa lisa, ligados por um fio: m_A = 4 kg e m_B = 6 kg. Uma força de 50 N puxa o bloco B. Qual a aceleração, em m/s²?" resposta="5" dica="Some as massas." resolucao="a = 50 ÷ (4 + 6) = 5 m/s²." />
+
+<Exercicio enunciado="No mesmo problema (m_A = 4 kg, m_B = 6 kg, F = 50 N puxando B), qual a tração no fio, em newtons?" resposta="20" dica="Olhe o bloco A sozinho." resolucao="T = m_A · a = 4 × 5 = 20 N." />
+
+### Um bloco na mesa e outro pendurado
+
+Outro clássico: o bloco A está numa mesa lisa, o fio passa por uma polia na beirada, e o bloco B fica pendurado. Quem puxa o conjunto é o **peso de B**. Pelo mesmo raciocínio: a = P_B ÷ (m_A + m_B), e a tração vem do bloco A: T = m_A · a.
+
+<ExemploResolvido titulo="m_A = 3 kg na mesa lisa, m_B = 2 kg pendurado (g = 10 m/s²). Ache a aceleração e a tração.">
+  <Passo>O peso de B puxa tudo: P_B = 2 × 10 = 20 N.</Passo>
+  <Passo>a = 20 ÷ (3 + 2) = **4 m/s²**.</Passo>
+  <Passo>T = m_A · a = 3 × 4 = **12 N**. Conferindo no B: 20 − 12 = 8 N = 2 × 4. Bate. Repare que T é menor que o peso de B: se fosse igual, B não desceria.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um bloco de 8 kg está numa mesa lisa, ligado por um fio a um bloco de 2 kg pendurado (g = 10 m/s²). Qual a tração no fio, em newtons?" resposta="16" dica="Primeiro a aceleração: a = P_B ÷ (m_A + m_B)." resolucao="a = 20 ÷ 10 = 2 m/s². T = 8 × 2 = 16 N." />
+
+## Blocos encostados
+
+Agora não há fio: a força F empurra o bloco A, que está **encostado** no bloco B. A empurra B, e B empurra A de volta (ação e reação). Para achar essa força de contato:
+
+1. Os dois juntos: a = F ÷ (m_A + m_B).
+2. O bloco que **não** recebe F: só a força de contato o empurra. Se F empurra A, então contato = m_B · a.
+
+<ExemploResolvido titulo="m_A = 3 kg e m_B = 1 kg, encostados numa mesa lisa. Uma força de 12 N empurra A. Qual a força entre os blocos?">
+  <Passo>a = 12 ÷ (3 + 1) = **3 m/s²**.</Passo>
+  <Passo>B só é empurrado por A: contato = 1 × 3 = **3 N**.</Passo>
+  <Passo>Se a mesma força empurrasse B (pelo outro lado), o contato teria de acelerar A: 3 × 3 = 9 N. Empurrar pelo lado do bloco leve aperta mais os dois.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Dois blocos encostados numa mesa lisa: A tem 2 kg e B tem 8 kg. Uma força de 20 N empurra A. Qual a força que A faz em B, em newtons?" resposta="16" dica="a = F ÷ massa total; depois, contato = m_B · a." resolucao="a = 20 ÷ 10 = 2 m/s². Contato = 8 × 2 = 16 N." />
+
+## Polias
+
+Uma <Termo cor="azul">polia</Termo> é uma roda com um sulco por onde passa o fio. Há dois tipos, e eles fazem coisas bem diferentes:
+
+- **Polia fixa** (presa ao teto): só **muda a direção** da força. Para erguer um peso P, você puxa com F = P, mas pode puxar para baixo, usando o próprio peso do corpo.
+- **Polia móvel** (sobe e desce com a carga): a carga fica pendurada em **dois trechos** de fio, e cada um segura metade. Você puxa com **F = P ÷ 2**.
+
+<Figura legenda="À esquerda, a polia fixa: o fio só muda de direção, e a força é igual ao peso. À direita, a polia móvel: dois trechos de fio dividem o peso, e a força cai pela metade.">
+  <PoliaFixaEMovel />
+</Figura>
+
+Com várias polias móveis encadeadas, cada uma divide a força por 2 de novo. Com n polias móveis: **F = P ÷ 2ⁿ**.
+
+<ExemploResolvido titulo="Um pedreiro precisa erguer um saco de 400 N. Que força ele faz com uma polia fixa? E com uma móvel? E com três móveis?">
+  <Passo>Polia fixa: F = P = **400 N** (mas puxando para baixo, o que é mais confortável).</Passo>
+  <Passo>Uma polia móvel: F = 400 ÷ 2 = **200 N**.</Passo>
+  <Passo>Três móveis: F = 400 ÷ 2³ = 400 ÷ 8 = **50 N**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com duas polias móveis, que força, em newtons, ergue uma carga de 800 N com velocidade constante?" resposta="200" dica="F = P ÷ 2ⁿ." resolucao="F = 800 ÷ 2² = 800 ÷ 4 = 200 N." />
+
+<Aprofundar titulo="Ganha na força, paga no fio">
+
+A polia móvel não cria energia. Para a carga subir 1 metro, os **dois** trechos de fio precisam encurtar 1 metro cada, então você puxa **2 metros** de fio. O trabalho é o mesmo dos dois jeitos: 400 N × 1 m = 200 N × 2 m = 400 J. Toda máquina simples (alavanca, rampa, polia) troca força por distância. É a cápsula de trabalho e energia vista por outro lado.
+
+</Aprofundar>
+
+### A máquina de Atwood
+
+Dois blocos pendurados, um de cada lado de uma polia fixa. O mais pesado desce, o mais leve sobe, os dois com a **mesma aceleração**. Quem acelera o conjunto é a **diferença** entre os pesos:
+
+<Formula><Linha>a = (m₁ − m₂) · g ÷ (m₁ + m₂)</Linha></Formula>
+
+Depois, a tração sai de um dos blocos sozinho. George Atwood inventou essa máquina em 1784 para "desacelerar" a queda e medir g com os relógios da época: com massas quase iguais, a aceleração fica bem pequena.
+
+<ExemploResolvido titulo="Uma máquina de Atwood tem blocos de 3 kg e 2 kg (g = 10 m/s²). Ache a aceleração e a tração.">
+  <Passo>a = (3 − 2) × 10 ÷ (3 + 2) = 10 ÷ 5 = **2 m/s²**.</Passo>
+  <Passo>Bloco de 3 kg, que desce: P − T = m · a, ou 30 − T = 3 × 2. Então T = **24 N**.</Passo>
+  <Passo>Conferindo no de 2 kg, que sobe: T − 20 = 2 × 2 = 4, e 24 − 20 = 4. Bate.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma máquina de Atwood tem blocos de 6 kg e 4 kg (g = 10 m/s²). Qual a aceleração, em m/s²?" resposta="2" dica="a = (m₁ − m₂) · g ÷ (m₁ + m₂)." resolucao="a = 2 × 10 ÷ 10 = 2 m/s²." />
+
+<Exercicio enunciado="Na mesma máquina (6 kg e 4 kg, g = 10 m/s²), qual a tração no fio, em newtons?" resposta="48" dica="Use o bloco de 6 kg: P − T = m · a." resolucao="60 − T = 6 × 2 = 12, então T = 48 N." />
+
+## Força elástica: a lei de Hooke
+
+Uma mola esticada (ou apertada) puxa de volta, tentando voltar ao tamanho natural. Em 1678, o inglês **Robert Hooke** mostrou que essa força cresce **na mesma proporção** que a deformação: esticou o dobro, puxa com o dobro.
+
+<Formula><Linha>F = k · x</Linha></Formula>
+
+- **x** é a <Termo cor="amarelo">deformação</Termo>: quanto a mola esticou ou encolheu (em metros), e **não** o tamanho dela.
+- **k** é a <Termo cor="verde">constante elástica</Termo> (N/m): diz se a mola é dura (k grande) ou mole (k pequeno).
+
+A lei vale enquanto a mola não é esticada demais. Passou do limite, ela fica deformada para sempre.
+
+<Figura legenda="A mesma mola solta e esticada. A força elástica depende de x, o quanto ela esticou além do tamanho natural.">
+  <MolaDeHooke />
+</Figura>
+
+<Brincando titulo="Lei de Hooke: a balança de mola da feira">
+
+A balança de gancho da feira é uma mola. Pendure 1 kg de tomates e o ponteiro desce um tanto; pendure 2 kg e ele desce o dobro. Por isso as marcas da escala ficam **igualmente espaçadas**: cada quilo a mais estica a mola a mesma distância. O aparelho de laboratório que mede força desse jeito se chama dinamômetro.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um corpo de 2 kg é pendurado, parado, numa mola de k = 400 N/m (g = 10 m/s²). Quanto a mola estica?">
+  <Passo>Parado: a força da mola equilibra o peso. F = P = 2 × 10 = 20 N.</Passo>
+  <Passo>F = k · x, então x = F ÷ k = 20 ÷ 400 = 0,05 m.</Passo>
+  <Passo>A mola estica **5 cm**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma mola de k = 50 N/m é esticada 0,2 m. Com que força, em newtons, ela puxa de volta?" resposta="10" dica="F = k · x." resolucao="F = 50 × 0,2 = 10 N." />
+
+<Exercicio enunciado="Um corpo de 0,5 kg pendurado estica uma mola 0,02 m (g = 10 m/s²). Qual a constante elástica, em N/m?" resposta="250" dica="k = F ÷ x, com F igual ao peso." resolucao="F = 0,5 × 10 = 5 N. k = 5 ÷ 0,02 = 250 N/m." />
+
+<Exercicio enunciado="Uma mola estica 3 cm com uma carga de 6 N. Quanto ela esticaria, em cm, com uma carga de 10 N?" resposta="5" dica="Força e deformação são proporcionais." resolucao="Cada 2 N esticam 1 cm, então 10 N esticam 5 cm." />
+
+<Aprofundar titulo="Referenciais inerciais: onde as leis valem">
+
+As leis de Newton valem para quem observa de um lugar **sem aceleração** (um <Termo cor="azul">referencial inercial</Termo>). Dentro do ônibus que freia, parece que uma "força misteriosa" joga você para a frente, mas ninguém faz essa força: é o ônibus que acelera, e você não. Quem está na calçada vê tudo certinho, sem força a mais. Quando se descreve o movimento de dentro de algo que acelera, é preciso inventar essas forças "de mentira", chamadas forças fictícias, para as contas fecharem. A Terra gira e, a rigor, não é um referencial inercial, mas, para quase tudo no dia a dia, a diferença é pequena.
+
+</Aprofundar>
+
 ## As leis no dia a dia
 
 - **Cinto de segurança e encosto de cabeça:** cuidam de problemas da inércia. O cinto segura o corpo na freada; o encosto evita que a cabeça fique para trás quando o carro é atingido por trás.
@@ -377,6 +585,42 @@ As leis de Newton funcionam muito bem no nosso tamanho e nas nossas velocidades.
     correta: 2,
     explicacao: 'Em equilíbrio, a normal iguala o peso: 2 × 10 = 20 N.',
   },
+  {
+    enunciado: 'Uma pessoa de 80 kg está numa balança num elevador que arranca para subir com a = 2 m/s² (g = 10 m/s²). A balança marca...',
+    opcoes: ['640 N', '800 N', '960 N'],
+    correta: 2,
+    explicacao: 'Aceleração para cima: N = m · (g + a) = 80 × 12 = 960 N.',
+  },
+  {
+    enunciado: 'Duas forças perpendiculares, de 9 N e 12 N, agem num corpo. A resultante vale...',
+    opcoes: ['3 N', '15 N', '21 N'],
+    correta: 1,
+    explicacao: 'R² = 81 + 144 = 225, então R = 15 N. Só seria 21 N se as duas estivessem no mesmo sentido.',
+  },
+  {
+    enunciado: 'Dois blocos numa mesa lisa, ligados por um fio: A tem 1 kg e B tem 4 kg. Uma força de 10 N puxa B. A tração no fio vale...',
+    opcoes: ['2 N', '8 N', '10 N'],
+    correta: 0,
+    explicacao: 'a = 10 ÷ 5 = 2 m/s². O fio só acelera o bloco A: T = 1 × 2 = 2 N.',
+  },
+  {
+    enunciado: 'Para erguer uma carga de 600 N com uma polia móvel, a força necessária é de...',
+    opcoes: ['300 N', '600 N', '1.200 N'],
+    correta: 0,
+    explicacao: 'Dois trechos de fio dividem o peso: F = 600 ÷ 2 = 300 N. Em troca, é preciso puxar o dobro de fio.',
+  },
+  {
+    enunciado: 'Numa máquina de Atwood com 5 kg e 3 kg (g = 10 m/s²), a aceleração é...',
+    opcoes: ['2,5 m/s²', '5 m/s²', '10 m/s²'],
+    correta: 0,
+    explicacao: 'a = (5 − 3) × 10 ÷ (5 + 3) = 20 ÷ 8 = 2,5 m/s².',
+  },
+  {
+    enunciado: 'Uma mola de k = 300 N/m é esticada 0,1 m. A força elástica vale...',
+    opcoes: ['3 N', '30 N', '3.000 N'],
+    correta: 1,
+    explicacao: 'F = k · x = 300 × 0,1 = 30 N.',
+  },
 ]} />
 
 </Etapa>
@@ -391,8 +635,13 @@ As leis de Newton funcionam muito bem no nosso tamanho e nas nossas velocidades.
 - **Força resultante:** soma das forças, com sinal.
 - **Massa e peso:** massa (kg) não muda; peso P = m·g (N) muda com o astro.
 - **Normal:** a força da superfície, perpendicular a ela; sobre um plano horizontal em equilíbrio, N = P.
+- **Peso aparente:** é o que a balança mostra (a normal). Acelerando para cima, N = m·(g + a); para baixo, N = m·(g − a); em queda livre, N = 0.
+- **Forças perpendiculares:** R² = F₁² + F₂² (Pitágoras).
+- **Tração:** a força de um fio ideal, igual em todo ele. Blocos ligados: a = F ÷ massa total; a tração sai de um bloco sozinho.
+- **Polias:** a fixa só muda a direção (F = P); cada polia móvel divide a força por 2 (F = P ÷ 2ⁿ). Máquina de Atwood: a = (m₁ − m₂)·g ÷ (m₁ + m₂).
+- **Lei de Hooke:** F = k · x, com x a deformação da mola.
 
-**Um pouco de história.** Aristóteles achava que movimento pedia força contínua. Galileu imaginou o corpo sem atrito. Em 1687, nos Principia, Newton escreveu as três leis que ligam força e movimento.
+**Um pouco de história.** Aristóteles achava que movimento pedia força contínua. Galileu imaginou o corpo sem atrito. Em 1687, nos Principia, Newton escreveu as três leis que ligam força e movimento. Pouco antes, em 1678, Robert Hooke tinha publicado a lei das molas, e em 1784 George Atwood montou a máquina de polia que "desacelera" a queda para medir g.
 
 </Resumo>
 
