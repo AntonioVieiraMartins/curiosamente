@@ -3,6 +3,7 @@ import ChuvaEBioma from '../../../components/simulacoes/ChuvaEBioma'
 import QuemMoraAqui from '../../../components/simulacoes/QuemMoraAqui'
 import FragmentacaoDaFloresta from '../../../components/simulacoes/FragmentacaoDaFloresta'
 import PulsoDoPantanal from '../../../components/simulacoes/PulsoDoPantanal'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
 
 {/* Fatos conferidos no IBGE Educa e na Wikipedia em inglês (Biome, Amazon rainforest, Cerrado, Atlantic Forest, Caatinga, Pampas, Pantanal, Chico Mendes), listadas no meta.ts. Porcentagens do território arredondadas. O ritmo de cheia do Pantanal na simulação é simplificado. */}
 
@@ -279,6 +280,46 @@ Os cientistas chamam de **hotspots** (pontos quentes) as regiões do planeta que
 
 Parte do território é protegida por lei em **unidades de conservação**. Umas, como os **parques nacionais**, são de **proteção integral**: só se permite visitar e pesquisar. Outras, como as **reservas extrativistas** e as **áreas de proteção ambiental**, são de **uso sustentável**: as pessoas podem viver e trabalhar nelas de forma controlada. Os dois modelos se complementam, e as terras indígenas também têm papel importante na proteção de florestas, como mostram imagens de satélite.
 
+## Os grandes biomas do mundo
+
+Os biomas do Brasil são parte de um mapa maior. No planeta, o que mais decide o bioma é a mesma dupla: **temperatura** e **chuva**. Indo do Equador para os polos, o clima esfria, e os biomas mudam numa sequência parecida nos dois hemisférios:
+
+- **Floresta tropical** (Amazônia, bacia do Congo, Sudeste Asiático): calor o ano todo e muita chuva. Árvores altas, sempre verdes, em vários andares; a maior biodiversidade da Terra.
+- **Savana** (centro da África, o Cerrado brasileiro, norte da Austrália): calor, com uma estação seca longa. Capim com árvores espaçadas; na africana, zebras, gnus e leões.
+- **Deserto** (Saara, Atacama, interior da Austrália): menos de uns 250 mm de chuva por ano. Plantas que guardam água, como os cactos, e animais ativos à noite. Há desertos quentes e frios.
+- **Campos temperados** (pradarias dos EUA, estepes da Ásia, pampas): verão quente, inverno frio, chuva moderada. Dominam as gramíneas; solo muito fértil, hoje quase todo virou lavoura.
+- **Floresta temperada** (leste dos EUA, boa parte da Europa, Japão): quatro estações bem marcadas. Muitas árvores **perdem as folhas** no outono (são as caducifólias).
+- **Taiga**, ou floresta de coníferas (Canadá, norte da Europa, Rússia): inverno longo e gelado. Pinheiros e abetos, com folhas em agulha que aguentam a neve; alces e lobos.
+- **Tundra** (perto do Ártico): frio quase o ano todo, com o solo de baixo congelado para sempre (o *permafrost*). Sem árvores: musgos, liquens e capins baixos; renas e caribus.
+
+<Brincando titulo="Biomas do mundo: subir a montanha é viajar para o polo">
+
+Suba uma montanha bem alta perto do Equador, como as dos Andes. Embaixo, há floresta tropical. Mais acima, o ar esfria e a floresta muda; depois aparecem só arbustos e capins baixos; no topo, gelo. É a mesma sequência que você veria andando milhares de quilômetros em direção ao polo. A cada tanto de subida, a temperatura cai como se você tivesse viajado muito para o norte.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um bioma tem inverno longo com neve, florestas de pinheiros e abetos e animais como o alce. Qual é?">
+  <Passo>Inverno longo e gelado elimina a floresta tropical, a savana e o deserto quente.</Passo>
+  <Passo>Há árvores, e de folhas em agulha: não é tundra (que não tem árvores) nem campo.</Passo>
+  <Passo>É a **taiga**, a floresta de coníferas.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual bioma do mundo não tem árvores e tem o solo congelado o ano inteiro logo abaixo da superfície? Digite 1 para taiga, 2 para tundra ou 3 para deserto." resposta="2" dica="O solo congelado se chama permafrost." resolucao="A tundra (2): frio demais para árvores, com permafrost." />
+
+<Exercicio enunciado="O Cerrado brasileiro pertence a qual tipo de bioma mundial? Digite 1 para floresta tropical, 2 para savana ou 3 para campo temperado." resposta="2" dica="Calor, estação seca longa, árvores espaçadas no capim." resolucao="É uma savana (2), a savana mais rica em espécies do mundo." />
+
+<ClassificarCasos
+  titulo="Qual bioma do mundo?"
+  categorias={['Floresta tropical', 'Savana', 'Deserto', 'Taiga', 'Tundra']}
+  casos={[
+    { nome: 'Leões e zebras no capim, com árvores espaçadas', certa: 1, explica: 'É a savana africana, com estação seca longa.' },
+    { nome: 'Musgos e liquens sobre solo congelado', certa: 4, explica: 'A tundra não tem árvores: o permafrost não deixa as raízes descerem.' },
+    { nome: 'Cactos e menos de 250 mm de chuva por ano', certa: 2, explica: 'O deserto é definido pela chuva muito baixa.' },
+    { nome: 'Árvores altas em vários andares e chuva o ano todo', certa: 0, explica: 'A floresta tropical tem calor e muita chuva.' },
+    { nome: 'Pinheiros e abetos cobertos de neve', certa: 3, explica: 'A taiga é a floresta de coníferas do frio.' },
+    { nome: 'O Atacama, no Chile', certa: 2, explica: 'Um dos desertos mais secos do planeta.' },
+  ]}
+/>
 
 ## O que fazer?
 
@@ -361,6 +402,18 @@ A proteção dos biomas passa por várias ações: **fiscalizar** o desmatamento
     correta: 0,
     explicacao: 'Sua luta ajudou a criar as reservas extrativistas.',
   },
+  {
+    enunciado: 'Qual bioma do mundo tem florestas de pinheiros e abetos e inverno longo com neve?',
+    opcoes: ['Tundra', 'Taiga', 'Savana'],
+    correta: 1,
+    explicacao: 'A taiga é a floresta de coníferas. A tundra é ainda mais fria e não tem árvores.',
+  },
+  {
+    enunciado: 'Indo do Equador em direção ao polo, a ordem dos biomas costuma ser...',
+    opcoes: ['floresta tropical, floresta temperada, taiga, tundra', 'tundra, taiga, floresta tropical, deserto', 'taiga, floresta tropical, tundra, savana'],
+    correta: 0,
+    explicacao: 'O clima esfria com a latitude: do calor úmido da floresta tropical até o gelo da tundra (com savanas, desertos e campos onde a chuva é menor).',
+  },
 ]} />
 
 </Etapa>
@@ -372,6 +425,7 @@ A proteção dos biomas passa por várias ações: **fiscalizar** o desmatamento
 - **Bioma:** grande conjunto de ecossistemas parecidos. O clima (chuva e temperatura) é o principal fator, com solo, relevo e altitude.
 - **Seis biomas:** Amazônia (cerca de 49%), Cerrado (24%), Mata Atlântica (13%), Caatinga (10%), Pampa (2%) e Pantanal (2%).
 - **Cada um com seu jeito:** floresta úmida, savana de raízes fundas, floresta do litoral, semiárido, campos do sul e planície que alaga.
+- **Biomas do mundo:** floresta tropical, savana, deserto, campos temperados, floresta temperada, taiga e tundra. Temperatura e chuva decidem; subir uma montanha repete a sequência de ir ao polo.
 - **Ameaças:** desmatamento, fogo e fragmentação. Pedaços pequenos e isolados sustentam poucos bichos.
 - **Proteção:** unidades de conservação, corredores ecológicos, recuperação de áreas e uso sustentável.
 

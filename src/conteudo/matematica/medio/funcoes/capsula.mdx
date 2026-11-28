@@ -6,6 +6,7 @@ import LerNoGrafico from '../../../../components/simulacoes/LerNoGrafico'
 import ComporMaquinas from '../../../../components/simulacoes/ComporMaquinas'
 import ParOuImpar from '../../../../components/simulacoes/ParOuImpar'
 import TesteDaRetaHorizontal from '../../../../components/simulacoes/TesteDaRetaHorizontal'
+import DeslocarOGrafico from '../../../../components/figuras/DeslocarOGrafico'
 
 {/* Fatos conferidos na Wikipedia em inglês (Function (mathematics)), listada no meta.ts. A ideia de dependência entre grandezas, os exemplos do dia a dia e a leitura de gráficos são conteúdo geral da BNCC, conferidos por cálculo. */}
 
@@ -450,6 +451,40 @@ Repare também que **f⁻¹ não é 1/f**. O "−1" no alto é só um nome. Para
 
 </Aprofundar>
 
+## Mexendo no gráfico: translações e reflexões
+
+Conhecendo o gráfico de uma função f, dá para desenhar o de várias "parentes" dela sem fazer tabela nenhuma. As regras, para um número positivo k:
+
+- **f(x) + k:** o gráfico inteiro **sobe** k. (f(x) − k desce k.)
+- **f(x − k):** o gráfico vai **k para a direita**. (f(x + k) vai para a esquerda.)
+- **−f(x):** o gráfico se **espelha no eixo x** (vira de cabeça para baixo).
+- **f(−x):** o gráfico se **espelha no eixo y** (troca direita e esquerda).
+- **k · f(x):** o gráfico se **estica na vertical** (k maior que 1) ou se achata (k entre 0 e 1).
+
+O sinal de dentro engana: f(x − 3) anda para a **direita**, não para a esquerda. É que, para a nova função dar o mesmo valor que f dava em 0, o x precisa valer 3: tudo acontece 3 passos depois.
+
+<Figura legenda="A parábola y = (x − 3)² + 2 é a mesma y = x², levada 3 para a direita e 2 para cima. O vértice sai de (0, 0) e vai para (3, 2).">
+  <DeslocarOGrafico />
+</Figura>
+
+<Brincando titulo="Translação: o atraso do ônibus">
+
+O ônibus faz sempre o mesmo trajeto, mas hoje saiu 3 minutos atrasado. Tudo o que ele fazia no minuto 0 faz agora no minuto 3; o que fazia no 5, faz no 8. Se você desenhar a posição pelo tempo, o gráfico de hoje é o de ontem empurrado 3 para a direita. A fórmula de hoje é "ontem(t − 3)": o menos dentro do parêntese é o atraso, e atraso empurra para a direita.
+
+</Brincando>
+
+<ExemploResolvido titulo="Sem fazer tabela, onde fica o vértice de g(x) = (x + 1)² − 4? A parábola tem a boca para cima ou para baixo?">
+  <Passo>Parte-se de f(x) = x², com vértice em (0, 0) e boca para cima.</Passo>
+  <Passo>x + 1 = x − (−1): o gráfico vai **1 para a esquerda**. O "− 4" de fora: **desce 4**.</Passo>
+  <Passo>Vértice em **(−1, −4)**, boca para cima (não há sinal de menos na frente).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O gráfico de f(x) = x² é levado 5 unidades para a direita. Qual o x do vértice da nova parábola?" resposta="5" dica="Para a direita é f(x − 5)." resolucao="A nova função é (x − 5)², com vértice em x = 5." />
+
+<Exercicio enunciado="Qual o y do vértice de g(x) = (x − 2)² − 7?" resposta="-7" dica="O número de fora sobe ou desce o gráfico." resolucao="O − 7 de fora desce o vértice 7 unidades: y = −7. O vértice é (2, −7)." />
+
+<Exercicio enunciado="O ponto (3, 4) está no gráfico de f. Que ponto está no gráfico de −f(x)? Digite só a coordenada y." resposta="-4" dica="−f espelha no eixo x." resolucao="O ponto vira (3, −4): o y troca de sinal." />
+
 ## Funções do dia a dia
 
 A matemática usa funções para **modelar** o mundo: o preço do táxi em função da distância, a altura de uma planta em função dos dias, o saldo da conta em função do tempo, a velocidade de um carro em função do tempo. Ao ver uma situação, pergunte: **o que depende de quê?** A variável que você escolhe (o tempo, a quantidade) é a **independente** (x); a que resulta é a **dependente** (y).
@@ -577,6 +612,18 @@ A matemática usa funções para **modelar** o mundo: o preço do táxi em funç
     correta: 1,
     explicacao: 'A função de fora é f, que eleva ao quadrado o que recebe. Ela recebe x − 1: (x − 1)².',
   },
+  {
+    enunciado: 'O gráfico de f(x − 4) em relação ao de f(x) fica...',
+    opcoes: ['4 unidades para a direita', '4 unidades para a esquerda', '4 unidades para baixo'],
+    correta: 0,
+    explicacao: 'Tudo acontece 4 passos depois: o gráfico vai para a direita. O sinal de dentro engana.',
+  },
+  {
+    enunciado: 'O gráfico de −f(x) é o de f(x)...',
+    opcoes: ['espelhado no eixo x', 'espelhado no eixo y', 'deslocado para baixo'],
+    correta: 0,
+    explicacao: 'O menos de fora troca o sinal de cada y: o gráfico vira de cabeça para baixo.',
+  },
 ]} />
 
 </Etapa>
@@ -592,6 +639,7 @@ A matemática usa funções para **modelar** o mundo: o preço do táxi em funç
 - Quatro formas de mostrar uma função: **palavras, fórmula, tabela e gráfico**.
 - O **gráfico** é o conjunto de pares (x, f(x)); o **teste da reta vertical** diz se um gráfico é de função.
 - Nem toda regra serve para todo x: **1/x** exclui o 0 e **√x** exclui negativos.
+- **Mexer no gráfico:** f(x) + k sobe; f(x − k) vai para a direita; −f(x) espelha no eixo x; f(−x), no eixo y; k · f(x) estica.
 - **Compor** funções (g depois de f) não é comutativo: a ordem importa.
 
 **Um pouco de história.** As funções nasceram para descrever como uma grandeza depende de outra, como a posição de um planeta ao longo do tempo. Newton, Leibniz e Euler foram os grandes nomes do cálculo, e foi Euler quem, em 1734, usou pela primeira vez a notação f(x). No fim do século 19, a definição ganhou sua forma moderna, em termos de conjuntos.

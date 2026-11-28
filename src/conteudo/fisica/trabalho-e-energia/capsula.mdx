@@ -328,6 +328,22 @@ Duas pessoas sobem a mesma escada com o mesmo peso. Uma sobe devagar, em 20 segu
 
 <Exercicio enunciado="Um aparelho de 100 W fica ligado por 50 s. Quanta energia ele usa, em joules?" resposta="5000" dica="W = P · t." resolucao="W = 100 × 50 = 5.000 J." />
 
+### Potência = força × velocidade
+
+Quando uma força constante empurra um corpo que anda com velocidade v, na mesma direção, dá para calcular a potência sem saber o tempo. Como W = F · d e P = W ÷ t, fica P = F · (d ÷ t), e d ÷ t é a velocidade:
+
+<Formula><Linha>P = F · v</Linha></Formula>
+
+Isso explica o câmbio do carro: com a mesma potência do motor, em marcha baixa (pouca velocidade) sobra **força** para subir a ladeira; em marcha alta, a força é menor e a velocidade, maior.
+
+<ExemploResolvido titulo="Um carro anda a 20 m/s numa estrada plana, e a força do motor equilibra 1.500 N de atrito e ar. Qual a potência que o motor entrega?">
+  <Passo>Velocidade constante: a força do motor é igual à resistência, 1.500 N.</Passo>
+  <Passo>P = F · v = 1.500 × 20.</Passo>
+  <Passo>P = **30.000 W** (30 kW, cerca de 40 cv).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um guindaste ergue uma carga de 5.000 N com velocidade constante de 0,4 m/s. Qual a potência, em watts?" resposta="2000" dica="P = F · v." resolucao="P = 5.000 × 0,4 = 2.000 W." />
+
 ### Rendimento
 
 Nenhuma máquina real usa toda a energia que recebe: uma parte vira calor. O **rendimento** é a fração útil: **rendimento = potência útil ÷ potência total**. Um motor que recebe 1.000 W e entrega 800 W de potência útil tem rendimento de 0,8, ou 80%.
@@ -450,6 +466,12 @@ Joule também mediu a ligação entre trabalho e calor: 1 caloria equivale a cer
     correta: 1,
     explicacao: 'O peso é uma força conservativa: o trabalho dele só depende da altura, não do caminho.',
   },
+  {
+    enunciado: 'Um motor puxa uma carga com força de 800 N a 3 m/s. A potência é...',
+    opcoes: ['2.400 W', '267 W', '803 W'],
+    correta: 0,
+    explicacao: 'P = F · v = 800 × 3 = 2.400 W.',
+  },
 ]} />
 
 </Etapa>
@@ -465,7 +487,7 @@ Joule também mediu a ligação entre trabalho e calor: 1 caloria equivale a cer
 - **Energia cinética:** ½ · m · v². Dobrar a velocidade quadruplica a energia.
 - **Energia potencial:** gravitacional m · g · h; elástica ½ · k · x².
 - **Teorema trabalho–energia:** o trabalho da resultante é a variação da energia cinética.
-- **Potência:** P = W ÷ t, em watts (1 W = 1 J/s). **Rendimento** = potência útil ÷ potência total.
+- **Potência:** P = W ÷ t, em watts (1 W = 1 J/s). Com força e velocidade constantes, P = F · v. **Rendimento** = potência útil ÷ potência total.
 
 **Um pouco de história.** Leibniz falou da "força viva" no fim do século 17, Watt deu nome à potência com os "cavalos" das máquinas a vapor, e Joule mostrou, nos anos 1840, que trabalho e calor são a mesma coisa.
 

@@ -281,6 +281,38 @@ Por exemplo, se det A = 5 e A é 2 × 2, então det (2A) = 2² × 5 = **20**. Pa
 
 <Exercicio enunciado="A é uma matriz 2 × 2 com determinante 5. Qual o determinante de 2A?" resposta="20" dica="Multiplica por 2² = 4." resolucao="4 × 5 = 20." />
 
+### Laplace: determinantes de qualquer tamanho
+
+Sarrus só funciona para 3 × 3. Para 4 × 4 ou maiores, usa-se o **teorema de Laplace**, que quebra o determinante grande em determinantes menores.
+
+Primeiro, o <Termo cor="azul">cofator</Termo> de um elemento aᵢⱼ (linha i, coluna j): risque a linha i e a coluna j, calcule o determinante do que sobrou e multiplique por (−1)ⁱ⁺ʲ. O sinal segue um tabuleiro de xadrez, começando com + no canto de cima: + − + / − + − / + − +.
+
+O teorema: escolha **qualquer** linha (ou coluna). O determinante é a soma de cada elemento dela vezes o seu cofator. A dica é escolher a linha com **mais zeros**, porque zero vezes qualquer cofator dá zero e a conta encurta.
+
+<Brincando titulo="Laplace: as bonecas russas">
+
+Um determinante grande é como uma matrioska: dentro dele há determinantes menores, e dentro desses, outros menores ainda. Laplace abre a boneca grande e mostra as de dentro. Um 4 × 4 vira quatro 3 × 3; cada 3 × 3 vira três 2 × 2, que você já sabe fazer. E os zeros são bonecas vazias: nem precisa abrir.
+
+</Brincando>
+
+<ExemploResolvido titulo="Calcule por Laplace o determinante de [1 2 3 ; 0 1 4 ; 5 6 0], pela 2ª linha.">
+  <Passo>A 2ª linha é (0, 1, 4). O 0 não precisa de conta. Sinais da 2ª linha: − + −.</Passo>
+  <Passo>Cofator do 1 (linha 2, coluna 2): sinal +, e risca-se a linha 2 e a coluna 2: det [1 3 ; 5 0] = 0 − 15 = −15.</Passo>
+  <Passo>Cofator do 4 (linha 2, coluna 3): sinal −, e sobra det [1 2 ; 5 6] = 6 − 10 = −4, que com o sinal vira +4.</Passo>
+  <Passo>det = 0 + 1 × (−15) + 4 × 4 = **1**. É o mesmo resultado de Sarrus. ✓</Passo>
+</ExemploResolvido>
+
+Algumas **propriedades** poupam muita conta:
+
+- Uma linha (ou coluna) só de zeros, ou duas linhas iguais: **det = 0**.
+- Trocar duas linhas de lugar **troca o sinal** do determinante.
+- Matriz **triangular** (só zeros de um lado da diagonal): o determinante é o **produto da diagonal**.
+- det(A · B) = det A · det B.
+
+<Exercicio enunciado="Uma matriz 4 × 4 é triangular, com diagonal 2, 3, 1 e 5. Qual o determinante?" resposta="30" dica="Produto da diagonal." resolucao="2 × 3 × 1 × 5 = 30." />
+
+<Exercicio enunciado="Na matriz [2 0 1 ; 3 4 0 ; 1 0 5], qual o determinante? (use Laplace pela 2ª coluna)" resposta="36" dica="A 2ª coluna tem dois zeros; só o 4 conta, com sinal +." resolucao="Só sobra 4 × (+1) × det [2 1 ; 1 5] = 4 × (10 − 1) = 36." />
+
 ## Matriz inversa
 
 A <Termo cor="amarelo">inversa</Termo> de uma matriz A é a matriz A⁻¹ tal que **A × A⁻¹ = I**. Ela "desfaz" o que A faz, como a divisão desfaz a multiplicação. Só existe quando o **determinante não é zero**. Para uma 2 × 2:
@@ -431,6 +463,18 @@ As redes neurais (inteligência artificial) são, por dentro, muitos produtos de
     correta: 0,
     explicacao: 'Cada pixel vira a média dele com os vizinhos, e isso suaviza as diferenças.',
   },
+  {
+    enunciado: 'Para calcular o determinante de uma matriz 4 × 4, usa-se...',
+    opcoes: ['o teorema de Laplace (cofatores)', 'a regra de Sarrus', 'só a diagonal principal, sempre'],
+    correta: 0,
+    explicacao: 'Sarrus só serve para 3 × 3. Laplace quebra o determinante em determinantes menores, escolhendo a linha com mais zeros.',
+  },
+  {
+    enunciado: 'Uma matriz tem duas linhas iguais. O determinante dela é...',
+    opcoes: ['0', '1', 'o dobro da diagonal'],
+    correta: 0,
+    explicacao: 'Linhas iguais (ou uma linha de zeros) sempre dão determinante zero.',
+  },
 ]} />
 
 </Etapa>
@@ -444,6 +488,7 @@ As redes neurais (inteligência artificial) são, por dentro, muitos produtos de
 - **Soma e múltiplo:** posição por posição, só para o mesmo tamanho; k·A multiplica cada elemento.
 - **Produto:** linha de A × coluna de B, somando. Exige colunas de A = linhas de B. A × B ≠ B × A em geral.
 - **Determinante 2 × 2:** a·d − b·c, a área do paralelogramo. Zero: sem inversa. 3 × 3: regra de Sarrus.
+- **Laplace:** det = soma de cada elemento de uma linha vezes o seu cofator ((−1)ⁱ⁺ʲ × o determinante que sobra). Escolha a linha com mais zeros. Triangular: produto da diagonal.
 - **Inversa 2 × 2:** troca a e d, muda sinal de b e c, divide pelo determinante.
 - **Aplicações:** imagens (uma matriz por canal de cor), filtros (núcleo 3 × 3) e transformações do plano.
 

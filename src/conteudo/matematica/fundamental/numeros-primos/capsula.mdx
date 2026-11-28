@@ -237,6 +237,14 @@ Em conta: se n = a × b e a for o menor dos dois, então a × a ≤ a × b = n, 
 
 Entre 1 e 100 há **25 primos**. Entre 1 e 1.000, **168**. Quanto maior o número, menor a "densidade" de primos, mas eles nunca acabam. É como uma floresta que vai ficando mais esparsa sem nunca terminar.
 
+<Aprofundar titulo="O teorema dos números primos: quantos há até N?">
+
+Ninguém tem uma fórmula que dê o próximo primo. Mas dá para estimar **quantos** primos existem até um número N. Ainda adolescente, por volta de 1792, Gauss olhou tabelas de primos e desconfiou de uma regra: até N, há cerca de **N ÷ ln N** primos (ln é o logaritmo na base e, que fica na cápsula de logaritmo). A desconfiança só foi provada em 1896, por Jacques Hadamard e Charles de la Vallée Poussin, cada um por conta própria. É o **teorema dos números primos**.
+
+Teste: até 1.000.000, a fórmula dá 1.000.000 ÷ 13,8 ≈ 72.400. O número real é **78.498**. O erro absoluto cresce, mas o erro **em porcentagem** vai a zero quando N cresce. Uma consequência curiosa: perto de N, a chance de um número sorteado ser primo é cerca de 1 em ln N. Perto de um milhão, cerca de 1 em 14.
+
+</Aprofundar>
+
 ## Primos protegem segredos
 
 Multiplicar dois primos é fácil: 61 × 53 = 3.233. Fez em segundos. Mas se eu der só o **3.233** e perguntar "quais dois primos multiplicados dão isso?", você precisa testar e testar.

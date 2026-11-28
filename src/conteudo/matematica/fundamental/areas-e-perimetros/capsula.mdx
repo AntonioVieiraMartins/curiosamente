@@ -5,6 +5,7 @@ import TrianguloMetadeDoRetangulo from '../../../../components/simulacoes/Triang
 import TrapezioDobrado from '../../../../components/simulacoes/TrapezioDobrado'
 import FiguraEmL from '../../../../components/simulacoes/FiguraEmL'
 import PisoDaSala from '../../../../components/simulacoes/PisoDaSala'
+import HexagonoEmTriangulos from '../../../../components/figuras/HexagonoEmTriangulos'
 
 {/* Fatos históricos conferidos na Wikipedia em inglês (Area, Perimeter, Isoperimetric inequality, Heron's formula, Dido), listadas no meta.ts. */}
 
@@ -316,6 +317,34 @@ Se a casa tem um buraco (uma janela), é o contrário: calculamos a parede intei
 
 <Exercicio enunciado="Uma figura em L é um retângulo de 10 por 8 com um canto de 4 por 3 retirado. Qual é a área?" resposta="68" dica="Área do retângulo menos a área do canto." resolucao="80 − 12 = 68." />
 
+## Área de um polígono regular
+
+Num polígono regular (lados iguais e ângulos iguais), há um atalho. Do centro, corte o polígono em **triângulos iguais**, um para cada lado. A altura de cada triângulo, do centro até o meio do lado, se chama <Termo cor="coral">apótema</Termo> (a). Cada triângulo tem área l × a ÷ 2; somando os n triângulos:
+
+<Formula><Linha>área = perímetro × apótema ÷ 2</Linha></Formula>
+
+<Figura legenda="O hexágono regular cortado do centro em 6 triângulos iguais. A altura de cada um é o apótema; somando as áreas, dá perímetro × apótema ÷ 2.">
+  <HexagonoEmTriangulos />
+</Figura>
+
+O **hexágono regular** é especial: os 6 triângulos são **equiláteros**, com lado igual ao do hexágono. Por isso a área do hexágono é 6 vezes a área de um triângulo equilátero de lado l, ou seja, 6 × l²·√3 ÷ 4.
+
+<Brincando titulo="Polígono regular: a pizza de fatias retas">
+
+Imagine uma pizza em forma de hexágono, cortada do centro em 6 fatias iguais. Cada fatia é um triângulo: a "borda" é um lado do hexágono, e o comprimento da fatia, do centro até o meio da borda, é o apótema. Junte as fatias alternando a ponta para cima e para baixo, e elas formam quase um paralelogramo de base igual a meio perímetro e altura igual ao apótema. Daí a fórmula: meio perímetro vezes apótema.
+
+</Brincando>
+
+<ExemploResolvido titulo="Um pentágono regular tem lado de 10 cm e apótema de cerca de 6,9 cm. Qual a área?">
+  <Passo>Perímetro: 5 × 10 = 50 cm.</Passo>
+  <Passo>área = perímetro × apótema ÷ 2 = 50 × 6,9 ÷ 2.</Passo>
+  <Passo>área ≈ **172,5 cm²**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um hexágono regular é formado por 6 triângulos equiláteros, cada um com área de 15 cm². Qual a área do hexágono, em cm²?" resposta="90" dica="São 6 triângulos iguais." resolucao="6 × 15 = 90 cm²." />
+
+<Exercicio enunciado="Um octógono regular tem lado de 5 m e apótema de cerca de 6 m. Qual a área aproximada, em m²?" resposta="120" dica="Perímetro = 8 × 5." resolucao="Perímetro 40 m. Área = 40 × 6 ÷ 2 = 120 m²." />
+
 ## Perímetro e área não andam juntos
 
 Já vimos que com a mesma cerca a área muda. O contrário também vale: com a **mesma área**, o perímetro muda. Uma área de 36 m² pode ser um quadrado de 6 por 6 (perímetro 24 m), um retângulo de 4 por 9 (perímetro 26 m) ou um de 1 por 36 (perímetro 74 m). Quanto mais "esticado", maior o perímetro.
@@ -423,6 +452,12 @@ Desenhe um triângulo equilátero. Em cada lado, troque o terço do meio por uma
     correta: 1,
     explicacao: 'Com 36 m², um quadrado de 6 por 6 tem perímetro 24 m, e um retângulo de 1 por 36 tem 74 m. Mesma área, perímetros diferentes.',
   },
+  {
+    enunciado: 'Um hexágono regular tem perímetro de 60 cm e apótema de cerca de 8,7 cm. A área é cerca de...',
+    opcoes: ['261 cm²', '522 cm²', '68,7 cm²'],
+    correta: 0,
+    explicacao: 'Área = perímetro × apótema ÷ 2 = 60 × 8,7 ÷ 2 = 261 cm².',
+  },
 ]} />
 
 </Etapa>
@@ -435,6 +470,7 @@ Desenhe um triângulo equilátero. Em cada lado, troque o terço do meio por uma
 - **Retângulo:** P = 2(b + h), A = b × h. **Quadrado:** P = 4l, A = l².
 - **Paralelogramo:** A = b × h (altura na vertical). **Triângulo:** A = b × h ÷ 2. **Losango:** A = D × d ÷ 2. **Trapézio:** A = (B + b) × h ÷ 2.
 - **Unidades:** 1 m² = 10.000 cm²; 1 km² = 1.000.000 m²; 1 ha = 10.000 m². A unidade de área muda pelo **quadrado** do fator.
+- **Polígono regular:** área = perímetro × apótema ÷ 2. O hexágono regular são 6 triângulos equiláteros.
 - **Figuras compostas:** some as partes ou tire o pedaço que falta de uma figura maior.
 - Com o mesmo perímetro, a área varia (o quadrado vence os retângulos); com a mesma área, o perímetro também varia.
 

@@ -4,6 +4,7 @@ import NomeDaMudanca from '../../../components/simulacoes/NomeDaMudanca'
 import QualMudancaDeEstado from '../../../components/simulacoes/QualMudancaDeEstado'
 import PanelaDePressao from '../../../components/simulacoes/PanelaDePressao'
 import ParticulasDosEstadosDesenho from '../../../components/figuras/ParticulasDosEstadosDesenho'
+import DiagramaDeFases from '../../../components/figuras/DiagramaDeFases'
 
 {/* Fatos conferidos na Wikipedia em inglês (State of matter, Phase transition, Latent heat, Boiling point, Plasma), listadas no meta.ts. Valores de calor e de ebulição em altitude são aproximados. */}
 
@@ -239,6 +240,43 @@ Dentro do líquido, o vapor quer abrir bolhas, mas o ar de cima empurra a superf
 
 <PanelaDePressao />
 
+## O diagrama de fases
+
+Juntando o efeito da temperatura e o da pressão, monta-se um mapa: o <Termo cor="azul">diagrama de fases</Termo>. Cada ponto dele é uma combinação de temperatura e pressão, e a região onde o ponto cai diz o estado da substância. As linhas são as fronteiras: em cima de uma linha, dois estados convivem (gelo e água, água e vapor).
+
+<Figura legenda="Diagrama de fases da água, fora de escala. Na linha de 1 atm, a água derrete a 0 °C e ferve a 100 °C. No ponto triplo, os três estados convivem; depois do ponto crítico, não dá mais para distinguir líquido de gás.">
+  <DiagramaDeFases />
+</Figura>
+
+Dois pontos especiais:
+
+- **Ponto triplo:** a única combinação em que sólido, líquido e gás convivem. Na água, 0,01 °C e cerca de 0,006 atm. Abaixo dessa pressão, a água não existe como líquido: o gelo aquecido **sublima** direto.
+- **Ponto crítico:** onde a linha entre líquido e gás termina. Na água, cerca de 374 °C e 218 atm. Acima dele, líquido e gás viram uma coisa só, o **fluido supercrítico** (o CO₂ supercrítico é usado para tirar a cafeína do café).
+
+Para ler o diagrama, ande por uma linha. Andando na horizontal (pressão fixa, aquecendo), você atravessa as fronteiras: na linha de 1 atm, a água passa de sólido a líquido em 0 °C e de líquido a gás em 100 °C. Andando para cima (temperatura fixa, apertando), o gás pode virar líquido.
+
+<Brincando titulo="Diagrama de fases: o mapa de três países">
+
+Pense no diagrama como um mapa com três países: Sólido, Líquido e Gás. A temperatura e a pressão são o seu endereço. As linhas são as fronteiras, onde dá para ficar com um pé em cada país (gelo derretendo, água fervendo). O ponto triplo é o marco onde os três países se encostam. E o ponto crítico é onde a fronteira entre Líquido e Gás simplesmente acaba: dali em diante, os dois países se fundem num só.
+
+</Brincando>
+
+<ExemploResolvido titulo="Por que o gelo seco (CO₂ sólido) não derrete, e sim vira fumaça, ao ar livre?">
+  <Passo>O ponto triplo do CO₂ fica a cerca de 5,1 atm (e −56,6 °C).</Passo>
+  <Passo>Ao ar livre, a pressão é 1 atm, **abaixo** do ponto triplo. Nessa altura do mapa, não existe a região do líquido.</Passo>
+  <Passo>Aquecendo, o CO₂ passa direto de sólido a gás: **sublima**. Para ver CO₂ líquido, é preciso apertá-lo acima de 5,1 atm, como nos extintores.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num lugar com pressão menor que 0,006 atm, um pedaço de gelo é aquecido. Ele derrete (1) ou sublima (2)?" resposta="2" dica="Compare com a pressão do ponto triplo da água." resolucao="Abaixo do ponto triplo não há líquido: o gelo sublima (2)." />
+
+<Exercicio enunciado="Qual a pressão mínima, em atm, para que o CO₂ possa existir como líquido? (ponto triplo do CO₂: 5,1 atm)" resposta="5,1" dica="Abaixo do ponto triplo, não há líquido." resolucao="A pressão precisa ser de pelo menos 5,1 atm, a do ponto triplo." />
+
+<Aprofundar titulo="A linha torta da água">
+
+Na maioria das substâncias, a fronteira entre sólido e líquido se inclina para a **direita**: apertar ajuda a solidificar, porque o sólido é mais compacto. Na água, ela se inclina para a **esquerda**, porque o gelo é **menos** denso que a água líquida (por isso ele boia). Apertar o gelo baixa um pouquinho o ponto de fusão, cerca de 0,0074 °C a cada atmosfera. É pouco demais para explicar sozinho a patinação, como às vezes se diz: a camada de água que deixa o gelo escorregadio vem principalmente do atrito e da própria superfície do gelo.
+
+</Aprofundar>
+
 <Aprofundar titulo="Plasma e condensado de Bose-Einstein: os outros estados">
 
 O **plasma** é um gás tão quente que os átomos perdem elétrons, e o gás passa a conduzir eletricidade. Ele existe nas estrelas, inclusive no Sol, nos raios, nas lâmpadas de neon e nas telas de plasma antigas. O físico Irving Langmuir o chamou assim em 1928. É o estado mais comum no universo visível.
@@ -343,6 +381,12 @@ Evaporar custa energia: as moléculas mais rápidas da água na pele escapam par
     correta: 0,
     explicacao: 'Evaporação é gradual e superficial. Ebulição é rápida, no líquido todo, a uma temperatura específica.',
   },
+  {
+    enunciado: 'No ponto triplo de uma substância...',
+    opcoes: ['sólido, líquido e gás convivem', 'a substância vira plasma', 'não existe nenhum estado'],
+    correta: 0,
+    explicacao: 'É o único par de temperatura e pressão em que os três estados convivem. Na água: 0,01 °C e cerca de 0,006 atm.',
+  },
 ]} />
 
 </Etapa>
@@ -356,6 +400,7 @@ Evaporar custa energia: as moléculas mais rápidas da água na pele escapam par
 - Na água, ao nível do mar: funde a 0 °C e ferve a 100 °C. **Durante a mudança de estado, a temperatura fica parada.**
 - **Calor:** Q = m × c × ΔT (sem mudar de estado) e Q = m × L (mudando). Água: c ≈ 4,18 J/g·°C; L de fusão 334 J/g; L de vaporização 2.260 J/g.
 - A temperatura de ebulição **depende da pressão**: menor em montanhas altas, maior na panela de pressão (cerca de 120 °C).
+- **Diagrama de fases:** o mapa de temperatura × pressão. No ponto triplo os três estados convivem; abaixo da pressão dele, o sólido sublima (gelo seco). Depois do ponto crítico, líquido e gás viram um fluido só.
 - **Evaporação** é lenta e superficial; **ebulição** forma bolhas; **calefação** é a vaporização instantânea numa superfície muito quente.
 
 **Um pouco de história.** Celsius criou sua escala em 1742, e ela era invertida no começo. Joseph Black descobriu o calor latente por volta de 1760, ao ver que o gelo derrete sem esquentar. Faraday liquefez gases em 1823, e Langmuir deu nome ao plasma em 1928.

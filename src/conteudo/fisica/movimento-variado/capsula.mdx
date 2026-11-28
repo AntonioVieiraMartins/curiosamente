@@ -115,7 +115,32 @@ A <Termo cor="coral">aceleração</Termo> mede **quanto a velocidade muda em cad
 <Linha>a = Δv ÷ Δt</Linha>
 </Formula>
 
-No MUV ela é **constante**. A unidade é m/s² (metros por segundo, por segundo). Aceleração positiva: velocidade aumenta (se o corpo anda no sentido positivo). Aceleração negativa: a velocidade diminui, e o corpo está **freando**.
+No MUV ela é **constante**. A unidade é m/s² (metros por segundo, por segundo).
+
+### Acelerado ou retardado?
+
+O sinal da aceleração, sozinho, **não** diz se o corpo está ganhando ou perdendo rapidez, porque o sinal depende do sentido que escolhemos como positivo. O que decide é comparar os sinais da **velocidade** e da **aceleração**:
+
+- **Mesmo sinal** (os dois positivos ou os dois negativos): o movimento é <Termo cor="verde">acelerado</Termo>. A rapidez aumenta.
+- **Sinais opostos**: o movimento é <Termo cor="coral">retardado</Termo>. A rapidez diminui; o corpo está freando.
+
+Um carro andando para trás (v negativa) com aceleração negativa está **acelerando** de ré: os dois sinais são iguais.
+
+<Brincando titulo="Acelerado ou retardado: empurrar a bicicleta">
+
+Você empurra uma bicicleta que já está rolando. Se você empurra **para o mesmo lado** em que ela anda, ela vai cada vez mais rápido: acelerado. Se você empurra **contra** o movimento, ela vai perdendo rapidez até parar: retardado. Não importa se ela anda para a esquerda ou para a direita; importa se o seu empurrão (a aceleração) concorda ou discorda do movimento (a velocidade).
+
+</Brincando>
+
+<ExemploResolvido titulo="Classifique: (a) v = −10 m/s e a = −2 m/s²; (b) v = 8 m/s e a = −3 m/s²; (c) v = −5 m/s e a = 4 m/s².">
+  <Passo>(a) Os dois negativos: mesmo sinal, **acelerado** (o corpo vai cada vez mais rápido no sentido negativo).</Passo>
+  <Passo>(b) v positiva e a negativa: sinais opostos, **retardado**.</Passo>
+  <Passo>(c) v negativa e a positiva: sinais opostos, **retardado**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um corpo tem v = −6 m/s e a = −2 m/s². O movimento é acelerado (1) ou retardado (2)?" resposta="1" dica="Compare os sinais de v e de a." resolucao="Os dois são negativos, mesmo sinal: acelerado (1)." />
+
+<Exercicio enunciado="Um corpo tem v = 12 m/s e a = −4 m/s². Depois de quantos segundos ele para e começa a inverter o sentido?" resposta="3" dica="O movimento é retardado até v = 0." resolucao="0 = 12 − 4·t, então t = 3 s. Até lá é retardado; depois, v fica negativa e o movimento passa a ser acelerado." />
 
 ## A equação da velocidade
 
@@ -389,6 +414,12 @@ O que você sente num elevador, num carro ou numa montanha-russa é a **acelera�
     correta: 1,
     explicacao: 'Torricelli liga velocidades, aceleração e distância sem o tempo.',
   },
+  {
+    enunciado: 'Um corpo tem velocidade de −8 m/s e aceleração de +2 m/s². O movimento é...',
+    opcoes: ['acelerado', 'retardado', 'uniforme'],
+    correta: 1,
+    explicacao: 'Sinais opostos: o corpo perde rapidez. É retardado, mesmo com a aceleração positiva.',
+  },
 ]} />
 
 </Etapa>
@@ -398,7 +429,7 @@ O que você sente num elevador, num carro ou numa montanha-russa é a **acelera�
 <Resumo>
 
 - **MUV:** aceleração constante. A velocidade muda sempre na mesma quantidade por segundo.
-- **Aceleração:** a = Δv ÷ Δt, em m/s². Frear é aceleração negativa.
+- **Aceleração:** a = Δv ÷ Δt, em m/s². **Acelerado:** v e a com o mesmo sinal; **retardado:** sinais opostos (o sinal de a sozinho não diz se freia).
 - **Velocidade:** v = v₀ + a·t. **Posição:** s = s₀ + v₀·t + a·t² ÷ 2.
 - **Velocidade média no MUV:** vm = (v₀ + v) ÷ 2.
 - **Gráfico v × t:** reta; inclinação = aceleração; área = deslocamento (trapézio).

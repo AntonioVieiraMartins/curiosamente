@@ -274,11 +274,25 @@ Para dar um nome curto a cada uma das 16, usamos 16 símbolos: os dígitos de 0 
 
 </Brincando>
 
-<Aprofundar titulo="Hexadecimal: o binário em versão compacta">
+## Hexadecimal: o binário em versão compacta
 
 Escrever 24 zeros e uns é cansativo. Os programadores usam o **hexadecimal** (base 16), em que cada algarismo vale de 0 a 15. Como só temos dez algarismos, usamos letras: A = 10, B = 11, C = 12, D = 13, E = 14 e F = 15.
 
 A graça é que **4 bits** (16 valores) cabem exatamente em **1 dígito hexadecimal**. Então um byte vira 2 dígitos: 11111111 é FF (15 × 16 + 15 = 255). É por isso que as cores na internet têm cara de #FF0000 (vermelho puro): 2 dígitos para o vermelho, 2 para o verde, 2 para o azul.
+
+<Brincando titulo="Hexadecimal: contar com 16 dedos">
+
+Nós contamos de 10 em 10 porque temos 10 dedos: quando acabam os dedos, marcamos "1 dezena" e recomeçamos. Imagine um ser com **16 dedos**. Ele conta 0, 1, 2... 9, e ainda tem 6 dedos sobrando, que ganham nomes de letra: A, B, C, D, E, F. Só depois do F ele marca "1 grupo de 16" e escreve 10. Para ele, "10" quer dizer dezesseis.
+
+</Brincando>
+
+Para passar de **binário para hexadecimal**, não precisa de conta grande: separe os bits em grupos de **4**, da direita para a esquerda, e troque cada grupo pelo seu dígito (0000 = 0, 1001 = 9, 1010 = A, 1111 = F). O caminho de volta é igual: cada dígito hexadecimal vira 4 bits.
+
+<ExemploResolvido titulo="Escreva o binário 10111110 em hexadecimal.">
+  <Passo>Grupos de 4: **1011** e **1110**.</Passo>
+  <Passo>1011 = 8 + 2 + 1 = 11 = **B**. 1110 = 8 + 4 + 2 = 14 = **E**.</Passo>
+  <Passo>O número é **BE** (190 em decimal: 11 × 16 + 14).</Passo>
+</ExemploResolvido>
 
 <ExemploResolvido titulo="Quanto vale o hexadecimal 2A?">
   <Passo>A posição da esquerda vale 16 e a da direita vale 1.</Passo>
@@ -288,7 +302,9 @@ A graça é que **4 bits** (16 valores) cabem exatamente em **1 dígito hexadeci
 
 <Exercicio enunciado="Quanto vale FF em decimal?" resposta="255" dica="F é 15: 15 × 16 + 15." resolucao="15 × 16 = 240. Mais 15: 255." />
 
-</Aprofundar>
+<Exercicio enunciado="Quanto vale o hexadecimal 1C em decimal?" resposta="28" dica="C vale 12." resolucao="1 × 16 + 12 = 28." />
+
+<Exercicio enunciado="Quantos bits cabem em 3 dígitos hexadecimais?" resposta="12" dica="Cada dígito hexadecimal são 4 bits." resolucao="3 × 4 = 12 bits." />
 
 ## Fotos, músicas e vídeos
 
@@ -413,6 +429,12 @@ Faça um cartão com 5 "bits" de papel: 16, 8, 4, 2, 1. Deixe cada um com o lado
     opcoes: ['John Tukey', 'Albert Einstein', 'Isaac Newton'],
     correta: 0,
     explicacao: 'Tukey usou "bit" num memorando dos Laboratórios Bell em 1947. Shannon a publicou em 1948.',
+  },
+  {
+    enunciado: 'Como fica o binário 11111010 em hexadecimal?',
+    opcoes: ['FA', 'AF', 'F10'],
+    correta: 0,
+    explicacao: 'Grupos de 4: 1111 = F e 1010 = A. Fica FA (250 em decimal).',
   },
 ]} />
 

@@ -307,20 +307,43 @@ Sais do dia a dia:
 
 <Exercicio enunciado="Na reação CaO + H₂O → Ca(OH)₂, o produto é um ácido (1) ou uma base (2)?" resposta="2" dica="Tem metal e OH." resolucao="Base (2): hidróxido de cálcio. Por isso o CaO é um óxido básico." />
 
+## Outras definições: Brønsted-Lowry e Lewis
+
+A definição de Arrhenius (ácido solta H⁺ na água, base solta OH⁻) só vale dentro da água e não explica bem a amônia (NH₃), que é base sem ter OH. Em 1923, o dinamarquês **Johannes Brønsted** e o inglês **Thomas Lowry** propuseram, cada um por conta própria, algo mais geral:
+
+- **Ácido** é quem **doa** um H⁺ (um próton).
+- **Base** é quem **recebe** o H⁺.
+
+Na reação NH₃ + H₂O → NH₄⁺ + OH⁻, a água **doa** um H⁺ para a amônia: aqui, a água é o ácido e a amônia, a base. Já com o HCl, a água **recebe** o H⁺ e vira H₃O⁺ (o íon hidrônio): ali, ela age como base. Uma substância que faz os dois papéis, como a água, é chamada de <Termo cor="verde">anfótera</Termo>.
+
+### Pares conjugados
+
+Quando o ácido doa o H⁺, o que sobra dele pode receber o H⁺ de volta: é a sua **base conjugada**. E a base, depois de receber, vira o **ácido conjugado** dela. Ácido e base conjugados diferem por **um H⁺** só.
+
+<Brincando titulo="Pares conjugados: a bola no jogo de passe">
+
+Pense no H⁺ como uma bola. Quem passa a bola é o ácido; quem pega é a base. Mas o jogo pode voltar: quem acabou de pegar a bola agora pode passá-la (virou um "ácido", o ácido conjugado), e quem ficou sem ela pode pegá-la de volta (virou uma "base", a base conjugada). Cada jogador, com bola e sem bola, forma um par.
+
+</Brincando>
+
+<ExemploResolvido titulo="Na reação HCl + H₂O → Cl⁻ + H₃O⁺, quem é ácido, quem é base e quais são os pares conjugados?">
+  <Passo>O HCl perde um H⁺: é o **ácido**. O que sobra dele, Cl⁻, é a sua **base conjugada**.</Passo>
+  <Passo>A água ganha um H⁺: é a **base**. Ela vira H₃O⁺, o seu **ácido conjugado**.</Passo>
+  <Passo>Pares: **HCl / Cl⁻** e **H₃O⁺ / H₂O**. Em cada par, a diferença é um H⁺.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na reação NH₃ + H₂O → NH₄⁺ + OH⁻, a água age como ácido (1) ou como base (2)?" resposta="1" dica="Ela doa ou recebe o H⁺?" resolucao="A água doa um H⁺ para a amônia e vira OH⁻: age como ácido de Brønsted (1)." />
+
+<Exercicio enunciado="Quantos H⁺ de diferença há entre um ácido e a sua base conjugada?" resposta="1" dica="O ácido doou exatamente um próton." resolucao="Exatamente 1: a base conjugada é o ácido sem um H⁺." />
+
+No mesmo ano, o americano **Gilbert Lewis** foi ainda mais longe, olhando para os elétrons: **base de Lewis** é quem **doa um par de elétrons**, e **ácido de Lewis** é quem **recebe** esse par. Na formação do NH₄⁺, a amônia doa o par (base) e o H⁺ recebe (ácido): é a ligação dativa vista na cápsula de ligações. A definição de Lewis inclui casos sem H nenhum, como o BF₃, que recebe pares mesmo sem ter próton para doar.
+
 ## Segurança com ácidos e bases
 
 - **Nunca misture** água sanitária com produtos que tenham ácido (como alguns limpadores de banheiro) ou amônia: formam gases tóxicos, como o cloro.
 - Para diluir um ácido forte, **jogue o ácido na água**, devagar, e nunca a água no ácido. A diluição solta muito calor, e a água jogada no ácido pode ferver na hora e espirrar ácido.
 - Use **luvas e óculos** com soda cáustica e ácido muriático. Se respingar na pele ou nos olhos, lave com **muita água corrente** por vários minutos e procure atendimento.
 - Não use vinagre para "neutralizar" soda cáustica na pele, nem o contrário: a reação solta calor. Água corrente em abundância é o mais seguro.
-
-<Aprofundar titulo="Brønsted-Lowry: ácido é quem doa H⁺">
-
-A definição de Arrhenius só vale dentro da água e não explica bem a amônia, que é base sem ter OH. Em 1923, o dinamarquês **Johannes Brønsted** e o inglês **Thomas Lowry** propuseram algo mais geral: **ácido é quem doa um H⁺** (um próton), e **base é quem recebe**.
-
-Na reação NH₃ + H₂O → NH₄⁺ + OH⁻, a água **doa** um H⁺ para a amônia. Então, nessa reação, a água age como ácido e a amônia como base. Já com o HCl, a água **recebe** o H⁺ e vira H₃O⁺ (o íon hidrônio): ali, ela age como base. Uma substância que pode fazer os dois papéis, como a água, é chamada de **anfótera**. No mesmo ano, Gilbert Lewis foi ainda mais longe: para ele, base é quem doa um **par de elétrons**, e ácido é quem recebe.
-
-</Aprofundar>
 
 <Aprofundar titulo="O H⁺ não fica sozinho">
 
@@ -413,6 +436,18 @@ Na prática, um próton (H⁺) sozinho não existe solto na água: ele é tão p
     correta: 0,
     explicacao: '4 HCl dão 4 H⁺. Cada Mg(OH)₂ dá 2 OH⁻. São precisos 4 ÷ 2 = 2.',
   },
+  {
+    enunciado: 'Pela definição de Brønsted-Lowry, ácido é a espécie que...',
+    opcoes: ['doa um H⁺', 'recebe um H⁺', 'doa um par de elétrons'],
+    correta: 0,
+    explicacao: 'Ácido doa o próton (H⁺) e base recebe. Doar par de elétrons é a base de Lewis.',
+  },
+  {
+    enunciado: 'Qual é a base conjugada do HNO₃?',
+    opcoes: ['NO₃⁻', 'H₂NO₃⁺', 'OH⁻'],
+    correta: 0,
+    explicacao: 'A base conjugada é o ácido sem um H⁺: HNO₃ − H⁺ = NO₃⁻.',
+  },
 ]} />
 
 </Etapa>
@@ -424,6 +459,7 @@ Na prática, um próton (H⁺) sozinho não existe solto na água: ele é tão p
 - **Ácidos (Arrhenius):** soltam H⁺ na água. Hidrácidos (-ídrico, sem oxigênio) e oxiácidos (-ico com mais oxigênio, -oso com menos). Fortes se ionizam quase todos; fracos, pouco.
 - **Bases:** soltam OH⁻ na água. Hidróxidos de metais, como NaOH (soda cáustica) e Mg(OH)₂ (leite de magnésia).
 - **Ionização e dissociação:** ácidos formam íons na água; bases e sais já têm íons, que a água separa.
+- **Brønsted-Lowry:** ácido doa H⁺, base recebe; ácido e base conjugados diferem por um H⁺. A água é anfótera. **Lewis:** base doa par de elétrons, ácido recebe.
 - **Indicadores:** tornassol, fenolftaleína e repolho roxo mudam de cor conforme o meio.
 - **Neutralização:** ácido + base → sal + água. O número de H⁺ precisa igualar o de OH⁻.
 - **Sais:** cátion da base + ânion do ácido. -ídrico vira -eto, -ico vira -ato, -oso vira -ito.

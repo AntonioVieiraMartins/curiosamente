@@ -268,6 +268,43 @@ Na pilha, uma reação **espontânea** produz corrente. Na <Termo cor="amarelo">
 
 <Exercicio enunciado="Na eletrólise, a corrente elétrica provoca uma reação espontânea (1) ou não espontânea (2)?" resposta="2" dica="É o contrário da pilha." resolucao="Não espontânea (2): a energia elétrica de fora força a reação." />
 
+### Cátodo, ânodo e quem se descarrega
+
+Na eletrólise, o **cátodo** é ligado ao polo **negativo** da fonte: ali os cátions **recebem** elétrons (redução). O **ânodo** é ligado ao polo **positivo**: ali os ânions **perdem** elétrons (oxidação). Há dois tipos:
+
+- **Ígnea:** o composto é **derretido**, sem água. No NaCl fundido, o Na⁺ vira sódio metálico no cátodo, e o Cl⁻ vira gás cloro (Cl₂) no ânodo.
+- **Aquosa:** o composto está **dissolvido em água**, e a água entra na disputa. Os cátions de metais alcalinos (Na⁺, K⁺...), alcalinoterrosos e o Al³⁺ **perdem** para o H⁺ da água, e no cátodo sai **gás hidrogênio**. Os ânions com oxigênio (como SO₄²⁻ e NO₃⁻) e o F⁻ **perdem** para o OH⁻ da água, e no ânodo sai **gás oxigênio**.
+
+<ExemploResolvido titulo="O que se forma na eletrólise da água com sal (NaCl aquoso)?">
+  <Passo>Cátodo: o Na⁺ perde a disputa para a água; forma-se **H₂**.</Passo>
+  <Passo>Ânodo: o Cl⁻ (sem oxigênio) ganha a disputa; forma-se **Cl₂**.</Passo>
+  <Passo>Sobram na solução Na⁺ e OH⁻: a **soda cáustica** (NaOH). É assim que a indústria produz cloro e soda ao mesmo tempo.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na eletrólise ígnea do NaCl, que substância se forma no cátodo? Digite 1 para sódio metálico, 2 para gás hidrogênio ou 3 para gás cloro." resposta="1" dica="Sem água, quem recebe elétrons no polo negativo é o Na⁺." resolucao="Sódio metálico (1). Sem água, não há disputa com o H⁺." />
+
+### Quanto metal se deposita: as leis de Faraday
+
+Em 1834, **Michael Faraday** mostrou que a massa produzida na eletrólise é proporcional à **carga elétrica** que passa. A carga é Q = i · t (corrente, em ampères, vezes tempo, em segundos), medida em coulombs (C). E a carga de **1 mol de elétrons** vale cerca de **96.500 C**, número chamado **constante de Faraday**.
+
+O roteiro: (1) Q = i · t; (2) mols de elétrons = Q ÷ 96.500; (3) pela semirreação, veja quantos elétrons cada átomo precisa; (4) passe para gramas com a massa molar.
+
+<Brincando titulo="Faraday: o elevador de elétrons">
+
+Pense na corrente como um elevador que leva elétrons até o cátodo, numa quantidade certa por segundo. Cada íon de prata (Ag⁺) precisa de **1** elétron para virar prata metálica; cada íon de cobre (Cu²⁺) precisa de **2**. Com o mesmo número de elétrons entregues, você forma o dobro de átomos de prata do que de cobre. Contar a carga é contar os elétrons, e contar os elétrons é contar os átomos.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma corrente de 5 A passa por 9.650 s numa solução de sulfato de cobre (Cu²⁺ + 2 e⁻ → Cu). Quantos gramas de cobre se depositam? (Cu = 63,5 g/mol)">
+  <Passo>Carga: Q = 5 × 9.650 = 48.250 C.</Passo>
+  <Passo>Mols de elétrons: 48.250 ÷ 96.500 = 0,5 mol.</Passo>
+  <Passo>Cada Cu precisa de 2 elétrons: 0,5 ÷ 2 = 0,25 mol de Cu. Massa: 0,25 × 63,5 ≈ **15,9 g**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma corrente de 2 A passa por 4.825 s numa solução com Ag⁺ (Ag⁺ + e⁻ → Ag). Quantos gramas de prata se depositam? (Ag = 108 g/mol; 1 mol de elétrons = 96.500 C)" resposta="10,8" dica="Q = i · t; depois divida por 96.500." resolucao="Q = 9.650 C = 0,1 mol de elétrons = 0,1 mol de Ag. Massa: 0,1 × 108 = 10,8 g." />
+
+<Exercicio enunciado="Quantos coulombs são necessários para produzir 1 mol de alumínio (Al³⁺ + 3 e⁻ → Al)?" resposta="289500" dica="1 mol de Al pede 3 mols de elétrons." resolucao="3 × 96.500 = 289.500 C." />
+
 ## Corrosão: a pilha que ninguém quer
 
 A **ferrugem** é uma oxirredução: o **ferro** perde elétrons (oxida) e o **oxigênio**, com a ajuda da **água**, os recebe. É como uma pilha minúscula funcionando na superfície do metal. Por isso o ferro enferruja mais rápido em lugares úmidos e perto do mar (o sal deixa a água conduzir melhor).
@@ -286,13 +323,22 @@ Como proteger:
 
 <Exercicio enunciado="Para proteger o ferro como metal de sacrifício, serve um metal mais reativo (1) ou menos reativo (2) que ele?" resposta="1" dica="Ele precisa oxidar no lugar do ferro." resolucao="Mais reativo (1), como zinco ou magnésio." />
 
-<Aprofundar titulo="Balanceando equações de oxirredução">
+## Balanceando equações de oxirredução
 
-Em reações redox complicadas, como a do permanganato com o ferro, as tentativas não bastam. O método: (1) ache o Nox de todos os elementos; (2) veja quem oxida e quem reduz e **quantos elétrons** cada átomo troca; (3) multiplique cada espécie para que o **total de elétrons perdidos seja igual ao de ganhos**; (4) complete o balanceamento dos outros átomos, e em meio ácido use H⁺ e H₂O para acertar o hidrogênio e o oxigênio.
+Em reações redox complicadas, como a do permanganato com o ferro, as tentativas não bastam. O método:
 
-Exemplo: MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺ (em meio ácido). O Mn vai de +7 a +2: ganha 5 elétrons. O Fe vai de +2 a +3: perde 1. Para igualar, são precisos 5 Fe²⁺ para cada MnO₄⁻: MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O. Confira as cargas: +17 à esquerda (−1 + 10 + 8) e +17 à direita (2 + 15).
+1. Ache o **Nox** de todos os elementos.
+2. Veja quem oxida e quem reduz e **quantos elétrons** cada átomo troca.
+3. Multiplique cada espécie para que o **total de elétrons perdidos seja igual ao de ganhos**.
+4. Complete os outros átomos; em meio ácido, use H⁺ e H₂O para acertar o hidrogênio e o oxigênio.
 
-</Aprofundar>
+<ExemploResolvido titulo="Balanceie MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺ (em meio ácido).">
+  <Passo>O Mn vai de +7 a +2: **ganha 5** elétrons. O Fe vai de +2 a +3: **perde 1**.</Passo>
+  <Passo>Para igualar, são precisos 5 Fe²⁺ para cada MnO₄⁻.</Passo>
+  <Passo>Os 4 oxigênios do MnO₄⁻ viram 4 H₂O, o que pede 8 H⁺: **MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O**. Cargas: +17 de cada lado (−1 + 10 + 8 e 2 + 15).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na reação Cu + Ag⁺ → Cu²⁺ + Ag, o cobre perde 2 elétrons e cada prata ganha 1. Quantos Ag⁺ são necessários para cada Cu?" resposta="2" dica="Elétrons perdidos = elétrons ganhos." resolucao="O Cu perde 2; cada Ag⁺ ganha 1: são precisos 2 Ag⁺. Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag." />
 
 <Aprofundar titulo="Por que a bateria do celular perde capacidade?">
 
@@ -385,6 +431,18 @@ Numa bateria de íons de lítio, os íons de lítio viajam de um eletrodo para o
     correta: 0,
     explicacao: 'Discos de zinco e cobre separados por pano com salmoura. Daí o nome "volt".',
   },
+  {
+    enunciado: 'Na eletrólise da água com sal (NaCl aquoso), forma-se no cátodo...',
+    opcoes: ['sódio metálico', 'gás hidrogênio', 'gás oxigênio'],
+    correta: 1,
+    explicacao: 'O Na⁺ perde a disputa para o H⁺ da água: sai H₂. Sódio metálico só na eletrólise ígnea.',
+  },
+  {
+    enunciado: 'Uma corrente de 10 A passa por 965 s numa solução de Ag⁺. Quantos mols de prata se depositam?',
+    opcoes: ['0,1 mol', '1 mol', '0,01 mol'],
+    correta: 0,
+    explicacao: 'Q = 9.650 C = 0,1 mol de elétrons. Cada Ag⁺ pede 1 elétron: 0,1 mol de prata.',
+  },
 ]} />
 
 </Etapa>
@@ -400,6 +458,9 @@ Numa bateria de íons de lítio, os íons de lítio viajam de um eletrodo para o
 - **ddp:** E° do cátodo − E° do ânodo. Zinco e cobre: 1,10 V. Em série, as voltagens se somam.
 - **Baterias:** alcalina (1,5 V), chumbo e ácido (2 V por célula, 12 V no carro), íons de lítio (cerca de 3,7 V).
 - **Eletrólise:** corrente elétrica força reações não espontâneas (alumínio, galvanoplastia, hidrogênio verde).
+- **Eletrólise por dentro:** cátodo (polo −) reduz, ânodo (polo +) oxida. Ígnea, sem água; aquosa, a água disputa (alcalinos perdem para o H⁺, ânions oxigenados perdem para o OH⁻).
+- **Faraday:** Q = i · t; 1 mol de elétrons = 96.500 C. Mols de elétrons ÷ elétrons por átomo = mols de metal.
+- **Balanceamento redox:** elétrons perdidos = elétrons ganhos; depois acerte H e O com H⁺ e H₂O.
 - **Corrosão:** o ferro oxida com oxigênio e água. Proteção: barreiras, galvanização e metal de sacrifício.
 
 **Um pouco de história.** Galvani viu pernas de rã se mexerem com dois metais nos anos 1780, e Volta mostrou em 1800, com sua coluna de discos, que a eletricidade vinha dos metais. Daniell criou a pilha estável em 1836, Planté a bateria recarregável em 1859, e as baterias de íons de lítio chegaram em 1991.

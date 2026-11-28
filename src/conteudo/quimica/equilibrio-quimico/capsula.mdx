@@ -137,6 +137,22 @@ Ou seja: **produtos em cima, reagentes embaixo**, cada concentração (em mol/L)
 
 <Exercicio enunciado="Na decomposição CaCO₃(s) ⇌ CaO(s) + CO₂(g), quantas substâncias aparecem na expressão de K?" resposta="1" dica="Sólidos não entram." resolucao="Só o CO₂: K = [CO₂]." />
 
+### Kp: a constante com pressões
+
+Quando os participantes são **gases**, é mais prático medir a **pressão parcial** de cada um (a pressão que ele faria sozinho no recipiente) do que a concentração. A constante escrita com pressões se chama **Kp**; a de concentrações, **Kc** (o K de até aqui). A montagem é a mesma: produtos em cima, reagentes embaixo, cada um elevado ao coeficiente, e sólidos e líquidos de fora.
+
+Os dois valores se ligam por **Kp = Kc · (R · T)^Δn**, onde Δn é a variação do número de mols de **gás** (mols gasosos dos produtos menos os dos reagentes). Se Δn = 0, Kp = Kc.
+
+<ExemploResolvido titulo="Em N₂O₄(g) ⇌ 2 NO₂(g), no equilíbrio, a pressão parcial do NO₂ é 0,6 atm e a do N₂O₄ é 0,3 atm. Qual o Kp?">
+  <Passo>Kp = (p_NO₂)² ÷ p_N₂O₄.</Passo>
+  <Passo>Kp = 0,6² ÷ 0,3 = 0,36 ÷ 0,3.</Passo>
+  <Passo>Kp = **1,2**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em H₂(g) + I₂(g) ⇌ 2 HI(g), Kc vale 49. Quanto vale Kp?" resposta="49" dica="Compare os mols de gás dos dois lados." resolucao="2 mols de gás de cada lado: Δn = 0, então Kp = Kc = 49." />
+
+<Exercicio enunciado="Na decomposição CaCO₃(s) ⇌ CaO(s) + CO₂(g), a pressão do CO₂ no equilíbrio é 0,2 atm. Quanto vale Kp?" resposta="0,2" dica="Sólidos não entram." resolucao="Kp = p_CO₂ = 0,2." />
+
 ### O que o valor de K conta
 
 - **K muito grande** (milhares ou mais): no equilíbrio, quase tudo é **produto**. A reação "vai quase até o fim".
@@ -352,6 +368,12 @@ O processo Haber-Bosch tirou o nitrogênio do ar e o transformou em amônia para
     correta: 0,
     explicacao: 'K = [B] ÷ [A] = 0,5 ÷ 0,1 = 5.',
   },
+  {
+    enunciado: 'Numa reação entre gases em que o número de mols de gás é igual dos dois lados (Δn = 0)...',
+    opcoes: ['Kp = Kc', 'Kp é sempre zero', 'Kp = 2 · Kc'],
+    correta: 0,
+    explicacao: 'Kp = Kc · (R·T)^Δn; com Δn = 0, o fator vale 1.',
+  },
 ]} />
 
 </Etapa>
@@ -363,6 +385,7 @@ O processo Haber-Bosch tirou o nitrogênio do ar e o transformou em amônia para
 - **Reversível:** os produtos também reagem e refazem os reagentes. Escreve-se com ⇌.
 - **Equilíbrio dinâmico:** as velocidades da direta e da inversa se igualam; as concentrações ficam constantes (não iguais).
 - **Constante K:** produtos em cima, reagentes embaixo, cada um elevado ao coeficiente. Sólidos e líquidos puros ficam de fora. K só muda com a temperatura.
+- **Kp:** a constante escrita com pressões parciais dos gases. Kp = Kc · (R·T)^Δn; se Δn = 0, são iguais.
 - **Valor de K:** grande, quase tudo é produto; pequeno, quase tudo é reagente.
 - **Q x K:** Q < K vai para a direita; Q > K, para a esquerda; Q = K, equilíbrio.
 - **Le Chatelier:** o equilíbrio se desloca para diminuir a perturbação. Mais reagente ou menos produto: direita. Mais pressão: lado com menos mols de gás. Esquentar: lado endotérmico.

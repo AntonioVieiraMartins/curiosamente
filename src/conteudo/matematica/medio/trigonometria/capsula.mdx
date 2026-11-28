@@ -350,6 +350,28 @@ Aqui R é o raio da circunferência que passa pelos três vértices (circunscrit
 
 <Exercicio enunciado="Num triângulo, um lado de 8 m é oposto a um ângulo de 30° (sen 30° = 0,5). Qual o raio da circunferência circunscrita, em metros?" resposta="8" dica="a ÷ sen A = 2R." resolucao="8 ÷ 0,5 = 16 = 2R, então R = 8." />
 
+### A área do triângulo pelo seno
+
+A área de um triângulo é base × altura ÷ 2. Mas e se você conhece **dois lados e o ângulo entre eles**, e não a altura? A trigonometria dá a altura: com os lados a e b e o ângulo C entre eles, a altura relativa ao lado a é b · sen C. Então:
+
+<Formula><Linha>área = ½ · a · b · sen C</Linha></Formula>
+
+<Brincando titulo="Área pelo seno: a porta de abrir e fechar">
+
+Pense em dois lados do triângulo como uma porta e o batente, presos na dobradiça (o ângulo C). Com a porta fechada (ângulo 0°), não há triângulo nenhum: área zero. Abrindo, o triângulo entre a porta e o batente cresce, e chega ao máximo com a porta a 90°, quando sen C vale 1. Abrindo mais, ele volta a diminuir. O sen C conta exatamente o quanto a porta está "aberta para fora".
+
+</Brincando>
+
+<ExemploResolvido titulo="Um terreno triangular tem dois lados de 6 m e 8 m, que formam um ângulo de 30°. Qual a área?">
+  <Passo>área = ½ · a · b · sen C.</Passo>
+  <Passo>área = ½ × 6 × 8 × sen 30° = 24 × 0,5.</Passo>
+  <Passo>área = **12 m²**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Dois lados de um triângulo medem 4 m e 10 m e formam um ângulo de 150° (sen 150° = 0,5). Qual a área, em m²?" resposta="10" dica="½ · a · b · sen C." resolucao="½ × 4 × 10 × 0,5 = 10 m²." />
+
+<Exercicio enunciado="Dois lados de 5 cm e 6 cm formam um ângulo de 90°. Qual a área do triângulo, em cm²?" resposta="15" dica="sen 90° = 1." resolucao="½ × 5 × 6 × 1 = 15 cm². É a conta de sempre do triângulo retângulo." />
+
 <Aprofundar titulo="De onde vem a lei dos cossenos">
 
 Num triângulo, trace a altura h a partir do vértice entre a e b. O lado a se divide em dois pedaços: um deles é b·cos γ, e a altura é h = b·sen γ. O outro pedaço do lado a é a − b·cos γ.
@@ -459,6 +481,12 @@ Eratóstenes usou a ideia de que o **arco** de círculo é proporcional ao **ân
     correta: 1,
     explicacao: 'Uma volta (360°) é 50 vezes 7,2°. Então a circunferência é 50 × 800 = 40.000 km, muito perto do valor real.',
   },
+  {
+    enunciado: 'Dois lados de 10 m e 12 m formam um ângulo de 30°. A área do triângulo é...',
+    opcoes: ['30 m²', '60 m²', '120 m²'],
+    correta: 0,
+    explicacao: 'Área = ½ · 10 · 12 · sen 30° = 60 × 0,5 = 30 m².',
+  },
 ]} />
 
 </Etapa>
@@ -472,6 +500,7 @@ Eratóstenes usou a ideia de que o **arco** de círculo é proporcional ao **ân
 - **Ângulos notáveis:** 30° (1/2, √3/2, √3/3), 45° (√2/2, √2/2, 1) e 60° (√3/2, 1/2, √3).
 - **Relações:** sen² + cos² = 1; tan = sen ÷ cos; sen θ = cos (90° − θ).
 - **Medir alturas:** altura = distância × tan(ângulo de elevação), mais a altura dos olhos. Inclinação em % é a tangente vezes 100.
+- **Área pelo seno:** com dois lados e o ângulo entre eles, área = ½ · a · b · sen C.
 - **Qualquer triângulo:** lei dos cossenos (c² = a² + b² − 2ab·cos γ) e lei dos senos (a ÷ sen A = 2R).
 
 **Um pouco de história.** Hiparco, no século 2 a.C., montou a primeira tabela de cordas, e por isso é chamado de pai da trigonometria. Na Índia, a meia corda virou o seno, cujo nome atravessou o árabe e chegou ao latim como "sinus". Muito antes, Eratóstenes já usava um ângulo de sombra para medir a Terra.
