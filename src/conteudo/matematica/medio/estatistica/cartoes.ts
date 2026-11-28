@@ -18,6 +18,9 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'regra', frente: 'Margem de erro aproximada de uma pesquisa com n pessoas?', verso: 'Cerca de 1 ÷ √n (95% de confiança). 1.000 pessoas: cerca de 3 pontos.' },
   { tipo: 'pegadinha', frente: 'Duas pesquisas dão 42% e 39% com margem de 3 pontos. Um está à frente?', verso: 'É empate técnico: as faixas se sobrepõem. A diferença é do tamanho da margem.' },
   { tipo: 'história', frente: 'Quem usou gráficos de barras e linhas primeiro?', verso: 'William Playfair, em 1786. Florence Nightingale usou o "diagrama polar" para mostrar as mortes na Guerra da Crimeia.' },
+  { tipo: 'definição', frente: 'O que são Q1, Q2 e Q3?', verso: 'Os quartis: cortam os dados ordenados em 4 partes iguais. Q1 deixa 25% abaixo, Q2 é a mediana (50%), Q3 deixa 75%.' },
+  { tipo: 'definição', frente: 'O que mostra um box-plot?', verso: 'Mínimo, Q1, mediana, Q3 e máximo. A caixa (Q1 a Q3) guarda a metade do meio; hastes longas ou mediana fora do centro indicam assimetria.' },
+  { tipo: 'regra', frente: 'Amplitude interquartil e valores atípicos?', verso: 'AIQ = Q3 − Q1. Valor atípico: mais de 1,5 · AIQ abaixo de Q1 ou acima de Q3.' },
 ]
 
 export default cartoes

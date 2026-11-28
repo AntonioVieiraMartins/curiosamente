@@ -3,6 +3,7 @@ import TabelaDeDoisDados from '../../../../components/simulacoes/TabelaDeDoisDad
 import UniaoDeEventos from '../../../../components/simulacoes/UniaoDeEventos'
 import ParadoxoDoAniversario from '../../../../components/simulacoes/ParadoxoDoAniversario'
 import TesteDeDoenca from '../../../../components/simulacoes/TesteDeDoenca'
+import DistribuicaoBinomial from '../../../../components/simulacoes/DistribuicaoBinomial'
 
 {/* Fatos históricos conferidos na Wikipedia (Probability, History of probability, Birthday problem, Law of large numbers), listadas no meta.ts. */}
 
@@ -342,6 +343,68 @@ Se a entrada custar R$ 3, você perde em média R$ 1 por jogada. Um jogo só é 
 
 <Exercicio enunciado="Qual o valor esperado do resultado de um dado comum?" resposta="3,5" dica="Média de 1 a 6." resolucao="21 ÷ 6 = 3,5." />
 
+## A distribuição binomial
+
+Muitas perguntas têm o mesmo formato: **repete-se a mesma tentativa várias vezes**, cada uma com só dois resultados (sucesso ou fracasso), sempre com a mesma chance, e uma tentativa não influencia a outra. Qual a chance de tirar **exatamente 3 caras em 5 lançamentos**? De um jogador acertar **2 de 4 pênaltis**?
+
+Cada tentativa desse tipo se chama **ensaio de Bernoulli**, em homenagem a Jacob Bernoulli. E a resposta vem de juntar duas ideias que você já conhece: o "e" (multiplicar chances independentes) e a combinação (contar as ordens).
+
+<Formula>
+  <Linha>P(k sucessos em n tentativas) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ</Linha>
+</Formula>
+
+Aqui **p** é a chance de sucesso em cada tentativa. O pedaço pᵏ · (1 − p)ⁿ⁻ᵏ é a chance de **uma** ordem específica (k sucessos e n − k fracassos); o C(n, k) conta **quantas ordens** existem.
+
+<Brincando titulo="Binomial: a fila de caras e coroas">
+
+Pense em 5 moedas numa fila. "Exatamente 3 caras" pode ser CCCKK, CKCKC, KKCCC e várias outras arrumações. Cada fila tem a mesma chance: (1/2)⁵ = 1/32.
+
+Então basta contar as filas. Escolher **quais 3 das 5 posições** levam cara dá C(5, 3) = 10 filas. Resultado: 10 × 1/32 = 10/32 ≈ 31%. A fórmula da binomial é só isso: quantas filas × a chance de cada fila.
+
+</Brincando>
+
+<DistribuicaoBinomial />
+
+Repare no formato das barras: quando p = 50%, o desenho é **simétrico**, com o pico no meio. Com p pequeno, o pico vai para a esquerda. E com n grande, o desenho começa a parecer um **sino**, a curva normal da cápsula de dispersão.
+
+<ExemploResolvido titulo="Exatamente 3 caras em 5 lançamentos">
+  <Passo>n = 5, k = 3, p = 1/2.</Passo>
+  <Passo>C(5, 3) = 10 ordens possíveis.</Passo>
+  <Passo>Cada ordem: (1/2)³ · (1/2)² = 1/32.</Passo>
+  <Passo>P = 10 × 1/32 = **10/32 = 5/16** ≈ 31,25%.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Um batedor de pênaltis">
+  <Passo>Um jogador converte **80%** dos pênaltis. Ele bate 4. Qual a chance de acertar **exatamente 3**?</Passo>
+  <Passo>n = 4, k = 3, p = 0,8 e 1 − p = 0,2.</Passo>
+  <Passo>C(4, 3) = 4. Cada ordem: 0,8³ · 0,2 = 0,512 · 0,2 = 0,1024.</Passo>
+  <Passo>P = 4 × 0,1024 = **0,4096** ≈ 41%. E de acertar **todos**: 0,8⁴ ≈ 41% também. Errar pelo menos um é mais provável do que parece: 1 − 0,4096 ≈ 59%.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma moeda é lançada 4 vezes. Qual a probabilidade de sair exatamente 2 caras? Responda em fração simplificada." resposta="3/8" dica="C(4, 2) · (1/2)⁴." resolucao="6 × 1/16 = 6/16 = 3/8." />
+
+<Exercicio enunciado="Um dado é lançado 3 vezes. Qual a probabilidade de sair o 6 exatamente uma vez? Responda em fração." resposta="25/72" dica="C(3, 1) · (1/6) · (5/6)²." resolucao="3 × 1/6 × 25/36 = 75/216 = 25/72 ≈ 34,7%." />
+
+<Exercicio enunciado="Numa prova de 5 questões, cada uma com 4 alternativas, alguém chuta tudo. Qual a probabilidade de errar todas? Responda em decimal, com quatro casas." resposta="0,2373" dica="Chance de errar cada uma: 3/4." resolucao="(3/4)⁵ = 243/1.024 ≈ 0,2373, cerca de 24%." />
+
+<Exercicio enunciado="Numa prova de 10 questões de 5 alternativas, chutando tudo, quantas questões se acerta em média?" resposta="2" dica="Média = n · p." resolucao="10 × 1/5 = 2 questões." />
+
+## Probabilidade geométrica
+
+Quando os resultados possíveis não são uma lista, mas uma **região** (um alvo, um trecho de estrada, um intervalo de tempo), a probabilidade vira uma razão de **medidas**: comprimentos, áreas ou tempos.
+
+<Formula>
+  <Linha>P = medida da parte favorável ÷ medida do todo</Linha>
+</Formula>
+
+<ExemploResolvido titulo="O dardo no alvo">
+  <Passo>Um alvo quadrado de lado 20 cm tem, no meio, um círculo de raio 5 cm. Um dardo cai num ponto ao acaso do quadrado.</Passo>
+  <Passo>Área do quadrado: 20 × 20 = 400 cm². Área do círculo: π × 5² ≈ 78,5 cm².</Passo>
+  <Passo>P(acertar o círculo) ≈ 78,5 ÷ 400 ≈ **0,196**, quase 20%.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um ônibus passa a cada 15 minutos. Você chega no ponto num instante qualquer. Qual a chance de esperar menos de 5 minutos? Responda em fração." resposta="1/3" dica="Compare os tempos." resolucao="5 minutos favoráveis em 15: 5/15 = 1/3." />
+
 ## O paradoxo do aniversário
 
 Voltando ao gancho. Calcule a chance de **ninguém** repetir aniversário numa sala de n pessoas. A primeira pessoa pode ter qualquer data. A segunda precisa evitar a primeira: 364/365. A terceira precisa evitar as duas anteriores: 363/365. E assim por diante. A chance de **nenhuma coincidência** é o produto, e a de **pelo menos uma** é o complementar.
@@ -451,6 +514,24 @@ Outras armadilhas: o **paradoxo dos dois filhos** (visto nos exercícios), a **f
     opcoes: ['R$ 5', 'R$ 10', 'R$ 20'],
     correta: 0,
     explicacao: '20 × 1/4 = 5.',
+  },
+  {
+    enunciado: 'Qual a probabilidade de sair exatamente 2 caras em 3 lançamentos de uma moeda?',
+    opcoes: ['1/8', '3/8', '1/2'],
+    correta: 1,
+    explicacao: 'C(3, 2) = 3 ordens (CCK, CKC, KCC), cada uma com chance 1/8: 3/8.',
+  },
+  {
+    enunciado: 'Um arqueiro acerta o alvo 70% das vezes. Atirando 10 flechas, quantas ele acerta em média?',
+    opcoes: ['3', '7', '10'],
+    correta: 1,
+    explicacao: 'Na binomial, a média é n · p = 10 × 0,7 = 7.',
+  },
+  {
+    enunciado: 'Um semáforo fica 40 segundos verde e 20 segundos vermelho, sem parar. Chegando num instante qualquer, qual a chance de pegar vermelho?',
+    opcoes: ['1/3', '1/2', '2/3'],
+    correta: 0,
+    explicacao: 'Probabilidade geométrica: 20 segundos de vermelho num ciclo de 60. 20/60 = 1/3.',
   },
 ]} />
 

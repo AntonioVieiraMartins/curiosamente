@@ -13,6 +13,9 @@ const meta: MetaCapsula = {
   conexoes: ['dispersao-e-normal', 'probabilidade', 'graficos-e-pesquisas'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Box plot (gráfico de caixa), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Box_plot' },
+    { titulo: 'Quartile (quartis), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Quartile' },
+    { titulo: 'Stem-and-leaf display (ramo e folhas), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Stem-and-leaf_display' },
     { titulo: 'Statistics, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Statistics' },
     { titulo: 'History of statistics, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/History_of_statistics' },
     { titulo: 'Margin of error, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Margin_of_error' },

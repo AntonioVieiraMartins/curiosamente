@@ -3,6 +3,7 @@ import GraficoEnganoso from '../../../../components/simulacoes/GraficoEnganoso'
 import HistogramaDeIntervalos from '../../../../components/simulacoes/HistogramaDeIntervalos'
 import AmostraDaPopulacao from '../../../../components/simulacoes/AmostraDaPopulacao'
 import MargemDeErroNaPesquisa from '../../../../components/simulacoes/MargemDeErroNaPesquisa'
+import GraficoDeCaixa from '../../../../components/simulacoes/GraficoDeCaixa'
 
 {/* Fatos históricos conferidos na Wikipedia (Statistics, History of statistics, Misleading graph, Margin of error), listadas no meta.ts. Números das pesquisas e da fórmula da margem são ilustrativos. */}
 
@@ -206,15 +207,91 @@ Quando os valores têm **pesos** diferentes (provas valendo mais que trabalhos),
 
 <MediaEExtremos />
 
-<Aprofundar titulo="Mais um resumo: a amplitude e os quartis">
+## Amplitude, quartis e o gráfico de caixa
 
-A **amplitude** é a diferença entre o maior e o menor valor. É simples, mas só olha os extremos. Para dados 4, 9, 15 e 2, a amplitude é 15 − 2 = 13.
+Média e mediana dizem onde fica o "centro" dos dados. Mas duas turmas podem ter a mesma média com notas muito diferentes: uma com todo mundo perto de 6, outra com notas de 2 a 10. Para ver **como os dados se espalham**, existem outras medidas.
 
-Os **quartis** dividem os dados ordenados em quatro partes. O Q1 deixa 25% abaixo, a mediana (Q2) deixa 50%, e o Q3 deixa 75%. A diferença Q3 − Q1 (a "amplitude interquartil") resiste a extremos. No próximo tema, **dispersão e distribuição normal**, vamos ver outras maneiras de medir o quanto os dados se espalham.
+A mais simples é a <Termo cor="coral">amplitude</Termo>: **maior valor − menor valor**. Ela é fácil, mas só olha os dois extremos, e um único valor estranho muda tudo.
+
+Os <Termo cor="azul">quartis</Termo> são mais espertos. Eles cortam os dados **ordenados** em quatro partes com a mesma quantidade de valores:
+
+- **Q1** (primeiro quartil): deixa 25% dos dados abaixo dele.
+- **Q2**: é a própria **mediana**, com 50% abaixo.
+- **Q3** (terceiro quartil): deixa 75% abaixo.
+
+Para calcular, um jeito simples: ache a mediana; depois, Q1 é a **mediana da metade de baixo** e Q3 é a **mediana da metade de cima** (quando o total é ímpar, a mediana fica fora das duas metades). A diferença **Q3 − Q1** é a <Termo cor="verde">amplitude interquartil</Termo>: o tamanho da faixa onde mora a metade do meio dos dados.
+
+<Brincando titulo="Quartis: a fila da escola dividida em quatro grupos">
+
+Coloque os alunos de uma turma em fila, do mais baixo ao mais alto. Agora corte a fila em **quatro grupos iguais**. As três pessoas que ficam nos cortes são os quartis: o aluno do primeiro corte é o Q1, o do meio é a mediana, o do terceiro corte é o Q3.
+
+Se um jogador de basquete de 2,10 m entrar na turma, ele vai para o fim da fila. A **amplitude** dá um salto enorme, mas os cortes quase não mudam de lugar. É por isso que os quartis são resistentes a valores extremos.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quartis de 9 valores">
+  <Passo>Dados ordenados: 2, 4, 5, 7, **8**, 9, 11, 12, 15. São 9 valores.</Passo>
+  <Passo>Mediana (5º valor): **8**.</Passo>
+  <Passo>Metade de baixo: 2, 4, 5, 7. Q1 = (4 + 5) ÷ 2 = **4,5**. Metade de cima: 9, 11, 12, 15. Q3 = (11 + 12) ÷ 2 = **11,5**.</Passo>
+  <Passo>Amplitude: 15 − 2 = 13. Amplitude interquartil: 11,5 − 4,5 = **7**.</Passo>
+</ExemploResolvido>
+
+### O gráfico de caixa (box-plot)
+
+Esses cinco números (mínimo, Q1, mediana, Q3 e máximo) cabem num desenho só: o <Termo cor="azul">gráfico de caixa</Termo>, ou **box-plot**. A caixa vai de Q1 a Q3, uma linha dentro dela marca a mediana, e duas "hastes" vão até o mínimo e o máximo.
+
+<GraficoDeCaixa />
+
+Ler um box-plot é rápido:
+
+- **Caixa estreita**: os dados do meio estão próximos uns dos outros.
+- **Mediana fora do centro da caixa** ou **uma haste bem mais longa**: os dados são **assimétricos**, esticados para um lado (como tempos de viagem ou salários).
+- **Dois box-plots lado a lado** comparam grupos de uma vez só: qual tem a mediana maior, qual varia mais.
+
+<ExemploResolvido titulo="Comparando as turmas A e B">
+  <Passo>Turma A: 3, 4, 5, 5, 6, 6, 7, 7, 8, 9. Turma B: 4, 5, 6, 6, 6, 6, 6, 7, 7, 7.</Passo>
+  <Passo>As duas têm média 6 e mediana 6.</Passo>
+  <Passo>Turma A: Q1 = 5, Q3 = 7, amplitude 6. Turma B: Q1 = 6, Q3 = 7, amplitude 3.</Passo>
+  <Passo>O centro é igual, mas a turma B é bem mais **homogênea**: a caixa e as hastes dela são mais curtas. Só a média não mostraria isso.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a amplitude dos dados 4, 9, 15 e 2?" resposta="13" dica="Maior menos menor." resolucao="15 − 2 = 13." />
+
+<Exercicio enunciado="Dados: 1, 3, 3, 4, 6, 8, 9. Qual é o Q1?" resposta="3" dica="A mediana é o 4; a metade de baixo é 1, 3, 3." resolucao="A metade de baixo (1, 3, 3) tem mediana 3." />
+
+<Exercicio enunciado="Dados: 1, 3, 3, 4, 6, 8, 9. Qual é a amplitude interquartil (Q3 − Q1)?" resposta="5" dica="Q3 é a mediana de 6, 8, 9." resolucao="Q3 = 8 e Q1 = 3: 8 − 3 = 5." />
+
+<Exercicio enunciado="Num box-plot de salários, Q1 = R$ 1.800 e Q3 = R$ 4.200. Que porcentagem dos funcionários ganha entre esses dois valores?" resposta="50" dica="A caixa guarda a metade do meio." resolucao="Entre Q1 e Q3 ficam 75% − 25% = 50% dos dados." />
+
+<Aprofundar titulo="Quando um valor é 'fora da curva'?">
+
+Uma regra muito usada para marcar **valores atípicos** (os *outliers*): um valor é atípico se estiver mais de **1,5 amplitude interquartil** abaixo de Q1 ou acima de Q3.
+
+No exemplo dos 9 valores, a amplitude interquartil é 7, e 1,5 × 7 = 10,5. Os limites ficam em 4,5 − 10,5 = −6 e 11,5 + 10,5 = 22. Nenhum valor passa disso. Se entrasse um 30, ele seria atípico, e muitos programas o desenham como um pontinho solto, com a haste parando no maior valor "normal".
+
+Há vários jeitos de calcular quartis (planilhas e livros nem sempre usam o mesmo), e eles podem dar resultados um pouco diferentes com poucos dados. Todos concordam quando há muitos dados.
 
 </Aprofundar>
 
-<Exercicio enunciado="Qual a amplitude dos dados 4, 9, 15 e 2?" resposta="13" dica="Maior menos menor." resolucao="15 − 2 = 13." />
+### Percentis
+
+Os quartis são um caso particular dos **percentis**, que cortam os dados em 100 partes. Estar no **percentil 90** quer dizer que 90% dos dados estão abaixo de você. Q1 é o percentil 25, a mediana é o 50 e Q3 é o 75. As curvas de crescimento de bebês usam percentis: um bebê no percentil 30 de altura é mais alto que 30% dos bebês da mesma idade.
+
+<Exercicio enunciado="Num concurso, você ficou no percentil 85. Que porcentagem dos candidatos teve nota maior ou igual à sua, aproximadamente?" resposta="15" dica="85% ficaram abaixo." resolucao="100% − 85% = 15%." />
+
+### O diagrama de ramo e folhas
+
+Um jeito antigo e esperto de organizar poucos dados é o **ramo e folhas**: o algarismo das dezenas vira o "ramo" e o das unidades vira a "folha". Para as idades 23, 25, 31, 34, 34, 38, 42, 47:
+
+| Ramo | Folhas |
+|---|---|
+| 2 | 3 5 |
+| 3 | 1 4 4 8 |
+| 4 | 2 7 |
+
+Ele funciona como um histograma deitado, mas **sem perder nenhum valor**: dá para ler cada dado, achar a moda (34) e a mediana (34, entre o 4º e o 5º valor) direto na tabela.
+
+<Exercicio enunciado="No diagrama de ramo e folhas acima, quantas pessoas têm 30 anos ou mais e menos de 40?" resposta="4" dica="Conte as folhas do ramo 3." resolucao="Ramo 3: folhas 1, 4, 4, 8. São 4 pessoas." />
 
 ## Os gráficos mais comuns
 
@@ -421,6 +498,24 @@ Duas observações importantes: a margem **não depende do tamanho da populaçã
     opcoes: ['o primeiro está claramente à frente', 'há empate técnico', 'o segundo está à frente'],
     correta: 1,
     explicacao: 'As faixas (38% a 44% e 35% a 41%) se sobrepõem: não dá para afirmar quem está à frente.',
+  },
+  {
+    enunciado: 'Num box-plot, o que a caixa representa?',
+    opcoes: ['Todos os dados', 'A metade do meio dos dados, de Q1 a Q3', 'Só a média'],
+    correta: 1,
+    explicacao: 'A caixa vai do primeiro ao terceiro quartil: ali estão os 50% centrais dos dados. A linha dentro dela é a mediana.',
+  },
+  {
+    enunciado: 'Dados: 2, 5, 6, 8, 10, 12, 20. Qual é o Q3?',
+    opcoes: ['10', '12', '20'],
+    correta: 1,
+    explicacao: 'A mediana é 8. A metade de cima é 10, 12, 20, cuja mediana é 12.',
+  },
+  {
+    enunciado: 'Um valor muito alto entra num conjunto de dados. O que muda MENOS?',
+    opcoes: ['A amplitude', 'A média', 'A amplitude interquartil'],
+    correta: 2,
+    explicacao: 'Q1 e Q3 quase não se mexem com um valor extremo; a amplitude e a média podem mudar muito.',
   },
 ]} />
 

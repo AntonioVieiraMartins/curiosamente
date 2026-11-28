@@ -13,6 +13,8 @@ const meta: MetaCapsula = {
   conexoes: ['combinatoria', 'monty-hall', 'estatistica'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Binomial distribution (distribuição binomial), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Binomial_distribution' },
+    { titulo: 'Geometric probability (probabilidade geométrica), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Geometric_probability' },
     { titulo: 'Probability, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Probability' },
     { titulo: 'History of probability, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/History_of_probability' },
     { titulo: 'Conditional probability, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Conditional_probability' },

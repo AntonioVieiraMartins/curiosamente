@@ -1,11 +1,12 @@
 import MontaOLook from '../../../../components/simulacoes/MontaOLook'
 import AnagramasDaPalavra from '../../../../components/simulacoes/AnagramasDaPalavra'
 import EscolheOTime from '../../../../components/simulacoes/EscolheOTime'
+import EstrelasEBarras from '../../../../components/simulacoes/EstrelasEBarras'
 import TrianguloDePascal from '../../../../components/simulacoes/TrianguloDePascal'
 import MegaSenaChance from '../../../../components/simulacoes/MegaSenaChance'
 import SenhaComRegras from '../../../../components/simulacoes/SenhaComRegras'
 
-{/* Fatos históricos conferidos na Wikipedia (Combinatorics, Pascal's triangle, Binomial theorem), listadas no meta.ts. Formato das placas: ver Resolução do Contran sobre a placa Mercosul (TODO: conferir). */}
+{/* Fatos históricos conferidos na Wikipedia (Combinatorics, Pascal's triangle, Binomial theorem), listadas no meta.ts. Formato da placa Mercosul no Brasil (LLLNLNN, 4 letras e 3 números): Wikipédia, listada no meta.ts. */}
 
 <Etapa id="gancho">
 
@@ -409,15 +410,118 @@ Por isso as caixas das pontas valem 1 (só há um caminho: sempre esquerda ou se
 
 <Exercicio enunciado="Quanto vale C(6, 2), pelo triângulo de Pascal?" resposta="15" dica="Linha 6, posição 2." resolucao="A linha 6 é 1, 6, 15, 20, 15, 6, 1. A posição 2 vale 15." />
 
-<Aprofundar titulo="O binômio de Newton">
+## O binômio de Newton
 
-Os números do triângulo de Pascal são os **coeficientes** do desenvolvimento de (x + y)ⁿ. Por exemplo, (x + y)³ = 1x³ + 3x²y + 3xy² + 1y³, com coeficientes 1, 3, 3, 1 (a linha 3).
+O triângulo de Pascal esconde mais um segredo: os números dele são os **coeficientes** das potências de uma soma. Veja:
 
-A regra geral, o <Termo cor="azul">binômio de Newton</Termo>, diz que o coeficiente do termo com xⁿ⁻ᵏyᵏ é C(n, k). Faz sentido: para formar esse termo, de n parênteses você escolhe k para dar o y (e os outros dão x), e há C(n, k) escolhas. Exemplo: o coeficiente de x²y³ em (x + y)⁵ é C(5, 3) = 10.
+<Formula>
+  <Linha>(x + y)² = 1x² + 2xy + 1y²</Linha>
+  <Linha>(x + y)³ = 1x³ + 3x²y + 3xy² + 1y³</Linha>
+  <Linha>(x + y)⁴ = 1x⁴ + 4x³y + 6x²y² + 4xy³ + 1y⁴</Linha>
+</Formula>
+
+Os coeficientes 1, 2, 1 e 1, 3, 3, 1 e 1, 4, 6, 4, 1 são as linhas 2, 3 e 4 do triângulo. Essa regra geral se chama <Termo cor="azul">binômio de Newton</Termo>, e cada termo do desenvolvimento tem a forma:
+
+<Formula>
+  <Linha>termo geral: C(n, k) · xⁿ⁻ᵏ · yᵏ, com k = 0, 1, 2, ..., n</Linha>
+</Formula>
+
+O desenvolvimento de (x + y)ⁿ tem **n + 1 termos**, os expoentes de x **descem** de n até 0, os de y **sobem** de 0 até n, e a soma dos dois expoentes em cada termo é sempre **n**.
+
+<Brincando titulo="Binômio de Newton: um sanduíche de n camadas">
+
+Escreva (x + y)⁴ como quatro parênteses lado a lado: (x + y)(x + y)(x + y)(x + y). Para multiplicar tudo, você pega **um ingrediente de cada parêntese**, x ou y, e monta um "sanduíche" de 4 camadas.
+
+Quantos sanduíches têm exatamente 2 camadas de y? É escolher **quais 2** dos 4 parênteses dão y: C(4, 2) = 6. Por isso o termo x²y² aparece 6 vezes, e o coeficiente dele é 6. O binômio de Newton é só uma contagem de escolhas.
+
+</Brincando>
+
+<ExemploResolvido titulo="Desenvolvendo (x + 2)³">
+  <Passo>Coeficientes da linha 3: 1, 3, 3, 1. Aqui y = 2.</Passo>
+  <Passo>(x + 2)³ = 1 · x³ + 3 · x² · 2 + 3 · x · 2² + 1 · 2³.</Passo>
+  <Passo>= **x³ + 6x² + 12x + 8**.</Passo>
+  <Passo>Confira com x = 1: (1 + 2)³ = 27, e 1 + 6 + 12 + 8 = 27. ✓</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Um termo específico, sem desenvolver tudo">
+  <Passo>Qual o coeficiente de **x³** em **(x − 2)⁵**? Aqui y = −2 e n = 5.</Passo>
+  <Passo>O termo com x³ tem xⁿ⁻ᵏ = x³, então k = 2.</Passo>
+  <Passo>Termo: C(5, 2) · x³ · (−2)² = 10 · x³ · 4 = **40x³**.</Passo>
+  <Passo>Cuidado com o sinal: (−2)² é positivo. Se fosse o termo com x², seria k = 3 e (−2)³ = −8: o coeficiente seria 10 · (−8) = −80.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="A soma de todos os coeficientes">
+  <Passo>Quanto dá a soma dos coeficientes de (2x + 1)⁶ desenvolvido?</Passo>
+  <Passo>Truque: troque x por **1**. Cada termo vira só o seu coeficiente, e a soma aparece sozinha.</Passo>
+  <Passo>(2 · 1 + 1)⁶ = 3⁶ = **729**.</Passo>
+  <Passo>Com (x + y)ⁿ e x = y = 1, sai 2ⁿ: é a soma da linha n do triângulo de Pascal.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o coeficiente de x²y³ no desenvolvimento de (x + y)⁵?" resposta="10" dica="C(5, 2) ou C(5, 3)." resolucao="C(5, 3) = 10." />
+
+<Exercicio enunciado="Quantos termos tem o desenvolvimento de (a + b)⁹?" resposta="10" dica="n + 1." resolucao="9 + 1 = 10 termos." />
+
+<Exercicio enunciado="Qual o coeficiente de x² em (x + 3)⁴?" resposta="54" dica="k = 2: C(4, 2) · 3²." resolucao="C(4, 2) · 3² = 6 · 9 = 54." />
+
+<Exercicio enunciado="Qual o coeficiente de x⁴ em (x − 1)⁶?" resposta="15" dica="k = 2, e (−1)² = 1." resolucao="C(6, 2) · (−1)² = 15." />
+
+<Exercicio enunciado="Qual a soma dos coeficientes de (3x − 1)⁴?" resposta="16" dica="Troque x por 1." resolucao="(3 − 1)⁴ = 2⁴ = 16." />
+
+<Exercicio enunciado="Em (x + 1/x)⁶, qual é o termo independente de x (o que não tem x)?" resposta="20" dica="O termo C(6, k) · x⁶⁻ᵏ · (1/x)ᵏ tem expoente 6 − 2k." resolucao="6 − 2k = 0 dá k = 3. O termo é C(6, 3) = 20." />
+
+<Aprofundar titulo="Newton e os expoentes que não são inteiros">
+
+A fórmula para expoentes inteiros já era conhecida antes, inclusive por Pascal. A contribuição de **Isaac Newton**, por volta de 1665, foi estendê-la para expoentes **fracionários e negativos**, como (1 + x)^(1/2).
+
+Aí o desenvolvimento não termina mais: vira uma soma **infinita**. Por exemplo, √(1 + x) ≈ 1 + x/2 − x²/8 + ..., que funciona bem para x pequeno: √1,1 ≈ 1 + 0,05 − 0,00125 ≈ 1,0488 (o valor real é 1,04881...). Foi uma das ferramentas que levaram Newton ao cálculo.
 
 </Aprofundar>
 
-<Exercicio enunciado="Qual o coeficiente de x²y³ no desenvolvimento de (x + y)⁵?" resposta="10" dica="C(5, 2) ou C(5, 3)." resolucao="C(5, 3) = 10." />
+## Combinação com repetição
+
+Às vezes podemos escolher **o mesmo item mais de uma vez**. Numa sorveteria com 5 sabores, quantas taças diferentes de **3 bolas** dá para montar, se pode repetir sabor e a ordem das bolas não importa?
+
+Não é C(5, 3) = 10, porque taças como "chocolate, chocolate, morango" também valem. A ferramenta certa é a **combinação com repetição**, e o truque para contá-la tem um nome curioso: **estrelas e barras**.
+
+<Brincando titulo="Estrelas e barras: bolas de sorvete e divisórias">
+
+Imagine as 3 bolas como **estrelas** ★★★ e os 5 sabores como 5 compartimentos de uma caixa, separados por **4 barras** |. Uma taça é só um jeito de arrumar estrelas e barras numa fila.
+
+Por exemplo, ★★||★|| quer dizer: 2 bolas do sabor 1, nenhuma do 2, 1 do 3, nenhuma do 4 e do 5. Toda fila de 3 estrelas e 4 barras é uma taça diferente. Então basta escolher **quais 3 das 7 posições** serão estrelas: C(7, 3) = 35 taças.
+
+</Brincando>
+
+A regra geral: escolher **k** itens entre **n** tipos, podendo repetir, dá
+
+<Formula>
+  <Linha>CR(n, k) = C(n + k − 1, k)</Linha>
+</Formula>
+
+(são k estrelas e n − 1 barras, num total de n + k − 1 posições).
+
+<EstrelasEBarras />
+
+<ExemploResolvido titulo="Somas de números inteiros">
+  <Passo>De quantos jeitos dá para escrever **x + y + z = 6**, com x, y e z inteiros maiores ou iguais a 0?</Passo>
+  <Passo>Pense em 6 estrelas (as unidades) divididas em 3 grupos (x, y e z) por 2 barras.</Passo>
+  <Passo>Total de posições: 6 + 2 = 8. Escolha onde ficam as 2 barras: C(8, 2) = **28**.</Passo>
+  <Passo>Exemplo de uma solução: ★★|★★★|★ quer dizer x = 2, y = 3, z = 1.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Distribuindo balas com pelo menos uma para cada">
+  <Passo>10 balas iguais para 3 crianças, e **cada uma recebe pelo menos 1**. Quantas distribuições?</Passo>
+  <Passo>Primeiro, dê 1 bala para cada criança. Sobram 7, agora sem restrição.</Passo>
+  <Passo>Distribuir 7 balas entre 3 crianças: 7 estrelas e 2 barras, C(9, 2) = **36**.</Passo>
+  <Passo>Sem a regra "pelo menos uma", seriam C(12, 2) = 66.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma padaria tem 4 tipos de pão. De quantos jeitos dá para comprar 2 pães (podendo repetir o tipo)?" resposta="10" dica="CR(4, 2) = C(5, 2)." resolucao="C(4 + 2 − 1, 2) = C(5, 2) = 10." />
+
+<Exercicio enunciado="Quantas soluções inteiras com x, y ≥ 0 tem x + y = 9?" resposta="10" dica="9 estrelas e 1 barra." resolucao="C(10, 1) = 10: x vai de 0 a 9." />
+
+<Exercicio enunciado="Quantas soluções inteiras não negativas tem a + b + c + d = 5?" resposta="56" dica="5 estrelas e 3 barras." resolucao="C(8, 3) = 56." />
+
+<Exercicio enunciado="8 figurinhas iguais serão divididas entre 4 amigos, e cada um recebe pelo menos uma. De quantas maneiras?" resposta="35" dica="Dê uma a cada um primeiro; sobram 4." resolucao="Sobram 4 figurinhas para 4 amigos: C(4 + 3, 3) = C(7, 3) = 35." />
 
 ## Erros comuns
 
@@ -504,6 +608,24 @@ A regra geral, o <Termo cor="azul">binômio de Newton</Termo>, diz que o coefici
     opcoes: ['31', '35', '4'],
     correta: 0,
     explicacao: 'Total C(7, 3) = 35, menos as só de homens, C(4, 3) = 4: 31.',
+  },
+  {
+    enunciado: 'Qual o coeficiente de x²y² em (x + y)⁴?',
+    opcoes: ['4', '6', '8'],
+    correta: 1,
+    explicacao: 'C(4, 2) = 6: de 4 parênteses, escolha quais 2 dão o y. É o número do meio da linha 4 do triângulo de Pascal.',
+  },
+  {
+    enunciado: 'Qual a soma dos coeficientes de (x + 1)⁵?',
+    opcoes: ['5', '25', '32'],
+    correta: 2,
+    explicacao: 'Troque x por 1: 2⁵ = 32. É a soma da linha 5 do triângulo.',
+  },
+  {
+    enunciado: 'Uma sorveteria tem 4 sabores. Quantas taças de 2 bolas dá para montar, podendo repetir o sabor (a ordem não importa)?',
+    opcoes: ['6', '10', '16'],
+    correta: 1,
+    explicacao: 'Combinação com repetição: C(4 + 2 − 1, 2) = C(5, 2) = 10. São as 6 taças de sabores diferentes mais as 4 com sabor repetido.',
   },
 ]} />
 

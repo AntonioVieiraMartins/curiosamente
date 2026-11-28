@@ -13,6 +13,8 @@ const meta: MetaCapsula = {
   conexoes: ['probabilidade', 'polinomios', 'pensamento-computacional'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Placas de identificação de veículos no Brasil (padrão Mercosul), Wikipédia em português', url: 'https://pt.wikipedia.org/wiki/Placas_de_identifica%C3%A7%C3%A3o_de_ve%C3%ADculos_no_Brasil' },
+    { titulo: 'Stars and bars (estrelas e barras), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Stars_and_bars_(combinatorics)' },
     { titulo: 'Combinatorics, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Combinatorics' },
     { titulo: 'Permutation, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Permutation' },
     { titulo: 'Combination, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Combination' },

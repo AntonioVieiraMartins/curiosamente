@@ -18,6 +18,9 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'conta', frente: 'Probabilidade de soma 7 em dois dados?', verso: '6/36 = 1/6, a soma mais provável.' },
   { tipo: 'história', frente: 'Como nasceu a teoria das probabilidades?', verso: 'Em 1654, nas cartas de Pascal e Fermat sobre um jogo de azar interrompido. Bernoulli (1713) e Laplace (1812) a desenvolveram.' },
   { tipo: 'regra', frente: 'Quanto vale a soma das probabilidades de todos os resultados possíveis?', verso: 'Exatamente 1 (100%).' },
+  { tipo: 'regra', frente: 'Fórmula da distribuição binomial?', verso: 'P(k sucessos em n tentativas) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ. A média de sucessos é n · p.' },
+  { tipo: 'conta', frente: 'Exatamente 3 caras em 5 lançamentos?', verso: 'C(5, 3) · (1/2)⁵ = 10/32 = 5/16 ≈ 31%.' },
+  { tipo: 'definição', frente: 'O que é probabilidade geométrica?', verso: 'Quando os resultados formam uma região: P = medida favorável ÷ medida total (comprimento, área ou tempo).' },
 ]
 
 export default cartoes

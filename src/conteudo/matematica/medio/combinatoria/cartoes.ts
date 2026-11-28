@@ -18,6 +18,10 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'conta', frente: 'Quantos subconjuntos tem um conjunto de n elementos?', verso: '2ⁿ, que é a soma da linha n do triângulo de Pascal.' },
   { tipo: 'regra', frente: 'Dica para "pelo menos um"?', verso: 'Conte o total e tire o caso "nenhum". É mais curto do que somar todos os casos.' },
   { tipo: 'história', frente: 'Quem estudou o triângulo antes de Pascal?', verso: 'Pingala (Índia), Omar Khayyam (Pérsia) e Yang Hui (China). Pascal o descreveu em 1654.' },
+  { tipo: 'regra', frente: 'Termo geral do binômio de Newton (x + y)ⁿ?', verso: 'C(n, k) · xⁿ⁻ᵏ · yᵏ, com k de 0 a n. São n + 1 termos, e os coeficientes são a linha n do triângulo de Pascal.' },
+  { tipo: 'conta', frente: 'Como achar a soma dos coeficientes de um binômio desenvolvido?', verso: 'Troque a variável por 1. Ex.: (2x + 1)⁶ → 3⁶ = 729.' },
+  { tipo: 'regra', frente: 'Combinação com repetição: k itens entre n tipos?', verso: 'C(n + k − 1, k): k estrelas e n − 1 barras numa fila. Ex.: 3 bolas de 5 sabores → C(7, 3) = 35.' },
+  { tipo: 'conta', frente: 'Quantas soluções inteiras não negativas tem x + y + z = 6?', verso: 'Estrelas e barras: 6 estrelas e 2 barras, C(8, 2) = 28.' },
 ]
 
 export default cartoes
