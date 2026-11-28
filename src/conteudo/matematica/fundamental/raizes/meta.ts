@@ -13,6 +13,8 @@ const meta: MetaCapsula = {
   conexoes: ['pitagoras', 'numeros-reais', 'equacao-2-grau'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Rationalisation (racionalização de denominadores), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Rationalisation_(mathematics)' },
+    { titulo: 'Exponentiation: rational exponents (expoentes fracionários), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Exponentiation#Rational_exponents' },
     { titulo: 'Square root, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Square_root' },
     { titulo: 'YBC 7289, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/YBC_7289' },
     { titulo: 'Methods of computing square roots (método babilônico), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Methods_of_computing_square_roots' },

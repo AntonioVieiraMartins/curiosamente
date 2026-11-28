@@ -2,6 +2,7 @@ import TabuleiroDeXadrez from '../../../../components/simulacoes/TabuleiroDeXadr
 import QuadradoECubo from '../../../../components/simulacoes/QuadradoECubo'
 import EscadaDosExpoentes from '../../../../components/simulacoes/EscadaDosExpoentes'
 import RegrasDosExpoentes from '../../../../components/simulacoes/RegrasDosExpoentes'
+import ExpoenteFracionario from '../../../../components/simulacoes/ExpoenteFracionario'
 
 {/* Fatos históricos conferidos na Wikipedia em inglês (Wheat and chessboard problem, Exponentiation), listadas no meta.ts. */}
 
@@ -224,6 +225,13 @@ Pela regra da divisão, a⁰ ÷ aⁿ = a⁰⁻ⁿ = a⁻ⁿ. Mas a⁰ = 1, entã
 Exemplo do produto: (2 × 3)² = 6² = 36 = 2² × 3² = 4 × 9.
 
 
+
+
+### Base negativa: cuidado com o sinal
+Um número negativo elevado a um expoente **par** dá resultado positivo; elevado a um expoente **ímpar** dá negativo. Pense: (−2)² = (−2) × (−2) = +4. Já (−2)³ = (−2) × (−2) × (−2) = −8.
+
+A **posição dos parênteses** muda tudo: (−3)² = 9, mas −3² = −(3²) = **−9**, porque o expoente só vale para o que está encostado nele.
+
 <Brincando titulo="Base negativa: os sinais se cancelam de dois em dois">
 
 Pense nos sinais de menos como **ímãs que se anulam em pares**: dois menos juntos viram um mais.
@@ -234,11 +242,6 @@ Em (−2)², há **dois** sinais de menos: eles formam um par e se cancelam, e s
 
 </Brincando>
 
-### Base negativa: cuidado com o sinal
-Um número negativo elevado a um expoente **par** dá resultado positivo; elevado a um expoente **ímpar** dá negativo. Pense: (−2)² = (−2) × (−2) = +4. Já (−2)³ = (−2) × (−2) × (−2) = −8.
-
-A **posição dos parênteses** muda tudo: (−3)² = 9, mas −3² = −(3²) = **−9**, porque o expoente só vale para o que está encostado nele.
-
 <Exercicio enunciado="Quanto é (−2)³?" resposta="-8" dica="Três fatores negativos: o sinal de menos aparece 3 vezes." resolucao="(−2) × (−2) = 4; 4 × (−2) = −8." />
 
 <Exercicio enunciado="Quanto é −3² (sem parênteses)?" resposta="-9" dica="Primeiro a potência, depois o sinal de menos." resolucao="3² = 9 e o sinal de menos fica de fora: −9. Já (−3)² daria +9." />
@@ -246,6 +249,45 @@ A **posição dos parênteses** muda tudo: (−3)² = 9, mas −3² = −(3²) =
 
 ### Ordem das operações
 Potências vêm **antes** de multiplicações e divisões, que vêm antes de somas e subtrações. Então 2 + 3 × 2² = 2 + 3 × 4 = 2 + 12 = 14. Parênteses mandam em tudo.
+
+<ExemploResolvido titulo="Expressões com potências">
+  <Passo>**5 + 2 × 3²** = 5 + 2 × 9 = 5 + 18 = **23**. A potência vem primeiro.</Passo>
+  <Passo>**(5 + 2) × 3²** = 7 × 9 = **63**. Os parênteses mudaram a ordem.</Passo>
+  <Passo>**2³ − 4² ÷ 8** = 8 − 16 ÷ 8 = 8 − 2 = **6**.</Passo>
+  <Passo>**(2 + 1)³ − 2³ − 1³** = 27 − 8 − 1 = **18**. Repare que (2 + 1)³ não é 2³ + 1³.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é 10 − 2³ + 3²?" resposta="11" dica="Calcule as potências primeiro: 8 e 9." resolucao="10 − 8 + 9 = 11." />
+
+<Exercicio enunciado="Quanto é (1 + 2)² − (1² + 2²)?" resposta="4" dica="9 − 5." resolucao="(1 + 2)² = 9 e 1² + 2² = 5. Diferença: 4." />
+
+### Comparando potências sem calcular
+
+Qual é maior: **2³⁰** ou **3²⁰**? Calcular os dois dá trabalho. O truque é escrever as duas potências com o **mesmo expoente** (ou a mesma base) e comparar o resto.
+
+<ExemploResolvido titulo="2³⁰ contra 3²⁰">
+  <Passo>30 e 20 são múltiplos de 10. Então 2³⁰ = (2³)¹⁰ = 8¹⁰ e 3²⁰ = (3²)¹⁰ = 9¹⁰.</Passo>
+  <Passo>Agora os expoentes são iguais. Como 9 &gt; 8, temos 9¹⁰ &gt; 8¹⁰.</Passo>
+  <Passo>Resposta: **3²⁰ é maior** (cerca de 3,5 bilhões, contra cerca de 1,07 bilhão).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual é maior: 2⁴⁰ ou 5²⁰? Responda com a base da maior (2 ou 5)." resposta="5" dica="2⁴⁰ = (2²)²⁰ = 4²⁰." resolucao="2⁴⁰ = 4²⁰, e 5²⁰ &gt; 4²⁰. A maior é 5²⁰." />
+
+### Expoente em fração
+
+E se o expoente for uma fração, como 9^(1/2)? Pela regra de somar expoentes, 9^(1/2) × 9^(1/2) = 9¹ = 9. Então 9^(1/2) é o número que, vezes ele mesmo, dá 9: é **√9 = 3**. Em geral:
+
+<Formula>
+  <Linha>a^(1/2) = √a · a^(1/3) = ∛a · a^(m/n) = (ⁿ√a)ᵐ</Linha>
+</Formula>
+
+O **denominador** diz que raiz tirar; o **numerador**, a que potência elevar. A cápsula de Raízes aprofunda esse assunto.
+
+<ExpoenteFracionario />
+
+<Exercicio enunciado="Quanto é 49^(1/2)?" resposta="7" dica="É a raiz quadrada de 49." resolucao="√49 = 7." />
+
+<Exercicio enunciado="Quanto é 8^(2/3)?" resposta="4" dica="∛8 = 2; depois ao quadrado." resolucao="2² = 4." />
 
 
 ## Números grandes e pequenos: a notação científica
@@ -280,6 +322,29 @@ Para um número muito pequeno é o contrário: a vírgula pula para a **direita*
 ### Notação científica com rigor
 Um número está em notação científica quando é escrito como **m × 10ⁿ**, com 1 ≤ m < 10 e n inteiro. Multiplicar: (2 × 10³) × (3 × 10⁴) = 6 × 10⁷, porque os expoentes se somam. Dividir: os expoentes se subtraem.
 
+
+### Prefixos: quilo, mega, giga, mili, micro
+
+As potências de 10 têm apelidos que você usa todo dia sem perceber. Cada prefixo é uma potência de 10:
+
+| Prefixo | Símbolo | Vale | Exemplo |
+|---|---|---|---|
+| giga | G | 10⁹ (um bilhão) | 1 GHz = 1 bilhão de ciclos por segundo |
+| mega | M | 10⁶ (um milhão) | 1 MW = 1 milhão de watts |
+| quilo | k | 10³ (mil) | 1 km = 1.000 m |
+| mili | m | 10⁻³ (um milésimo) | 1 mm = 0,001 m |
+| micro | µ | 10⁻⁶ (um milionésimo) | 1 µm = 0,000001 m |
+| nano | n | 10⁻⁹ (um bilionésimo) | 1 nm = 0,000000001 m |
+
+<ExemploResolvido titulo="Quantos milímetros cabem num quilômetro?">
+  <Passo>1 km = 10³ m e 1 m = 10³ mm.</Passo>
+  <Passo>Então 1 km = 10³ × 10³ mm = 10⁶ mm.</Passo>
+  <Passo>Resposta: **1 milhão de milímetros**. Somar os expoentes fez a conta sozinho.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um fio de cabelo tem cerca de 80 micrômetros de espessura. Quantos milímetros é isso? (Use 1 mm = 1.000 µm.)" resposta="0,08" dica="80 ÷ 1.000." resolucao="80 µm = 80 × 10⁻⁶ m = 0,08 × 10⁻³ m = 0,08 mm." />
+
+<Exercicio enunciado="Quantos megabytes cabem em 1 gigabyte, usando os prefixos de 10?" resposta="1000" dica="10⁹ ÷ 10⁶." resolucao="10⁹ ÷ 10⁶ = 10³ = 1.000. (Em computação às vezes se usa 1.024, potência de 2.)" />
 
 ## O computador conta em potências de 2
 
@@ -414,6 +479,24 @@ Pegue uma folha e dobre ao meio, de novo e de novo. Quantas vezes você consegue
     opcoes: ['2 vezes', '4 vezes', '8 vezes'],
     correta: 2,
     explicacao: 'O volume cresce com o cubo do fator: 2³ = 8. A área cresceria 2² = 4 vezes.',
+  },
+  {
+    enunciado: 'Qual é maior: 2³⁰ ou 3²⁰?',
+    opcoes: ['2³⁰', '3²⁰', 'São iguais'],
+    correta: 1,
+    explicacao: '2³⁰ = 8¹⁰ e 3²⁰ = 9¹⁰. Com o mesmo expoente, a base maior vence: 3²⁰.',
+  },
+  {
+    enunciado: 'Quanto é 16^(1/2)?',
+    opcoes: ['8', '4', '32'],
+    correta: 1,
+    explicacao: 'Expoente 1/2 é raiz quadrada: √16 = 4.',
+  },
+  {
+    enunciado: 'Quantos metros tem 1 quilômetro, em potência de 10?',
+    opcoes: ['10²', '10³', '10⁶'],
+    correta: 1,
+    explicacao: 'O prefixo quilo vale 10³ = 1.000.',
   },
 ]} />
 

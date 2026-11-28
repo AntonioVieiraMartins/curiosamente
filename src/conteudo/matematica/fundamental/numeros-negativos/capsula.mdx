@@ -2,6 +2,7 @@ import FichasDeSaldo from '../../../../components/simulacoes/FichasDeSaldo'
 import RetaNumerica from '../../../../components/simulacoes/RetaNumerica'
 import Elevador from '../../../../components/simulacoes/Elevador'
 import TanqueNoTempo from '../../../../components/simulacoes/TanqueNoTempo'
+import PadraoDosSinais from '../../../../components/simulacoes/PadraoDosSinais'
 
 {/* Fatos históricos conferidos na Wikipedia em inglês (Negative number, Brahmagupta, Celsius), listadas no meta.ts. */}
 
@@ -253,6 +254,30 @@ Observe. A cada linha, o primeiro número diminui 1, e o resultado **sobe 2**:
 
 Se o padrão continua (e a matemática exige que continue), negativo vezes negativo **tem** que dar positivo.
 
+<PadraoDosSinais />
+
+<Brincando titulo="Menos vezes menos: tirar dívidas da sua carteira">
+
+Imagine que alguém colocou na sua carteira **três papéis de dívida** de R$ 2 cada: você deve R$ 6. Agora um amigo generoso vem e **tira** esses três papéis.
+
+Tirar (−) três vezes (3) uma dívida de R$ 2 (−2): é (−3) × (−2). E o que acontece com o seu dinheiro? Você fica R$ 6 **mais rico** do que estava. Por isso (−3) × (−2) = +6: retirar uma coisa ruim é uma coisa boa.
+
+</Brincando>
+
+### Muitos fatores: conte os sinais de menos
+
+Numa multiplicação com vários números, faça a conta sem sinais e decida o sinal no final: cada **par** de sinais de menos se cancela. Se a quantidade de fatores negativos for **par**, o resultado é positivo; se for **ímpar**, negativo.
+
+<ExemploResolvido titulo="Quanto é (−2) × 3 × (−1) × (−5)?">
+  <Passo>Sem os sinais: 2 × 3 × 1 × 5 = 30.</Passo>
+  <Passo>Fatores negativos: −2, −1 e −5. São **três**, um número ímpar.</Passo>
+  <Passo>Dois deles se cancelam e sobra um sinal de menos: o resultado é **−30**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é (−1) × (−2) × (−3) × (−4)?" resposta="24" dica="Quatro negativos: um número par." resolucao="1 × 2 × 3 × 4 = 24, e quatro sinais de menos se cancelam: +24." />
+
+<Exercicio enunciado="Quanto é 5 × (−2) × (−3) × (−1)?" resposta="-30" dica="Três negativos." resolucao="5 × 2 × 3 × 1 = 30, com três sinais de menos: −30." />
+
 
 <Aprofundar titulo="A prova pela distributiva">
 
@@ -275,6 +300,17 @@ Dividir é desfazer a multiplicação, então os sinais seguem as **mesmas regra
 <Exercicio enunciado="Quanto é (−20) ÷ 4?" resposta="-5" dica="Sinais diferentes dão negativo." resolucao="20 ÷ 4 = 5, sinais diferentes: −5. Confira: (−5) × 4 = −20." />
 
 <Exercicio enunciado="Quanto é (−18) ÷ (−3)?" resposta="6" dica="Sinais iguais dão positivo." resolucao="18 ÷ 3 = 6, sinais iguais: 6. Confira: 6 × (−3) = −18." />
+
+<ExemploResolvido titulo="Média de temperaturas negativas">
+  <Passo>Numa cidade, as mínimas de quatro dias foram −3 °C, −1 °C, 2 °C e −6 °C. Qual a média?</Passo>
+  <Passo>Soma: −3 + (−1) + 2 + (−6) = −8.</Passo>
+  <Passo>Divida pelo número de dias: (−8) ÷ 4 = **−2 °C**.</Passo>
+  <Passo>Sinais diferentes na divisão (−8 e 4) dão resultado negativo: a média ficou abaixo de zero.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é (−45) ÷ (−9)?" resposta="5" dica="Sinais iguais." resolucao="45 ÷ 9 = 5, sinais iguais: 5." />
+
+<Exercicio enunciado="As temperaturas de três noites foram −4 °C, −7 °C e −1 °C. Qual a média?" resposta="-4" dica="Some e divida por 3." resolucao="(−4 − 7 − 1) ÷ 3 = (−12) ÷ 3 = −4 °C." />
 
 <Brincando titulo="Dividir por zero: balas para ninguém">
 
@@ -306,7 +342,7 @@ A ordem é a mesma de sempre: primeiro **parênteses**, depois **potências**, d
 
 <Exercicio enunciado="Quanto é 5 − 2 × (−3)?" resposta="11" dica="Primeiro 2 × (−3). Depois tire isso de 5." resolucao="2 × (−3) = −6. Então 5 − (−6) = 5 + 6 = 11." />
 
-<Aprofundar titulo="Cuidado com potências">
+### Potências de números negativos
 
 <Formula>
   <Linha>(−2)² = (−2) × (−2) = 4</Linha>
@@ -320,11 +356,18 @@ Os parênteses fazem diferença. E potência de negativo com expoente **par** d�
 
 <Exercicio enunciado="Quanto é (−2)⁵?" resposta="-32" dica="Expoente ímpar: o resultado é negativo. Quanto é 2⁵?" resolucao="2⁵ = 32, e com expoente ímpar o sinal de menos sobra: −32." />
 
-</Aprofundar>
 
 ### Os inteiros: um conjunto com nome
 Os números ..., −3, −2, −1, 0, 1, 2, 3, ... formam o conjunto dos **números inteiros**, representado pela letra **ℤ** (do alemão *Zahlen*, "números"). Com eles, toda subtração tem resposta: 3 − 5 = −2. Sem os negativos, ela não teria.
 
+
+## Erros comuns
+
+- **"Menos com menos dá mais" na soma.** A regra dos sinais é da **multiplicação e divisão**. Na soma, −3 + (−5) = −8: duas dívidas juntas são uma dívida maior.
+- **Achar que −8 é maior que −2** porque 8 é maior que 2. Na reta, −8 está mais à esquerda: é **menor**. Quem deve R$ 8 está pior que quem deve R$ 2.
+- **Esquecer que tirar um negativo é somar.** 5 − (−3) = 5 + 3 = 8.
+- **Confundir −3² com (−3)².** Sem parênteses, o expoente só pega o 3: −3² = −9. Com parênteses, (−3)² = 9.
+- **Dividir por zero.** Não existe resultado, nem para números negativos.
 
 ## Onde mais os negativos aparecem
 
@@ -414,6 +457,18 @@ Olhe a tabela do campeonato brasileiro. Escolha dois times com saldo de gols neg
     opcoes: ['17h', '20h', '11h'],
     correta: 1,
     explicacao: 'A diferença entre os fusos é 9 − (−3) = 12 horas. Tóquio está 12 horas à frente: 8h + 12h = 20h.',
+  },
+  {
+    enunciado: 'Quanto é (−2) × (−3) × (−1)?',
+    opcoes: ['6', '−6', '−5'],
+    correta: 1,
+    explicacao: '2 × 3 × 1 = 6. São três fatores negativos (ímpar), então sobra um sinal de menos: −6.',
+  },
+  {
+    enunciado: 'Quanto é −4 + (−6)?',
+    opcoes: ['10', '−10', '2'],
+    correta: 1,
+    explicacao: 'Na soma, duas dívidas se juntam: −10. A regra "menos com menos dá mais" vale só na multiplicação e na divisão.',
   },
 ]} />
 

@@ -19,6 +19,9 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'problema', frente: 'Quantos números cabem em 16 bits? E por que dobrar assusta?', verso: '2¹⁶ = 65.536. O crescimento exponencial (dobrar e dobrar) foi o que enganou o rei do tabuleiro de xadrez.' },
   { tipo: 'história', frente: 'Quem inventou a palavra "expoente" e quem criou a notação moderna?', verso: 'Michael Stifel inventou "expoente", em 1544. Descartes, no início do século XVII, passou a escrever o número pequeno no alto (a²).' },
   { tipo: 'história', frente: 'O que Arquimedes fez com potências e quando aparece a lenda do xadrez?', verso: 'No século III a.C., em O Contador de Areia, provou 10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ para estimar grãos de areia no universo. A lenda do xadrez aparece por escrito em 1256 (Ibn Khallikan).' },
+  { tipo: 'regra', frente: 'O que quer dizer a^(1/2) e a^(m/n)?', verso: 'a^(1/2) = √a. a^(m/n) = raiz de índice n de a, elevada a m. Ex.: 8^(2/3) = 4.' },
+  { tipo: 'regra', frente: 'Como comparar 2³⁰ e 3²⁰ sem calcular?', verso: 'Deixe com o mesmo expoente: 8¹⁰ e 9¹⁰. A base maior vence.' },
+  { tipo: 'definição', frente: 'Quanto valem os prefixos quilo, mega, giga, mili e micro?', verso: 'quilo 10³, mega 10⁶, giga 10⁹, mili 10⁻³, micro 10⁻⁶.' },
 ]
 
 export default cartoes

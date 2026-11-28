@@ -3,6 +3,7 @@ import ChuteDaRaiz from '../../../../components/simulacoes/ChuteDaRaiz'
 import MetodoBabilonico from '../../../../components/simulacoes/MetodoBabilonico'
 import SimplificaRaiz from '../../../../components/simulacoes/SimplificaRaiz'
 import RaizCubica from '../../../../components/simulacoes/RaizCubica'
+import ExpoenteFracionario from '../../../../components/simulacoes/ExpoenteFracionario'
 
 {/* Fatos históricos conferidos na Wikipedia em inglês (Square root, YBC 7289, Methods of computing square roots, Square root of 2, Cube root, Nth root), listadas no meta.ts. */}
 
@@ -237,6 +238,102 @@ A raiz cúbica aceita **números negativos**: ∛(−8) = −2, porque (−2) ·
 
 <Exercicio enunciado="Quanto é ∛(−8)?" resposta="-2" dica="Um número negativo, multiplicado por ele mesmo três vezes, dá negativo." resolucao="(−2) · (−2) · (−2) = −8, então ∛(−8) = −2." />
 
+## Somando, subtraindo e multiplicando raízes
+
+Raízes só se **somam direto** quando são **semelhantes**: mesmo índice e mesmo número dentro do radical. Aí funciona como somar "coisas iguais": 2 maçãs + 5 maçãs = 7 maçãs, e **2√3 + 5√3 = 7√3**.
+
+Quando os números de dentro são diferentes, às vezes dá para **simplificar primeiro** e só depois somar. E na multiplicação não há essa exigência: **√a · √b = √(a · b)** sempre (para a e b positivos).
+
+<Brincando titulo="Radicais semelhantes: somar frutas da mesma espécie">
+
+Pense em √3 como uma fruta, a "fruta raiz de três". 2√3 são duas dessas frutas; 5√3 são cinco. Juntando, você tem 7 frutas da mesma espécie: 7√3.
+
+Mas √2 + √3 é como maçã + banana: não dá para juntar numa fruta só. Fica como está. Às vezes uma fruta está **disfarçada**: √12 parece diferente, mas simplificando vira 2√3, da mesma espécie.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quatro contas com radicais">
+  <Passo>**3√5 + 4√5 − √5** = (3 + 4 − 1)√5 = **6√5**.</Passo>
+  <Passo>**√12 + √27**: simplificando, √12 = 2√3 e √27 = 3√3. Soma: **5√3**.</Passo>
+  <Passo>**√2 · √8** = √16 = **4**. Dois números irracionais deram um inteiro!</Passo>
+  <Passo>**(1 + √2)²** = 1 + 2√2 + (√2)² = 1 + 2√2 + 2 = **3 + 2√2**, pelo quadrado da soma.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é √3 · √12?" resposta="6" dica="Junte: √36." resolucao="√(3 · 12) = √36 = 6." />
+
+<Exercicio enunciado="√50 + √18 = k√2. Quanto vale k?" resposta="8" dica="√50 = 5√2 e √18 = 3√2." resolucao="5√2 + 3√2 = 8√2, então k = 8." />
+
+<Exercicio enunciado="√75 − √12 = k√3. Quanto vale k?" resposta="3" dica="√75 = 5√3 e √12 = 2√3." resolucao="5√3 − 2√3 = 3√3, então k = 3." />
+
+<Exercicio enunciado="Quanto é (√5 + 1)(√5 − 1)?" resposta="4" dica="Produto da soma pela diferença: a² − b²." resolucao="(√5)² − 1² = 5 − 1 = 4." />
+
+## Raiz como potência: o expoente em fração
+
+Já vimos que √9 = 3 porque 3² = 9. Existe outro jeito de escrever raízes: como **potência com expoente fracionário**.
+
+<Formula>
+  <Linha>√a = a^(1/2) · ∛a = a^(1/3)</Linha>
+  <Linha>a^(m/n) = ⁿ√(aᵐ) = (ⁿ√a)ᵐ</Linha>
+</Formula>
+
+Por que faz sentido? Pela regra de multiplicar potências de mesma base (somar expoentes): a^(1/2) · a^(1/2) = a^(1/2 + 1/2) = a¹ = a. Então a^(1/2) é o número que, multiplicado por ele mesmo, dá a: é exatamente √a.
+
+<Brincando titulo="Expoente em fração: o andar de baixo e o andar de cima">
+
+Leia a fração do expoente como um prédio de dois andares. O **andar de baixo** (o denominador) diz **qual raiz tirar**. O **andar de cima** (o numerador) diz **a que potência elevar**.
+
+Em 8^(2/3): embaixo está o 3, então tire a raiz cúbica (∛8 = 2). Em cima está o 2, então eleve ao quadrado (2² = 4). Resultado: 4. Comece sempre por baixo: a conta fica com números menores.
+
+</Brincando>
+
+<ExpoenteFracionario />
+
+<ExemploResolvido titulo="Calculando potências de expoente fracionário">
+  <Passo>**25^(1/2)** = √25 = **5**.</Passo>
+  <Passo>**27^(2/3)** = (∛27)² = 3² = **9**.</Passo>
+  <Passo>**16^(3/4)** = (∜16)³ = 2³ = **8**.</Passo>
+  <Passo>**4^(−1/2)** = 1 ÷ 4^(1/2) = **1/2**. O sinal de menos ainda quer dizer "um dividido por".</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é 64^(1/3)?" resposta="4" dica="Raiz cúbica de 64." resolucao="4 · 4 · 4 = 64, então 64^(1/3) = 4." />
+
+<Exercicio enunciado="Quanto é 8^(2/3)?" resposta="4" dica="Primeiro ∛8, depois ao quadrado." resolucao="∛8 = 2 e 2² = 4." />
+
+<Exercicio enunciado="Quanto é 9^(3/2)?" resposta="27" dica="Primeiro √9." resolucao="√9 = 3 e 3³ = 27." />
+
+<Exercicio enunciado="Quanto é 81^(−1/4)? Responda em fração." resposta="1/3" dica="∜81 = 3; o expoente negativo inverte." resolucao="81^(1/4) = 3, então 81^(−1/4) = 1/3." />
+
+## Racionalizar: tirar a raiz do denominador
+
+Quanto vale 1 ÷ √2? Com √2 ≈ 1,414, a conta 1 ÷ 1,414 é chata de fazer à mão. Mas existe um truque: multiplicar **em cima e embaixo** pelo mesmo número, o que não muda o valor da fração (é como multiplicar por 1).
+
+<Formula>
+  <Linha>1 ÷ √2 = (1 · √2) ÷ (√2 · √2) = √2 ÷ 2</Linha>
+</Formula>
+
+Agora a conta é 1,414 ÷ 2 = 0,707, bem mais fácil. Tirar a raiz do denominador se chama <Termo cor="verde">racionalizar</Termo>, porque o denominador vira um número racional.
+
+<Brincando titulo="Racionalizar: trocar a moeda difícil por uma fácil">
+
+Dividir por √2 é como pagar uma conta com uma moeda estrangeira esquisita: dá trabalho. Multiplicar em cima e embaixo por √2 é como ir ao câmbio e trocar essa moeda por reais: o valor não muda, mas agora o denominador é um número "normal", o 2.
+
+O truque funciona porque √2 · √2 = 2: a raiz "se desfaz" quando multiplicada por ela mesma.
+
+</Brincando>
+
+<ExemploResolvido titulo="Racionalizando três frações">
+  <Passo>**6 ÷ √3**: multiplique por √3/√3. Fica 6√3 ÷ 3 = **2√3**.</Passo>
+  <Passo>**5 ÷ (2√5)**: multiplique por √5/√5. Fica 5√5 ÷ (2 · 5) = **√5 ÷ 2**.</Passo>
+  <Passo>**2 ÷ (√3 − 1)**: aqui o truque é o **conjugado** (√3 + 1), porque (√3 − 1)(√3 + 1) = 3 − 1 = 2.</Passo>
+  <Passo>Fica 2(√3 + 1) ÷ 2 = **√3 + 1** ≈ 2,73.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Racionalizando 10 ÷ √5, o resultado é k√5. Quanto vale k?" resposta="2" dica="Multiplique em cima e embaixo por √5." resolucao="10√5 ÷ 5 = 2√5, então k = 2." />
+
+<Exercicio enunciado="Racionalizando 3 ÷ √6, o resultado é √6 ÷ k. Quanto vale k?" resposta="2" dica="3√6 ÷ 6." resolucao="3√6 ÷ 6 = √6 ÷ 2, então k = 2." />
+
+<Exercicio enunciado="Quanto vale 1 ÷ (√2 + 1), depois de racionalizar? Responda com duas casas decimais, usando √2 ≈ 1,414." resposta="0,41" dica="Use o conjugado √2 − 1." resolucao="(√2 − 1) ÷ (2 − 1) = √2 − 1 ≈ 0,414, ou 0,41." />
+
 ## √2 e o método dos babilônios
 
 O número √2 vale cerca de **1,41421356...**, com casas decimais que **nunca terminam e nunca se repetem**. É um número **irracional**. Mas dá para chegar muito perto dele com o **método dos babilônios**, que a simulação já mostrou:
@@ -291,6 +388,16 @@ Com um lado qualquer l, a diagonal é l · √2. É o que a tábula dos babilôn
 - **Estatística:** o **desvio padrão**, que mede o quanto os dados se espalham, é uma raiz quadrada.
 
 <Exercicio enunciado="Um triângulo retângulo tem catetos 5 e 12. Quanto mede a hipotenusa?" resposta="13" dica="√(25 + 144)." resolucao="5² + 12² = 25 + 144 = 169, e √169 = 13." />
+
+
+## Erros comuns
+
+- **√(a + b) = √a + √b?** Não. √(9 + 16) = √25 = 5, mas √9 + √16 = 7.
+- **Somar radicais diferentes.** √2 + √3 não é √5. Só se somam radicais semelhantes, como 2√3 + 5√3.
+- **√(−4) = −2?** Não: nenhum número real ao quadrado dá negativo. Já ∛(−8) = −2 existe.
+- **Esquecer de simplificar antes de somar.** √12 + √3 parece impossível, mas √12 = 2√3, e a soma é 3√3.
+- **Ler 8^(2/3) como 8 × 2/3.** O expoente em fração pede raiz e potência, não multiplicação: 8^(2/3) = 4.
+
 
 </Etapa>
 
@@ -368,6 +475,24 @@ Com um lado qualquer l, a diagonal é l · √2. É o que a tábula dos babilôn
     opcoes: ['7', '49', '3,5'],
     correta: 0,
     explicacao: 'Quadrado e raiz quadrada se desfazem: (√7)² = 7.',
+  },
+  {
+    enunciado: 'Quanto é √8 + √18?',
+    opcoes: ['√26', '5√2', '13'],
+    correta: 1,
+    explicacao: '√8 = 2√2 e √18 = 3√2. Como são semelhantes, a soma é 5√2.',
+  },
+  {
+    enunciado: 'Quanto vale 27^(2/3)?',
+    opcoes: ['9', '18', '3'],
+    correta: 0,
+    explicacao: 'Denominador 3: ∛27 = 3. Numerador 2: 3² = 9.',
+  },
+  {
+    enunciado: 'Racionalizando 4 ÷ √2, o resultado é:',
+    opcoes: ['2', '2√2', '4√2'],
+    correta: 1,
+    explicacao: 'Multiplique em cima e embaixo por √2: 4√2 ÷ 2 = 2√2.',
   },
 ]} />
 

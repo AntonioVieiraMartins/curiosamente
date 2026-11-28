@@ -13,6 +13,7 @@ const meta: MetaCapsula = {
   conexoes: ['razao-e-proporcao', 'binario', 'exponencial'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Prefixos do Sistema Internacional de Unidades, Wikipédia em português', url: 'https://pt.wikipedia.org/wiki/Prefixos_do_Sistema_Internacional_de_Unidades' },
     { titulo: 'Wheat and chessboard problem, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem' },
     { titulo: 'Exponentiation (história, terminologia e propriedades), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Exponentiation' },
     { titulo: 'Scientific notation, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Scientific_notation' },

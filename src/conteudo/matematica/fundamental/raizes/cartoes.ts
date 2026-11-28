@@ -16,6 +16,9 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'regra', frente: 'Como funciona o método dos babilônios?', verso: 'Tome um chute x e faça a média de x e n ÷ x. Repita. A cada passo a estimativa fica muito melhor.' },
   { tipo: 'história', frente: 'O que tem escrito na tábula YBC 7289?', verso: 'Um quadrado com diagonais, e a aproximação babilônica de √2, certa até a 6ª casa decimal, escrita há cerca de 3.800 a 3.600 anos.' },
   { tipo: 'história', frente: 'Quem criou o símbolo √?', verso: 'Ele aparece impresso em 1525, no livro de Christoph Rudolff. Pode ser uma deformação da letra r, de radix (raiz).' },
+  { tipo: 'regra', frente: 'Quando dá para somar raízes?', verso: 'Só quando são semelhantes (mesmo índice e mesmo número dentro): 2√3 + 5√3 = 7√3. Simplifique antes: √12 + √27 = 5√3.' },
+  { tipo: 'regra', frente: 'O que quer dizer a^(m/n)?', verso: 'A raiz de índice n de a, elevada a m. Ex.: 8^(2/3) = (∛8)² = 4.' },
+  { tipo: 'regra', frente: 'Como racionalizar 1 ÷ √a? E 1 ÷ (√a − b)?', verso: 'Multiplique em cima e embaixo por √a: √a ÷ a. Com soma ou diferença, use o conjugado (√a + b).' },
 ]
 
 export default cartoes

@@ -18,6 +18,8 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'problema', frente: 'Um time fez 40 gols e sofreu 52. Qual é o saldo? E o que é UTC−3?', verso: 'Saldo = 40 − 52 = −12. UTC−3 é o fuso de Brasília: três horas a menos que o horário de referência mundial.' },
   { tipo: 'história', frente: 'O que os chineses da dinastia Han e Diofanto pensavam dos negativos?', verso: 'Os Han faziam contas com varetas coloridas (ganhos e dívidas). Diofanto, no século III, chamou de "absurda" uma equação de resposta negativa.' },
   { tipo: 'história', frente: 'Quem escreveu as regras de sinais por volta de 630 e quem aceitou um negativo em 1202?', verso: 'Brahmagupta, na Índia, por volta de 630. Fibonacci, no Liber Abaci, interpretou uma resposta negativa como débito em 1202.' },
+  { tipo: 'regra', frente: 'Sinal de um produto com muitos fatores?', verso: 'Conte os fatores negativos: quantidade par dá resultado positivo; ímpar dá negativo.' },
+  { tipo: 'pegadinha', frente: '−3 + (−5) dá +8?', verso: 'Não! Na soma, duas dívidas se juntam: −8. "Menos com menos dá mais" é regra da multiplicação e da divisão.' },
 ]
 
 export default cartoes
