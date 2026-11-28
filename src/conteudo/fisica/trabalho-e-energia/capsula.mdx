@@ -4,6 +4,7 @@ import EnergiaDaAltura from '../../../components/simulacoes/EnergiaDaAltura'
 import TrabalhoViraVelocidade from '../../../components/simulacoes/TrabalhoViraVelocidade'
 import PotenciaNaEscada from '../../../components/simulacoes/PotenciaNaEscada'
 import TrabalhoForcaInclinada from '../../../components/figuras/TrabalhoForcaInclinada'
+import TrabalhoComoArea from '../../../components/figuras/TrabalhoComoArea'
 
 {/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Work (physics), Kinetic energy, Potential energy, Power (physics), James Prescott Joule, James Watt). Contas feitas com g = 10 m/s² nos exemplos e exercícios, e 9,8 nas simulações. */}
 
@@ -159,6 +160,36 @@ Se várias forças agem no corpo, o trabalho total é a **soma dos trabalhos** d
 
 </Aprofundar>
 
+## O trabalho pelo gráfico: a área
+
+E se a força **muda** ao longo do caminho, como a de uma mola, que puxa cada vez mais forte? Aí W = F · d não serve, porque não há um F só. A saída é o gráfico da força pelo deslocamento: o **trabalho é a área embaixo da linha**.
+
+- Força constante: a área é um **retângulo**, de área F · d. É a fórmula de sempre.
+- Força da mola (F = k · x): a linha sobe reta desde zero, e a área é um **triângulo**, de área ½ · x · (k · x) = **½ · k · x²**. É daí que vem o "meio" da energia elástica.
+- Outras formas (trapézios, degraus): divida em pedaços conhecidos e some as áreas.
+
+<Figura legenda="O trabalho é a área sob o gráfico força × deslocamento. Força constante dá um retângulo (F · d); a força da mola, que cresce desde zero, dá um triângulo (½ · k · x²).">
+  <TrabalhoComoArea />
+</Figura>
+
+<Brincando titulo="Área: os ladrilhos de joule">
+
+Desenhe o gráfico num papel quadriculado em que cada quadradinho vale 1 N de altura por 1 m de largura. Cada quadradinho embaixo da linha é **1 joule**: um ladrilho de trabalho. Contar o trabalho é contar ladrilhos. Na força constante, os ladrilhos formam um retângulo certinho. Na mola, formam uma escada que vai subindo, e a escada ocupa a metade do retângulo: daí o ½.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma força cresce de 10 N até 30 N, de modo uniforme, ao longo de 4 m. Qual o trabalho?">
+  <Passo>O gráfico é um trapézio, com bases 10 e 30 e altura (a largura) 4.</Passo>
+  <Passo>Área = (10 + 30) ÷ 2 × 4 = 20 × 4.</Passo>
+  <Passo>W = **80 J**. Dá o mesmo que usar a força média, 20 N, durante os 4 m.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma força cresce uniformemente de 0 até 40 N ao longo de 5 m. Qual o trabalho, em joules?" resposta="100" dica="Área de um triângulo: base × altura ÷ 2." resolucao="W = 5 × 40 ÷ 2 = 100 J." />
+
+<Exercicio enunciado="Qual o trabalho, em joules, para esticar 0,2 m uma mola de k = 300 N/m, a partir do tamanho natural?" resposta="6" dica="Área do triângulo: ½ · k · x²." resolucao="W = ½ × 300 × 0,04 = 6 J." />
+
+<Exercicio enunciado="Uma força de 25 N age por 2 m e, depois, uma de 10 N age por mais 3 m, sempre no sentido do movimento. Qual o trabalho total, em joules?" resposta="80" dica="Dois retângulos." resolucao="25 × 2 + 10 × 3 = 50 + 30 = 80 J." />
+
 ## Energia cinética
 
 Quanto mais depressa e mais pesado, mais energia de movimento:
@@ -212,6 +243,18 @@ Cada degrau que você sobe é como "carregar uma bateria" de energia de altura. 
 <Exercicio enunciado="Qual a energia potencial, em joules, de um corpo de 5 kg a 10 m de altura? (g = 10 m/s²)" resposta="500" dica="Ep = m · g · h." resolucao="Ep = 5 × 10 × 10 = 500 J." />
 
 <Exercicio enunciado="Um tijolo de 2 kg está a 3 m do chão (g = 10 m/s²). Qual a energia potencial, em joules?" resposta="60" dica="Ep = 2 × 10 × 3." resolucao="Ep = 60 J." />
+
+### O trabalho do peso não depende do caminho
+
+Suba 3 m pela escada, por uma rampa comprida ou pelo elevador: o trabalho do **peso** é o mesmo, porque só conta o quanto você subiu ou desceu. Descendo h, o peso faz trabalho **positivo**, W = m · g · h; subindo, faz trabalho **negativo**, W = −m · g · h. Forças com essa propriedade se chamam <Termo cor="verde">conservativas</Termo> (o peso e a força da mola são assim), e é por isso que dá para falar em "energia guardada" na altura ou na mola. O atrito não é conservativo: quanto mais longo o caminho, mais energia ele tira.
+
+<ExemploResolvido titulo="Uma pessoa de 60 kg sobe 3 m, uma vez pela escada e outra por uma rampa de 15 m (g = 10 m/s²). Qual o trabalho do peso em cada caso?">
+  <Passo>Só a altura importa: h = 3 m nos dois casos.</Passo>
+  <Passo>Subindo, o trabalho do peso é negativo: W = −60 × 10 × 3.</Passo>
+  <Passo>W = **−1.800 J** pela escada e **−1.800 J** pela rampa. A rampa só deixa a subida mais suave (menos força, mais distância).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma bola de 2 kg desce 5 m de altura por um escorregador cheio de curvas (g = 10 m/s²). Qual o trabalho do peso, em joules?" resposta="100" dica="Só a altura conta." resolucao="W = m · g · h = 2 × 10 × 5 = 100 J, positivo porque a bola desce." />
 
 ### Energia potencial elástica
 
@@ -389,6 +432,24 @@ Joule também mediu a ligação entre trabalho e calor: 1 caloria equivale a cer
     correta: 1,
     explicacao: '800 ÷ 1.000 = 0,8 = 80%. Rendimento nunca passa de 100%.',
   },
+  {
+    enunciado: 'Quando a força muda ao longo do caminho, o trabalho é...',
+    opcoes: ['a área sob o gráfico força × deslocamento', 'a força final vezes a distância', 'sempre zero'],
+    correta: 0,
+    explicacao: 'O trabalho é a área sob o gráfico. Força constante dá um retângulo (F · d); a mola dá um triângulo.',
+  },
+  {
+    enunciado: 'Uma força sobe uniformemente de 0 a 20 N ao longo de 6 m. O trabalho vale...',
+    opcoes: ['60 J', '120 J', '20 J'],
+    correta: 0,
+    explicacao: 'Área do triângulo: 6 × 20 ÷ 2 = 60 J.',
+  },
+  {
+    enunciado: 'Uma caixa sobe 2 m, uma vez por uma escada e outra por uma rampa longa. O trabalho do peso é...',
+    opcoes: ['maior na rampa', 'o mesmo nos dois casos', 'maior na escada'],
+    correta: 1,
+    explicacao: 'O peso é uma força conservativa: o trabalho dele só depende da altura, não do caminho.',
+  },
 ]} />
 
 </Etapa>
@@ -399,6 +460,8 @@ Joule também mediu a ligação entre trabalho e calor: 1 caloria equivale a cer
 
 - **Trabalho:** energia transferida por uma força que desloca. W = F · d · cos θ, em joules (1 J = 1 N·m).
 - **Sinais:** θ = 0°, trabalho positivo; θ = 90°, zero; contra o movimento (180°), negativo (como o atrito).
+- **Pelo gráfico:** o trabalho é a área sob a curva força × deslocamento (retângulo, triângulo, trapézio). Serve para forças que mudam, como a da mola.
+- **Peso e mola são conservativos:** o trabalho deles só depende do começo e do fim, não do caminho. O atrito não é.
 - **Energia cinética:** ½ · m · v². Dobrar a velocidade quadruplica a energia.
 - **Energia potencial:** gravitacional m · g · h; elástica ½ · k · x².
 - **Teorema trabalho–energia:** o trabalho da resultante é a variação da energia cinética.

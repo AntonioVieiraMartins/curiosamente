@@ -156,6 +156,56 @@ Quando o tamanho de um corpo **não importa** para o problema, tratamos o corpo 
 
 <Exercicio enunciado="Um trem de 200 m atravessa uma ponte de 300 m. Quantos metros o trem precisa andar para passar completamente pela ponte?" resposta="500" dica="O trem só termina de passar quando o fim dele sai da ponte." resolucao="É o comprimento da ponte mais o do trem: 300 + 200 = 500 m." />
 
+## Grandezas escalares e vetoriais
+
+Tudo o que se mede com um número e uma unidade é uma <Termo cor="azul">grandeza física</Termo>. Algumas ficam completas só com o número e a unidade: são as **escalares**, como massa (5 kg), tempo (10 s), temperatura (30 °C), distância percorrida e energia. Outras precisam também de **direção e sentido**, senão a informação fica pela metade: são as **vetoriais**, como deslocamento, velocidade, aceleração e força. Uma grandeza vetorial se desenha como uma **seta** (um vetor): o tamanho da seta é o valor, a reta em que ela está é a direção, e a ponta mostra o sentido.
+
+<Brincando titulo="Escalar e vetorial: pedir informação na rua">
+
+Você pergunta onde fica a padaria e a pessoa responde: "a 200 metros". Não ajuda nada! Falta dizer **para onde**: "200 metros, seguindo reto para o norte". O deslocamento é vetorial, precisa de seta. Agora pergunte "quanto tempo leva?" e a resposta "3 minutos" já basta: ninguém diz "3 minutos para o norte". O tempo é escalar.
+
+</Brincando>
+
+<Exercicio enunciado="Quantas destas grandezas são vetoriais: massa, força, tempo, velocidade, temperatura?" resposta="2" dica="Quais delas precisam de 'para onde'?" resolucao="Força e velocidade precisam de direção e sentido: são 2. Massa, tempo e temperatura são escalares." />
+
+## O Sistema Internacional de Unidades
+
+Para que as contas de qualquer lugar do mundo conversem, a ciência usa o <Termo cor="verde">Sistema Internacional (SI)</Termo>. Ele tem sete unidades de base; as três da mecânica são o **metro (m)**, o **quilograma (kg)** e o **segundo (s)**. As outras saem delas: velocidade em m/s, aceleração em m/s², força em newtons (kg·m/s²).
+
+Prefixos multiplicam a unidade por potências de 10: **quilo** (k) = 1.000, **centi** (c) = 0,01, **mili** (m) = 0,001. As conversões mais usadas:
+
+- 1 km = 1.000 m; 1 cm = 0,01 m; 1 mm = 0,001 m.
+- 1 h = 60 min = 3.600 s.
+- 1 kg = 1.000 g, então 1 g = 0,001 kg.
+
+Antes de usar uma fórmula, **passe tudo para o SI**. Misturar quilômetros com segundos é o erro mais comum em problemas de Física.
+
+<ExemploResolvido titulo="Um ciclista anda 2,5 km em 10 min. Escreva a distância e o tempo no SI.">
+  <Passo>Distância: 2,5 × 1.000 = **2.500 m**.</Passo>
+  <Passo>Tempo: 10 × 60 = **600 s**.</Passo>
+  <Passo>Agora dá para calcular, por exemplo, a velocidade média: 2.500 ÷ 600 ≈ 4,2 m/s.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos metros há em 350 cm?" resposta="3,5" dica="1 cm = 0,01 m." resolucao="350 × 0,01 = 3,5 m." />
+
+<Exercicio enunciado="Quantos segundos há em 2 horas?" resposta="7200" dica="1 h = 3.600 s." resolucao="2 × 3.600 = 7.200 s." />
+
+<Exercicio enunciado="Escreva 500 g em quilogramas." resposta="0,5" dica="1 g = 0,001 kg." resolucao="500 × 0,001 = 0,5 kg." />
+
+### Algarismos significativos
+
+Toda medida tem um limite. Com uma régua marcada em milímetros, você lê 12,3 cm com certeza e ainda **estima** mais um algarismo: 12,35 cm. Os algarismos certos mais o primeiro duvidoso são os <Termo cor="amarelo">algarismos significativos</Termo>: aqui, 4. Os zeros à esquerda só marcam a vírgula e não contam (0,0045 tem 2 significativos); os zeros depois de outro algarismo contam (4,50 tem 3).
+
+Numa multiplicação ou divisão, o resultado não pode ser mais preciso que a medida menos precisa: fica com o **menor número de significativos** entre os fatores.
+
+<ExemploResolvido titulo="Uma mesa mede 1,35 m por 4,2 m. Qual a área, com os algarismos significativos certos?">
+  <Passo>Na calculadora: 1,35 × 4,2 = 5,67.</Passo>
+  <Passo>1,35 tem 3 significativos; 4,2 tem só 2.</Passo>
+  <Passo>O resultado fica com 2: **5,7 m²**. Escrever 5,67 daria a impressão de uma precisão que a medida não tem.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos algarismos significativos tem a medida 0,0450 m?" resposta="3" dica="Zeros à esquerda não contam; o zero do fim conta." resolucao="Os significativos são 4, 5 e o 0 final: 3 algarismos." />
+
 ## Distância percorrida e deslocamento
 
 São duas coisas diferentes, e elas só ficam iguais quando o caminho é uma reta sem volta.
@@ -201,6 +251,12 @@ Você sai de casa, dá a volta no quarteirão e chega de novo na porta. Quantos 
 <Exercicio enunciado="Na caminhada até a padaria e de volta para casa (3 km de ida e 3 km de volta), qual o deslocamento, em km?" resposta="0" dica="Onde a pessoa terminou? E onde começou?" resolucao="A posição final é igual à inicial, então o deslocamento é 0." />
 
 <Exercicio enunciado="Um corredor dá 2,5 voltas numa pista de 400 m. Qual a distância percorrida, em metros?" resposta="1000" dica="Multiplique o número de voltas pelo tamanho da pista." resolucao="2,5 × 400 = 1.000 m." />
+
+### Deslocamento no plano
+
+Numa reta, o deslocamento é uma subtração. No plano, ele é uma **seta** (um vetor) do ponto de partida ao ponto de chegada. Se você anda 3 km para o leste e depois 4 km para o norte, a distância percorrida é 3 + 4 = 7 km, mas o deslocamento é a seta em diagonal. Como leste e norte formam um ângulo reto, o tamanho dela sai pelo **teorema de Pitágoras**: √(3² + 4²) = √25 = 5 km. A cápsula de lançamentos usa essa mesma ideia para a velocidade.
+
+<Exercicio enunciado="Uma pessoa anda 6 km para o leste e depois 8 km para o norte. Qual o tamanho do deslocamento, em km?" resposta="10" dica="Pitágoras: √(6² + 8²)." resolucao="√(36 + 64) = √100 = 10 km. A distância percorrida foi 14 km." />
 
 ## Velocidade relativa
 
@@ -280,13 +336,6 @@ Já um referencial que acelera, como um carro freando, **não** é inercial. Den
 Quando dizemos que o Sol nasce e se põe, usamos como referencial o **chão onde estamos**. Em relação a ele, o Sol realmente sobe e desce no céu. A diferença entre "o Sol se move" e "a Terra gira" não é de **fato**, e sim de **referencial**. O que Copérnico e Galileu mostraram é que, escolhendo o Sol como referencial, o movimento dos planetas fica muito mais simples de descrever.
 
 </Aprofundar>
-
-<Aprofundar titulo="Distância percorrida e deslocamento em duas dimensões">
-
-Numa reta, deslocamento é uma subtração simples. No plano, ele é uma **seta** (um vetor) do ponto de partida ao ponto de chegada. Se você anda 3 km para o leste e depois 4 km para o norte, a distância percorrida é 3 + 4 = 7 km, mas o deslocamento é a seta em diagonal, com comprimento 5 km (pelo teorema de Pitágoras). A cápsula de lançamentos vai usar essa ideia.
-
-</Aprofundar>
-
 </Etapa>
 
 <Etapa id="desafio">
@@ -364,6 +413,24 @@ Numa reta, deslocamento é uma subtração simples. No plano, ele é uma **seta*
     correta: 1,
     explicacao: 'Com o navio em movimento uniforme, tudo dentro da cabine se passa como se ele estivesse parado. Por isso não notamos o movimento da Terra.',
   },
+  {
+    enunciado: 'Qual destas grandezas é vetorial?',
+    opcoes: ['Massa', 'Tempo', 'Força'],
+    correta: 2,
+    explicacao: 'A força precisa de direção e sentido (para onde empurra). Massa e tempo ficam completos só com número e unidade.',
+  },
+  {
+    enunciado: 'Uma velocidade de 72 km/h, no Sistema Internacional, vale...',
+    opcoes: ['20 m/s', '72 m/s', '259 m/s'],
+    correta: 0,
+    explicacao: '72.000 m em 3.600 s: 72.000 ÷ 3.600 = 20 m/s (o atalho é dividir por 3,6).',
+  },
+  {
+    enunciado: 'Quem anda 5 km para o sul e depois 12 km para o oeste tem deslocamento de...',
+    opcoes: ['17 km', '13 km', '7 km'],
+    correta: 1,
+    explicacao: 'Os caminhos formam um ângulo reto: √(5² + 12²) = √169 = 13 km. 17 km é a distância percorrida.',
+  },
 ]} />
 
 </Etapa>
@@ -375,6 +442,9 @@ Numa reta, deslocamento é uma subtração simples. No plano, ele é uma **seta*
 - **Movimento** é mudança de posição com o tempo, **sempre em relação a um referencial**. Repouso e movimento são **relativos**.
 - A **posição** precisa de referencial, origem e sentido positivo. A **trajetória** também depende do referencial (a bola no trem: reta ou curva).
 - **Ponto material** é o corpo cujo tamanho não importa no problema.
+- **Escalar** (massa, tempo, temperatura) basta com número e unidade; **vetorial** (deslocamento, velocidade, força) precisa de direção e sentido.
+- **SI:** metro, quilograma e segundo. Passe tudo para o SI antes da conta (1 km = 1.000 m; 1 h = 3.600 s).
+- **Algarismos significativos:** os certos mais o primeiro duvidoso. Na multiplicação, o resultado fica com o menor número deles.
 - **Distância percorrida** soma todo o caminho (nunca negativa). **Deslocamento** = posição final − posição inicial (pode ser zero ou negativo).
 - **Velocidade relativa:** mesmo sentido, **subtraímos**; sentidos opostos, **somamos**.
 - Não sentimos o movimento da Terra porque tudo em volta se move junto com a gente (Galileu, 1632).

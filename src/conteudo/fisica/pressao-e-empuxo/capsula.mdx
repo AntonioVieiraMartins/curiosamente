@@ -4,6 +4,7 @@ import PrensaHidraulica from '../../../components/simulacoes/PrensaHidraulica'
 import EmpuxoNoBloco from '../../../components/simulacoes/EmpuxoNoBloco'
 import NavioDeAco from '../../../components/simulacoes/NavioDeAco'
 import FlutuaOuAfunda from '../../../components/figuras/FlutuaOuAfunda'
+import TuboEmU from '../../../components/figuras/TuboEmU'
 
 {/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Pressure, Archimedes' principle, Pascal's law, Atmospheric pressure, Torricelli, Magdeburg hemispheres). Nos exemplos usamos g = 10 m/s²; nas simulações, 9,8. */}
 
@@ -150,6 +151,28 @@ Uma esfera de 50 cm de diâmetro tem uma área de contato de cerca de 0,2 m² (p
 
 </Aprofundar>
 
+### O barômetro de Torricelli e as unidades de pressão
+
+Em 1643, Torricelli encheu um tubo de vidro de cerca de 1 metro com mercúrio, tampou a ponta e o virou de boca para baixo numa bacia também com mercúrio. O mercúrio desceu, mas **parou a 76 cm** de altura, deixando vazio no alto do tubo. Quem segurava a coluna era o ar, empurrando a superfície da bacia. A altura da coluna mede a pressão do ar: nasceu o <Termo cor="azul">barômetro</Termo>.
+
+A conta confere: ρ · g · h = 13.600 × 9,8 × 0,76 ≈ 101.300 Pa, que é 1 atm. Com água, que é 13,6 vezes menos densa, a coluna precisaria ter 13,6 vezes mais altura: cerca de **10,3 m**. É por isso que uma bomba que **suga** água não consegue puxá-la de um poço com mais de uns 10 m: o ar não empurra mais que isso.
+
+As unidades que aparecem nos problemas:
+
+- **1 atm** = 760 mmHg ≈ 101.325 Pa ≈ 10⁵ Pa.
+- **1 bar** = 100.000 Pa (quase 1 atm; usado na meteorologia e em pneus).
+- **Coluna de água:** cerca de 10 m de água equivalem a 1 atm.
+
+<ExemploResolvido titulo="No alto de uma montanha, o barômetro de mercúrio marca 60 cm. Qual a pressão, em atm?">
+  <Passo>Ao nível do mar, 76 cm correspondem a 1 atm.</Passo>
+  <Passo>Regra de três: 60 ÷ 76 ≈ 0,79.</Passo>
+  <Passo>A pressão é cerca de **0,79 atm**: há uns 21% menos ar empurrando.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um barômetro de mercúrio marca 38 cm. Qual a pressão, em atm?" resposta="0,5" dica="76 cm de mercúrio valem 1 atm." resolucao="38 ÷ 76 = 0,5 atm." />
+
+<Exercicio enunciado="Quantos metros de coluna de água (ρ = 1.000 kg/m³, g = 10 m/s²) fazem uma pressão de 100.000 Pa?" resposta="10" dica="h = p ÷ (ρ · g)." resolucao="h = 100.000 ÷ (1.000 × 10) = 10 m." />
+
 ## A pressão num líquido
 
 Num líquido de densidade ρ, a pressão a uma profundidade h é:
@@ -186,6 +209,42 @@ Imagine uma pilha de colchões. Quem está na base carrega o peso de todos os de
 <Exercicio enunciado="Qual a pressão total, em atm, a 20 m de profundidade na água? (1 atm na superfície, +1 atm a cada 10 m)" resposta="3" dica="1 + 2." resolucao="1 atm da atmosfera + 2 atm da água = 3 atm." />
 
 <Exercicio enunciado="Num lago, a pressão causada só pela água é de 150.000 Pa. Qual a profundidade, em metros? (ρ = 1.000 kg/m³, g = 10 m/s²)" resposta="15" dica="h = p ÷ (ρ · g)." resolucao="h = 150.000 ÷ 10.000 = 15 m." />
+
+## Vasos comunicantes
+
+Como a pressão só depende da **profundidade**, pontos de um mesmo líquido parado, na **mesma altura**, têm a **mesma pressão** (é o teorema de Stevin). Uma consequência: em recipientes ligados por baixo, os <Termo cor="verde">vasos comunicantes</Termo>, o líquido fica **no mesmo nível** em todos, seja qual for a forma de cada um. Um bule largo e o bico fino dele: a água fica na mesma altura nos dois.
+
+<Brincando titulo="Vasos comunicantes: a mangueira do pedreiro">
+
+Para marcar duas paredes na mesma altura, o pedreiro usa uma mangueira transparente cheia de água. Ele segura uma ponta em cada parede: a água para no mesmo nível nas duas pontas, por mais que a mangueira faça curvas pelo chão. É uma régua de água que atravessa o cômodo. A caixa-d'água no alto da casa usa a mesma ideia: a água "quer" subir até o nível da caixa, e por isso sai com força na torneira lá embaixo.
+
+</Brincando>
+
+Com **dois líquidos que não se misturam** num tubo em U, os níveis ficam diferentes. Olhe a linha da separação: abaixo dela, de um lado e do outro, há o mesmo líquido no mesmo nível, então a pressão é igual. Acima dela, as duas colunas pesam o mesmo:
+
+<Formula><Linha>ρ₁ · h₁ = ρ₂ · h₂</Linha></Formula>
+
+O líquido menos denso precisa de uma coluna **mais alta** para fazer a mesma pressão.
+
+<Figura legenda="Tubo em U com óleo e água. Na linha tracejada, a pressão é a mesma dos dois lados; por isso a coluna de óleo, menos denso, fica mais alta que a de água.">
+  <TuboEmU />
+</Figura>
+
+<ExemploResolvido titulo="Num tubo em U com água (1.000 kg/m³), coloca-se óleo (800 kg/m³) de um lado. A coluna de óleo tem 10 cm acima da separação. Quanto mede a coluna de água do outro lado, acima da separação?">
+  <Passo>ρ_óleo · h_óleo = ρ_água · h_água.</Passo>
+  <Passo>800 × 10 = 1.000 × h_água.</Passo>
+  <Passo>h_água = 8.000 ÷ 1.000 = **8 cm**. O óleo fica 2 cm mais alto.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num tubo em U, uma coluna de 27,2 cm de água (1.000 kg/m³) equilibra uma coluna de mercúrio (13.600 kg/m³). Qual a altura do mercúrio, em cm?" resposta="2" dica="ρ₁ · h₁ = ρ₂ · h₂." resolucao="1.000 × 27,2 = 13.600 × h, então h = 27.200 ÷ 13.600 = 2 cm." />
+
+<Exercicio enunciado="Num tubo em U, 12 cm de um óleo equilibram 9 cm de água (1.000 kg/m³). Qual a densidade do óleo, em kg/m³?" resposta="750" dica="ρ_óleo = ρ_água · h_água ÷ h_óleo." resolucao="ρ = 1.000 × 9 ÷ 12 = 750 kg/m³." />
+
+### Pressão absoluta e pressão manométrica
+
+O calibrador de pneu do posto mostra **quanto a pressão passa da atmosfera**, e não a pressão total. Essa é a <Termo cor="amarelo">pressão manométrica</Termo>. A total, chamada **absoluta**, é a soma: p_absoluta = p_atmosférica + p_manométrica. Um pneu "vazio" não tem pressão zero: tem 1 atm dentro, igual à de fora, e por isso o calibrador marca zero.
+
+<Exercicio enunciado="Um manômetro marca 2 atm num pneu, ao nível do mar (1 atm). Qual a pressão absoluta dentro do pneu, em atm?" resposta="3" dica="Absoluta = atmosférica + manométrica." resolucao="1 + 2 = 3 atm." />
 
 ## Princípio de Pascal e a prensa hidráulica
 
@@ -244,6 +303,24 @@ Quando você entra na banheira, a água sobe: você ocupou o lugar de uma certa 
 <Exercicio enunciado="Um corpo de 0,005 m³ está totalmente submerso na água (ρ = 1.000 kg/m³, g = 10 m/s²). Qual o empuxo, em newtons?" resposta="50" dica="E = ρ · V · g." resolucao="E = 1.000 × 0,005 × 10 = 50 N." />
 
 <Exercicio enunciado="Uma pedra pesa 15 N e, mergulhada, sofre empuxo de 20 N (se estivesse solta, tudo dentro). Ela sobe ou afunda? Responda 1 para sobe e 0 para afunda." resposta="1" dica="Compare empuxo e peso." resolucao="Empuxo (20 N) maior que o peso (15 N): a resultante é para cima. Ela sobe (1)." />
+
+## Peso aparente dentro da água
+
+Levantar uma pessoa dentro da piscina é fácil: o empuxo ajuda. Se você pendurar uma pedra num dinamômetro e mergulhá-la, ele marca menos. Essa leitura é o <Termo cor="coral">peso aparente</Termo>:
+
+<Formula><Linha>P_aparente = P − E</Linha></Formula>
+
+Isso dá um jeito de medir a **densidade** de um objeto de forma qualquer, sem calcular o volume: pese no ar e pese na água. A diferença é o empuxo; o empuxo dá o volume; massa ÷ volume dá a densidade. É, provavelmente, o que Arquimedes teria feito com a coroa do rei.
+
+<ExemploResolvido titulo="Um objeto pesa 50 N no ar e 30 N mergulhado na água (1.000 kg/m³, g = 10 m/s²). Qual a densidade dele?">
+  <Passo>Empuxo: E = 50 − 30 = 20 N.</Passo>
+  <Passo>Volume: E = ρ_água · V · g, então V = 20 ÷ (1.000 × 10) = 0,002 m³.</Passo>
+  <Passo>Massa: 50 ÷ 10 = 5 kg. Densidade: 5 ÷ 0,002 = **2.500 kg/m³** (mais ou menos a de uma pedra).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma pedra de 3 kg tem volume de 0,001 m³. Quanto ela pesa, em newtons, mergulhada na água? (1.000 kg/m³, g = 10 m/s²)" resposta="20" dica="P_aparente = P − E." resolucao="P = 30 N. E = 1.000 × 0,001 × 10 = 10 N. Peso aparente = 30 − 10 = 20 N." />
+
+<Exercicio enunciado="Uma coroa pesa 80 N no ar e 70 N na água (1.000 kg/m³, g = 10 m/s²). Qual a densidade dela, em kg/m³?" resposta="8000" dica="Empuxo = 10 N. Ache o volume e depois massa ÷ volume." resolucao="E = 10 N, então V = 10 ÷ 10.000 = 0,001 m³. Massa = 8 kg. Densidade = 8 ÷ 0,001 = 8.000 kg/m³. O ouro tem cerca de 19.300: essa coroa não é de ouro puro." />
 
 ## Flutua ou afunda?
 
@@ -374,6 +451,24 @@ Um submarino tem tanques que podem ser enchidos de água (fica mais denso e afun
     correta: 1,
     explicacao: 'O que conta é a densidade média do navio inteiro (aço e ar).',
   },
+  {
+    enunciado: 'No barômetro de Torricelli, ao nível do mar, a coluna de mercúrio para em...',
+    opcoes: ['10 cm', '76 cm', '10 m'],
+    correta: 1,
+    explicacao: '76 cm de mercúrio fazem a mesma pressão que o ar: 1 atm. Com água, seriam cerca de 10 m.',
+  },
+  {
+    enunciado: 'Num tubo em U com água, coloca-se óleo num dos lados. A coluna de óleo fica...',
+    opcoes: ['mais alta que a de água, porque o óleo é menos denso', 'mais baixa que a de água', 'na mesma altura'],
+    correta: 0,
+    explicacao: 'As colunas fazem a mesma pressão: ρ₁·h₁ = ρ₂·h₂. Menos densidade pede mais altura.',
+  },
+  {
+    enunciado: 'Um objeto pesa 60 N no ar e 40 N mergulhado na água. O empuxo vale...',
+    opcoes: ['20 N', '40 N', '100 N'],
+    correta: 0,
+    explicacao: 'Peso aparente = peso − empuxo, então E = 60 − 40 = 20 N.',
+  },
 ]} />
 
 </Etapa>
@@ -384,7 +479,11 @@ Um submarino tem tanques que podem ser enchidos de água (fica mais denso e afun
 
 - **Pressão:** p = F ÷ A, em pascais (1 Pa = 1 N/m²). Área pequena, pressão grande.
 - **Atmosfera:** 1 atm ≈ 101 kPa ≈ 760 mmHg. A pressão diminui com a altitude.
+- **Barômetro:** 76 cm de mercúrio (ou cerca de 10 m de água) equilibram 1 atm. 1 bar = 10⁵ Pa.
 - **Num líquido:** p = p₀ + ρ·g·h. Na água, +1 atm a cada 10 m.
+- **Vasos comunicantes:** mesmo líquido, mesmo nível, mesma pressão. Dois líquidos num tubo em U: ρ₁·h₁ = ρ₂·h₂.
+- **Manômetro:** mede a pressão manométrica; absoluta = atmosférica + manométrica.
+- **Peso aparente:** P − E. Pesar no ar e na água dá o volume e a densidade de qualquer objeto.
 - **Pascal:** a pressão se transmite a todo o líquido. Prensa hidráulica: F₁ ÷ A₁ = F₂ ÷ A₂ (ganha força, perde distância).
 - **Arquimedes:** empuxo = peso do fluido deslocado: E = ρ·V·g.
 - **Flutuação:** menos denso que o líquido, flutua (fração submersa = razão das densidades); mais denso, afunda. Navio: casco oco, densidade média menor que a da água.

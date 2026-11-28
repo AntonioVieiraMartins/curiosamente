@@ -3,6 +3,7 @@ import CurvaDeSolubilidade from '../../../components/simulacoes/CurvaDeSolubilid
 import DiluirOSuco from '../../../components/simulacoes/DiluirOSuco'
 import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
 import TresTiposDeSolucao from '../../../components/figuras/TresTiposDeSolucao'
+import Titulacao from '../../../components/figuras/Titulacao'
 
 {/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Solution (chemistry), Solubility, Solubility table, Concentration, Molar concentration, Saline (medicine), Oral rehydration therapy, Dilip Mahalanabis, Colligative properties, Parts-per notation). Os valores de solubilidade são de tabela, arredondados. */}
 
@@ -194,6 +195,34 @@ Ou pense numa gota de corante pingada numa piscina de criança cheia d'água. É
 
 <Exercicio enunciado="Um soro tem 5% de glicose em massa. Quantos gramas de glicose há em 200 g dele?" resposta="10" dica="5% de 200." resolucao="0,05 × 200 = 10 g." />
 
+### Título: a porcentagem escrita como fração
+
+Nos livros e vestibulares, a porcentagem em massa aparece como <Termo cor="azul">título</Termo> (τ, a letra grega "tau"): a massa do soluto dividida pela massa da solução inteira.
+
+<Formula><Linha>τ = massa do soluto ÷ massa da solução</Linha></Formula>
+
+O título é um número entre 0 e 1; vezes 100, vira a porcentagem. Um soro a 0,9% tem τ = 0,009. Com a **densidade** da solução, dá para passar do título para gramas por litro: 1 L de solução tem 1.000 × d gramas, dos quais a fração τ é soluto. Então **C (g/L) = 1.000 × d × τ**, com d em g/mL.
+
+<ExemploResolvido titulo="Uma solução de ácido tem 20% em massa (τ = 0,2) e densidade 1,2 g/mL. Qual a concentração em g/L?">
+  <Passo>1 L da solução pesa 1.000 × 1,2 = 1.200 g.</Passo>
+  <Passo>20% disso é ácido: 0,2 × 1.200 = 240 g.</Passo>
+  <Passo>C = **240 g/L**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma solução tem título 0,1 e densidade 1,1 g/mL. Qual a concentração, em g/L?" resposta="110" dica="C = 1.000 × d × τ." resolucao="1.000 × 1,1 × 0,1 = 110 g/L." />
+
+### Fração molar
+
+Outra forma de contar as partes é em mol. A <Termo cor="verde">fração molar</Termo> do soluto (x) é o número de mols dele dividido pelo número de mols de **tudo** na solução (soluto + solvente). As frações molares de todos os componentes somam 1.
+
+<ExemploResolvido titulo="Mistura-se 1 mol de glicose com 9 mol de água. Qual a fração molar da glicose? E a da água?">
+  <Passo>Total de mols: 1 + 9 = 10.</Passo>
+  <Passo>Glicose: x = 1 ÷ 10 = **0,1**.</Passo>
+  <Passo>Água: 9 ÷ 10 = **0,9**. Somadas, dão 1.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma mistura tem 2 mol de etanol e 8 mol de água. Qual a fração molar do etanol?" resposta="0,2" dica="Mols do etanol ÷ mols totais." resolucao="2 ÷ (2 + 8) = 0,2." />
+
 ## Concentração em mol por litro
 
 Para fazer contas de reações, os químicos preferem contar em **mol**:
@@ -250,6 +279,44 @@ Quando se misturam duas soluções do **mesmo** soluto, somam-se as quantidades 
 </ExemploResolvido>
 
 <Exercicio enunciado="Misturam-se 2 L de uma solução 6 g/L com 2 L de outra 10 g/L. Qual a concentração final, em g/L?" resposta="8" dica="Volumes iguais: a média simples." resolucao="(12 + 20) ÷ 4 = 32 ÷ 4 = 8 g/L." />
+
+## Titulação: descobrir uma concentração desconhecida
+
+E se a gente tem um ácido e **não sabe** a concentração dele? Faz-se a <Termo cor="coral">titulação</Termo>: pinga-se, aos poucos, uma base de concentração **conhecida** até neutralizar todo o ácido. Pelo volume de base gasto, calcula-se quanto ácido havia.
+
+<Figura legenda="Montagem da titulação. A bureta, graduada, guarda a base de concentração conhecida; ela pinga no frasco, que tem o ácido e um indicador.">
+  <Titulacao />
+</Figura>
+
+Como saber a hora de parar? No frasco vão algumas gotas de um **indicador**, como a **fenolftaleína**: incolor no meio ácido e rosa no meio básico. Enquanto sobra ácido, a gota de base é "comida" e a cor some. Quando o ácido acaba, a próxima gota deixa tudo rosado: é o **ponto de viragem**. Lê-se na bureta quanto saiu.
+
+<Brincando titulo="Titulação: o cabo de guerra das gotas">
+
+Imagine um cabo de guerra em que cada gota de base tira um soldado do time do ácido. Você vai pingando e contando. Enquanto o ácido tiver soldados, nada muda de cor. Quando o último soldado sai, a próxima gota já não tem com quem brigar e sobra base: o indicador "acende" rosa. Contando as gotas, você sabe quantos soldados o ácido tinha.
+
+</Brincando>
+
+A conta: no ponto de viragem, os **mols de H⁺** do ácido igualam os **mols de OH⁻** da base. Para um ácido e uma base que trocam um H⁺ por um OH⁻ (como HCl e NaOH):
+
+<Formula><Linha>C_ácido × V_ácido = C_base × V_base</Linha></Formula>
+
+Se o ácido libera dois H⁺ (como o H₂SO₄), ele precisa do **dobro** de mols de base.
+
+<ExemploResolvido titulo="25 mL de HCl de concentração desconhecida são neutralizados por 20 mL de NaOH 0,1 mol/L. Qual a concentração do HCl?">
+  <Passo>Mols de NaOH gastos: 0,1 × 0,020 = 0,002 mol.</Passo>
+  <Passo>HCl e NaOH reagem 1 para 1: havia 0,002 mol de HCl.</Passo>
+  <Passo>C = 0,002 ÷ 0,025 = **0,08 mol/L**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="20 mL de H₂SO₄ são neutralizados por 40 mL de NaOH 0,1 mol/L. Qual a concentração do ácido?">
+  <Passo>Mols de NaOH: 0,1 × 0,040 = 0,004 mol.</Passo>
+  <Passo>H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O: cada mol de ácido gasta 2 de base. Havia 0,004 ÷ 2 = 0,002 mol de ácido.</Passo>
+  <Passo>C = 0,002 ÷ 0,020 = **0,1 mol/L**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Para titular 10 mL de vinagre, gastaram-se 15 mL de NaOH 0,5 mol/L. O ácido acético reage 1 para 1 com o NaOH. Qual a concentração do ácido no vinagre, em mol/L?" resposta="0,75" dica="C_a × V_a = C_b × V_b." resolucao="C × 10 = 0,5 × 15, então C = 7,5 ÷ 10 = 0,75 mol/L." />
+
+<Exercicio enunciado="Quantos mL de NaOH 0,2 mol/L neutralizam 50 mL de HCl 0,1 mol/L?" resposta="25" dica="Reação 1 para 1." resolucao="0,1 × 50 = 0,2 × V, então V = 25 mL." />
 
 ## O soro caseiro
 
@@ -359,6 +426,24 @@ Por que a água dissolve o sal e o açúcar, mas não o óleo? A água é uma mo
     correta: 0,
     explicacao: 'Essa descoberta, nos anos 1960, salvou milhões de vidas.',
   },
+  {
+    enunciado: 'Uma solução tem título 0,25 e densidade 1,2 g/mL. A concentração em g/L é...',
+    opcoes: ['300 g/L', '25 g/L', '250 g/L'],
+    correta: 0,
+    explicacao: 'C = 1.000 × d × τ = 1.000 × 1,2 × 0,25 = 300 g/L.',
+  },
+  {
+    enunciado: 'Numa titulação, o indicador fenolftaleína fica rosa quando...',
+    opcoes: ['ainda sobra ácido', 'o ácido acabou e sobra base', 'a bureta esvazia'],
+    correta: 1,
+    explicacao: 'A fenolftaleína é incolor no ácido e rosa no básico: a cor aparece quando o ácido acaba.',
+  },
+  {
+    enunciado: '20 mL de HCl são neutralizados por 10 mL de NaOH 0,4 mol/L. A concentração do HCl é...',
+    opcoes: ['0,2 mol/L', '0,4 mol/L', '0,8 mol/L'],
+    correta: 0,
+    explicacao: 'C × 20 = 0,4 × 10, então C = 0,2 mol/L.',
+  },
 ]} />
 
 </Etapa>
@@ -372,7 +457,10 @@ Por que a água dissolve o sal e o açúcar, mas não o óleo? A água é uma mo
 - **Temperatura:** a solubilidade da maioria dos sólidos sobe no quente; a dos gases cai.
 - **g/L:** massa do soluto ÷ volume da solução. Soro fisiológico: 9 g/L (0,9%).
 - **Porcentagem e ppm:** partes em 100 e em um milhão. 1 ppm na água ≈ 1 mg/L.
+- **Título:** τ = massa do soluto ÷ massa da solução (entre 0 e 1). Com a densidade, C = 1.000 × d × τ.
+- **Fração molar:** mols de um componente ÷ mols totais; todas somam 1.
 - **mol/L:** mols de soluto ÷ volume em litros.
+- **Titulação:** uma base de concentração conhecida neutraliza o ácido até o indicador virar; mols de H⁺ = mols de OH⁻.
 - **Diluição:** o soluto não muda; C₁ × V₁ = C₂ × V₂. Misturas do mesmo soluto: some soluto e volumes.
 - **Concentração não é densidade:** uma conta só o soluto, a outra conta tudo.
 

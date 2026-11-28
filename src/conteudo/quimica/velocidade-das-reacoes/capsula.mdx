@@ -168,10 +168,42 @@ Quanto **mais concentrados** os reagentes, mais partículas no mesmo espaço e m
 <ExemploResolvido titulo="Duplicar a concentração de um reagente sempre duplica a velocidade?">
   <Passo>Mais partículas querem dizer mais choques, então a velocidade costuma **aumentar**.</Passo>
   <Passo>Mas **quanto** ela aumenta depende da reação: em algumas dobra, em outras quadruplica, em outras quase não muda.</Passo>
-  <Passo>Por isso os químicos medem no laboratório como cada concentração influi (veja o Aprofundar "A lei de velocidade"). ✓</Passo>
+  <Passo>Por isso os químicos medem no laboratório como cada concentração influi (é a lei da velocidade, logo abaixo). ✓</Passo>
 </ExemploResolvido>
 
 <Exercicio enunciado="Num cilindro de gás, a pressão é dobrada sem mudar a temperatura. O número de moléculas por litro fica 2 vezes maior (1) ou 2 vezes menor (2)?" resposta="1" dica="Lembre da lei de Boyle: o volume cai pela metade." resolucao="2 vezes maior (1): o mesmo número de moléculas em metade do volume. Mais choques, reação mais rápida." />
+
+## A lei da velocidade e a ordem de reação
+
+Para dizer **quanto** cada concentração pesa, usa-se a <Termo cor="azul">lei da velocidade</Termo>. Para uma reação A + B → produtos:
+
+<Formula><Linha>v = k · [A]ᵐ · [B]ⁿ</Linha></Formula>
+
+- **[A]** e **[B]** são as concentrações, em mol/L (o colchete quer dizer "concentração de").
+- **k** é a constante de velocidade: depende da reação e da temperatura (esquentou, k aumenta).
+- **m** e **n** são as **ordens** em relação a A e a B. A soma m + n é a **ordem global**.
+
+O que cada ordem significa na prática: com ordem **1**, dobrar a concentração dobra a velocidade; com ordem **2**, dobrar **quadruplica** (2²); com ordem **0**, mexer na concentração não muda nada.
+
+<Brincando titulo="Ordem de reação: o caixa do mercado">
+
+Num caixa de mercado comum, o dobro de clientes na fila gera o dobro de compras passadas por hora: é como a ordem 1. Agora imagine uma brincadeira em que só se ganha ponto quando **duas** pessoas da fila se cumprimentam: com o dobro de gente, os encontros possíveis viram quatro vezes mais, como a ordem 2. E se o caixa já está no limite, trabalhando o mais rápido que dá, aumentar a fila não muda nada: ordem 0.
+
+</Brincando>
+
+Os expoentes **não** vêm da equação balanceada: são **medidos** no laboratório, mudando uma concentração de cada vez. Só numa **reação elementar** (que acontece numa colisão só) os expoentes coincidem com os coeficientes. Quando a reação tem várias etapas (o **mecanismo**), quem manda na velocidade é a **etapa mais lenta**, como o trecho mais estreito de uma estrada manda no trânsito.
+
+<ExemploResolvido titulo="Para A + B → C, mediu-se: com [A] = 0,1 e [B] = 0,1, v = 2; com [A] = 0,2 e [B] = 0,1, v = 4; com [A] = 0,1 e [B] = 0,2, v = 8 (unidades omitidas). Qual a lei da velocidade?">
+  <Passo>Do 1º para o 2º experimento, só [A] dobrou, e v dobrou (2 → 4): a ordem em A é **1**.</Passo>
+  <Passo>Do 1º para o 3º, só [B] dobrou, e v quadruplicou (2 → 8): a ordem em B é **2**.</Passo>
+  <Passo>Lei: **v = k · [A] · [B]²**, de ordem global 1 + 2 = 3. Com os dados do 1º experimento: 2 = k × 0,1 × 0,01, então k = 2.000.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma reação tem v = k · [A]². Se [A] triplica, por quanto fica multiplicada a velocidade?" resposta="9" dica="Ordem 2: eleve o fator ao quadrado." resolucao="3² = 9: a velocidade fica 9 vezes maior." />
+
+<Exercicio enunciado="Qual a ordem global da reação com lei v = k · [NO]² · [O₂]?" resposta="3" dica="Some os expoentes." resolucao="2 + 1 = 3." />
+
+<Exercicio enunciado="Numa reação de ordem zero em relação a X, a concentração de X é dobrada. Por quanto fica multiplicada a velocidade?" resposta="1" dica="Qualquer número elevado a zero é 1." resolucao="2⁰ = 1: a velocidade não muda (fica multiplicada por 1)." />
 
 ## Superfície de contato
 
@@ -265,14 +297,6 @@ Cada enzima trabalha melhor numa certa **temperatura** (no corpo humano, perto d
 
 <Exercicio enunciado="Uma maçã cortada escureceu em 20 minutos. Com limão, levou 60 minutos. Quantas vezes mais lenta ficou a reação?" resposta="3" dica="60 ÷ 20." resolucao="60 ÷ 20 = 3 vezes mais lenta: o limão agiu como inibidor." />
 
-<Aprofundar titulo="A lei de velocidade: com que força a concentração pesa">
-
-Os químicos descrevem a velocidade com uma fórmula chamada **lei de velocidade**. Para uma reação A + B → produtos, ela costuma ter a forma **v = k × [A]ᵐ × [B]ⁿ**, onde **k** é uma constante que depende da temperatura e os expoentes **m** e **n** mostram o quanto cada concentração pesa. Se m = 1, dobrar [A] dobra a velocidade; se m = 2, dobrar [A] **quadruplica**; se m = 0, mexer em [A] não muda nada.
-
-Um cuidado importante: esses expoentes **não** vêm dos coeficientes da equação balanceada. Eles precisam ser **medidos** no laboratório, porque dependem do caminho real da reação (o **mecanismo**), que muitas vezes tem várias etapas. A etapa mais lenta manda na velocidade, como o trecho mais estreito de uma estrada manda no trânsito.
-
-</Aprofundar>
-
 <Aprofundar titulo="A equação de Arrhenius">
 
 Arrhenius escreveu a constante de velocidade assim: **k = A × e^(−Ea/RT)**. O termo e^(−Ea/RT) é justamente a fração das colisões com energia maior que a de ativação. Como a temperatura está no **expoente**, um pequeno aumento de T muda bastante o resultado. E como Ea também está no expoente, um catalisador que abaixa Ea um pouco pode multiplicar a velocidade por milhares ou milhões. É por isso que as enzimas conseguem fazer, a 37 °C, reações que fora do corpo precisariam de muito calor.
@@ -364,6 +388,18 @@ Arrhenius escreveu a constante de velocidade assim: **k = A × e^(−Ea/RT)**. O
     correta: 0,
     explicacao: 'Dois saltos de 10 °C: 4 vezes mais rápida. 60 ÷ 4 = 15.',
   },
+  {
+    enunciado: 'Na lei v = k · [A]² · [B], dobrando [A] e mantendo [B], a velocidade...',
+    opcoes: ['dobra', 'quadruplica', 'não muda'],
+    correta: 1,
+    explicacao: 'A ordem em A é 2: 2² = 4.',
+  },
+  {
+    enunciado: 'Os expoentes da lei da velocidade vêm...',
+    opcoes: ['sempre dos coeficientes da equação', 'de medidas no laboratório (só coincidem com os coeficientes nas reações elementares)', 'da massa molar dos reagentes'],
+    correta: 1,
+    explicacao: 'As ordens são medidas. Numa reação de várias etapas, quem manda é a etapa mais lenta.',
+  },
 ]} />
 
 </Etapa>
@@ -376,6 +412,7 @@ Arrhenius escreveu a constante de velocidade assim: **k = A × e^(−Ea/RT)**. O
 - **Colisões:** só reagem os choques com energia acima da ativação e na orientação certa.
 - **Temperatura:** aumenta muito a fração de choques eficazes. Regra aproximada: +10 °C, cerca do dobro.
 - **Concentração e pressão:** mais partículas, mais choques.
+- **Lei da velocidade:** v = k · [A]ᵐ · [B]ⁿ. As ordens (m, n) são medidas: ordem 1, dobra; ordem 2, quadruplica; ordem 0, não muda. Numa reação de várias etapas, manda a mais lenta.
 - **Superfície de contato:** pedaços menores expõem mais partículas.
 - **Catalisador:** abaixa a energia de ativação, não é consumido e não muda o ΔH nem o produto final. Enzimas são catalisadores biológicos.
 - **Inibidores:** retardam reações (conservantes, antioxidantes, pintura contra ferrugem).
