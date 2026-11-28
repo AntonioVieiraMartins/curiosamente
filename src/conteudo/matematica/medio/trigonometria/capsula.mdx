@@ -4,6 +4,8 @@ import AngulosNotaveis from '../../../../components/simulacoes/AngulosNotaveis'
 import UmPeloQuadrado from '../../../../components/simulacoes/UmPeloQuadrado'
 import RampaDeAcessibilidade from '../../../../components/simulacoes/RampaDeAcessibilidade'
 import LeiDosCossenosInterativa from '../../../../components/simulacoes/LeiDosCossenosInterativa'
+import NomesDosLados from '../../../../components/figuras/NomesDosLados'
+import EratostenesMedeATerra from '../../../../components/figuras/EratostenesMedeATerra'
 
 {/* Fatos históricos conferidos na Wikipedia (Trigonometria, Hiparco, Eratóstenes), listadas no meta.ts. O limite de 8,33% das rampas é o valor usual da norma de acessibilidade (TODO: conferir o texto atual da ABNT NBR 9050). */}
 
@@ -77,6 +79,10 @@ No triângulo retângulo, olhe a partir de **um ângulo agudo** (menor que 90°)
 - <Termo cor="azul">Cateto adjacente:</Termo> o lado que **encosta** no ângulo escolhido (além da hipotenusa).
 
 Mude o ângulo escolhido e os dois catetos **trocam de função**: o que era oposto vira adjacente.
+
+<Figura legenda="O mesmo triângulo visto de cada ângulo agudo: os catetos trocam de nome, a hipotenusa continua a mesma.">
+  <NomesDosLados />
+</Figura>
 
 ## 3. Três razões, três nomes
 
@@ -355,6 +361,10 @@ Pelo Pitágoras no triângulo retângulo de hipotenusa c: c² = h² + (a − b·
 ## A Terra vista de longe
 
 Eratóstenes usou a ideia de que o **arco** de círculo é proporcional ao **ângulo**. Se o ângulo é 7,2° e uma volta tem 360°, então a volta inteira é 360 ÷ 7,2 = 50 vezes maior que o arco medido.
+
+<Figura legenda="Como os raios do Sol chegam paralelos, o ângulo da sombra em Alexandria é o mesmo ângulo entre as duas cidades no centro da Terra.">
+  <EratostenesMedeATerra />
+</Figura>
 
 <ExemploResolvido titulo="Tamanho da Terra">
   <Passo>A distância entre duas cidades, no mesmo meridiano, é 800 km, e o ângulo entre as direções do Sol é 7,2°.</Passo>

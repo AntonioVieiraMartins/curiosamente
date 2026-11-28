@@ -4,6 +4,9 @@ import QuadrilateroDetetive from '../../../../components/simulacoes/Quadrilatero
 import EixosDeSimetria from '../../../../components/simulacoes/EixosDeSimetria'
 import SolidosFacesArestas from '../../../../components/simulacoes/SolidosFacesArestas'
 import FormaDoObjeto from '../../../../components/simulacoes/FormaDoObjeto'
+import PartesDaCircunferencia from '../../../../components/figuras/PartesDaCircunferencia'
+import ElementosDoPoligono from '../../../../components/figuras/ElementosDoPoligono'
+import PlanificacoesDeSolidos from '../../../../components/figuras/PlanificacoesDeSolidos'
 
 {/* Fatos conferidos na Wikipedia em inglês (Polygon e Shape), listadas no meta.ts. A classificação dos triângulos e quadriláteros, os elementos do círculo, a simetria, a fórmula de Euler e a condição de existência do triângulo são conteúdo escolar geral da BNCC, conferidos por contagem. O significado da palavra geometria e o valor aproximado de pi são conhecimento geral, fora da fonte. */}
 
@@ -117,6 +120,10 @@ Agora veja **quando três lados fecham um triângulo**.
 
 Pense numa figura plana fechada. Se **todos** os lados forem retos, é polígono. Cada vértice tem um ângulo, e o **perímetro** é a soma dos lados (como você viu em Medidas). Um polígono é **regular** quando tem **todos os lados iguais** e **todos os ângulos iguais**. O **quadrado** é o quadrilátero regular, e o **triângulo equilátero**, o triângulo regular.
 
+<Figura legenda="Os elementos de um polígono: os lados, os vértices (cantos) e os ângulos entre dois lados.">
+  <ElementosDoPoligono />
+</Figura>
+
 <ExemploResolvido titulo="Perímetro de um pentágono regular de lado 4 cm">
   <Passo>Um pentágono tem 5 lados.</Passo>
   <Passo>Como é regular, todos medem 4 cm.</Passo>
@@ -184,6 +191,10 @@ Sim! Um retângulo é um quadrilátero com **4 ângulos retos**, e o quadrado te
 
 O **círculo** é a região dentro de uma **circunferência**, que é o contorno. Tem um **centro** e todos os pontos da circunferência ficam à **mesma distância** dele. Essa distância é o **raio**. O **diâmetro** é um segmento que passa pelo centro e liga dois pontos da circunferência: **diâmetro = 2 × raio**.
 
+<Figura legenda="As partes de uma circunferência: o centro, o raio, o diâmetro (dois raios em linha), uma corda e um arco.">
+  <PartesDaCircunferencia />
+</Figura>
+
 <ExemploResolvido titulo="Uma roda com raio de 30 cm: qual é o diâmetro?">
   <Passo>O diâmetro é o dobro do raio.</Passo>
   <Passo>2 × 30 = **60 cm**.</Passo>
@@ -222,6 +233,10 @@ A simetria está **por toda parte**: nas asas das borboletas, nas folhas, no ros
 ## Sólidos geométricos
 
 Um **sólido geométrico** ocupa espaço. Os que têm só **faces planas** são **poliedros**, e têm **faces** (as superfícies planas), **arestas** (onde duas faces se encontram, os "cantos" lineares) e **vértices** (os "pontinhos" onde as arestas se encontram). Os que têm superfície **curva** (cilindro, cone, esfera) **não são poliedros**.
+
+<Figura legenda="Sólidos abertos no papel (planificados): o cubo vira 6 quadrados; o cilindro, 2 círculos e 1 retângulo; o cone, 1 círculo e 1 setor.">
+  <PlanificacoesDeSolidos />
+</Figura>
 
 <SolidosFacesArestas />
 

@@ -4,6 +4,9 @@ import UmTercoDoPrisma from '../../../../components/simulacoes/UmTercoDoPrisma'
 import ConeEsferaCilindro from '../../../../components/simulacoes/ConeEsferaCilindro'
 import CaixaDeFolha from '../../../../components/simulacoes/CaixaDeFolha'
 import TroncoDeCone from '../../../../components/simulacoes/TroncoDeCone'
+import DiagonalDoBloco from '../../../../components/figuras/DiagonalDoBloco'
+import GeratrizDoCone from '../../../../components/figuras/GeratrizDoCone'
+import EsferaCortada from '../../../../components/figuras/EsferaCortada'
 
 {/* Fatos históricos conferidos na Wikipedia (Platonic solid, Euler characteristic, On the Sphere and Cylinder, Cavalieri's principle), listadas no meta.ts. As medidas da pirâmide de Quéops são aproximadas. */}
 
@@ -220,6 +223,10 @@ Em 1635, Bonaventura Cavalieri disse algo que parece óbvio e é muito poderoso:
 
 A **diagonal** de um paralelepípedo liga dois cantos opostos, atravessando o sólido por dentro. Ela sai de **Pitágoras duas vezes**: primeiro na base (diagonal do retângulo, √(a² + b²)), depois no triângulo que essa diagonal forma com a altura.
 
+<Figura legenda="Pitágoras duas vezes: primeiro a diagonal da base (amarela), depois a diagonal do bloco, d, que atravessa o sólido por dentro.">
+  <DiagonalDoBloco />
+</Figura>
+
 <Formula>
   <Linha>paralelepípedo: d = √(a² + b² + c²)</Linha>
   <Linha>cubo de aresta a: d = a·√3</Linha>
@@ -316,6 +323,10 @@ O <Termo cor="azul">cilindro</Termo> é um "prisma redondo": duas bases circular
 
 No cone, a lateral é inclinada, e o comprimento dessa "ladeira" é a <Termo cor="coral">geratriz</Termo> g, que sai do Pitágoras: g² = r² + h². A área lateral é **π·r·g**.
 
+<Figura legenda="A altura h, o raio r e a geratriz g formam um triângulo retângulo dentro do cone.">
+  <GeratrizDoCone />
+</Figura>
+
 <ExemploResolvido titulo="Área lateral de um cone">
   <Passo>Cone com r = 3 cm e h = 4 cm.</Passo>
   <Passo>g = √(3² + 4²) = √25 = 5 cm.</Passo>
@@ -388,6 +399,10 @@ A <Termo cor="verde">esfera</Termo> é o conjunto de pontos a uma mesma distânc
 ### Cortando uma esfera
 
 Todo corte plano de uma esfera é um **círculo**. Se o corte passa a uma distância **d** do centro de uma esfera de raio **R**, o raio do círculo (r) sai de Pitágoras: **r² = R² − d²**. O corte pelo centro (d = 0) dá o maior círculo possível, o *círculo máximo*, como o Equador da Terra.
+
+<Figura legenda="Cortar uma esfera dá um círculo. O raio R da esfera, a distância d do corte e o raio r do círculo formam um triângulo retângulo.">
+  <EsferaCortada />
+</Figura>
 
 <ExemploResolvido titulo="Os paralelos da Terra">
   <Passo>Pense na Terra como uma esfera de raio R ≈ 6.400 km. O paralelo de 60° de latitude fica a uma distância d = R · sen 60° do plano do Equador.</Passo>
