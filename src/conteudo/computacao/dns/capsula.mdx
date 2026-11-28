@@ -4,6 +4,7 @@ import DominioDesmontado from '../../../components/simulacoes/DominioDesmontado'
 import CacheETtl from '../../../components/simulacoes/CacheETtl'
 import TiposDeRegistro from '../../../components/simulacoes/TiposDeRegistro'
 import NomeValido from '../../../components/simulacoes/NomeValido'
+import ArvoreDoDns from '../../../components/figuras/ArvoreDoDns'
 
 {/* Fatos conferidos na Wikipedia em inglês (Domain Name System, Domain name), listadas no meta.ts. Endereços e nomes das simulações são exemplos. */}
 
@@ -150,6 +151,10 @@ Há dois grandes grupos. Os **TLDs de país** (ccTLDs) têm duas letras, baseada
 ## Da árvore à consulta
 
 A hierarquia forma uma **árvore**, cujo topo é a **raiz**. Abaixo dela, os TLDs. Abaixo de cada TLD, os domínios registrados. E assim por diante. Cada nível tem **servidores oficiais** (autoritativos) responsáveis por ele.
+
+<Figura legenda="A árvore do DNS: a raiz no topo, os TLDs abaixo dela e, abaixo de cada TLD, os domínios registrados.">
+  <ArvoreDoDns />
+</Figura>
 
 Quando o navegador precisa de um IP, um **resolvedor recursivo** (muitas vezes o do provedor de internet) faz o trabalho em seu nome: começa nos servidores raiz, que o indicam para os servidores do TLD, que o indicam para os servidores oficiais do domínio, que finalmente respondem com o IP. Existem **13 identidades de servidores raiz**, mas há muitas cópias espalhadas pelo mundo (usando uma técnica chamada anycast), então elas respondem rápido de perto de você.
 

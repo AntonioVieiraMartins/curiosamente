@@ -3,6 +3,7 @@ import TremEBola from '../../../components/simulacoes/TremEBola'
 import IdaEVolta from '../../../components/simulacoes/IdaEVolta'
 import VelocidadeRelativa from '../../../components/simulacoes/VelocidadeRelativa'
 import QuemSeMove from '../../../components/simulacoes/QuemSeMove'
+import DistanciaEDeslocamento from '../../../components/figuras/DistanciaEDeslocamento'
 
 {/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Frame of reference, Galilean invariance, Dialogue Concerning the Two Chief World Systems, Displacement). Velocidades da Terra são aproximadas. */}
 
@@ -158,6 +159,10 @@ Quando o tamanho de um corpo **não importa** para o problema, tratamos o corpo 
 ## Distância percorrida e deslocamento
 
 São duas coisas diferentes, e elas só ficam iguais quando o caminho é uma reta sem volta.
+
+<Figura legenda="A distância é o comprimento do caminho todo; o deslocamento é a seta reta do início ao fim.">
+  <DistanciaEDeslocamento />
+</Figura>
 
 - **Distância percorrida** é o comprimento **total do caminho** que o corpo andou, somando tudo. Nunca é negativa.
 - **Deslocamento** é a **mudança de posição**: posição final menos posição inicial. Só olha para o início e o fim, e **pode ser positivo, negativo ou zero**.

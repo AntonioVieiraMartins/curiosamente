@@ -3,6 +3,7 @@ import QueimaDoMetano from '../../../components/simulacoes/QueimaDoMetano'
 import RendimentoEPureza from '../../../components/simulacoes/RendimentoEPureza'
 import VolumeDoMolDeGas from '../../../components/simulacoes/VolumeDoMolDeGas'
 import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+import CaminhoDaEstequiometria from '../../../components/figuras/CaminhoDaEstequiometria'
 
 {/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Stoichiometry, Jeremias Benjamin Richter, Gay-Lussac's law of combining volumes, Amedeo Avogadro, Limiting reagent, Yield (chemistry), Molar volume, Airbag, Haber process). Todas as contas foram refeitas com as massas molares usadas no texto. */}
 
@@ -127,6 +128,10 @@ A conta mais simples: com a equação balanceada, os coeficientes dizem quantos 
 ## De massa para massa
 
 Agora com a balança. O caminho tem três passos: **converter para mol**, **usar a proporção** e **converter de volta**.
+
+<Figura legenda="O caminho de massa para massa sempre passa pelo mol: gramas viram mol, a equação dá a proporção, e o mol volta a ser gramas.">
+  <CaminhoDaEstequiometria />
+</Figura>
 
 <Brincando titulo="Massa → mol → massa: trocar dinheiro numa viagem">
 

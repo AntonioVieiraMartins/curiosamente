@@ -3,6 +3,8 @@ import SuperficiesEAtrito from '../../../components/simulacoes/SuperficiesEAtrit
 import RampaQueEscorrega from '../../../components/simulacoes/RampaQueEscorrega'
 import DistanciaDeFrenagem from '../../../components/simulacoes/DistanciaDeFrenagem'
 import QuedaComParaquedas from '../../../components/simulacoes/QuedaComParaquedas'
+import AtritoDePerto from '../../../components/figuras/AtritoDePerto'
+import BlocoNaRampa from '../../../components/figuras/BlocoNaRampa'
 
 {/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Friction, Terminal velocity, Amontons, Coulomb). Coeficientes de atrito e de resistência do ar das simulações são valores aproximados e ilustrativos. */}
 
@@ -52,6 +54,10 @@ As leis de Amontons e Coulomb são **aproximações**: funcionam muito bem em ma
 ## 1. De onde vem o atrito
 
 Mesmo uma mesa que parece lisa é, em escala microscópica, uma **cordilheira**: montes e vales. Quando duas superfícies se tocam, os montes se encaixam e se agarram. Para deslizar, é preciso "quebrar" ou "pular" essas pontas. Esse agarra-agarra é o atrito.
+
+<Figura legenda="Ampliadas, as superfícies que parecem lisas são cheias de pontinhas que se encaixam umas nas outras. É isso que segura o deslize.">
+  <AtritoDePerto />
+</Figura>
 
 - Superfícies **mais rugosas** têm mais atrito.
 - Superfícies **mais apertadas** uma contra a outra têm mais atrito, porque mais pontas se encaixam.
@@ -159,6 +165,10 @@ Se você deita um tijolo, a área de contato aumenta, mas o peso se espalha por 
 ## Atrito numa rampa
 
 Num plano inclinado, o peso se divide em duas partes: uma **puxa o bloco rampa abaixo** (m·g·sen θ) e outra **aperta o bloco contra a rampa** (m·g·cos θ), que é a normal. O atrito segura o bloco se ele for grande o bastante.
+
+<Figura legenda="Um bloco parado na rampa: o peso puxa para baixo, a normal empurra perpendicular à rampa e o atrito segura, apontando rampa acima.">
+  <BlocoNaRampa />
+</Figura>
 
 O bloco **começa a escorregar** quando o ângulo passa de um valor crítico, dado por **tan θ = μ**.
 

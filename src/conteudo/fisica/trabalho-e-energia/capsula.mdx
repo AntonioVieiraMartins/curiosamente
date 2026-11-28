@@ -3,6 +3,7 @@ import EnergiaDoMovimento from '../../../components/simulacoes/EnergiaDoMoviment
 import EnergiaDaAltura from '../../../components/simulacoes/EnergiaDaAltura'
 import TrabalhoViraVelocidade from '../../../components/simulacoes/TrabalhoViraVelocidade'
 import PotenciaNaEscada from '../../../components/simulacoes/PotenciaNaEscada'
+import TrabalhoForcaInclinada from '../../../components/figuras/TrabalhoForcaInclinada'
 
 {/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Work (physics), Kinetic energy, Potential energy, Power (physics), James Prescott Joule, James Watt). Contas feitas com g = 10 m/s² nos exemplos e exercícios, e 9,8 nas simulações. */}
 
@@ -115,6 +116,10 @@ Repare que, a 90°, o trabalho é **zero**, mesmo com muita força. Agora o palp
 - θ: o ângulo entre a força e o deslocamento.
 
 A unidade é o <Termo cor="amarelo">joule (J)</Termo>: **1 J = 1 N × 1 m**. Para ter uma ideia: levantar uma maçã pequena (100 g) uns 1 m realiza cerca de 1 J de trabalho.
+
+<Figura legenda="Puxando em ângulo, só a parte horizontal da força (F·cos θ) faz trabalho, porque o bloco anda na horizontal.">
+  <TrabalhoForcaInclinada />
+</Figura>
 
 Casos importantes:
 

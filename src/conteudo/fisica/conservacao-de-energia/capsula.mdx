@@ -3,6 +3,7 @@ import PenduloDeEnergia from '../../../components/simulacoes/PenduloDeEnergia'
 import MolaLancaBola from '../../../components/simulacoes/MolaLancaBola'
 import RampaEPerdaDeEnergia from '../../../components/simulacoes/RampaEPerdaDeEnergia'
 import RebotesDaBola from '../../../components/simulacoes/RebotesDaBola'
+import EnergiaNaUsina from '../../../components/figuras/EnergiaNaUsina'
 
 {/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Conservation of energy, Mechanical energy, Perpetual motion, Noether's theorem, Hermann von Helmholtz). Nos exemplos usamos g = 10 m/s²; nas simulações, 9,8. */}
 
@@ -52,6 +53,10 @@ Mais tarde, a matemática alemã Emmy Noether explicou **por que** a energia se 
 ## 1. A energia não some: muda de forma
 
 Quando você joga uma bola para cima, ela vai perdendo velocidade e ganhando altura. A energia de **movimento** (cinética) diminui, e a energia de **altura** (potencial) aumenta. No topo, a bola para por um instante: toda a energia é potencial. Na descida, o processo se inverte.
+
+<Figura legenda="Numa hidrelétrica, a energia muda de forma várias vezes até virar luz. Em cada passo, uma parte vira calor, mas o total não muda.">
+  <EnergiaNaUsina />
+</Figura>
 
 A **soma** das duas, a <Termo cor="coral">energia mecânica</Termo>, fica **igual** durante todo o trajeto, se não houver atrito nem ar:
 
