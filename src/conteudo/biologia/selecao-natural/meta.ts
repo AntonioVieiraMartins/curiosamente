@@ -12,6 +12,8 @@ const meta: MetaCapsula = {
   conexoes: ['fosseis-e-tempo', 'probabilidade-simples', 'virus-e-bacterias'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Especiação, Wikipédia em português', url: 'https://pt.wikipedia.org/wiki/Especia%C3%A7%C3%A3o' },
+    { titulo: 'Evidence of common descent (evidências da evolução), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Evidence_of_common_descent' },
     { titulo: 'Natural selection, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Natural_selection' },
     { titulo: 'On the Origin of Species, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/On_the_Origin_of_Species' },
     { titulo: 'Alfred Russel Wallace, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Alfred_Russel_Wallace' },

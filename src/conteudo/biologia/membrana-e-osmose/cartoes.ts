@@ -18,6 +18,7 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'por quê', frente: 'Por que o bacalhau salgado não estraga fácil?', verso: 'O sal puxa a água dos micróbios, que murcham e não crescem.' },
   { tipo: 'história', frente: 'Quem fez o experimento da bexiga de porco e quando?', verso: 'Jean-Antoine Nollet, em 1748. Dutrochet batizou o fenômeno de osmose em 1826.' },
   { tipo: 'pegadinha', frente: 'Beber água do mar mata a sede?', verso: 'Não. O sal puxa água das células por osmose e piora a desidratação.' },
+  { tipo: 'definição', frente: 'Fagocitose, pinocitose e exocitose?', verso: 'Fagocitose: engolir partículas grandes. Pinocitose: engolir gotinhas de líquido. Exocitose: vesícula se funde à membrana e solta o conteúdo para fora.' },
 ]
 
 export default cartoes

@@ -17,6 +17,8 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'conta', frente: 'Quantos neurônios tem o cérebro humano?', verso: 'Cerca de 86 bilhões, segundo a contagem de Suzana Herculano-Houzel e colegas (2009).' },
   { tipo: 'história', frente: 'O que a história de Phineas Gage mostrou?', verso: 'Em 1848, uma barra de ferro atravessou a parte da frente do cérebro dele, e relatos dizem que sua personalidade mudou. Foi um dos indícios de que regiões diferentes têm funções diferentes.' },
   { tipo: 'regra', frente: 'Qual a diferença entre simpático e parassimpático?', verso: 'O simpático prepara o corpo para luta ou fuga (coração acelera). O parassimpático favorece o descanso e a digestão.' },
+  { tipo: 'definição', frente: 'SNC e SNP?', verso: 'Central: encéfalo e medula espinal. Periférico: nervos (12 pares cranianos, 31 espinais) e gânglios.' },
+  { tipo: 'definição', frente: 'Drogas depressoras, estimulantes e perturbadoras?', verso: 'Depressoras deixam o SN mais lento (álcool); estimulantes aceleram (cafeína, nicotina); perturbadoras alteram a percepção. Agem nas sinapses.' },
 ]
 
 export default cartoes

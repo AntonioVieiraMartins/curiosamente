@@ -17,6 +17,7 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'pegadinha', frente: 'Um cromossomo duplicado (em X) conta como 1 ou 2 cromossomos?', verso: 'Como 1, com 2 cromátides. Só passam a contar como 2 cromossomos quando as cromátides se separam.' },
   { tipo: 'por quê', frente: 'O que é a não-disjunção?', verso: 'Um par de cromossomos que não se separa. Causa número errado de cromossomos, como a síndrome de Down (47).' },
   { tipo: 'história', frente: 'Quem nomeou a mitose e em que ano?', verso: 'Walther Flemming, em 1882.' },
+  { tipo: 'definição', frente: 'O que é o câncer, em termos de divisão celular?', verso: 'Células que, por mutações nos genes de controle do ciclo, se dividem sem parar; o tumor maligno invade tecidos e pode fazer metástase.' },
 ]
 
 export default cartoes

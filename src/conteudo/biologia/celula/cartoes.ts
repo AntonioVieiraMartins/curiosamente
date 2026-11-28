@@ -18,6 +18,7 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'conta', frente: 'Quantas hemácias (7,5 µm) cabem em fila em 1 mm?', verso: '1.000 ÷ 7,5, cerca de 133.' },
   { tipo: 'pegadinha', frente: 'Quantas células tem o corpo humano?', verso: 'Cerca de 30 a 40 trilhões. Não é um número exato.' },
   { tipo: 'por quê', frente: 'Por que a mitocôndria é chamada de "usina"?', verso: 'Porque libera a energia usada pela célula. Ela tem DNA próprio, e herdamos da mãe.' },
+  { tipo: 'definição', frente: 'O que é o citoesqueleto?', verso: 'Rede de microtúbulos, microfilamentos e filamentos intermediários que dá forma à célula, segura organelas e serve de trilho. Microtúbulos formam centríolos, cílios e flagelos.' },
 ]
 
 export default cartoes

@@ -17,6 +17,8 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'regra', frente: 'Quem pode doar sangue para quem no sistema ABO?', verso: 'O doador não pode ter antígeno que o receptor não tenha. O tipo O é doador universal de hemácias, e o AB recebe de todos.' },
   { tipo: 'história', frente: 'O que William Harvey provou em 1628?', verso: 'Que o sangue circula: o coração o bombeia e ele volta. Usou até contas para mostrar que o sangue não podia ser sempre fabricado e consumido.' },
   { tipo: 'história', frente: 'Quem fez o primeiro transplante de coração humano?', verso: 'Christiaan Barnard, na Cidade do Cabo, em 1967.' },
+  { tipo: 'regra', frente: 'Caminho da pequena e da grande circulação?', verso: 'Pequena: VD → artéria pulmonar → pulmões → veias pulmonares → AE. Grande: VE → aorta → corpo → veias cavas → AD.' },
+  { tipo: 'definição', frente: 'Para que serve o sistema linfático?', verso: 'Recolhe o líquido que sobra entre as células (linfa), devolve ao sangue e filtra micróbios nos linfonodos.' },
 ]
 
 export default cartoes

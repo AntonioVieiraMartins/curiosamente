@@ -3,6 +3,7 @@ import CrescimentoLogistico from '../../../components/simulacoes/CrescimentoLogi
 import PredadorEPresa from '../../../components/simulacoes/PredadorEPresa'
 import MarcaERecaptura from '../../../components/simulacoes/MarcaERecaptura'
 import BalancoDaPopulacao from '../../../components/simulacoes/BalancoDaPopulacao'
+import RelacoesEcologicas from '../../../components/simulacoes/RelacoesEcologicas'
 
 {/* Fatos históricos conferidos na Wikipedia em inglês (Population ecology, Exponential growth, Logistic function, Carrying capacity, Lotka-Volterra equations, Thomas Robert Malthus, Mark and recapture, Rabbits in Australia, World population), listadas no meta.ts. Os números das simulações são inventados. */}
 
@@ -209,6 +210,12 @@ Nenhum ambiente aguenta crescimento sem fim. Os **fatores limitantes** são:
 
 O resultado é a **curva logística**, em **S**: começa devagar, acelera no meio e **para** perto de K. A população **cresce mais rápido** quando está **na metade** de K, porque aí há muitos indivíduos para se reproduzir e ainda sobra espaço.
 
+<Brincando titulo="Curva em S: o ônibus lotando">
+
+Pense num ônibus com **40 lugares**. No começo, ele está vazio: as pessoas entram devagar porque há poucas no ponto. No meio da linha, **muita gente entra rápido** e ele enche depressa. Perto da lotação, **só entra quem sair alguém**, e o ônibus para de encher. Os 40 lugares são o **K**: a população (passageiros) cresce devagar, acelera e **estabiliza** quando o espaço acaba.
+
+</Brincando>
+
 <ExemploResolvido titulo="A velocidade da curva em S">
   <Passo>A fórmula simples do crescimento logístico é: aumento por ano = r · N · (1 − N ÷ K).</Passo>
   <Passo>Um lago aguenta **K = 1.000** peixes. A taxa de reprodução é **r = 0,5** por ano.</Passo>
@@ -220,17 +227,10 @@ O resultado é a **curva logística**, em **S**: começa devagar, acelera no mei
 
 <Exercicio enunciado="Numa população logística com K = 1.000, em que tamanho o crescimento é mais rápido?" resposta="500" dica="É na metade de K." resolucao="K ÷ 2 = 500." />
 
-<Brincando titulo="Curva em S: o ônibus lotando">
-
-Pense num ônibus com **40 lugares**. No começo, ele está vazio: as pessoas entram devagar porque há poucas no ponto. No meio da linha, **muita gente entra rápido** e ele enche depressa. Perto da lotação, **só entra quem sair alguém**, e o ônibus para de encher. Os 40 lugares são o **K**: a população (passageiros) cresce devagar, acelera e **estabiliza** quando o espaço acaba.
-
-</Brincando>
-
-<Aprofundar titulo="Estratégias r e K">
+### Estratégias r e K
 
 Algumas espécies apostam em **muitos filhotes** e pouco cuidado (moscas, ratos, ervas daninhas). Elas crescem rápido quando há espaço. Chamam-se **estrategistas r**. Outras apostam em **poucos filhotes** e muito cuidado (elefantes, baleias, seres humanos). Vivem perto do K e crescem devagar. Chamam-se **estrategistas K**. A divisão é uma simplificação útil, e a maioria das espécies fica **no meio** do caminho.
 
-</Aprofundar>
 
 ## Predador e presa
 
@@ -245,19 +245,55 @@ O resultado são **ondas**, uma atrás da outra, com os predadores **atrasados**
 
 <PredadorEPresa />
 
-<Exercicio enunciado="O ciclo de lebres e linces dura cerca de 10 anos. Quantos picos de lebres se esperam em 50 anos?" resposta="5" dica="50 dividido por 10." resolucao="50 ÷ 10 = 5 picos." />
-
 <Brincando titulo="Predador e presa: o balanço da gangorra">
 
 Numa gangorra, quando um lado **sobe**, o outro **desce**, e os dois se alternam. Com predadores e presas é parecido. Quando as presas estão em alta, os predadores **ganham comida** e sobem, e quando os predadores estão em alta, as presas **caem**. Só que, ao contrário da gangorra, os dois lados têm um **atraso**: a onda dos predadores vem **depois** da das presas. E ambos oscilam em torno de um ponto de equilíbrio, que no modelo da simulação fica em 20 presas e 10 predadores.
 
 </Brincando>
 
+<Exercicio enunciado="O ciclo de lebres e linces dura cerca de 10 anos. Quantos picos de lebres se esperam em 50 anos?" resposta="5" dica="50 dividido por 10." resolucao="50 ÷ 10 = 5 picos." />
+
 <Aprofundar titulo="As equações de Lotka e Volterra">
 
 O modelo usa duas equações. As presas **crescem** sozinhas a uma taxa a, e **morrem** quando encontram predadores, em proporção ao número de encontros (presas vezes predadores). Os predadores **ganham** energia dos encontros e **morrem** a uma taxa fixa. Ao resolver no computador, as duas populações descrevem **ciclos fechados**, sempre no mesmo desenho. Na natureza, claro, outros fatores (clima, doenças, outras presas) **bagunçam** o modelo, mas ele revelou algo importante: a oscilação nasce da **própria relação** entre os dois.
 
 </Aprofundar>
+
+## As relações ecológicas
+
+Nenhuma população vive sozinha: os seres vivos se relacionam o tempo todo. As relações são chamadas de **harmônicas** quando ninguém sai prejudicado e **desarmônicas** quando pelo menos um perde. E podem ser entre indivíduos da **mesma espécie** (intraespecíficas) ou de **espécies diferentes** (interespecíficas).
+
+| Relação | Quem ganha e quem perde | Exemplo |
+|---|---|---|
+| Mutualismo | + e + (dependem um do outro) | Líquen: fungo e alga |
+| Protocooperação | + e + (podem viver separados) | Anu e gado: o anu come os carrapatos |
+| Comensalismo | + e 0 | Rêmora e tubarão |
+| Inquilinismo | + e 0 | Orquídea sobre uma árvore |
+| Parasitismo | + e − | Carrapato e cachorro |
+| Predação | + e − | Onça e capivara |
+| Competição | − e − | Animais disputando a mesma presa |
+| Sociedade e colônia | mesma espécie, cooperando | Formigas, abelhas, corais |
+
+<RelacoesEcologicas />
+
+<Brincando titulo="Relações ecológicas: o placar de cada encontro">
+
+Imagine que cada encontro entre dois seres vivos é um jogo com **placar individual**: cada um pode **ganhar** (+), **perder** (−) ou **empatar** (0, nem ganha nem perde). Para dar nome à relação, basta olhar o placar.
+
+Dois ganhando: mutualismo ou protocooperação. Um ganhando e outro empatando: comensalismo ou inquilinismo. Um ganhando à custa do outro: parasitismo ou predação. Os dois perdendo: competição.
+
+</Brincando>
+
+<ExemploResolvido titulo="Parasitismo ou predação?">
+  <Passo>Nos dois casos, um ganha e o outro perde.</Passo>
+  <Passo>Na **predação**, o predador **mata** a presa, geralmente logo, para comer.</Passo>
+  <Passo>No **parasitismo**, o parasita vive **no corpo** do hospedeiro e se alimenta dele por muito tempo, normalmente **sem matá-lo** logo: um hospedeiro morto deixa o parasita sem casa.</Passo>
+  <Passo>Por isso a lombriga no intestino é parasita, e a coruja que come um rato é predadora.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa relação, uma espécie ganha e a outra não é afetada. É comensalismo (responda 1) ou competição (responda 2)?" resposta="1" dica="Na competição os dois perdem." resolucao="Comensalismo (1): + e 0." />
+
+<Exercicio enunciado="Plantas de espécies diferentes disputam a mesma luz num canteiro. Quantas das duas são prejudicadas?" resposta="2" dica="É competição." resolucao="As duas: na competição, os dois lados perdem." />
 
 ## Como contar os bichos?
 

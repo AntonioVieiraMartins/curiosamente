@@ -17,6 +17,7 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'conta', frente: 'Como se calcula o limite da imunidade coletiva?', verso: '1 menos 1/R0. Com R0 = 4, são 75% de imunes.' },
   { tipo: 'história', frente: 'O que fez Semmelweis em 1847?', verso: 'Mostrou que médicos lavando as mãos antes dos partos reduziam muito as mortes por febre puerperal.' },
   { tipo: 'história', frente: 'Como a varíola foi eliminada?', verso: 'Com vacinação em massa. Jenner criou a vacina em 1796, e a OMS declarou a doença erradicada em 1980.' },
+  { tipo: 'definição', frente: 'Diferença entre vacina e soro?', verso: 'Vacina: o corpo produz anticorpos e memória (ativa, preventiva, demora mas dura). Soro: anticorpos prontos (passiva, imediata, dura pouco), para emergências.' },
 ]
 
 export default cartoes

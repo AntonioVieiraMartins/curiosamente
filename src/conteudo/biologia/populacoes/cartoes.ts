@@ -16,6 +16,7 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'história', frente: 'O que defendeu Malthus em 1798?', verso: 'Que a população cresce mais rápido que a produção de alimentos e, por isso, acaba limitada por fome e doenças.' },
   { tipo: 'história', frente: 'O que aconteceu com os coelhos na Austrália?', verso: 'Em 1859 foram soltos cerca de 24 coelhos, sem predadores. A população explodiu e virou praga.' },
   { tipo: 'pegadinha', frente: 'Crescer 10% ao ano é crescer 10 a mais por ano?', verso: 'Não. É 10% do total de cada ano, então o aumento fica cada vez maior (juros compostos).' },
+  { tipo: 'definição', frente: 'Relações ecológicas: sinais de cada uma?', verso: 'Mutualismo e protocooperação (+ +), comensalismo e inquilinismo (+ 0), parasitismo e predação (+ −), competição (− −).' },
 ]
 
 export default cartoes

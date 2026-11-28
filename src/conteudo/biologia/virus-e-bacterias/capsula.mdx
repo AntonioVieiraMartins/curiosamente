@@ -153,6 +153,12 @@ A bactéria se reproduz por **divisão binária**: copia o DNA e se divide em du
   <Linha>bactérias = 2 elevado a (número de gerações)</Linha>
 </Formula>
 
+<Brincando titulo="Multiplicação: o jogo do papel dobrado">
+
+Pegue um papel e dobre ao meio, de novo, de novo. Cada dobra **dobra a espessura**. Depois de 7 dobras, o papel tem 128 camadas. Se fosse possível dobrar 42 vezes, ele chegaria à Lua! As bactérias fazem isso, mas em vez de papel, **dobram a população** a cada 20 minutos. Por isso uma infecção pode sair de poucas bactérias para bilhões em um dia, e por isso começar o tratamento cedo é tão importante. Você viu essa conta, a **exponencial**, na cápsula de mesmo nome.
+
+</Brincando>
+
 <ExemploResolvido titulo="Quantas bactérias em algumas horas">
   <Passo>Uma bactéria se divide a cada **20 minutos**. Em **3 horas**, passam **9 gerações** (3 horas = 180 minutos; 180 ÷ 20 = 9).</Passo>
   <Passo>O número é 2 elevado a 9: 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 = **512**.</Passo>
@@ -163,12 +169,6 @@ A bactéria se reproduz por **divisão binária**: copia o DNA e se divide em du
 <Exercicio enunciado="Uma bactéria se divide a cada 20 minutos. Quantas bactérias existem depois de 3 horas, saindo de uma?" resposta="512" dica="9 gerações: 2 elevado a 9." resolucao="3 horas = 9 gerações, e 2 elevado a 9 = 512." />
 
 <Exercicio enunciado="Uma bactéria se divide a cada 30 minutos. Quantas bactérias existem depois de 5 horas, saindo de uma?" resposta="1024" dica="5 horas têm 10 gerações." resolucao="10 gerações: 2 elevado a 10 = 1024." />
-
-<Brincando titulo="Multiplicação: o jogo do papel dobrado">
-
-Pegue um papel e dobre ao meio, de novo, de novo. Cada dobra **dobra a espessura**. Depois de 7 dobras, o papel tem 128 camadas. Se fosse possível dobrar 42 vezes, ele chegaria à Lua! As bactérias fazem isso, mas em vez de papel, **dobram a população** a cada 20 minutos. Por isso uma infecção pode sair de poucas bactérias para bilhões em um dia, e por isso começar o tratamento cedo é tão importante. Você viu essa conta, a **exponencial**, na cápsula de mesmo nome.
-
-</Brincando>
 
 ## Bactérias que ajudam
 
@@ -241,6 +241,23 @@ A defesa tem três frentes:
 - **Vacinas:** treinam o corpo, sem causar a doença, para reconhecer o micróbio e reagir com rapidez (assunto da cápsula **Imunidade e vacinas**).
 - **Remédios:** **antibióticos** para bactérias, **antivirais** para alguns vírus (como o do HIV e o da gripe, em certos casos) e o repouso para o resto, já que o corpo se defende sozinho em muitas viroses.
 
+## Vacina ou soro?
+
+Os dois protegem contra doenças, mas de jeitos opostos:
+
+- A **vacina** mostra ao corpo uma parte (ou uma versão enfraquecida ou inativada) do micróbio. O próprio corpo **fabrica os anticorpos** e guarda **memória**. É uma imunização **ativa**: demora alguns dias ou semanas para funcionar, mas dura muito. Serve para **prevenir**.
+- O **soro** já traz os **anticorpos prontos**, produzidos em outro animal (geralmente cavalos). É uma imunização **passiva**: funciona **na hora**, mas dura pouco, porque o corpo não aprende nada. Serve para **tratar** uma emergência, como a picada de uma cobra venenosa (o soro antiofídico) ou o tétano numa ferida.
+
+<Brincando titulo="Vacina e soro: aprender a pescar ou ganhar o peixe">
+
+A vacina é como **aprender a pescar**: leva um tempo, mas depois você pesca sozinho a vida inteira. O soro é como **ganhar um peixe pronto**: resolve a fome agora, mas amanhã você não sabe pescar.
+
+Por isso, depois de uma picada de cobra, ninguém tem tempo de "aprender": o soro salva. Mas, para não pegar sarampo, o melhor é ter aprendido antes, com a vacina.
+
+</Brincando>
+
+<Exercicio enunciado="Uma pessoa foi picada por uma jararaca agora. Ela deve receber vacina (responda 1) ou soro (responda 2)?" resposta="2" dica="Precisa de anticorpos prontos, imediatamente." resolucao="Soro (2): traz anticorpos prontos contra o veneno." />
+
 ## O que é imunidade coletiva
 
 Uma doença que passa de pessoa a pessoa tem um **número básico de reprodução**, o **R0**: quantas pessoas, em média, **um doente contagia** numa população sem proteção. Para o sarampo, o R0 é muito alto, cerca de **12 a 18**. Para a gripe sazonal, é baixo, cerca de 1,3.
@@ -252,6 +269,12 @@ Se **uma parte da população está imune** (por vacina ou por já ter tido a do
 </Formula>
 
 <SurtoEVacinacao />
+
+<Brincando titulo="Imunidade coletiva: o fogo na floresta">
+
+Pense num incêndio numa floresta. Se as árvores estão coladas umas nas outras, o fogo pula de uma para a outra e queima tudo. Mas se **muitas árvores forem molhadas** (imunes), o fogo encontra poucas árvores secas, e cada chama tem **dificuldade de encontrar a próxima**. Passando um certo ponto, o incêndio morre sozinho. As pessoas vacinadas são as árvores molhadas: protegem até quem está ao redor, inclusive as que ficaram secas por não poderem tomar vacina.
+
+</Brincando>
 
 <ExemploResolvido titulo="Quanto de vacinação é preciso">
   <Passo>Uma doença tem **R0 = 4**: cada doente contagia 4 pessoas, em média, se ninguém for imune.</Passo>
@@ -267,12 +290,6 @@ Se **uma parte da população está imune** (por vacina ou por já ter tido a do
 <Exercicio enunciado="Se R0 = 10, qual a porcentagem de imunes necessária?" resposta="90" dica="1 menos 1/10." resolucao="1 − 0,1 = 0,9, ou 90%." />
 
 <Exercicio enunciado="Com R0 = 5 e 80% da população imune, em média, quantas pessoas cada doente contagia (5 vezes a parte não imune)?" resposta="1" dica="A parte não imune é 20%, ou 0,2." resolucao="5 · 0,2 = 1 pessoa por doente: no limite." />
-
-<Brincando titulo="Imunidade coletiva: o fogo na floresta">
-
-Pense num incêndio numa floresta. Se as árvores estão coladas umas nas outras, o fogo pula de uma para a outra e queima tudo. Mas se **muitas árvores forem molhadas** (imunes), o fogo encontra poucas árvores secas, e cada chama tem **dificuldade de encontrar a próxima**. Passando um certo ponto, o incêndio morre sozinho. As pessoas vacinadas são as árvores molhadas: protegem até quem está ao redor, inclusive as que ficaram secas por não poderem tomar vacina.
-
-</Brincando>
 
 <Aprofundar titulo="O modelo SIR: como o surto é calculado">
 

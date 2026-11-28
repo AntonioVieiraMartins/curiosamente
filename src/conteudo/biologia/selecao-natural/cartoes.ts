@@ -17,6 +17,9 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'pegadinha', frente: 'A seleção natural tem um objetivo?', verso: 'Não. Não planeja nem busca perfeição: só filtra o que já existe, no ambiente de agora.' },
   { tipo: 'regra', frente: 'O que é seleção artificial?', verso: 'Quando as pessoas escolhem quais indivíduos se reproduzem (raças de cães, milho, vacas), usando a mesma variação e herança.' },
   { tipo: 'pegadinha', frente: 'Evolução é "só uma teoria"?', verso: 'Em ciência, teoria é uma explicação muito bem testada, como a da gravidade. A evolução é um fato observado e explicado por uma teoria sólida.' },
+  { tipo: 'definição', frente: 'O que dizia Lamarck?', verso: 'Uso e desuso e herança dos caracteres adquiridos. A segunda ideia está errada: o que o corpo ganha na vida não passa aos filhos.' },
+  { tipo: 'definição', frente: 'Órgãos homólogos e análogos?', verso: 'Homólogos: mesma origem, funções diferentes (braço e asa do morcego). Análogos: mesma função, origens diferentes (asa de ave e de inseto).' },
+  { tipo: 'regra', frente: 'Como surge uma espécie nova?', verso: 'Isolamento geográfico → acúmulo de diferenças → isolamento reprodutivo (não geram mais filhos férteis).' },
 ]
 
 export default cartoes

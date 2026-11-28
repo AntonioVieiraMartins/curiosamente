@@ -12,6 +12,7 @@ const meta: MetaCapsula = {
   conexoes: ['exponencial', 'ciclos-da-natureza', 'selecao-natural'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Relações ecológicas, Wikipédia em português', url: 'https://pt.wikipedia.org/wiki/Rela%C3%A7%C3%B5es_ecol%C3%B3gicas' },
     { titulo: 'Population ecology, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Population_ecology' },
     { titulo: 'Exponential growth, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Exponential_growth' },
     { titulo: 'Logistic function, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Logistic_function' },

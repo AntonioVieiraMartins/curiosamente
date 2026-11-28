@@ -12,6 +12,7 @@ const meta: MetaCapsula = {
   conexoes: ['respiracao', 'digestao', 'imunidade-e-vacinas'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Sistema linfático, Wikipédia em português', url: 'https://pt.wikipedia.org/wiki/Sistema_linf%C3%A1tico' },
     { titulo: 'Circulatory system, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Circulatory_system' },
     { titulo: 'Heart, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Heart' },
     { titulo: 'William Harvey, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/William_Harvey' },

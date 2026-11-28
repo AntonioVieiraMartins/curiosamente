@@ -12,6 +12,7 @@ const meta: MetaCapsula = {
   conexoes: ['efeito-estufa', 'impactos-ambientais', 'cadeias-alimentares'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Manguezal, Wikipédia em português', url: 'https://pt.wikipedia.org/wiki/Manguezal' },
     { titulo: 'Biomas, IBGE Educa', url: 'https://educa.ibge.gov.br/jovens/conheca-o-brasil/territorio/18307-biomas-brasileiros.html' },
     { titulo: 'Biome, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Biome' },
     { titulo: 'Amazon rainforest, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Amazon_rainforest' },
