@@ -16,7 +16,7 @@ export default function ApoioDaCapsula({ capsulaId, progresso }: { capsulaId: st
 
   const linhas = [
     { rotulo: 'Etapas concluídas', valor: `${progresso.concluidas.length} de ${etapas.length}` },
-    { rotulo: 'Aprofundar', valor: progresso.camadaMax >= 3 ? 'já abriu' : 'ainda não abriu' },
+    { rotulo: 'Aprofundar', valor: progresso.camadaMax >= 3 ? 'já leu' : 'ainda não leu' },
     ...(xpAqui === null ? [] : [{ rotulo: 'XP ganho aqui', valor: `${xpAqui} XP` }]),
   ]
 

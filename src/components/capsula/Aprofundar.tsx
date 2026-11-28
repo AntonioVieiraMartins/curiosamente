@@ -1,32 +1,40 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { useCapsula } from './ContextoCapsula'
 import { ganharXp } from '../../lib/sincronizacao'
 
-// Caixa escondida com a prova, a fórmula e as variações de um tópico do Conteúdo.
-// Só aparece (e só é lida pela narração) depois do clique. Abrir a primeira rende o XP de Aprofundar.
+// Caixa com a prova, a fórmula e as variações de um tópico do Conteúdo.
+// Fica sempre aberta (pedido do dono). O XP de Aprofundar vem quando a pessoa rola até a primeira caixa,
+// para não ganhar só por abrir a etapa.
 export default function Aprofundar({ titulo, children }: { titulo: string; children: ReactNode }) {
   const { meta, registrarAprofundar } = useCapsula()
-  const [aberto, setAberto] = useState(false)
+  const caixa = useRef<HTMLElement>(null)
+  const jaContou = useRef(false)
+  // A função do contexto muda a cada renderização; guardamos a última para o efeito rodar uma vez só
+  const registrar = useRef(registrarAprofundar)
+  useEffect(() => { registrar.current = registrarAprofundar })
 
-  function alternar() {
-    if (!aberto) {
-      registrarAprofundar()
-      void ganharXp('aprofundar', `${meta.id}:aprofundar`, meta.id)
-    }
-    setAberto(!aberto)
-  }
+  useEffect(() => {
+    const el = caixa.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const observador = new IntersectionObserver((entradas) => {
+      if (!jaContou.current && entradas.some((e) => e.isIntersecting)) {
+        jaContou.current = true
+        registrar.current()
+        void ganharXp('aprofundar', `${meta.id}:aprofundar`, meta.id)
+        observador.disconnect()
+      }
+    }, { threshold: 0.3 })
+    observador.observe(el)
+    return () => observador.disconnect()
+  }, [meta.id])
 
   return (
-    <section className="rounded-2xl border-2 border-dashed border-amarelo-escuro/40 bg-amarelo/10">
-      <button type="button" onClick={alternar} aria-expanded={aberto}
-        className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left sm:px-5">
-        <span>
-          <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-amarelo-escuro">Aprofundar</span>
-          <span className="block font-semibold leading-snug">{titulo}</span>
-        </span>
-        <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-superficie text-xl font-semibold">{aberto ? '−' : '+'}</span>
-      </button>
-      {aberto && <div className="space-y-5 border-t border-amarelo-escuro/20 px-4 pb-5 pt-5 sm:px-5">{children}</div>}
+    <section ref={caixa} className="rounded-2xl border-2 border-dashed border-amarelo-escuro/40 bg-amarelo/10">
+      <div className="px-4 pt-4 sm:px-5">
+        <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-amarelo-escuro">Aprofundar</span>
+        <span className="block font-semibold leading-snug">{titulo}</span>
+      </div>
+      <div className="space-y-5 px-4 pb-5 pt-4 sm:px-5">{children}</div>
     </section>
   )
 }
