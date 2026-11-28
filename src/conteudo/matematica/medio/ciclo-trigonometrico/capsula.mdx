@@ -4,6 +4,8 @@ import CicloPassoAPasso from '../../../../components/simulacoes/CicloPassoAPasso
 import OndaSenoide from '../../../../components/simulacoes/OndaSenoide'
 import MareESenoide from '../../../../components/simulacoes/MareESenoide'
 import DoisSonsSomados from '../../../../components/simulacoes/DoisSonsSomados'
+import TangenteNoCiclo from '../../../../components/simulacoes/TangenteNoCiclo'
+import SenoDaSoma from '../../../../components/simulacoes/SenoDaSoma'
 
 {/* Fatos históricos conferidos na Wikipedia (Radian, Unit circle, Joseph Fourier, Sine wave), listadas no meta.ts. As frequências e o modelo da maré são exemplos simplificados. */}
 
@@ -238,6 +240,106 @@ O ciclo não acaba: depois de uma volta, o ponto volta ao mesmo lugar. Então se
 
 </Aprofundar>
 
+## A relação fundamental: sen² + cos² = 1
+
+Olhe de novo para o ponto no ciclo. O cosseno (azul) e o seno (vermelho) formam os dois **catetos** de um triângulo retângulo, e o raio, que mede 1, é a **hipotenusa**. Pelo Teorema de Pitágoras:
+
+<Formula>
+  <Linha>sen² θ + cos² θ = 1</Linha>
+</Formula>
+
+Isso vale para **qualquer** ângulo, em qualquer quadrante: os sinais mudam, mas os quadrados são sempre positivos. É a fórmula mais usada da trigonometria. Se você sabe o seno, descobre o cosseno (e vice-versa), faltando só decidir o sinal pelo quadrante.
+
+(Atenção à escrita: sen² θ quer dizer (sen θ)², o seno ao quadrado, e não o seno de θ².)
+
+<Brincando titulo="Relação fundamental: a escada encostada na parede">
+
+Uma escada de **1 metro** está encostada numa parede. A distância do pé da escada até a parede é o cosseno; a altura que ela alcança na parede é o seno. Se você afasta o pé, a escada desce; se aproxima, ela sobe.
+
+Mas a escada não muda de tamanho: ela continua medindo 1. Por isso, por Pitágoras, (distância)² + (altura)² = 1² sempre. Saber uma das duas medidas basta para achar a outra.
+
+</Brincando>
+
+<ExemploResolvido titulo="Achar o cosseno sabendo o seno">
+  <Passo>Um ângulo θ do **4º quadrante** tem sen θ = −3/5. Quanto vale cos θ?</Passo>
+  <Passo>Pela relação: cos² θ = 1 − sen² θ = 1 − 9/25 = **16/25**.</Passo>
+  <Passo>Então cos θ = 4/5 ou cos θ = −4/5.</Passo>
+  <Passo>No 4º quadrante o cosseno é **positivo**: cos θ = **4/5** = 0,8.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um ângulo do 1º quadrante tem sen θ = 0,6. Quanto vale cos θ?" resposta="0,8" dica="cos² = 1 − 0,36." resolucao="cos² θ = 1 − 0,36 = 0,64, e no 1º quadrante cos θ = 0,8." />
+
+<Exercicio enunciado="Um ângulo do 3º quadrante tem cos θ = −5/13. Quanto vale sen θ? Responda em fração." resposta="-12/13" dica="sen² = 1 − 25/169; no 3º quadrante o seno é negativo." resolucao="sen² θ = 144/169, e no 3º quadrante sen θ = −12/13." />
+
+<Exercicio enunciado="Quanto vale sen² 37° + cos² 37°?" resposta="1" dica="Não precisa de calculadora." resolucao="A relação fundamental vale para qualquer ângulo: a soma é 1." />
+
+## A tangente no ciclo
+
+A terceira razão é a <Termo cor="verde">tangente</Termo>. No triângulo retângulo ela era cateto oposto ÷ cateto adjacente; no ciclo, isso vira:
+
+<Formula>
+  <Linha>tg θ = <Fracao cima="sen θ" baixo="cos θ" /></Linha>
+</Formula>
+
+Ela também tem um lugar para ser "vista": a reta vertical **x = 1**, que toca o ciclo no ponto (1, 0), chamada **eixo das tangentes**. Prolongue o raio do ângulo até ele encontrar essa reta: a altura do encontro é a tangente.
+
+<TangenteNoCiclo />
+
+Repare em três coisas:
+
+- **Não existe tg 90° nem tg 270°.** Nesses ângulos o cosseno é zero (não dá para dividir por zero), e a reta do ângulo fica paralela ao eixo das tangentes.
+- **A tangente não fica presa entre −1 e 1.** Perto de 90°, ela cresce sem limite: tg 89° ≈ 57.
+- **Ela se repete a cada 180°**, e não a cada 360°: θ e θ + 180° estão na mesma reta, então têm a mesma tangente.
+
+Os sinais saem da divisão: a tangente é **positiva** no 1º e no 3º quadrantes (sinais iguais) e **negativa** no 2º e no 4º.
+
+<Brincando titulo="Tangente: a inclinação de uma rampa">
+
+A tangente mede **o quanto uma rampa sobe para cada passo à frente**. Uma rampa com tg = 0,5 sobe meio metro a cada metro andado; tg = 1 é o ângulo de 45°, que sobe o mesmo tanto que anda.
+
+Quanto mais a rampa se aproxima da vertical (90°), mais ela sobe por passo: 10, 50, 1.000 metros... Na parede vertical não há "passo à frente" nenhum, e a conta perde o sentido. Por isso tg 90° não existe.
+
+</Brincando>
+
+| Ângulo | 0° | 30° | 45° | 60° | 90° |
+|---|---|---|---|---|---|
+| sen | 0 | 1/2 | √2/2 | √3/2 | 1 |
+| cos | 1 | √3/2 | √2/2 | 1/2 | 0 |
+| tg | 0 | √3/3 | 1 | √3 | não existe |
+
+<ExemploResolvido titulo="Tangente em outros quadrantes">
+  <Passo>tg 135°: referência 45°, 2º quadrante (sen positivo, cos negativo). tg 135° = −tg 45° = **−1**.</Passo>
+  <Passo>tg 225°: referência 45°, 3º quadrante (os dois negativos, divisão positiva). tg 225° = tg 45° = **1**.</Passo>
+  <Passo>tg 300°: referência 60°, 4º quadrante. tg 300° = −tg 60° = **−√3** ≈ −1,73.</Passo>
+  <Passo>Confira com o simulador: 45° e 225° caem no mesmo ponto verde.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto vale tg 135°?" resposta="-1" dica="Referência 45°; no 2º quadrante a tangente é negativa." resolucao="tg 135° = −tg 45° = −1." />
+
+<Exercicio enunciado="Quanto vale tg 180°?" resposta="0" dica="sen 180° = 0." resolucao="tg 180° = 0 ÷ (−1) = 0." />
+
+<Exercicio enunciado="Um ângulo do 2º quadrante tem sen θ = 0,6. Quanto vale tg θ? Responda em decimal." resposta="-0,75" dica="Primeiro ache o cosseno, com sinal." resolucao="cos θ = −0,8 (2º quadrante), então tg θ = 0,6 ÷ (−0,8) = −0,75." />
+
+### Secante, cossecante e cotangente
+
+Às vezes aparecem as razões "inversas", que são só **1 dividido** pelas três principais:
+
+<Formula>
+  <Linha>sec θ = 1 ÷ cos θ · cossec θ = 1 ÷ sen θ · cotg θ = 1 ÷ tg θ = cos θ ÷ sen θ</Linha>
+</Formula>
+
+Elas não trazem informação nova, só economizam escrita em contas maiores. Cada uma deixa de existir onde o denominador é zero: a secante em 90° e 270°, a cossecante e a cotangente em 0° e 180°.
+
+<Exercicio enunciado="Quanto vale sec 60°?" resposta="2" dica="cos 60° = 1/2." resolucao="sec 60° = 1 ÷ (1/2) = 2." />
+
+<Aprofundar titulo="Outras relações que saem da fundamental">
+
+Divida sen² θ + cos² θ = 1 por cos² θ (quando ele não é zero): aparece **1 + tg² θ = sec² θ**. Dividindo por sen² θ: **1 + cotg² θ = cossec² θ**.
+
+Não é preciso decorá-las: basta lembrar a fundamental e saber dividir os dois lados por um mesmo número.
+
+</Aprofundar>
+
 ## O gráfico do seno e do cosseno
 
 Ao desenrolar o círculo numa reta (os ângulos no eixo horizontal, o seno no vertical), aparece a **senoide**. Ela tem quatro marcas importantes:
@@ -246,6 +348,15 @@ Ao desenrolar o círculo numa reta (os ângulos no eixo horizontal, o seno no ve
 - Repete-se a cada **2π** (período 2π, ou 360°).
 - Passa por 0 em 0, π e 2π, e atinge o máximo (1) em π/2 e o mínimo (−1) em 3π/2.
 - O **cosseno** tem o mesmo desenho, só que começando no máximo: cos x = sen(x + π/2).
+
+O gráfico da **tangente** é bem diferente. Ela passa por 0 em 0, π e 2π, sobe sem parar quando x se aproxima de π/2 (90°) e "reaparece" lá embaixo do outro lado. Em x = π/2 e x = 3π/2 há **assíntotas**, retas verticais que o gráfico nunca toca. E o desenho se repete a cada **π**, não a cada 2π.
+
+<ExemploResolvido titulo="Domínio e imagem das três funções">
+  <Passo>**Seno e cosseno**: aceitam qualquer ângulo (domínio: todos os reais) e dão valores de −1 a 1 (imagem: o intervalo de −1 a 1).</Passo>
+  <Passo>**Tangente**: aceita qualquer ângulo **exceto** π/2 + kπ (90°, 270°, −90°...), onde o cosseno é zero.</Passo>
+  <Passo>A imagem da tangente é **todos os reais**: o ponto verde sobe e desce sem limite.</Passo>
+  <Passo>Períodos: seno e cosseno, **2π**; tangente, **π**.</Passo>
+</ExemploResolvido>
 
 ## Controlando a onda: A, B, C e D
 
@@ -365,6 +476,111 @@ Resolver sen x = k significa achar os ângulos cujo seno vale k. No intervalo de
 
 <Exercicio enunciado="Entre 0° e 360°, qual a menor solução de sen x = −1/2, em graus?" resposta="210" dica="O seno é negativo no 3º e no 4º quadrantes." resolucao="Referência 30°: no 3º quadrante, 180° + 30° = 210° (a outra é 330°)." />
 
+### Todas as soluções, não só as de uma volta
+
+Como o ciclo se repete, cada solução entre 0° e 360° gera infinitas outras: basta somar voltas inteiras. Escrevemos isso com um **k** que pode ser qualquer número inteiro (…, −2, −1, 0, 1, 2, …):
+
+<Formula>
+  <Linha>sen x = 1/2 → x = 30° + k · 360° ou x = 150° + k · 360°</Linha>
+  <Linha>tg x = 1 → x = 45° + k · 180°</Linha>
+</Formula>
+
+Na tangente, o "passo" é de 180°, porque ela se repete a cada meia volta.
+
+<ExemploResolvido titulo="Equações com cosseno e tangente">
+  <Passo>**cos x = 0**: o ponto está no topo ou no fundo do ciclo. Entre 0° e 360°: **90° e 270°**. Em geral, x = 90° + k · 180°.</Passo>
+  <Passo>**cos x = −√2/2**: referência 45°; cosseno negativo no 2º e no 3º quadrantes. Soluções: **135° e 225°**.</Passo>
+  <Passo>**tg x = √3**: referência 60°; tangente positiva no 1º e no 3º. Soluções: **60° e 240°**.</Passo>
+  <Passo>**2 sen x − 1 = 0**: primeiro isole o seno: sen x = 1/2. Depois resolva como antes: **30° e 150°**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Entre 0° e 360°, qual a maior solução de cos x = 1/2, em graus?" resposta="300" dica="O cosseno é positivo no 1º e no 4º quadrantes." resolucao="Referência 60°: as soluções são 60° e 360° − 60° = 300°." />
+
+<Exercicio enunciado="Entre 0° e 360°, quantas soluções tem tg x = 1?" resposta="2" dica="A tangente se repete a cada 180°." resolucao="x = 45° e x = 225°: duas soluções." />
+
+<Exercicio enunciado="Resolva 2 cos x + 1 = 0 entre 0° e 180°. Qual a solução, em graus?" resposta="120" dica="Isole o cosseno: cos x = −1/2." resolucao="cos x = −1/2 no 2º quadrante com referência 60°: x = 180° − 60° = 120°." />
+
+### Inequações: onde o seno passa de um valor
+
+Uma <Termo cor="amarelo">inequação</Termo> pergunta **em que faixa de ângulos** o seno (ou cosseno) fica acima ou abaixo de um valor. O jeito mais seguro é desenhar: marque o valor no eixo vertical, trace a linha horizontal e veja que arco do ciclo fica acima dela.
+
+<ExemploResolvido titulo="Quando sen x passa de 1/2?">
+  <Passo>A linha horizontal y = 1/2 corta o ciclo em **30°** e **150°**.</Passo>
+  <Passo>Acima dessa linha fica o arco de cima, entre esses dois ângulos.</Passo>
+  <Passo>Entre 0° e 360°: sen x &gt; 1/2 quando **30° &lt; x &lt; 150°**.</Passo>
+  <Passo>Na roda-gigante, isso diria em que parte da volta a cabine fica acima de certa altura.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Entre 0° e 360°, sen x &lt; 0 numa faixa de ângulos. Quantos graus mede essa faixa?" resposta="180" dica="O seno é negativo no 3º e no 4º quadrantes." resolucao="De 180° a 360°: uma faixa de 180°." />
+
+## Somando ângulos
+
+Se você conhece sen 30° e sen 45°, consegue achar sen 75°? A tentação é somar: sen 30° + sen 45° ≈ 0,5 + 0,707 = 1,207. Mas isso passa de 1, e **nenhum seno passa de 1**. Teste com o simulador:
+
+<SenoDaSoma />
+
+As fórmulas certas, chamadas **fórmulas de adição de arcos**, são:
+
+<Formula>
+  <Linha>sen(a + b) = sen a · cos b + cos a · sen b</Linha>
+  <Linha>sen(a − b) = sen a · cos b − cos a · sen b</Linha>
+  <Linha>cos(a + b) = cos a · cos b − sen a · sen b</Linha>
+  <Linha>cos(a − b) = cos a · cos b + sen a · sen b</Linha>
+</Formula>
+
+Repare nos sinais: no **seno** o sinal do meio **acompanha** a conta (+ com +); no **cosseno** ele **inverte** (+ vira −).
+
+<Brincando titulo="Soma de arcos: duas rodas dentadas">
+
+Imagine girar uma roda dentada um ângulo **a** e depois mais **b**. A altura final não é "a altura do primeiro giro + a altura do segundo", porque o segundo giro começa **de um lugar inclinado**: ele não sobe na vertical, sobe na direção em que a roda já estava.
+
+Por isso cada pedaço da fórmula mistura seno e cosseno: parte da altura vem de "subir b a partir de onde a deixou" (sen b × cos a), e parte vem do que o primeiro giro já tinha subido, encolhido pelo segundo giro (sen a × cos b).
+
+</Brincando>
+
+<ExemploResolvido titulo="sen 75° e cos 15° sem calculadora">
+  <Passo>75° = 45° + 30°. Então sen 75° = sen 45° · cos 30° + cos 45° · sen 30°.</Passo>
+  <Passo>= (√2/2)(√3/2) + (√2/2)(1/2) = **(√6 + √2) ÷ 4** ≈ (2,449 + 1,414) ÷ 4 ≈ **0,966**.</Passo>
+  <Passo>15° = 45° − 30°. Então cos 15° = cos 45° · cos 30° + sen 45° · sen 30°.</Passo>
+  <Passo>= (√6 + √2) ÷ 4 ≈ **0,966**, o mesmo valor. Não é coincidência: 15° e 75° são **complementares** (somam 90°), e o seno de um é o cosseno do outro.</Passo>
+</ExemploResolvido>
+
+### Arco duplo
+
+Fazendo b = a nas fórmulas, aparecem as do **arco duplo**:
+
+<Formula>
+  <Linha>sen 2a = 2 · sen a · cos a</Linha>
+  <Linha>cos 2a = cos² a − sen² a = 1 − 2 sen² a = 2 cos² a − 1</Linha>
+</Formula>
+
+As três formas de cos 2a são a mesma coisa: troque cos² a por 1 − sen² a (a relação fundamental) e veja.
+
+<ExemploResolvido titulo="Usando o arco duplo">
+  <Passo>Um ângulo agudo tem sen a = 3/5 e cos a = 4/5.</Passo>
+  <Passo>sen 2a = 2 · (3/5) · (4/5) = **24/25** = 0,96.</Passo>
+  <Passo>cos 2a = (4/5)² − (3/5)² = 16/25 − 9/25 = **7/25** = 0,28.</Passo>
+  <Passo>Confira com a fundamental: (24/25)² + (7/25)² = 576/625 + 49/625 = 625/625 = 1. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto vale sen 2a, se sen a = 0,6 e cos a = 0,8?" resposta="0,96" dica="sen 2a = 2 · sen a · cos a." resolucao="2 × 0,6 × 0,8 = 0,96." />
+
+<Exercicio enunciado="Quanto vale cos 2a, se sen a = 0,5? (Use cos 2a = 1 − 2 sen² a.)" resposta="0,5" dica="sen² a = 0,25." resolucao="1 − 2 × 0,25 = 0,5. Confere: a = 30°, 2a = 60° e cos 60° = 0,5." />
+
+<Exercicio enunciado="Usando cos(a + b), quanto vale cos 90° calculado como cos(60° + 30°)?" resposta="0" dica="cos 60° · cos 30° − sen 60° · sen 30°." resolucao="(1/2)(√3/2) − (√3/2)(1/2) = 0, como deveria." />
+
+<Aprofundar titulo="De onde vem a fórmula do cosseno da diferença">
+
+Coloque no ciclo os pontos P = (cos a, sen a) e Q = (cos b, sen b). O ângulo entre eles é a − b. Calcule a distância PQ de dois jeitos.
+
+**Pela geometria analítica:** PQ² = (cos a − cos b)² + (sen a − sen b)². Abrindo os quadrados e usando sen² + cos² = 1 duas vezes: PQ² = 2 − 2(cos a cos b + sen a sen b).
+
+**Girando a figura:** gire tudo até Q cair em (1, 0). Agora P está em (cos(a − b), sen(a − b)), e a distância não muda: PQ² = (cos(a − b) − 1)² + sen²(a − b) = 2 − 2 cos(a − b).
+
+Igualando as duas: **cos(a − b) = cos a cos b + sen a sen b**. As outras três fórmulas saem dessa, trocando b por −b ou usando sen x = cos(90° − x).
+
+</Aprofundar>
+
 ## Erros comuns
 
 - **Calculadora em modo errado.** Se o ângulo está em radianos e a máquina em graus (ou o contrário), o resultado sai errado.
@@ -372,6 +588,10 @@ Resolver sen x = k significa achar os ângulos cujo seno vale k. No intervalo de
 - **Confundir período com amplitude.** Amplitude é a altura da onda; período é o tamanho de um ciclo.
 - **Achar que B é o período.** O período é 2π ÷ B: B maior, período menor.
 - **Usar graus nas fórmulas de arco.** arco = θ × r exige θ em radianos.
+- **Somar senos.** sen(a + b) não é sen a + sen b: use a fórmula da adição de arcos.
+- **Calcular tg 90°.** O cosseno é zero ali; a tangente não existe.
+- **Esquecer a segunda solução.** Entre 0° e 360°, sen x = 1/2 tem duas respostas (30° e 150°), não uma.
+- **Ler sen² x como sen(x²).** O quadrado é do resultado: (sen x)².
 
 </Etapa>
 
@@ -449,6 +669,30 @@ Resolver sen x = k significa achar os ângulos cujo seno vale k. No intervalo de
     opcoes: ['Que o som viaja mais rápido que a luz', 'Que ondas que se repetem são somas de senos e cossenos', 'Que o grau vale 1/360 de uma volta'],
     correta: 1,
     explicacao: 'Em 1822, Fourier mostrou que sinais periódicos podem ser montados somando senos e cossenos de frequências diferentes.',
+  },
+  {
+    enunciado: 'Um ângulo do 2º quadrante tem sen θ = 4/5. Quanto vale cos θ?',
+    opcoes: ['4/5', '3/5', '−3/5'],
+    correta: 2,
+    explicacao: 'cos² θ = 1 − 16/25 = 9/25, então cos θ = ±3/5. No 2º quadrante o cosseno é negativo: −3/5.',
+  },
+  {
+    enunciado: 'Por que tg 90° não existe?',
+    opcoes: ['Porque sen 90° = 0', 'Porque cos 90° = 0 e não se divide por zero', 'Porque 90° é maior que 45°'],
+    correta: 1,
+    explicacao: 'tg θ = sen θ ÷ cos θ, e cos 90° = 0. No ciclo, a reta do ângulo fica paralela ao eixo das tangentes.',
+  },
+  {
+    enunciado: 'Qual destas fórmulas está certa?',
+    opcoes: ['sen(a + b) = sen a + sen b', 'sen(a + b) = sen a · cos b + cos a · sen b', 'sen(a + b) = sen a · sen b'],
+    correta: 1,
+    explicacao: 'É a fórmula da adição de arcos. Somar os senos dá errado: sen 30° + sen 60° ≈ 1,37, mas sen 90° = 1.',
+  },
+  {
+    enunciado: 'A tangente se repete de quanto em quanto?',
+    opcoes: ['90°', '180°', '360°'],
+    correta: 1,
+    explicacao: 'θ e θ + 180° estão na mesma reta que passa pela origem, então têm a mesma tangente. O período é 180° (π).',
   },
 ]} />
 

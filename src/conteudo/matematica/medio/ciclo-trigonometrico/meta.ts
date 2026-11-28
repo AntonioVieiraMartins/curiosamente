@@ -13,6 +13,7 @@ const meta: MetaCapsula = {
   conexoes: ['trigonometria', 'funcao-quadratica', 'numeros-complexos'],
   videoUrl: null,
   fontes: [
+    { titulo: 'List of trigonometric identities, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/List_of_trigonometric_identities' },
     { titulo: 'Unit circle, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Unit_circle' },
     { titulo: 'Radian, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Radian' },
     { titulo: 'Sine and cosine, Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Sine_and_cosine' },

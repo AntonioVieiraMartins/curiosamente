@@ -18,6 +18,11 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'regra', frente: 'O que são batimentos?', verso: 'Quando dois sons de frequências parecidas se somam, o volume pulsa. Batimentos por segundo = diferença das frequências.' },
   { tipo: 'história', frente: 'O que Fourier descobriu sobre ondas?', verso: 'Em 1822 ele mostrou que sinais periódicos podem ser escritos como soma de senos e cossenos. É a base do áudio digital.' },
   { tipo: 'história', frente: 'De onde vem a palavra "radiano"?', verso: 'A ideia é de Roger Cotes (1714). O nome apareceu impresso em 1873, em questões de James Thomson.' },
+  { tipo: 'regra', frente: 'Qual é a relação fundamental da trigonometria?', verso: 'sen² θ + cos² θ = 1, para qualquer ângulo. É Pitágoras no ciclo de raio 1.' },
+  { tipo: 'definição', frente: 'O que é a tangente no ciclo?', verso: 'tg θ = sen θ ÷ cos θ: a altura onde a reta do ângulo corta o eixo das tangentes (x = 1). Não existe em 90° e 270°; período 180°.' },
+  { tipo: 'regra', frente: 'Fórmulas de sen(a + b) e cos(a + b)?', verso: 'sen(a + b) = sen a cos b + cos a sen b. cos(a + b) = cos a cos b − sen a sen b.' },
+  { tipo: 'regra', frente: 'Fórmulas do arco duplo?', verso: 'sen 2a = 2 sen a cos a. cos 2a = cos² a − sen² a = 1 − 2 sen² a = 2 cos² a − 1.' },
+  { tipo: 'conta', frente: 'Todas as soluções de sen x = 1/2?', verso: 'x = 30° + k·360° ou x = 150° + k·360°, com k inteiro.' },
 ]
 
 export default cartoes
