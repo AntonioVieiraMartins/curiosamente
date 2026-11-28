@@ -18,6 +18,11 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'conta', frente: '100 g de uma substância caem pela metade a cada 3 horas. Quanto resta em 9 h?', verso: '12,5 g: 100 · (1/2)³ = 100/8. Nunca chega a zero: sempre sobra a metade da metade.' },
   { tipo: 'história', frente: 'O que Verhulst propôs em 1845?', verso: 'O modelo de crescimento logístico: o crescimento desacelera ao encontrar limites (o exponencial puro não dura para sempre).' },
   { tipo: 'história', frente: 'Que lenda ilustra o poder da duplicação?', verso: 'A dos grãos de arroz no tabuleiro de xadrez: passa de um milhão de grãos já na casa 21.' },
+  { tipo: 'regra', frente: 'Como resolver uma equação exponencial como 4ˣ = 8?', verso: 'Escreva os dois lados na mesma base (2²ˣ = 2³) e iguale os expoentes: 2x = 3, x = 3/2.' },
+  { tipo: 'pegadinha', frente: 'Inequação exponencial com base entre 0 e 1: o que muda?', verso: 'O sinal da desigualdade se inverte, porque a função desce. (1/2)ˣ > (1/2)³ dá x < 3.' },
+  { tipo: 'regra', frente: 'Fórmula da meia-vida?', verso: 'x(t) = x₀ · (1/2)^(t ÷ T), onde T é a meia-vida e t ÷ T conta quantas metades se passaram.' },
+  { tipo: 'definição', frente: 'O que é o número e?', verso: 'e ≈ 2,71828, o limite de (1 + 1/n)ⁿ: o máximo que 100% de juros rende em um ano dividindo os juros em pedaços cada vez menores.' },
+  { tipo: 'definição', frente: 'Domínio, imagem e assíntota de f(x) = a · bˣ + k?', verso: 'Domínio: todos os reais. Assíntota: y = k. Para a > 0, a imagem são os números maiores que k.' },
 ]
 
 export default cartoes

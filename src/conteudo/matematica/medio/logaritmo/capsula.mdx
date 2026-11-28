@@ -4,6 +4,7 @@ import ProdutoViraSoma from '../../../../components/simulacoes/ProdutoViraSoma'
 import EscalaLinearOuLog from '../../../../components/simulacoes/EscalaLinearOuLog'
 import Decibeis from '../../../../components/simulacoes/Decibeis'
 import QuantoTempoParaChegar from '../../../../components/simulacoes/QuantoTempoParaChegar'
+import GraficoDoLogaritmo from '../../../../components/simulacoes/GraficoDoLogaritmo'
 
 {/* Fatos conferidos na Wikipedia em inglês (Logarithm), listada no meta.ts. As fórmulas de decibel (10 log) e de pH (menos log da concentração) e a regra "cada ponto da escala Richter é 10 vezes a amplitude" são conteúdo geral de ciências (a fonte só cita que as escalas existem); os valores de log₁₀ 2 e log₁₀ 3 foram conferidos por cálculo. */}
 
@@ -135,6 +136,37 @@ Veja como o logaritmo é o **espelho** da exponencial.
 
 <Etapa id="pratica">
 
+## A definição e as condições de existência
+
+O logaritmo de **x** na base **b** é o expoente que leva b até x:
+
+<Formula>
+  <Linha>log_b x = y  ⟺  bʸ = x</Linha>
+</Formula>
+
+Lê-se "logaritmo de x na base b". O número x se chama **logaritmando**. Para o logaritmo existir, três condições precisam valer ao mesmo tempo:
+
+- **x &gt; 0**: nenhuma potência de base positiva dá zero ou número negativo.
+- **b &gt; 0**: com base negativa, as potências pulam de sinal e não formam uma função contínua.
+- **b ≠ 1**: 1 elevado a qualquer coisa dá 1, então log₁ 5 não teria resposta, e log₁ 1 teria infinitas.
+
+Da definição saem duas "regras de desfazer", que mostram que logaritmo e exponencial são operações **inversas**:
+
+<Formula>
+  <Linha>log_b (bᵏ) = k  ·  b^(log_b x) = x</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Checando condições de existência">
+  <Passo>log₂(−8) **não existe**: 2 elevado a qualquer número dá positivo.</Passo>
+  <Passo>log₋₂ 4 **não existe** como logaritmo: a base precisa ser positiva.</Passo>
+  <Passo>Para log₃(x − 5) existir, é preciso x − 5 &gt; 0, ou seja, **x &gt; 5**.</Passo>
+  <Passo>Para log_(x−1) 7 existir, a base x − 1 precisa ser positiva e diferente de 1: **x &gt; 1 e x ≠ 2**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto vale 5 elevado a log₅ 17?" resposta="17" dica="Exponencial e logaritmo de mesma base se desfazem." resolucao="b^(log_b x) = x, então o resultado é 17." />
+
+<Exercicio enunciado="Para log(2x − 6) existir, x precisa ser maior que qual número?" resposta="3" dica="2x − 6 &gt; 0." resolucao="2x &gt; 6, então x &gt; 3." />
+
 ## Calculando logaritmos de cabeça
 
 Para achar **log_b x**, pergunte: **b elevado a quanto dá x?** Alguns logaritmos saem de cabeça:
@@ -187,6 +219,25 @@ A propriedade do **produto** é a que transformou a astronomia: **multiplicar vi
 
 <Exercicio enunciado="Quanto é log₂ de 2⁷? Use a propriedade da potência. (número)" resposta="7" dica="7 · log₂ 2 = 7 · 1." resolucao="7." />
 
+### Usando as propriedades com log 2 e log 3
+
+Com só dois valores, **log 2 ≈ 0,301** e **log 3 ≈ 0,477** (na base 10), dá para achar o logaritmo de muitos outros números. É só **decompor** o número em fatores e usar as propriedades.
+
+<ExemploResolvido titulo="Calculando log 6, log 5, log 12 e log √3">
+  <Passo>**log 6** = log(2 · 3) = log 2 + log 3 ≈ 0,301 + 0,477 = **0,778**.</Passo>
+  <Passo>**log 5** = log(10 ÷ 2) = log 10 − log 2 ≈ 1 − 0,301 = **0,699**.</Passo>
+  <Passo>**log 12** = log(2² · 3) = 2 · log 2 + log 3 ≈ 0,602 + 0,477 = **1,079**.</Passo>
+  <Passo>**log √3** = log(3^(1/2)) = (1/2) · log 3 ≈ **0,2385**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Usando log 2 ≈ 0,301 e log 3 ≈ 0,477, quanto vale log 18? (Três casas decimais.)" resposta="1,255" dica="18 = 2 · 3²." resolucao="log 2 + 2 · log 3 ≈ 0,301 + 0,954 = 1,255." />
+
+<Exercicio enunciado="Usando log 2 ≈ 0,301, quanto vale log 8? (Três casas decimais.)" resposta="0,903" dica="8 = 2³." resolucao="3 · 0,301 = 0,903." />
+
+<Exercicio enunciado="Usando log 2 ≈ 0,301 e log 3 ≈ 0,477, quanto vale log 1,5? (Três casas decimais.)" resposta="0,176" dica="1,5 = 3 ÷ 2." resolucao="log 3 − log 2 ≈ 0,477 − 0,301 = 0,176." />
+
+<Exercicio enunciado="Usando log 2 ≈ 0,301, quanto vale log 50? (Três casas decimais.)" resposta="1,699" dica="50 = 100 ÷ 2." resolucao="log 100 − log 2 ≈ 2 − 0,301 = 1,699." />
+
 <Brincando titulo="Produto vira soma: juntar filas de dobras">
 
 Um papel dobrado **3 vezes** fica com 8 camadas. Outro dobrado **4 vezes** fica com 16. Se você **empilhar** os dois, o total de camadas multiplica: 8 × 16 = 128, e isso equivale a um papel dobrado **3 + 4 = 7 vezes**.
@@ -236,6 +287,126 @@ Para trocar de base, existe uma fórmula: **log_b x = log_k x / log_k b**. Assim
 </ExemploResolvido>
 
 <Exercicio enunciado="Aproximadamente, quanto é log₂ 1.000 (arredonde para inteiro)? (número)" resposta="10" dica="2¹⁰ = 1.024." resolucao="Cerca de 10 (9,97)." />
+
+<Brincando titulo="Mudança de base: trocar a moeda de uma conta">
+
+Um preço em dólares pode ser escrito em reais: basta dividir pela cotação. A mudança de base faz o mesmo com logaritmos. A calculadora só "fala" base 10; para obter um log na base 2, você converte: log₂ x = log x ÷ log 2.
+
+O log 2 é a "cotação" entre as duas bases. Ele diz quantas "dobras" cabem em uma "multiplicação por 10": como log 2 ≈ 0,301, cada dobra vale cerca de 0,3 de um "fator 10".
+
+</Brincando>
+
+A mudança de base também resolve logaritmos em que as duas bases são potências de um mesmo número, sem calculadora:
+
+<ExemploResolvido titulo="log₄ 8 e log₉ 27">
+  <Passo>**log₄ 8** = log₂ 8 ÷ log₂ 4 = 3 ÷ 2 = **3/2**. Confira: 4^(3/2) = (√4)³ = 2³ = 8. ✓</Passo>
+  <Passo>**log₉ 27** = log₃ 27 ÷ log₃ 9 = 3 ÷ 2 = **3/2**.</Passo>
+  <Passo>Uma consequência curiosa: **log_a b = 1 ÷ log_b a**. Por exemplo, log₈ 2 = 1 ÷ log₂ 8 = **1/3**.</Passo>
+  <Passo>E com calculadora: log₃ 20 = log 20 ÷ log 3 ≈ 1,301 ÷ 0,477 ≈ **2,73**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto vale log₈ 32? Responda em fração." resposta="5/3" dica="Passe tudo para a base 2." resolucao="log₂ 32 ÷ log₂ 8 = 5 ÷ 3 = 5/3." />
+
+<Exercicio enunciado="Quanto vale log₂₇ 3? Responda em fração." resposta="1/3" dica="Use log_a b = 1 ÷ log_b a." resolucao="log₃ 27 = 3, então log₂₇ 3 = 1/3." />
+
+<Exercicio enunciado="Sabendo que log₂ 3 ≈ 1,585, quanto vale log₃ 2? (Duas casas decimais.)" resposta="0,63" dica="É o inverso." resolucao="1 ÷ 1,585 ≈ 0,63." />
+
+## A função logarítmica
+
+A função **f(x) = log_b x** é a <Termo cor="azul">inversa</Termo> da exponencial bˣ: uma desfaz o que a outra fez. Por isso os gráficos são **espelhos** em relação à reta y = x, como você viu na simulação. As características:
+
+- **Domínio:** só x &gt; 0. **Imagem:** todos os reais.
+- Passa sempre pelo ponto **(1, 0)**, porque log_b 1 = 0, e por **(b, 1)**, porque log_b b = 1.
+- Tem uma **assíntota vertical** em x = 0: perto do zero o gráfico despenca (ou dispara, se a base for menor que 1), sem nunca tocar o eixo y.
+- **Base maior que 1**: a função **cresce**, cada vez mais devagar. **Base entre 0 e 1**: a função **decresce**.
+
+<GraficoDoLogaritmo />
+
+Repare em como o log de base 10 cresce **devagar**: para subir de 1 para 2 é preciso ir de 10 a 100; para chegar a 3, até 1.000. É o contrário da exponencial: ela dispara, e o logaritmo se arrasta.
+
+<ExemploResolvido titulo="Domínio de funções logarítmicas">
+  <Passo>**f(x) = log₂(x − 3)**: x − 3 &gt; 0, então o domínio é **x &gt; 3**, e a assíntota é a reta x = 3.</Passo>
+  <Passo>**g(x) = log(5 − x)**: 5 − x &gt; 0, então **x &lt; 5**. O gráfico fica à esquerda da reta x = 5.</Passo>
+  <Passo>**h(x) = log(x²)**: x² &gt; 0 vale para todo x **exceto 0**.</Passo>
+  <Passo>Onde f corta o eixo x? Quando log₂(x − 3) = 0, ou seja, x − 3 = 1: **x = 4**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em que valor de x o gráfico de f(x) = log₃(x + 2) corta o eixo x?" resposta="-1" dica="O log vale 0 quando o logaritmando é 1." resolucao="x + 2 = 1, então x = −1." />
+
+<Exercicio enunciado="Quanto vale f(9) para f(x) = log₃ x?" resposta="2" dica="3 elevado a quanto dá 9?" resolucao="3² = 9, então f(9) = 2." />
+
+## Equações logarítmicas
+
+Numa <Termo cor="verde">equação logarítmica</Termo>, a incógnita está **dentro** do logaritmo. Há dois caminhos principais:
+
+1. **Pela definição:** log_b A = c vira A = bᶜ.
+2. **Logaritmos iguais, mesma base:** log_b A = log_b B vira A = B.
+
+E um cuidado que nunca pode faltar: **no final, confira as condições de existência**. Uma conta certa pode gerar um valor que deixa algum logaritmando negativo, e esse valor tem que ser descartado.
+
+<Brincando titulo="Equação logarítmica: desembrulhar o presente">
+
+Pense no logaritmo como um papel de presente em volta do x. Para chegar ao x, você desembrulha: log₂(x + 1) = 3 diz que "2 elevado a 3 dá o que está embrulhado". Então o embrulho é 2³ = 8, e x + 1 = 8.
+
+Mas, antes de comemorar, confira se o presente "cabia na caixa": o que está dentro do log precisa ser positivo. Se não for, era um presente que não podia existir, e a resposta vai para o lixo.
+
+</Brincando>
+
+<ExemploResolvido titulo="Pela definição">
+  <Passo>Resolva **log₂(x + 1) = 3**.</Passo>
+  <Passo>Pela definição: x + 1 = 2³ = 8, então **x = 7**.</Passo>
+  <Passo>Condição: x + 1 = 8 &gt; 0. ✓ A solução vale.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Juntando logaritmos e descartando um valor">
+  <Passo>Resolva **log x + log(x − 3) = 1** (base 10).</Passo>
+  <Passo>Pela propriedade do produto: log[x(x − 3)] = 1, então x(x − 3) = 10¹ = 10.</Passo>
+  <Passo>x² − 3x − 10 = 0 tem raízes **x = 5** e **x = −2**.</Passo>
+  <Passo>Condições: x &gt; 0 e x − 3 &gt; 0, ou seja, x &gt; 3. O −2 **não serve**. Solução: **x = 5**. Confira: log 5 + log 2 = log 10 = 1. ✓</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Mesma base dos dois lados">
+  <Passo>Resolva **log₃(2x − 1) = log₃(x + 4)**.</Passo>
+  <Passo>Mesma base: 2x − 1 = x + 4, então **x = 5**.</Passo>
+  <Passo>Condições: 2 · 5 − 1 = 9 &gt; 0 e 5 + 4 = 9 &gt; 0. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Resolva log₅(x − 2) = 2." resposta="27" dica="x − 2 = 5²." resolucao="x − 2 = 25, então x = 27 (e 27 − 2 = 25 &gt; 0)." />
+
+<Exercicio enunciado="Resolva log₂ x + log₂ 4 = 5." resposta="8" dica="log₂ 4 = 2." resolucao="log₂ x = 3, então x = 8." />
+
+<Exercicio enunciado="Resolva log₂(x + 3) + log₂(x − 3) = 4. Dê a solução válida." resposta="5" dica="(x + 3)(x − 3) = 16." resolucao="x² − 9 = 16, x² = 25, x = 5 ou x = −5. Só x = 5 deixa os dois logaritmandos positivos." />
+
+<Exercicio enunciado="Resolva log(3x) = log(x + 8)." resposta="4" dica="Mesma base: iguale os logaritmandos." resolucao="3x = x + 8, então x = 4 (12 &gt; 0 e 12 &gt; 0)." />
+
+### Equações exponenciais que precisam do logaritmo
+
+Quando os dois lados não podem ser escritos na mesma base, aplique o logaritmo **dos dois lados** e use a propriedade da potência para "descer" o expoente:
+
+<ExemploResolvido titulo="Resolvendo 3ˣ = 20">
+  <Passo>Aplique log dos dois lados: log 3ˣ = log 20.</Passo>
+  <Passo>Propriedade da potência: x · log 3 = log 20.</Passo>
+  <Passo>x = log 20 ÷ log 3 ≈ 1,301 ÷ 0,477 ≈ **2,73**.</Passo>
+  <Passo>Confira: 3² = 9 e 3³ = 27; o 20 está entre eles, e 2,73 também. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma população de bactérias triplica a cada hora. Em quantas horas ela fica 10 vezes maior? Use log 3 ≈ 0,477 e responda com duas casas decimais." resposta="2,10" dica="3ᵗ = 10, então t = 1 ÷ log 3." resolucao="t = log 10 ÷ log 3 = 1 ÷ 0,477 ≈ 2,10 horas." />
+
+## Inequações logarítmicas
+
+O raciocínio é o da exponencial, ao contrário:
+
+- **Base maior que 1:** a função sobe, então o sinal **se mantém**. log₂ x &gt; 3 dá x &gt; 8.
+- **Base entre 0 e 1:** a função desce, e o sinal **se inverte**.
+- E sempre: o logaritmando tem que ser **positivo**.
+
+<ExemploResolvido titulo="Duas inequações">
+  <Passo>**log₂ x &lt; 3**: x &lt; 2³ = 8. Somando a condição x &gt; 0: **0 &lt; x &lt; 8**.</Passo>
+  <Passo>**log_(1/2) x &gt; 2**: a base é menor que 1, o sinal vira: x &lt; (1/2)² = 1/4. Com a condição: **0 &lt; x &lt; 1/4**.</Passo>
+  <Passo>Confira o segundo com x = 1/8: log_(1/2)(1/8) = 3, que é maior que 2. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos números inteiros satisfazem log₂ x &lt; 3?" resposta="7" dica="0 &lt; x &lt; 8." resolucao="Os inteiros 1, 2, 3, 4, 5, 6 e 7: são 7." />
 
 ## Escalas logarítmicas
 
@@ -291,6 +462,21 @@ Parece só "dobrar o número", mas o som é **mil vezes** mais forte. É por iss
 O **pH**, medida de acidez, é o **menos logaritmo** da concentração de íons de hidrogênio: **pH = -log₁₀[H⁺]**. Cada unidade de pH muda a concentração por um fator de **10**: um líquido de pH 3 é 10 vezes mais ácido (em concentração de H⁺) que um de pH 4. Na **escala Richter**, de terremotos, cada ponto a mais corresponde a uma amplitude de onda **10 vezes** maior. (Tanto a fórmula do pH quanto esse fator da Richter são conteúdo geral de ciências.) O fio condutor é o mesmo: **logaritmo comprime** números gigantes numa faixa fácil de ler.
 </Aprofundar>
 
+### pH e terremotos, na prática
+
+No **pH**, quanto **menor** o número, **mais ácido**, e cada unidade é um fator de 10. Nos **terremotos**, a escala usada hoje pelos sismólogos é a de **magnitude de momento**, que segue a mesma ideia da Richter: cada ponto a mais corresponde a cerca de **32 vezes mais energia** liberada (e a 10 vezes mais amplitude de onda no sismógrafo).
+
+<ExemploResolvido titulo="Suco de limão e água">
+  <Passo>O suco de limão tem pH perto de **2**; a água pura, **7**.</Passo>
+  <Passo>A diferença é de 5 unidades de pH.</Passo>
+  <Passo>Cada unidade é um fator de 10: 10⁵ = **100.000**.</Passo>
+  <Passo>O limão tem cerca de 100 mil vezes mais íons H⁺ por litro que a água pura.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um líquido de pH 3 tem quantas vezes mais íons H⁺ que um de pH 5?" resposta="100" dica="Diferença de 2 unidades." resolucao="10² = 100 vezes." />
+
+<Exercicio enunciado="Um terremoto de magnitude 7 libera cerca de quantas vezes mais energia que um de magnitude 5? Use 32 por ponto e responda com o número inteiro." resposta="1024" dica="Dois pontos: 32 × 32." resolucao="32² = 1.024: cerca de mil vezes mais energia." />
+
 ## Logaritmo e computação
 
 A **computação** está entre as áreas em que logaritmos aparecem, como na análise de **busca binária** e de algoritmos de **ordenação**. Na **busca binária**, você abre uma lista ordenada no meio e descarta metade a cada passo. Com 1.000.000 de itens, bastam **log₂ 1.000.000 ≈ 20** passos. Com 1 bilhão, apenas cerca de 30. O logaritmo explica por que algoritmos que "dividem ao meio" são tão rápidos.
@@ -344,6 +530,15 @@ Isso responde perguntas como "em quanto tempo meu dinheiro chega a tal valor?": 
 <Aprofundar titulo="O logaritmo natural e o número e">
 O número **e** ≈ 2,71828 aparece quando o crescimento é **contínuo**: o valor cresce a cada instante, não só no fim de cada período. **Euler** ligou o logaritmo natural (ln) à função exponencial no século 18 e introduziu a letra e. O ln é o logaritmo na base e; ele tem propriedades especiais no **cálculo**: a "taxa de variação" de ln x é 1/x. Por isso, ln é o logaritmo preferido em matemática avançada e física, mesmo que, no dia a dia, o log₁₀ seja o mais intuitivo.
 </Aprofundar>
+
+## Erros comuns
+
+- **log(x + y) = log x + log y?** Não. A propriedade é do **produto**: log(x · y) = log x + log y. Não existe regra para o log de uma soma.
+- **log x ÷ log y = log(x ÷ y)?** Também não. log(x ÷ y) = log x − log y. A divisão de logs é a **mudança de base**: log x ÷ log y = log_y x.
+- **(log x)² = 2 log x?** Não. 2 log x = log(x²); o quadrado de log x é outra coisa.
+- **Esquecer as condições de existência.** Em equações, confira sempre se os logaritmandos ficam positivos e descarte o que não ficar.
+- **Logaritmo de número negativo ou de zero.** Não existe (nos números reais).
+- **Esquecer de inverter o sinal** numa inequação com base entre 0 e 1.
 
 </Etapa>
 
@@ -421,6 +616,30 @@ O número **e** ≈ 2,71828 aparece quando o crescimento é **contínuo**: o val
     opcoes: ['7', '70', '10'],
     correta: 0,
     explicacao: '70 ÷ 10 = 7. O logaritmo dá 7,3.',
+  },
+  {
+    enunciado: 'Qual a solução de log x + log(x − 3) = 1?',
+    opcoes: ['x = 5 e x = −2', 'só x = 5', 'só x = −2'],
+    correta: 1,
+    explicacao: 'x(x − 3) = 10 dá 5 e −2, mas −2 deixa os logaritmandos negativos. Só x = 5 vale.',
+  },
+  {
+    enunciado: 'Quanto vale log₄ 8?',
+    opcoes: ['2', '3/2', '1/2'],
+    correta: 1,
+    explicacao: 'Na base 2: log₂ 8 ÷ log₂ 4 = 3 ÷ 2 = 3/2. Confira: 4^(3/2) = 8.',
+  },
+  {
+    enunciado: 'Qual é o domínio de f(x) = log₂(x − 4)?',
+    opcoes: ['x > 0', 'x > 4', 'x ≥ 4'],
+    correta: 1,
+    explicacao: 'O logaritmando precisa ser positivo: x − 4 > 0, então x > 4 (o 4 não entra).',
+  },
+  {
+    enunciado: 'Qual destas igualdades é VERDADEIRA?',
+    opcoes: ['log(x + y) = log x + log y', 'log(x · y) = log x + log y', 'log x · log y = log(x + y)'],
+    correta: 1,
+    explicacao: 'O log transforma produto em soma. Não existe regra para o log de uma soma.',
   },
 ]} />
 

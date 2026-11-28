@@ -4,6 +4,7 @@ import FatorExponencial from '../../../../components/simulacoes/FatorExponencial
 import TempoParaDobrar from '../../../../components/simulacoes/TempoParaDobrar'
 import LendaDoXadrez from '../../../../components/simulacoes/LendaDoXadrez'
 import NenufarNoLago from '../../../../components/simulacoes/NenufarNoLago'
+import NumeroEDosJuros from '../../../../components/simulacoes/NumeroEDosJuros'
 
 {/* Fatos conferidos na Wikipedia em inglês (Exponential growth), listada no meta.ts. A distância média à Lua (cerca de 384.400 km) é um dado geral conhecido, não da fonte. A dobra de uma folha de papel é uma conta ideal; na prática, a folha não pode ser dobrada tantas vezes, e isso é dito no texto. Valores de juros e populações são exemplos conferidos por cálculo. */}
 
@@ -309,6 +310,150 @@ Quando **0 < b < 1**, o valor **decai**. Se uma substância perde **metade** a c
 
 <Exercicio enunciado="Se 2ˣ = 32, qual é x? (número)" resposta="5" dica="Quantas vezes dobrar 1 para chegar a 32?" resolucao="x = 5, porque 2⁵ = 32. (Achar o expoente é o trabalho do logaritmo, na próxima cápsula.)" />
 
+### A meia-vida
+
+Quando algo cai pela metade sempre no mesmo intervalo de tempo, esse intervalo se chama <Termo cor="coral">meia-vida</Termo> (T). A fórmula fica:
+
+<Formula>
+  <Linha>x(t) = x₀ · (1/2)^(t ÷ T)</Linha>
+</Formula>
+
+O expoente t ÷ T conta **quantas meias-vidas** se passaram. Depois de 1 meia-vida sobra metade; depois de 2, um quarto; depois de 3, um oitavo.
+
+<ExemploResolvido titulo="Carbono-14 e a idade de um fóssil">
+  <Passo>O carbono-14 tem meia-vida de cerca de **5.730 anos**. Um ser vivo mantém uma quantidade constante dele; quando morre, ela começa a cair.</Passo>
+  <Passo>Um osso tem **1/4** do carbono-14 que tinha em vida. 1/4 = (1/2)², então passaram **2 meias-vidas**.</Passo>
+  <Passo>Idade: 2 × 5.730 = **11.460 anos**, aproximadamente.</Passo>
+  <Passo>Se tivesse 1/8, seriam 3 meias-vidas: cerca de 17.190 anos. É assim que funciona a **datação por carbono-14**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um remédio tem meia-vida de 6 horas no corpo. De 400 mg, quantos miligramas restam depois de 18 horas?" resposta="50" dica="18 ÷ 6 = 3 meias-vidas." resolucao="400 · (1/2)³ = 400 ÷ 8 = 50 mg." />
+
+<Exercicio enunciado="Um material radioativo tem meia-vida de 10 anos. Em quantos anos 80 g viram 5 g?" resposta="40" dica="80 → 40 → 20 → 10 → 5." resolucao="São 4 meias-vidas (80/5 = 16 = 2⁴): 4 × 10 = 40 anos." />
+
+## Equações exponenciais
+
+Uma <Termo cor="azul">equação exponencial</Termo> tem a incógnita **no expoente**, como 2ˣ = 32. O truque principal é escrever os dois lados como **potências da mesma base**. Quando as bases são iguais, os expoentes também têm que ser:
+
+<Formula>
+  <Linha>bᵐ = bⁿ → m = n (com b &gt; 0 e b ≠ 1)</Linha>
+</Formula>
+
+Isso funciona porque a função exponencial **nunca repete valor**: ela só sobe (ou só desce). Se dois resultados são iguais, os expoentes são iguais.
+
+<Brincando titulo="Equação exponencial: o mesmo idioma dos dois lados">
+
+Imagine duas pessoas discutindo preço, uma em reais e a outra em dólares. Para saber quem tem razão, primeiro você converte tudo para **a mesma moeda**.
+
+Na equação 4ˣ = 8, os dois lados "falam moedas diferentes" (4 e 8). Mas ambos podem ser escritos na moeda 2: 4 = 2² e 8 = 2³. Agora a equação diz (2²)ˣ = 2³, ou seja, 2²ˣ = 2³. Mesma moeda, basta comparar os expoentes: 2x = 3.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quatro equações, um só método">
+  <Passo>**3ˣ⁺¹ = 81**: 81 = 3⁴. Então x + 1 = 4 e **x = 3**.</Passo>
+  <Passo>**4ˣ = 8**: 4 = 2² e 8 = 2³. Fica 2²ˣ = 2³, então 2x = 3 e **x = 3/2**.</Passo>
+  <Passo>**9ˣ = 1/27**: 9 = 3² e 1/27 = 3⁻³. Fica 3²ˣ = 3⁻³, então **x = −3/2**.</Passo>
+  <Passo>**2ˣ = √8**: √8 = 8^(1/2) = (2³)^(1/2) = 2^(3/2). Então **x = 3/2**.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Quando aparece uma equação do 2º grau escondida">
+  <Passo>Resolva **4ˣ − 6 · 2ˣ + 8 = 0**. Repare que 4ˣ = (2ˣ)².</Passo>
+  <Passo>Chame 2ˣ de **y**: fica y² − 6y + 8 = 0, que tem raízes **y = 2** e **y = 4**.</Passo>
+  <Passo>Volte para x: 2ˣ = 2 dá **x = 1**; 2ˣ = 4 dá **x = 2**.</Passo>
+  <Passo>Se uma das raízes em y fosse negativa, ela seria descartada: 2ˣ nunca é negativo.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Resolva 5ˣ = 125." resposta="3" dica="125 = 5³." resolucao="5ˣ = 5³, então x = 3." />
+
+<Exercicio enunciado="Resolva 2ˣ⁻³ = 16." resposta="7" dica="16 = 2⁴." resolucao="x − 3 = 4, então x = 7." />
+
+<Exercicio enunciado="Resolva 8ˣ = 4. Responda em fração." resposta="2/3" dica="Escreva tudo na base 2." resolucao="2³ˣ = 2², então 3x = 2 e x = 2/3." />
+
+<Exercicio enunciado="Resolva (1/2)ˣ = 8." resposta="-3" dica="1/2 = 2⁻¹." resolucao="2⁻ˣ = 2³, então −x = 3 e x = −3." />
+
+<Exercicio enunciado="Resolva 9ˣ − 10 · 3ˣ + 9 = 0. Qual é a MAIOR solução?" resposta="2" dica="Chame 3ˣ de y: y² − 10y + 9 = 0." resolucao="y = 1 ou y = 9. 3ˣ = 1 dá x = 0; 3ˣ = 9 dá x = 2. A maior é 2." />
+
+E quando não dá para igualar as bases, como em **2ˣ = 10**? Não existe potência inteira de 2 que dê 10. A resposta existe (fica entre 3 e 4, porque 2³ = 8 e 2⁴ = 16), mas para achá-la é preciso o **logaritmo**: x = log₂ 10 ≈ 3,32. É o assunto da próxima cápsula.
+
+## Inequações exponenciais
+
+Numa inequação como 2ˣ &gt; 8, o método é o mesmo: igualar as bases e comparar os expoentes. Só há um cuidado, que depende do fator:
+
+- Se **b &gt; 1**, a função **sobe**: o sinal da desigualdade **se mantém**. 2ˣ &gt; 2³ dá x &gt; 3.
+- Se **0 &lt; b &lt; 1**, a função **desce**: o sinal **se inverte**. (1/2)ˣ &gt; (1/2)³ dá x &lt; 3.
+
+<ExemploResolvido titulo="Duas inequações">
+  <Passo>**3ˣ &lt; 27**: 27 = 3³, e a base 3 é maior que 1. Então **x &lt; 3**.</Passo>
+  <Passo>**(1/3)ˣ ≥ 1/9**: 1/9 = (1/3)². A base é menor que 1, então o sinal vira: **x ≤ 2**.</Passo>
+  <Passo>Confira o segundo com x = 3: (1/3)³ = 1/27, que é **menor** que 1/9. Por isso x = 3 não serve, e o sinal tinha mesmo que virar.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o menor número inteiro x que satisfaz 2ˣ &gt; 100?" resposta="7" dica="2⁶ = 64 e 2⁷ = 128." resolucao="2⁶ = 64 não passa de 100; 2⁷ = 128 passa. O menor inteiro é 7." />
+
+<Exercicio enunciado="Qual o maior inteiro x que satisfaz (1/2)ˣ ≥ 1/32?" resposta="5" dica="1/32 = (1/2)⁵; a base é menor que 1." resolucao="O sinal se inverte: x ≤ 5. O maior inteiro é 5." />
+
+## Mexendo no gráfico
+
+A forma geral mais usada é **f(x) = a · bˣ + k**. Cada número tem um papel:
+
+- **a** estica o gráfico (e passa a ser o valor em x = 0, junto com k): f(0) = a + k.
+- **b** decide se sobe (b &gt; 1) ou desce (0 &lt; b &lt; 1).
+- **k** sobe ou desce o gráfico inteiro. A reta **y = k** é a <Termo cor="amarelo">assíntota</Termo>: o gráfico chega cada vez mais perto dela, sem nunca tocá-la.
+
+Para a função básica bˣ, o **domínio** são todos os reais (qualquer x serve) e a **imagem** são os reais **positivos**: bˣ nunca dá zero nem negativo.
+
+<ExemploResolvido titulo="Um café esfriando">
+  <Passo>Um café a 90 °C esfria numa sala a 20 °C. Um modelo simples é T(t) = 20 + 70 · (0,9)ᵗ, com t em minutos.</Passo>
+  <Passo>t = 0: T = 20 + 70 = **90 °C**. É o a + k.</Passo>
+  <Passo>t = 10: 0,9¹⁰ ≈ 0,349, então T ≈ 20 + 24,4 = **44,4 °C**.</Passo>
+  <Passo>Com o tempo, (0,9)ᵗ vai a zero e T se aproxima de **20 °C**, a temperatura da sala. A assíntota é y = 20: o café nunca fica mais frio que a sala.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a assíntota horizontal de f(x) = 3 · 2ˣ − 5? Responda com o valor de y." resposta="-5" dica="É o k." resolucao="Quando x fica muito negativo, 3 · 2ˣ vai a 0 e f(x) se aproxima de −5." />
+
+<Exercicio enunciado="Quanto vale f(0) para f(x) = 3 · 2ˣ − 5?" resposta="-2" dica="2⁰ = 1." resolucao="3 · 1 − 5 = −2." />
+
+## O número e
+
+Existe uma base especial, tão importante quanto o π: o número <Termo cor="verde">e</Termo> ≈ 2,71828. Ele nasce de uma pergunta sobre juros, estudada por Jacob Bernoulli no fim do século 17.
+
+Um banco paga **100% ao ano**. Em um ano, R$ 1 vira R$ 2. E se ele pagar **50% a cada semestre**? R$ 1 vira 1,5 e depois 1,5 × 1,5 = **R$ 2,25**. E 25% a cada trimestre? Rende ainda mais. Até onde isso vai?
+
+<NumeroEDosJuros />
+
+O valor sobe, mas cada vez menos, e encosta num limite: **e = 2,718281828...** É um número irracional, como o π. O nome "e" foi dado por Leonhard Euler, no século 18.
+
+<Brincando titulo="O número e: o banco que paga em pedacinhos">
+
+Pense num banco que divide os juros em pedaços cada vez menores. No começo, dividir ajuda muito: o juro de um pedaço já começa a render juro no pedaço seguinte. Mas, a partir de um ponto, cada divisão extra rende só um tiquinho a mais.
+
+Pagando a cada segundo, ou a cada milésimo de segundo, o R$ 1 nunca passa de cerca de R$ 2,72. Esse "teto" é o número e: o máximo que 100% de juros consegue render num ano, por mais que os juros sejam divididos.
+
+</Brincando>
+
+A função **f(x) = eˣ** é chamada de *exponencial natural*. Ela aparece sempre que algo cresce ou decai **a cada instante** na proporção do que já tem: bactérias, radioatividade, resfriamento, juros contínuos. Por isso ela é a exponencial preferida de físicos, biólogos e economistas.
+
+<Exercicio enunciado="R$ 1 a 100% ao ano, com juros pagos a cada semestre (50% cada vez). Quanto você tem no fim do ano, em reais?" resposta="2,25" dica="1,5 × 1,5." resolucao="1 × 1,5 × 1,5 = 2,25." />
+
+<Exercicio enunciado="Arredondando, qual o valor do número e com duas casas decimais?" resposta="2,72" dica="e = 2,71828..." resolucao="2,71828... arredonda para 2,72." />
+
+<Aprofundar titulo="Por que (1 + 1/n)ⁿ não passa de e">
+
+Pelo binômio de Newton, (1 + 1/n)ⁿ = 1 + 1 + (1 − 1/n)/2! + (1 − 1/n)(1 − 2/n)/3! + ... Quando n cresce, cada parêntese se aproxima de 1, e a soma se aproxima de 1 + 1 + 1/2! + 1/3! + 1/4! + ...
+
+Essa soma converge rápido: 1 + 1 + 0,5 + 0,1667 + 0,0417 + 0,0083 + ... ≈ 2,718. É uma das definições do número e. Como os parênteses são sempre menores que 1, (1 + 1/n)ⁿ fica sempre **abaixo** dessa soma.
+
+</Aprofundar>
+
+## Erros comuns
+
+- **Confundir 2ˣ com x².** Na exponencial, o x está no expoente; na quadrática, está na base. 2¹⁰ = 1.024, mas 10² = 100.
+- **Achar que crescer 10% por ano por 3 anos dá 30%.** Dá 1,1³ ≈ 1,331: 33,1%.
+- **Esquecer de inverter o sinal** quando a base é menor que 1 numa inequação.
+- **Aceitar 2ˣ = −4.** Nenhuma potência de base positiva dá número negativo: essa equação não tem solução.
+- **Somar expoentes de bases diferentes.** 2³ · 3² não é 6⁵: só se somam expoentes quando a base é a mesma.
+- **Achar que o exponencial é sempre rápido.** No começo ele pode ser mais lento que o linear; o perigo é que ele acelera.
+
 </Etapa>
 
 <Etapa id="desafio">
@@ -385,6 +530,30 @@ Quando **0 < b < 1**, o valor **decai**. Se uma substância perde **metade** a c
     opcoes: ['14', '100', '1.000'],
     correta: 0,
     explicacao: '2¹⁴ camadas de 0,1 mm dão cerca de 1,6 m.',
+  },
+  {
+    enunciado: 'Qual a solução de 4ˣ = 32?',
+    opcoes: ['x = 8', 'x = 5/2', 'x = 3'],
+    correta: 1,
+    explicacao: 'Na base 2: 2²ˣ = 2⁵, então 2x = 5 e x = 5/2.',
+  },
+  {
+    enunciado: 'Resolvendo (1/2)ˣ < 1/8, qual é a resposta?',
+    opcoes: ['x < 3', 'x > 3', 'x = 3'],
+    correta: 1,
+    explicacao: '1/8 = (1/2)³. Como a base é menor que 1, o sinal se inverte: x > 3.',
+  },
+  {
+    enunciado: 'Um isótopo tem meia-vida de 8 dias. De 64 g, quanto resta depois de 24 dias?',
+    opcoes: ['8 g', '16 g', '21 g'],
+    correta: 0,
+    explicacao: '24 ÷ 8 = 3 meias-vidas: 64 → 32 → 16 → 8 g.',
+  },
+  {
+    enunciado: 'Dividindo os juros de 100% ao ano em pedaços cada vez menores, R$ 1 vira no máximo cerca de:',
+    opcoes: ['R$ 2,00', 'R$ 2,72', 'uma quantia sem limite'],
+    correta: 1,
+    explicacao: '(1 + 1/n)ⁿ se aproxima do número e ≈ 2,718 e nunca passa dele.',
   },
 ]} />
 

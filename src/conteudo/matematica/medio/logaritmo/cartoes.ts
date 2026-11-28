@@ -18,6 +18,11 @@ const cartoes: CartaoPronto[] = [
   { tipo: 'por quê', frente: 'Quando se usa logaritmo para resolver uma equação?', verso: 'Quando a incógnita está no expoente. O logaritmo "desfaz" a exponencial e traz o expoente para baixo.' },
   { tipo: 'história', frente: 'Quem publicou os logaritmos e quando? E quem fez a tabela de base 10?', verso: 'John Napier, em 1614, para simplificar cálculos. Henry Briggs compilou a primeira tabela de logaritmos comuns (base 10) em 1617.' },
   { tipo: 'história', frente: 'Qual foi o papel de Euler nos logaritmos?', verso: 'No século 18, ligou os logaritmos à função exponencial e introduziu a letra e (base do logaritmo natural).' },
+  { tipo: 'regra', frente: 'Condições de existência de log_b x?', verso: 'x > 0, b > 0 e b ≠ 1.' },
+  { tipo: 'regra', frente: 'Como resolver uma equação logarítmica?', verso: 'Pela definição (log_b A = c vira A = bᶜ) ou igualando logaritmandos de mesma base. No fim, descarte valores que deixem algum logaritmando ≤ 0.' },
+  { tipo: 'definição', frente: 'Domínio, imagem e ponto fixo de f(x) = log_b x?', verso: 'Domínio: x > 0. Imagem: todos os reais. Passa por (1, 0) e tem assíntota vertical em x = 0.' },
+  { tipo: 'pegadinha', frente: 'log(x + y) = log x + log y?', verso: 'Não! A regra é do produto: log(x · y) = log x + log y. Para soma não há regra.' },
+  { tipo: 'conta', frente: 'Quanto vale log₄ 8?', verso: 'log₂ 8 ÷ log₂ 4 = 3/2.' },
 ]
 
 export default cartoes

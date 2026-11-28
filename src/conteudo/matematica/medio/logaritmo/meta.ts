@@ -13,6 +13,7 @@ const meta: MetaCapsula = {
   conexoes: ['exponencial', 'progressoes', 'binario'],
   videoUrl: null,
   fontes: [
+    { titulo: 'Moment magnitude scale (magnitude de momento), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Moment_magnitude_scale' },
     { titulo: 'Logarithm (definição, propriedades, bases 10, e e 2, Napier 1614, Briggs 1617, Euler, régua de cálculo, escalas e aplicações), Wikipedia em inglês', url: 'https://en.wikipedia.org/wiki/Logarithm' },
   ],
 }
