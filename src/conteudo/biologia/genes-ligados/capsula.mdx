@@ -1,0 +1,427 @@
+import GametasLigados from '../../../components/simulacoes/GametasLigados'
+import MontaOMapa from '../../../components/simulacoes/MontaOMapa'
+import CrossingOver from '../../../components/simulacoes/CrossingOver'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+import CisETransCromossomos from '../../../components/figuras/CisETransCromossomos'
+import QuiasmaNaMeiose from '../../../components/figuras/QuiasmaNaMeiose'
+import MapaDeSturtevant from '../../../components/figuras/MapaDeSturtevant'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Genetic linkage, Thomas Hunt Morgan, Alfred Sturtevant, Chromosomal crossover, Centimorgan, Gene mapping, Barbara McClintock, Huntingtin). Posições do mapa de Sturtevant: 0; 1,0; 30,7; 33,7; 57,6. As contas de gametas foram conferidas pela regra parentais (100 − d)/2 e recombinantes d/2. */}
+
+<Etapa id="gancho">
+
+Mendel tinha sete características de ervilha, e todas se comportavam como se cada uma vivesse num mundo próprio: a cor da semente não tinha nada a ver com a forma, nem com a altura da planta. Foi essa **independência** que virou a segunda lei dele.
+
+Só que uma ervilha tem **sete** pares de cromossomos, e uma pessoa tem **vinte e três**, com uns **vinte mil** genes. Não cabe um gene por cromossomo. Muitos genes moram **no mesmo** cromossomo, como vizinhos de rua.
+
+<Palpite
+  chave="inicial"
+  pergunta="Dois genes estão no mesmo cromossomo, bem pertinho um do outro. Na hora de formar os gametas, o que você acha que acontece?"
+  opcoes={['Eles se separam ao acaso, como Mendel disse', 'Eles quase sempre vão juntos para o mesmo gameta', 'Eles nunca chegam aos gametas']}
+/>
+
+Nesta cápsula você vai ver os **genes ligados**, o **crossing-over** que às vezes os separa, como calcular os gametas de um di-híbrido com genes ligados, e como um estudante de 19 anos desenhou, numa noite, o primeiro **mapa genético** da história.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A história dos genes ligados se passa quase toda numa sala apertada da Universidade Columbia, em Nova York, cheia de garrafas de leite com moscas.
+
+<LinhaDoTempo marcos={[
+  { ano: '1905', texto: 'Bateson, Saunders e Punnett notam que, na ervilha-de-cheiro, a cor da flor e a forma do pólen tendem a ir juntas.' },
+  { ano: '1909', texto: 'O belga Frans Janssens vê os cromossomos homólogos cruzados na meiose, formando um X: o quiasma.' },
+  { ano: '1910', texto: 'Thomas Hunt Morgan encontra a mosca de olhos brancos.' },
+  { ano: '1911', texto: 'Morgan propõe que genes no mesmo cromossomo ficam ligados e que o cruzamento dos cromossomos às vezes os separa.' },
+  { ano: '1913', texto: 'Alfred Sturtevant, aluno de Morgan, publica o primeiro mapa genético, com seis genes do cromossomo X.' },
+  { ano: '1931', texto: 'Harriet Creighton e Barbara McClintock mostram, no milho, que o crossing-over é uma troca de verdade de pedaços de cromossomos.' },
+  { ano: '1933', texto: 'Morgan recebe o Nobel de Fisiologia ou Medicina.' },
+]} />
+
+## A sala das moscas
+
+**Thomas Hunt Morgan** desconfiava de Mendel. Para testar, escolheu um bicho barato e rápido: a **mosca-da-fruta** (*Drosophila*), que se reproduz em duas semanas e cabe aos milhares numa garrafa com banana amassada. Seu laboratório ganhou o apelido de **sala das moscas**.
+
+Em 1910, entre milhares de moscas de olhos vermelhos, apareceu um macho de olhos **brancos**. Morgan cruzou, contou, recontou, e viu que a cor dos olhos acompanhava o **sexo**: o gene estava no cromossomo X. Depois vieram outras mutações no X, como asas miniatura e corpo amarelo. E elas tinham uma mania: tendiam a ser herdadas **juntas**.
+
+## Cromossomos que se abraçam
+
+Morgan lembrou de um desenho do belga **Frans Janssens**, de 1909: na meiose, os cromossomos homólogos se enrolam e formam um **X**, o **quiasma**. Morgan propôs que, nesse abraço, os homólogos **trocam pedaços**. Genes vizinhos quase nunca são separados pela troca. Genes **distantes** no mesmo cromossomo são separados mais vezes.
+
+## Um mapa numa noite
+
+Um dos alunos de Morgan, **Alfred Sturtevant**, de 19 anos, ouviu essa ideia e teve um estalo: se a chance de separar dois genes depende da **distância** entre eles, então dá para usar as porcentagens como **régua**. Segundo ele mesmo contou, foi para casa, deixou de lado a lição de casa e passou a maior parte da noite fazendo contas. De manhã tinha o **primeiro mapa genético** da história, com os genes do X da mosca **em fila**, cada um no seu lugar. Publicou em 1913.
+
+## A prova no milho
+
+Faltava provar que a troca era **física**. Em 1931, **Harriet Creighton** e **Barbara McClintock** usaram um milho com um cromossomo que tinha uma "marca" visível ao microscópio numa ponta. Viram que, sempre que os genes trocavam de combinação, a marca do cromossomo **também** trocava. Os pedaços passavam de verdade de um homólogo para o outro. McClintock ganharia o Nobel em 1983, por outra descoberta, os genes que "pulam" no cromossomo.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Vizinhos viajam juntos
+
+Na meiose, cada gameta leva **um cromossomo de cada par**. Se os genes A e B estão em cromossomos **diferentes**, cada par é sorteado por conta própria, e os quatro gametas (AB, Ab, aB, ab) saem com a mesma chance. Essa é a segunda lei de Mendel.
+
+Mas se A e B estão no **mesmo** cromossomo, o cromossomo inteiro vai para o gameta, **com os dois genes**. Eles viajam juntos. Dizemos que estão **ligados** (em inglês, *linkage*).
+
+<Brincando titulo="Genes ligados: passageiros do mesmo ônibus">
+
+Pense em cada cromossomo como um **ônibus** e cada gene como um **passageiro**. Se dois amigos estão em ônibus diferentes, cada um chega onde o seu ônibus for: o destino de um não tem nada a ver com o do outro. Mas se estão sentados no **mesmo ônibus**, chegam juntos ao mesmo lugar. Para eles se separarem, alguém tem que trocar de ônibus no caminho.
+
+</Brincando>
+
+## 2. A troca no meio do caminho
+
+Na **prófase I** da meiose, os homólogos ficam colados e podem **trocar pedaços**. Isso é o **crossing-over** (ou **permutação**). Depois da troca, um cromossomo que era AB pode virar **Ab**, e o homólogo ab pode virar **aB**. Os gametas com essas combinações novas são os **recombinantes**. Os que guardam a combinação antiga são os **parentais**.
+
+## 3. Mais longe, mais troca
+
+A troca pode acontecer em qualquer ponto do cromossomo. Se A e B estão **colados**, quase nunca um corte cai entre eles. Se estão **longe**, o corte cai entre os dois muitas vezes. Por isso a **porcentagem de recombinantes** funciona como uma **régua**: quanto maior, mais distantes os genes.
+
+<Brincando titulo="Distância e recombinação: o barbante cortado ao acaso">
+
+Estique um barbante e faça duas marcas nele. Agora feche os olhos e corte o barbante num ponto qualquer. Se as marcas estão a **um dedo** uma da outra, quase sempre elas ficam no mesmo pedaço. Se estão nas **duas pontas**, quase todo corte as separa. Repita mil vezes e conte quantas vezes as marcas se separaram: essa porcentagem diz a distância entre elas, mesmo sem você ver o barbante.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Um di-híbrido AB/ab tem os dois genes ligados, a 20 unidades de mapa um do outro. Que porcentagem dos gametas dele é Ab?"
+  opcoes={['25%, como em Mendel', '20%', '10%']}
+  correta={2}
+  explicacao="A distância de 20 unidades quer dizer que 20% dos gametas são recombinantes. Os recombinantes são dois, Ab e aB, e dividem esses 20%: 10% cada. Os parentais, AB e ab, ficam com 40% cada."
+>
+
+Escolha onde ficam os genes e mude a distância. Depois faça um cruzamento-teste com mil filhotes:
+
+<GametasLigados />
+
+Agora veja a troca acontecendo entre dois cromossomos homólogos:
+
+<CrossingOver />
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Eles se separam ao acaso, como Mendel disse', 'Eles quase sempre vão juntos para o mesmo gameta', 'Eles nunca chegam aos gametas']}
+  correta={1}
+  seAcertou="Isso mesmo. Genes vizinhos no mesmo cromossomo quase sempre vão juntos. Só um crossing-over entre eles os separa, e isso é raro quando estão pertinho."
+  seErrou="O certo é que eles quase sempre vão juntos. O cromossomo inteiro vai para o gameta, com os dois genes. Só um crossing-over entre eles os separa."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Independentes ou ligados
+
+Comece separando os dois casos, pensando num di-híbrido **AaBb**:
+
+- **Genes independentes** (em cromossomos diferentes): quatro gametas, **25% cada** (AB, Ab, aB e ab). No cruzamento-teste, quatro classes de filhos na proporção **1 : 1 : 1 : 1**.
+- **Genes ligados** (no mesmo cromossomo): os gametas **parentais** saem **mais** que 25% cada, e os **recombinantes**, **menos**. No cruzamento-teste, duas classes grandes e duas pequenas.
+
+Todos os genes de um mesmo cromossomo formam um **grupo de ligação**. Uma espécie tem tantos grupos de ligação quanto pares de cromossomos: **4** na mosca-da-fruta, **7** na ervilha e **23** na espécie humana (o X e o Y são contados como um par).
+
+<Exercicio enunciado="Um di-híbrido AaBb tem os genes em cromossomos diferentes. Que porcentagem dos gametas é ab?" resposta="25" dica="Os quatro gametas saem com a mesma chance." resolucao="Com segregação independente, AB, Ab, aB e ab saem com 25% cada." />
+
+<Exercicio enunciado="Uma espécie tem 2n = 8 cromossomos. Quantos grupos de ligação ela tem?" resposta="4" dica="Um grupo por par de homólogos." resolucao="2n = 8 dá 4 pares, então 4 grupos de ligação." />
+
+## Cis e trans: como os alelos estão arrumados
+
+Num di-híbrido com genes ligados, importa **quem está com quem**. Há dois arranjos possíveis:
+
+- **Cis** (ou **atração**): os dois dominantes num cromossomo e os dois recessivos no outro. Escreve-se **AB/ab**.
+- **Trans** (ou **repulsão**): um dominante e um recessivo em cada cromossomo. Escreve-se **Ab/aB**.
+
+<Figura legenda="Os dois arranjos de um di-híbrido com genes ligados. A barra separa um homólogo do outro.">
+  <CisETransCromossomos />
+</Figura>
+
+O genótipo é o mesmo (AaBb), mas os **gametas parentais** mudam: em cis, são **AB e ab**; em trans, são **Ab e aB**.
+
+<Brincando titulo="Cis e trans: dois casais de dança">
+
+Imagine dois casais numa festa. No arranjo **cis**, os dois mais altos dançam juntos e os dois mais baixos também. No **trans**, cada alto dança com um baixo. Ninguém entrou nem saiu da festa (o genótipo é o mesmo), só mudaram os pares. Quando a música para e cada par vai embora junto, os pares que saem são diferentes. Só se alguém **trocar de par** no meio da música (o crossing-over) aparece uma combinação nova.
+
+</Brincando>
+
+<Exercicio enunciado="Um di-híbrido Ab/aB tem ligação completa (sem crossing-over). Que porcentagem dos gametas dele é AB?" resposta="0" dica="Sem troca, só saem os cromossomos como estão." resolucao="Os gametas são Ab e aB, 50% cada. AB só sairia com crossing-over: 0%." />
+
+## O crossing-over
+
+O crossing-over acontece na **prófase I** da meiose, quando os cromossomos homólogos, já duplicados, ficam lado a lado. Duas **cromátides não irmãs** (uma de cada homólogo) se cruzam, formando um **quiasma**, e trocam os pedaços.
+
+<Figura legenda="Um crossing-over entre os genes A e B. Das quatro cromátides, duas continuam parentais (AB e ab) e duas viram recombinantes (Ab e aB).">
+  <QuiasmaNaMeiose />
+</Figura>
+
+Repare num detalhe da figura: mesmo quando o crossing-over acontece entre A e B, **só duas** das quatro cromátides trocam pedaços. Por isso uma célula com crossing-over dá **metade** de gametas recombinantes, e não todos.
+
+Quando **não** há nenhuma troca entre os dois genes, chamamos de **ligação completa**: só saem os gametas parentais, 50% cada. É raro, mas existe: os machos da mosca-da-fruta, por exemplo, não fazem crossing-over na meiose.
+
+<Exercicio enunciado="Em 100 células de um di-híbrido AB/ab, 30 fizeram um crossing-over entre A e B. Das 400 cromátides que vão para os gametas, quantas são recombinantes?" resposta="60" dica="Cada célula com troca dá 2 recombinantes em 4 cromátides." resolucao="30 células × 2 cromátides recombinantes = 60 recombinantes, ou 15% dos gametas." />
+
+## Taxa de recombinação e os gametas
+
+A **taxa de recombinação** é a porcentagem de gametas recombinantes. Ela é a **soma** dos dois tipos recombinantes. A partir dela, com distância **d** em unidades de mapa:
+
+- Cada gameta **recombinante** sai com **d/2** %.
+- Cada gameta **parental** sai com **(100 − d)/2** %.
+
+<Formula>
+  <Linha>cada recombinante = <Fracao cima="d" baixo="2" /> %</Linha>
+  <Linha>cada parental = <Fracao cima="100 − d" baixo="2" /> %</Linha>
+</Formula>
+
+<Brincando titulo="Gametas ligados: o bolo dividido em dois pratos">
+
+Pense em 100 fatias de bolo. Se a distância é 20, então **20 fatias** vão para o prato dos recombinantes, e as outras **80** para o prato dos parentais. Em cada prato há dois tipos de gameta, e eles dividem igualmente: 10 e 10 no prato pequeno, 40 e 40 no grande. Sempre que precisar, faça essa conta dos dois pratos.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quais os gametas de um di-híbrido AB/ab com os genes a 20 unidades de mapa?">
+  <Passo>Em cis, os **parentais** são **AB** e **ab**. Os **recombinantes** são **Ab** e **aB**.</Passo>
+  <Passo>Recombinantes: 20% no total, **10% cada** (Ab = 10% e aB = 10%).</Passo>
+  <Passo>Parentais: 80% no total, **40% cada** (AB = 40% e ab = 40%).</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="E se o mesmo di-híbrido estivesse em trans (Ab/aB), com 20 unidades?">
+  <Passo>Agora os **parentais** são **Ab** e **aB**: 40% cada.</Passo>
+  <Passo>Os **recombinantes** são **AB** e **ab**: 10% cada.</Passo>
+  <Passo>Mesmo genótipo, mesma distância, gametas em proporções **trocadas**. Por isso é sempre preciso saber o arranjo.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um di-híbrido AB/ab tem os genes a 20 unidades de mapa. Que porcentagem dos gametas é AB?" resposta="40" dica="AB é parental em cis." resolucao="Parentais: (100 − 20)/2 = 40% cada." />
+
+<Exercicio enunciado="Um di-híbrido Ab/aB tem os genes a 30 unidades de mapa. Que porcentagem dos gametas é AB?" resposta="15" dica="Em trans, AB é recombinante." resolucao="Recombinantes: 30/2 = 15% cada." />
+
+<Exercicio enunciado="Um di-híbrido AB/ab tem 8% de gametas Ab. Qual a distância entre A e B, em unidades de mapa?" resposta="16" dica="Ab é só um dos dois recombinantes." resolucao="Os dois recombinantes, Ab e aB, somam 8 + 8 = 16%: 16 unidades de mapa." />
+
+<Exercicio enunciado="Um di-híbrido CD/cd tem os genes a 12 unidades de mapa. Que porcentagem dos gametas é cd?" resposta="44" dica="cd é parental." resolucao="(100 − 12)/2 = 44%." />
+
+## O cruzamento-teste revela a ligação
+
+Para medir a distância, os geneticistas fazem um **cruzamento-teste**: cruzam o di-híbrido com um **duplo recessivo** (ab/ab). O duplo recessivo só dá gametas **ab**, que não escondem nada. Assim, o **fenótipo** de cada filho mostra exatamente o **gameta** que veio do di-híbrido.
+
+Basta contar os filhos e calcular:
+
+<Formula>
+  <Linha>taxa de recombinação = <Fracao cima="filhos recombinantes" baixo="total de filhos" /> × 100</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Um cruzamento-teste deu 410 AaBb, 390 aabb, 95 Aabb e 105 aaBb. Os genes estão ligados? A que distância?">
+  <Passo>Se fossem independentes, as quatro classes seriam quase iguais (250 cada). Não são: há **duas classes grandes** e **duas pequenas**. Os genes estão **ligados**.</Passo>
+  <Passo>As classes grandes são as **parentais**: AaBb e aabb, que vieram de gametas AB e ab. O di-híbrido estava em **cis** (AB/ab).</Passo>
+  <Passo>Recombinantes: 95 + 105 = **200** em 1000 filhos.</Passo>
+  <Passo>Taxa: 200/1000 × 100 = **20%**. A distância é de **20 unidades de mapa**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um cruzamento-teste deu 460 AaBb, 440 aabb, 52 Aabb e 48 aaBb. Qual a distância entre A e B, em unidades de mapa?" resposta="10" dica="Recombinantes são as duas classes pequenas." resolucao="(52 + 48)/1000 × 100 = 10%: 10 unidades de mapa." />
+
+<Exercicio enunciado="Um cruzamento-teste deu 85 Aabb, 80 aaBb, 18 AaBb e 17 aabb. Qual a distância entre A e B, em unidades de mapa?" resposta="17,5" dica="Aqui as classes grandes são Aabb e aaBb: o di-híbrido estava em trans." resolucao="Total: 200. Recombinantes (AaBb e aabb): 35. 35/200 × 100 = 17,5 unidades de mapa." />
+
+<Exercicio enunciado="Um di-híbrido AB/ab, com os genes a 10 unidades de mapa, é cruzado com ab/ab e tem 1000 filhos. Quantos você espera que sejam Aabb?" resposta="50" dica="Aabb vem do gameta recombinante Ab." resolucao="Ab sai em 10/2 = 5% dos gametas: 5% de 1000 = 50 filhos." />
+
+<ClassificarCasos
+  titulo="Independentes ou ligados?"
+  categorias={['Independentes', 'Ligados em cis', 'Ligados em trans']}
+  casos={[
+    { nome: 'Cruzamento-teste: 251 AaBb, 248 aabb, 249 Aabb, 252 aaBb', certa: 0, explica: 'As quatro classes são quase iguais: 1 : 1 : 1 : 1.' },
+    { nome: 'Cruzamento-teste: 430 AaBb, 420 aabb, 70 Aabb, 80 aaBb', certa: 1, explica: 'As classes grandes vêm de AB e ab: o arranjo era AB/ab.' },
+    { nome: 'Cruzamento-teste: 40 AaBb, 38 aabb, 460 Aabb, 462 aaBb', certa: 2, explica: 'As classes grandes vêm de Ab e aB: o arranjo era Ab/aB.' },
+    { nome: 'Os genes estão em cromossomos diferentes', certa: 0, explica: 'Cada par de cromossomos vai para o gameta por conta própria.' },
+    { nome: 'Gametas: 45% Ab, 45% aB, 5% AB e 5% ab', certa: 2, explica: 'Os parentais (mais comuns) são Ab e aB.' },
+    { nome: 'Gametas: 35% AB, 35% ab, 15% Ab e 15% aB', certa: 1, explica: 'Os parentais (mais comuns) são AB e ab.' },
+  ]}
+/>
+
+## O limite de 50%
+
+A taxa de recombinação **nunca passa de 50%**. Por quê? Mesmo quando dois genes estão nas duas pontas de um cromossomo enorme, e quase toda meiose tem pelo menos uma troca entre eles, só metade das cromátides troca pedaço. E, quando há **duas** trocas entre os genes, a segunda **desfaz** a primeira, e o gameta volta a parecer parental.
+
+Na prática: genes **muito** distantes no mesmo cromossomo dão cerca de 50% de recombinantes, e ficam **parecendo independentes**. Hoje se sabe que alguns genes das ervilhas de Mendel ficam no mesmo cromossomo. Nos cruzamentos que ele publicou, porém, os pares de genes se comportaram como independentes.
+
+<Exercicio enunciado="Qual a maior taxa de recombinação que se pode medir entre dois genes, em porcentagem?" resposta="50" dica="Acima disso, eles já parecem independentes." resolucao="O máximo é 50%, o mesmo resultado de genes independentes." />
+
+## Mapas genéticos
+
+A ideia de Sturtevant é esta: **1% de recombinação = 1 unidade de mapa**. Essa unidade também se chama **centimorgan** (cM), em homenagem a Morgan.
+
+Com as distâncias entre vários pares de genes, dá para colocá-los **em fila** no cromossomo. Para três genes, a regra é simples: o par com a **maior** distância fica nas **pontas**, e o terceiro gene fica **no meio**. Confira: as duas distâncias menores **somam** a maior.
+
+<Brincando titulo="Mapa genético: três cidades na mesma estrada">
+
+Imagine três cidades numa estrada reta. De A até B são 12 km, de B até C são 5 km, e de A até C são 17 km. Qual cidade fica no meio? A que está "entre" as outras: **B**, porque 12 + 5 = 17. Se fosse C no meio, A–C e C–B teriam de somar A–B, e 17 + 5 não dá 12. Os genes num cromossomo são essas cidades, e as taxas de recombinação são os quilômetros.
+
+</Brincando>
+
+<ExemploResolvido titulo="Distâncias: A–B = 8, A–C = 3, B–C = 5. Qual a ordem dos genes?">
+  <Passo>A maior distância é **A–B = 8**. Então A e B ficam nas pontas.</Passo>
+  <Passo>C fica no meio. Confira: A–C + C–B = 3 + 5 = **8** = A–B.</Passo>
+  <Passo>O mapa é **A — C — B**, com C a 3 unidades de A e a 5 de B.</Passo>
+</ExemploResolvido>
+
+<MontaOMapa />
+
+<Exercicio enunciado="Distâncias: M–N = 14, N–P = 6, M–P = 20. Qual a distância entre os dois genes das pontas?" resposta="20" dica="As pontas são o par com a maior distância." resolucao="M e P ficam nas pontas (20), e N no meio: 14 + 6 = 20." />
+
+<Exercicio enunciado="Num cromossomo, a ordem é X — Y — Z. X–Y = 9 e Y–Z = 13. Qual a distância esperada entre X e Z?" resposta="22" dica="Y está no meio." resolucao="X–Z = 9 + 13 = 22 unidades de mapa." />
+
+### O primeiro mapa
+
+O mapa de Sturtevant tinha genes do cromossomo X da mosca-da-fruta. Alguns deles, com as posições que ele calculou:
+
+<Figura legenda="Alguns genes do primeiro mapa genético, feito por Sturtevant em 1913, no cromossomo X da mosca-da-fruta. Os números são as posições em unidades de mapa.">
+  <MapaDeSturtevant />
+</Figura>
+
+Repare no último gene, a **57,6** unidades do primeiro. Isso **passa de 50**! Como? Essa distância não foi medida de uma vez: foi **somada** com os trechos menores entre os genes do meio. Medindo direto entre os dois extremos, Sturtevant encontraria perto de 50%. Por isso, mapas bons são feitos com genes **próximos**, somando pedacinhos.
+
+<Exercicio enunciado="No mapa de Sturtevant, o gene do olho vermelhão fica em 30,7 e o da asa miniatura em 33,7. Qual a distância entre eles, em unidades de mapa?" resposta="3" dica="Subtraia as posições." resolucao="33,7 − 30,7 = 3 unidades de mapa." />
+
+<Exercicio enunciado="No mesmo mapa, o olho branco fica em 1,0 e o olho vermelhão em 30,7. Num di-híbrido em cis para esses dois genes, que porcentagem dos gametas é de cada tipo recombinante?" resposta="14,85" dica="A distância é 29,7. Cada recombinante leva metade." resolucao="d = 30,7 − 1,0 = 29,7. Cada recombinante: 29,7/2 = 14,85%." />
+
+<Aprofundar titulo="Duplo crossing-over e interferência">
+
+Com **três** genes A — B — C, às vezes acontecem **duas** trocas ao mesmo tempo: uma entre A e B e outra entre B e C. O resultado é curioso: A e C voltam à combinação parental, e só o B do meio troca de lado. São os **duplos recombinantes**, sempre as classes **mais raras** num cruzamento-teste de três genes, e é por eles que se descobre qual gene fica no meio.
+
+Se as trocas fossem independentes, a chance de dupla seria o **produto** das duas taxas. Com A–B = 10% e B–C = 20%, seriam 0,10 × 0,20 = **2%** de duplos. Na prática aparecem **menos**: uma troca atrapalha outra logo ao lado. Isso se chama **interferência**. O **coeficiente de coincidência** é a razão entre os duplos observados e os esperados. Se apareceram 1% de duplos em vez de 2%, a coincidência é 0,5 e a interferência é 1 − 0,5 = 0,5.
+
+</Aprofundar>
+
+## Mapas hoje
+
+Sturtevant mapeou meia dúzia de genes. Hoje, o mesmo raciocínio, junto com a leitura do DNA, ajudou a montar o mapa de genomas inteiros.
+
+- **Achar genes de doenças:** em 1983, estudando famílias com a **doença de Huntington** (muitas delas de uma região da Venezuela), cientistas viram que a doença era herdada junto com um trecho conhecido do DNA. Assim localizaram o gene no **cromossomo 4**, dez anos antes de identificá-lo de vez.
+- **Melhoramento de plantas e animais:** escolher plantas com um "marcador" de DNA que viaja ligado a um gene de resistência a pragas, sem esperar a planta crescer.
+- **Testes de parentesco e ancestralidade:** os trechos de DNA compartilhados entre parentes são medidos em centimorgans. Quanto mais próximo o parentesco, mais centimorgans em comum.
+
+<Aprofundar titulo="Distância de mapa não é distância em metros">
+
+A unidade de mapa mede **chance de troca**, não comprimento. Na espécie humana, 1 centimorgan corresponde, em média, a cerca de **um milhão de pares de bases** de DNA, mas isso varia: há regiões do cromossomo onde quase não ocorre crossing-over e outras, os "pontos quentes", onde as trocas são frequentes. Por isso, dois genes podem estar perto em metros e longe no mapa, ou o contrário. A ordem dos genes, porém, é a mesma nos dois tipos de mapa.
+
+</Aprofundar>
+
+## Ligação e evolução
+
+O crossing-over tem um papel enorme na **variabilidade**: ele embaralha os alelos **dentro** de cada cromossomo, criando combinações que nenhum dos avós tinha. Somado à separação independente dos cromossomos e à fecundação, é por isso que irmãos (que não sejam gêmeos idênticos) são tão diferentes. Mais variação dá mais matéria-prima para a seleção natural.
+
+<ClassificarCasos
+  titulo="Gameta parental ou recombinante?"
+  categorias={['Parental', 'Recombinante']}
+  casos={[
+    { nome: 'Gameta AB de um di-híbrido AB/ab', certa: 0, explica: 'Em cis, AB é a combinação original de um dos cromossomos.' },
+    { nome: 'Gameta Ab de um di-híbrido AB/ab', certa: 1, explica: 'Ab só aparece se houver troca entre A e B.' },
+    { nome: 'Gameta AB de um di-híbrido Ab/aB', certa: 1, explica: 'Em trans, AB é uma combinação nova.' },
+    { nome: 'Gameta aB de um di-híbrido Ab/aB', certa: 0, explica: 'aB é um dos cromossomos originais.' },
+    { nome: 'Gameta ab de um di-híbrido AB/ab', certa: 0, explica: 'ab é o outro cromossomo original.' },
+    { nome: 'O gameta mais raro de um di-híbrido ligado', certa: 1, explica: 'Os recombinantes são sempre os menos frequentes (menos de 25% cada).' },
+  ]}
+/>
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que são genes ligados?',
+    opcoes: ['Genes que ficam no mesmo cromossomo', 'Genes com alelos dominantes', 'Genes que só existem nos homens'],
+    correta: 0,
+    explicacao: 'Genes do mesmo cromossomo tendem a ir juntos para o gameta.',
+  },
+  {
+    enunciado: 'Num di-híbrido com genes independentes, que porcentagem dos gametas é AB?',
+    opcoes: ['25%', '50%', 'Depende da distância'],
+    correta: 0,
+    explicacao: 'Independentes: os quatro gametas saem com 25% cada.',
+  },
+  {
+    enunciado: 'Em que momento da meiose acontece o crossing-over?',
+    opcoes: ['Na prófase I', 'Na anáfase II', 'Depois da fecundação'],
+    correta: 0,
+    explicacao: 'Na prófase I os homólogos ficam lado a lado e trocam pedaços entre cromátides não irmãs.',
+  },
+  {
+    enunciado: 'O arranjo AB/ab é chamado de:',
+    opcoes: ['Trans (repulsão)', 'Cis (atração)', 'Ligação completa'],
+    correta: 1,
+    explicacao: 'Em cis, os dominantes estão juntos num cromossomo e os recessivos no outro.',
+  },
+  {
+    enunciado: 'Um di-híbrido AB/ab tem os genes a 10 unidades de mapa. Que porcentagem dos gametas é aB?',
+    opcoes: ['5%', '10%', '45%'],
+    correta: 0,
+    explicacao: 'aB é recombinante. Os recombinantes somam 10%, 5% cada.',
+  },
+  {
+    enunciado: 'O mesmo di-híbrido (AB/ab, 10 unidades). Que porcentagem dos gametas é ab?',
+    opcoes: ['5%', '25%', '45%'],
+    correta: 2,
+    explicacao: 'ab é parental: (100 − 10)/2 = 45%.',
+  },
+  {
+    enunciado: 'Por que se usa um duplo recessivo (ab/ab) no cruzamento-teste?',
+    opcoes: ['Porque ele faz crossing-over mais vezes', 'Porque seus gametas ab não escondem nada, e o fenótipo do filho mostra o gameta do outro pai', 'Porque é o único que tem filhos'],
+    correta: 1,
+    explicacao: 'O gameta ab não tem dominantes, então os alelos que vieram do di-híbrido aparecem no fenótipo.',
+  },
+  {
+    enunciado: 'Um cruzamento-teste deu 180 recombinantes em 1200 filhos. Qual a distância entre os genes?',
+    opcoes: ['15 unidades de mapa', '18 unidades de mapa', '30 unidades de mapa'],
+    correta: 0,
+    explicacao: '180/1200 = 0,15, ou 15%: 15 unidades de mapa (centimorgans).',
+  },
+  {
+    enunciado: 'Distâncias: A–B = 20, B–C = 7, A–C = 13. Qual gene fica no meio?',
+    opcoes: ['A', 'B', 'C'],
+    correta: 2,
+    explicacao: 'A maior distância é A–B, então A e B ficam nas pontas. C no meio: 13 + 7 = 20.',
+  },
+  {
+    enunciado: 'Por que a taxa de recombinação não passa de 50%?',
+    opcoes: ['Porque só metade das cromátides troca, e duas trocas se desfazem', 'Porque os cromossomos têm só 50 genes', 'Porque metade dos gametas morre'],
+    correta: 0,
+    explicacao: 'Mesmo com muitas trocas, o máximo de recombinantes é 50%, o mesmo de genes independentes.',
+  },
+  {
+    enunciado: 'Quem fez o primeiro mapa genético, em 1913?',
+    opcoes: ['Gregor Mendel', 'Alfred Sturtevant', 'Barbara McClintock'],
+    correta: 1,
+    explicacao: 'Sturtevant, aluno de Morgan, colocou em fila os genes do cromossomo X da mosca-da-fruta.',
+  },
+  {
+    enunciado: 'Quantos grupos de ligação tem a espécie humana?',
+    opcoes: ['23', '46', '20 mil'],
+    correta: 0,
+    explicacao: 'Um grupo por par de cromossomos: 23 (o X e o Y contados como um par).',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Genes ligados:** ficam no mesmo cromossomo e tendem a ir juntos para o gameta. Cada par de cromossomos é um grupo de ligação.
+- **Crossing-over:** na prófase I, cromátides não irmãs trocam pedaços. Saem gametas **parentais** (combinação antiga) e **recombinantes** (combinação nova).
+- **Cis e trans:** AB/ab tem parentais AB e ab; Ab/aB tem parentais Ab e aB.
+- **Conta dos gametas:** distância d dá recombinantes com d/2 % cada e parentais com (100 − d)/2 % cada.
+- **Cruzamento-teste:** com ab/ab, cada filho mostra o gameta do di-híbrido. Taxa = recombinantes / total × 100.
+- **Mapa:** 1% de recombinação = 1 unidade de mapa (centimorgan). O par mais distante fica nas pontas. A taxa medida nunca passa de 50%.
+
+**Um pouco de história.** Na sala das moscas de Columbia, Morgan viu genes do X herdados juntos e propôs, em 1911, que o cruzamento dos cromossomos os separava. Em 1913, o aluno Sturtevant transformou as porcentagens em régua e desenhou o primeiro mapa. Em 1931, Creighton e McClintock provaram no milho que a troca de pedaços é real.
+
+</Resumo>
+
+<Conexoes />
+
+</Etapa>

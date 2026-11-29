@@ -1,0 +1,476 @@
+import HardyWeinbergAoVivo from '../../../components/simulacoes/HardyWeinbergAoVivo'
+import PortadoresEscondidos from '../../../components/simulacoes/PortadoresEscondidos'
+import GargaloDeGarrafa from '../../../components/simulacoes/GargaloDeGarrafa'
+import DerivaGenetica from '../../../components/simulacoes/DerivaGenetica'
+import CurvaDaSelecao from '../../../components/simulacoes/CurvaDaSelecao'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+import PoolGenico from '../../../components/figuras/PoolGenico'
+import GargaloEFundador from '../../../components/figuras/GargaloEFundador'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Hardy–Weinberg principle, G. H. Hardy, Wilhelm Weinberg, Population genetics, Founder effect, Cheetah, Northern elephant seal, Ellis–van Creveld syndrome, Sickle cell trait, Cystic fibrosis; Wikipedia em português: Síndrome de Spoan). Incidências de doenças são aproximadas e variam entre populações. Todas as contas de p², 2pq e q² foram conferidas. */}
+
+<Etapa id="gancho">
+
+A **fibrose cística** é uma doença genética recessiva que afeta os pulmões. Entre pessoas de origem europeia, nasce cerca de **1 bebê com ela a cada 2500**. Parece raro. Mas quantas pessoas, nessa mesma população, carregam o alelo **escondido**, sem nenhum sintoma?
+
+Ninguém tem a doença escrita na testa, e testar todo mundo seria caríssimo. Mesmo assim, com uma conta de uma linha, dá para responder. A resposta assusta.
+
+<Palpite
+  chave="inicial"
+  pergunta="Se 1 pessoa em 2500 tem uma doença recessiva, quantas você acha que são portadoras do alelo, sem a doença?"
+  opcoes={['Também cerca de 1 em 2500', 'Cerca de 1 em 250', 'Cerca de 1 em 25']}
+/>
+
+Nesta cápsula você vai olhar a genética não de uma família, mas de uma **população inteira**: como calcular as **frequências** dos alelos, o **equilíbrio de Hardy-Weinberg**, como achar os portadores escondidos e quais **forças** tiram uma população do equilíbrio, que é o mesmo que dizer: o que faz a evolução acontecer.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A genética de populações nasceu de uma dúvida que parecia derrubar Mendel e foi respondida por um matemático que não gostava nem um pouco de ciência aplicada.
+
+<LinhaDoTempo marcos={[
+  { ano: '1902', texto: 'O estatístico Udny Yule pergunta por que um alelo dominante não fica, com o tempo, presente em 3 de cada 4 pessoas.' },
+  { ano: '1908', texto: 'O médico alemão Wilhelm Weinberg apresenta, numa palestra em Stuttgart, a regra do equilíbrio.' },
+  { ano: '1908', texto: 'O matemático inglês G. H. Hardy publica a mesma regra numa carta à revista Science.' },
+  { ano: '1918 a 1932', texto: 'Ronald Fisher, J. B. S. Haldane e Sewall Wright transformam a evolução numa ciência com contas.' },
+  { ano: '1931', texto: 'Sewall Wright mostra como o acaso, a deriva genética, muda populações pequenas.' },
+  { ano: '1943', texto: 'O geneticista Curt Stern lembra o trabalho de Weinberg, e a regra ganha o nome dos dois.' },
+]} />
+
+## A pergunta de Yule
+
+Em 1902, logo depois da redescoberta de Mendel, o estatístico **Udny Yule** levantou uma objeção. Se o alelo da braquidactilia (dedos curtos) é dominante, ele não deveria se espalhar até que **3 em cada 4** pessoas tivessem dedos curtos, a proporção 3 : 1 de Mendel? E isso claramente não acontecia. Para muitos, era sinal de que Mendel não valia para humanos.
+
+## Um matemático no críquete
+
+**Reginald Punnett** não sabia responder. Mas jogava críquete com **G. H. Hardy**, um dos maiores matemáticos da Inglaterra, famoso por dizer que gostava da matemática justamente porque ela não servia para nada prático. Punnett levou a pergunta a ele. Hardy resolveu em pouco tempo e mandou uma carta curta para a revista *Science*, em 1908, quase pedindo desculpas por publicar algo tão simples.
+
+A resposta: a proporção 3 : 1 vale para filhos de **dois heterozigotos**, não para uma população inteira. Numa população grande, sem nada mexendo, as frequências dos alelos **ficam paradas** de geração em geração, sejam elas quais forem. Um alelo dominante raro continua raro.
+
+## O médico esquecido
+
+No mesmo ano, meses antes, o médico alemão **Wilhelm Weinberg** tinha chegado à mesma regra, numa palestra em Stuttgart. Mas escreveu em alemão, numa revista regional, e foi esquecido por décadas. Só em 1943 o trabalho dele foi resgatado, e a regra passou a se chamar **equilíbrio de Hardy-Weinberg**.
+
+## Os três que fizeram as contas da evolução
+
+Entre 1918 e 1932, três cientistas usaram essa base para medir a evolução: o estatístico **Ronald Fisher**, o biólogo **J. B. S. Haldane** e o americano **Sewall Wright**. Eles calcularam quanto tempo a seleção natural leva para espalhar um alelo, e Wright mostrou o poder do **acaso** em populações pequenas. Junto com a seleção de Darwin, isso virou a **teoria sintética da evolução**.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. A população como um grande pote de alelos
+
+Esqueça os indivíduos por um momento. Imagine que todos os alelos de um gene, de todas as pessoas da população, foram jogados num **pote**. Esse pote é o **conjunto gênico** (ou *pool* gênico). A pergunta da genética de populações é: que **fração** do pote é de cada alelo?
+
+Essa fração é a **frequência alélica**. Para um gene com os alelos A e a, chamamos:
+
+- **p** = frequência do alelo A.
+- **q** = frequência do alelo a.
+- Como só há esses dois, **p + q = 1**.
+
+## 2. Formar um filho é sortear duas bolas
+
+Se as pessoas formam casais **ao acaso**, cada filho é como tirar **duas bolas** do pote: uma vinda do pai, outra da mãe. A chance de tirar A e A é p × p. De tirar a e a é q × q. E de tirar uma de cada é p × q + q × p, ou **2pq** (porque pode vir A do pai e a da mãe, ou o contrário).
+
+<Brincando titulo="Hardy-Weinberg: o pote de balas">
+
+Num pote, 70% das balas são de morango e 30% de limão. Você tira duas, sem olhar. Chance das duas de morango: 0,7 × 0,7 = **49%**. Das duas de limão: 0,3 × 0,3 = **9%**. Uma de cada: o que sobra, **42%** (ou 2 × 0,7 × 0,3). Agora jogue as balas de volta. O pote continua 70% morango e 30% limão. Sortear não muda o pote. Por isso, se nada de fora mexer, as frequências ficam iguais para sempre.
+
+</Brincando>
+
+## 3. Equilíbrio é "nada mudando"
+
+O equilíbrio de Hardy-Weinberg é como uma **régua zero**: descreve uma população em que **nenhuma força** está agindo. Na natureza, quase nunca é perfeito. Justamente por isso ele é útil. Quando as frequências reais **fogem** do previsto, é sinal de que alguma coisa (seleção, acaso, migração...) está mexendo na população. Ou seja, de que a população está **evoluindo**.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Numa população em equilíbrio, o alelo a está em 10% dos cromossomos (q = 0,1). Que porcentagem das pessoas é aa?"
+  opcoes={['10%', '5%', '1%']}
+  correta={2}
+  explicacao="aa = q² = 0,1 × 0,1 = 0,01, ou 1%. E os portadores Aa são 2pq = 2 × 0,9 × 0,1 = 18%. O alelo a quase sempre está escondido nos heterozigotos."
+>
+
+Mude a frequência do alelo A e veja uma população de 100 pessoas:
+
+<HardyWeinbergAoVivo />
+
+Agora descubra os portadores escondidos de algumas doenças:
+
+<PortadoresEscondidos />
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Também cerca de 1 em 2500', 'Cerca de 1 em 250', 'Cerca de 1 em 25']}
+  correta={2}
+  seAcertou="Isso mesmo: cerca de 1 em 25. Para cada bebê com fibrose cística, há uns 100 portadores sem sintoma nenhum."
+  seErrou="A resposta é cerca de 1 em 25. Se q² = 1/2500, então q = 1/50, e os portadores 2pq são quase 2 × 1/50 = 1/25."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## População e conjunto gênico
+
+Para a genética, **população** é um grupo de indivíduos da **mesma espécie**, que vivem no mesmo lugar e podem se reproduzir entre si. O **conjunto gênico** é a soma de todos os alelos dessa população.
+
+Há dois tipos de frequência, e não se pode confundir:
+
+- **Frequência genotípica:** fração de **pessoas** com cada genótipo (AA, Aa, aa).
+- **Frequência alélica:** fração de **alelos** de cada tipo no pote. Cada pessoa contribui com **dois** alelos.
+
+<Figura legenda="Cinco pessoas colocam seus dez alelos no conjunto gênico. São 6 alelos A e 4 alelos a: p = 0,6 e q = 0,4.">
+  <PoolGenico />
+</Figura>
+
+### Calculando as frequências alélicas
+
+Com uma contagem de genótipos, a conta é:
+
+<Formula>
+  <Linha>p = <Fracao cima="2 × (AA) + (Aa)" baixo="2 × total de pessoas" /></Linha>
+  <Linha>q = 1 − p</Linha>
+</Formula>
+
+Os **AA** contam **duas** vezes (têm dois A), e os **Aa** contam uma vez.
+
+<ExemploResolvido titulo="Numa cidade, o grupo sanguíneo MN de 1000 pessoas deu 360 MM, 480 MN e 160 NN. Quais as frequências dos alelos?">
+  <Passo>Total de alelos: 2 × 1000 = **2000**.</Passo>
+  <Passo>Alelos M: 2 × 360 + 480 = 720 + 480 = **1200**.</Passo>
+  <Passo>p (M) = 1200 / 2000 = **0,6**. q (N) = 1 − 0,6 = **0,4**.</Passo>
+  <Passo>No grupo MN os alelos são codominantes, então dá para contar cada genótipo pelo exame de sangue.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa população de 10 pessoas há 4 AA, 4 Aa e 2 aa. Qual a frequência do alelo A, em porcentagem?" resposta="60" dica="São 20 alelos. Conte os A: dois de cada AA e um de cada Aa." resolucao="A = 2 × 4 + 4 = 12 de 20 alelos: 60%." />
+
+<Exercicio enunciado="Numa população de 500 plantas há 200 VV, 200 Vv e 100 vv. Qual a frequência do alelo v (q)?" resposta="0,4" dica="Conte os v: dois de cada vv e um de cada Vv." resolucao="v = 2 × 100 + 200 = 400 de 1000 alelos: q = 0,4." />
+
+## O equilíbrio de Hardy-Weinberg
+
+Numa população que obedece a certas condições, as frequências dos genótipos ficam:
+
+<Formula>
+  <Linha>p + q = 1</Linha>
+  <Linha>p² + 2pq + q² = 1</Linha>
+</Formula>
+
+- **p²** é a frequência dos **AA**.
+- **2pq** é a frequência dos **Aa**.
+- **q²** é a frequência dos **aa**.
+
+E, o mais importante, **p e q não mudam** de uma geração para a outra.
+
+<Brincando titulo="p² + 2pq + q²: o quadro de Punnett da cidade inteira">
+
+Faça um quadro de Punnett gigante, mas em vez de "A e a com 50% cada", use as frequências da cidade: a linha de cima tem A (p) e a (q), e a coluna também. As casas ficam com as áreas **p × p**, **p × q**, **q × p** e **q × q**. As duas do meio somam 2pq. É o mesmo quadro de sempre, só que com fatias de tamanhos diferentes. Quando p = q = 0,5, volta o velho 1 : 2 : 1.
+
+</Brincando>
+
+### As condições do equilíbrio
+
+O equilíbrio só vale se a população:
+
+- for **muito grande** (para o acaso não mexer);
+- tiver **cruzamentos ao acaso** (a panmixia: ninguém escolhe parceiro pelo genótipo);
+- **não** tiver **mutação** nova;
+- **não** tiver **seleção natural** (todos os genótipos sobrevivem e se reproduzem igual);
+- **não** tiver **migração** (ninguém entra nem sai levando alelos).
+
+Nenhuma população real cumpre tudo isso à risca. Mas muitas chegam perto o bastante para a conta funcionar bem.
+
+<ExemploResolvido titulo="Numa população em equilíbrio, p = 0,7. Quais as frequências dos genótipos?">
+  <Passo>q = 1 − 0,7 = **0,3**.</Passo>
+  <Passo>AA = p² = 0,7² = **0,49** (49%).</Passo>
+  <Passo>Aa = 2pq = 2 × 0,7 × 0,3 = **0,42** (42%).</Passo>
+  <Passo>aa = q² = 0,3² = **0,09** (9%). Confira: 0,49 + 0,42 + 0,09 = 1.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa população em equilíbrio, p = 0,8. Que porcentagem das pessoas é heterozigota?" resposta="32" dica="2pq, com q = 0,2." resolucao="2 × 0,8 × 0,2 = 0,32 = 32%." />
+
+<Exercicio enunciado="Numa população em equilíbrio, q = 0,5. Que porcentagem das pessoas é AA?" resposta="25" dica="p também é 0,5." resolucao="p² = 0,5² = 0,25 = 25%." />
+
+<Exercicio enunciado="Numa população de 2000 pessoas em equilíbrio, p = 0,9. Quantas pessoas você espera que sejam aa?" resposta="20" dica="q² vezes o total." resolucao="q = 0,1, q² = 0,01. 0,01 × 2000 = 20 pessoas." />
+
+## Achando os portadores escondidos
+
+O uso mais importante do equilíbrio na medicina: com a frequência de uma doença **recessiva**, dá para estimar quantos **portadores** existem. O caminho é sempre o mesmo:
+
+- A frequência de afetados (aa) é **q²**.
+- Tire a raiz: **q**.
+- Calcule **p = 1 − q**.
+- Portadores: **2pq**.
+
+<ExemploResolvido titulo="Na fibrose cística, 1 em 2500 bebês europeus é afetado. Quantos são portadores?">
+  <Passo>q² = 1/2500. Então q = raiz de 1/2500 = **1/50 = 0,02**.</Passo>
+  <Passo>p = 1 − 0,02 = **0,98**.</Passo>
+  <Passo>2pq = 2 × 0,98 × 0,02 = **0,0392**, cerca de **1 em 25**.</Passo>
+  <Passo>Para cada bebê com a doença, há perto de **100** portadores (0,0392 / 0,0004 ≈ 98). Quase todo alelo da doença está escondido.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa população em equilíbrio, 9% das pessoas são aa. Que porcentagem é portadora (Aa)?" resposta="42" dica="q² = 0,09, então q = 0,3." resolucao="q = 0,3, p = 0,7. 2pq = 2 × 0,7 × 0,3 = 0,42 = 42%." />
+
+<Exercicio enunciado="Numa população em equilíbrio, 1 pessoa em 10 000 tem uma doença recessiva. Qual a frequência do alelo da doença (q), em porcentagem?" resposta="1" dica="Raiz de 1/10 000." resolucao="q = raiz de 0,0001 = 0,01 = 1%." />
+
+<Exercicio enunciado="Na mesma população (q = 0,01), que porcentagem das pessoas é portadora? Use 2pq." resposta="1,98" dica="p = 0,99." resolucao="2 × 0,99 × 0,01 = 0,0198 = 1,98%, cerca de 1 em 50." />
+
+<Exercicio enunciado="Uma doença recessiva afeta 1 em 3600 pessoas. Como p é quase 1, os portadores são quase 2q. Cerca de 1 portador em quantas pessoas?" resposta="30" dica="q = 1/60." resolucao="q = raiz de 1/3600 = 1/60. 2q = 2/60 = 1/30: um portador em cada 30 pessoas." />
+
+### Genes no cromossomo X
+
+Para um gene recessivo ligado ao X, os **homens** têm só um X. Então a fração de homens afetados é o próprio **q**. Nas mulheres, que precisam de duas cópias, a fração é **q²**.
+
+<ExemploResolvido titulo="Cerca de 8% dos homens de origem europeia são daltônicos. E as mulheres?">
+  <Passo>Nos homens, afetados = q, então **q = 0,08**.</Passo>
+  <Passo>Nas mulheres, afetadas = q² = 0,08² = **0,0064**, ou 0,64%.</Passo>
+  <Passo>É cerca de **12 vezes menos**. O valor medido nas mulheres fica perto disso, por volta de 0,5%.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em uma população, 1 homem em 10 tem uma característica recessiva ligada ao X. Que porcentagem das mulheres deve ter a característica?" resposta="1" dica="q = 0,1 e as mulheres são q²." resolucao="q² = 0,01 = 1%." />
+
+## A população está em equilíbrio?
+
+Para testar, compare o que foi **contado** com o que o equilíbrio **prevê**:
+
+- Calcule p e q a partir da contagem.
+- Calcule o esperado: p² × total, 2pq × total e q² × total.
+- Compare. Se a diferença for grande, alguma força está agindo.
+
+<ExemploResolvido titulo="Numa população de 1000 plantas, foram contadas 500 AA, 200 Aa e 300 aa. Ela está em equilíbrio?">
+  <Passo>Alelos A: 2 × 500 + 200 = 1200 de 2000. **p = 0,6** e **q = 0,4**.</Passo>
+  <Passo>Esperado: AA = 0,36 × 1000 = **360**. Aa = 0,48 × 1000 = **480**. aa = 0,16 × 1000 = **160**.</Passo>
+  <Passo>Contados: 500, 200 e 300. Há **muito menos heterozigotos** do que o esperado.</Passo>
+  <Passo>**Não** está em equilíbrio. Falta de heterozigotos costuma indicar **autofecundação** ou cruzamentos entre parentes.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa população de 400 pessoas, p = 0,5. Se ela estiver em equilíbrio, quantos heterozigotos você espera?" resposta="200" dica="2pq vezes o total." resolucao="2 × 0,5 × 0,5 = 0,5. 0,5 × 400 = 200." />
+
+<Exercicio enunciado="Uma população de 100 tem 49 AA, 42 Aa e 9 aa. Calculando p e q, quantos aa o equilíbrio prevê?" resposta="9" dica="p = (98 + 42)/200." resolucao="p = 140/200 = 0,7 e q = 0,3. q² × 100 = 9. Bate com o contado: a população está em equilíbrio." />
+
+<HardyWeinbergAoVivo />
+
+## As forças que mudam as frequências
+
+Se o equilíbrio é "nada mudando", a **evolução** é a mudança das frequências dos alelos ao longo das gerações. Cada condição do equilíbrio quebrada é uma força evolutiva.
+
+### 1. Mutação
+
+É a **fonte** de alelos novos. Sem mutação, não haveria variação nenhuma. Mas, sozinha, ela muda as frequências **muito devagar**: cada gene sofre mutação raramente a cada geração.
+
+### 2. Seleção natural
+
+Se um genótipo sobrevive ou se reproduz mais, seus alelos ficam mais frequentes a cada geração. Pequenas vantagens, somadas por muitas gerações, mudam muito a população.
+
+<CurvaDaSelecao />
+
+### Vantagem do heterozigoto: anemia falciforme e malária
+
+Um caso famoso mostra por que um alelo prejudicial pode continuar comum. O alelo da **anemia falciforme** (HbS) causa a doença em quem tem duas cópias. Mas quem tem **uma** cópia (heterozigoto) quase não tem sintoma e é **mais resistente à malária**.
+
+Em regiões com muita malária, como partes da África, os heterozigotos sobrevivem mais do que os dois homozigotos. Resultado: o alelo HbS se mantém em frequência alta, e, em algumas regiões, **mais de 1 pessoa em cada 5** é portadora. Fora das áreas de malária, a vantagem some, e o alelo é muito mais raro.
+
+<Aprofundar titulo="Por que um alelo letal recessivo demora tanto a sumir">
+
+Imagine um alelo recessivo **letal**: todo aa morre antes de ter filhos. A seleção remove só os aa, que são **q²**, muito poucos quando q é pequeno. O resto do alelo fica protegido nos Aa. A conta mostra que, a cada geração, a frequência cai de q para q / (1 + q). Depois de **n** gerações, partindo de q₀:
+
+<Formula>
+  <Linha>qₙ = <Fracao cima="q₀" baixo="1 + n × q₀" /></Linha>
+</Formula>
+
+Com q₀ = 0,1, depois de 10 gerações: 0,1 / (1 + 1) = **0,05**. Para cair pela metade de novo, até 0,025, são precisas mais 20 gerações. Quanto mais raro, mais devagar ele some. Com q₀ = 0,01, só cai pela metade depois de **100 gerações**, uns 2500 anos de humanos.
+
+</Aprofundar>
+
+<Exercicio enunciado="Um alelo letal recessivo tem frequência q₀ = 0,2. Pela fórmula qₙ = q₀ / (1 + n × q₀), qual a frequência depois de 5 gerações?" resposta="0,1" dica="1 + 5 × 0,2 = 2." resolucao="0,2 / (1 + 1) = 0,1." />
+
+### 3. Deriva genética
+
+Em populações **pequenas**, o **acaso** muda as frequências: alguns indivíduos têm mais filhos por pura sorte, ou morrem num acidente. Sem nenhuma vantagem, um alelo pode **sumir** ou se **fixar** (chegar a 100%).
+
+<DerivaGenetica />
+
+<Brincando titulo="Deriva genética: tirar balas de um pote pequeno">
+
+No pote de 1000 balas, com 50% de morango, tire 100: vai sair perto de 50 morangos. Agora use um pote com **só 10 balas**, metade morango, e tire 4. Pode sair 4 morangos, ou nenhum. Se essas 4 balas viram o pote da próxima geração, a cor pode **sumir** de uma vez. Num grupo pequeno, cada sorteio pesa muito.
+
+</Brincando>
+
+Dois casos especiais de deriva são muito cobrados:
+
+- **Gargalo de garrafa:** uma catástrofe (caça, doença, incêndio) mata quase toda a população. Os poucos sobreviventes, escolhidos **ao acaso**, refazem a população com só uma parte dos alelos originais.
+- **Efeito fundador:** um pequeno grupo sai e **funda** uma população nova, longe da original (numa ilha, num vale isolado). A população nova carrega só os alelos desses poucos fundadores.
+
+<Figura legenda="Gargalo de garrafa: depois da catástrofe, poucos sobreviventes refazem a população. Alelos que não passaram pelo gargalo somem, por acaso.">
+  <GargaloEFundador />
+</Figura>
+
+<GargaloDeGarrafa />
+
+Exemplos reais:
+
+- **Guepardos:** passaram por um gargalo há milhares de anos e hoje têm tão pouca variação genética que guepardos sem parentesco próximo podem receber enxertos de pele uns dos outros sem rejeição.
+- **Elefante-marinho-do-norte:** a caça do século 19 reduziu a espécie a talvez **menos de cem** animais. Ela voltou a crescer e hoje passa de **cem mil**, mas com muito pouca variação genética.
+- **Amish de Lancaster (Estados Unidos):** a comunidade descende de poucos fundadores e casa-se dentro do grupo. Uma síndrome rara de nanismo com dedos a mais (Ellis-van Creveld) é muito mais comum entre eles do que no resto do mundo.
+- **Serrinha dos Pintos (Rio Grande do Norte):** numa cidade pequena com muitos casamentos entre parentes, a equipe da geneticista **Mayana Zatz** descreveu, em 2005, uma doença neurológica recessiva nova, a **síndrome SPOAN**.
+
+<Exercicio enunciado="Uma população de 1000 aves tinha um alelo raro com 10% de frequência. Um incêndio deixou só 10 aves (20 alelos), e entre elas havia 6 cópias do alelo raro. Qual a nova frequência dele, em porcentagem?" resposta="30" dica="6 de 20." resolucao="6/20 = 0,3 = 30%. Por acaso, o alelo raro triplicou de frequência." />
+
+### 4. Fluxo gênico (migração)
+
+Quando indivíduos **entram** ou **saem** de uma população, levam seus alelos. O fluxo gênico deixa populações vizinhas **parecidas** entre si. Quando ele para (uma montanha, um rio, um oceano), as populações vão ficando diferentes, e esse é o primeiro passo para formar espécies novas.
+
+<Aprofundar titulo="A conta da migração">
+
+Numa ilha, a frequência de um alelo é p. Chegam migrantes do continente, onde a frequência é pₘ, e eles formam uma fração **m** da nova população. A nova frequência é a média ponderada:
+
+<Formula>
+  <Linha>p' = (1 − m) × p + m × pₘ</Linha>
+</Formula>
+
+Com p = 0,2, pₘ = 0,8 e m = 0,1 (10% de migrantes): p' = 0,9 × 0,2 + 0,1 × 0,8 = 0,18 + 0,08 = **0,26**. Geração após geração, a ilha fica cada vez mais parecida com o continente.
+
+</Aprofundar>
+
+<Exercicio enunciado="Numa ilha, p = 0,4. Chegam migrantes com p = 0,9, que passam a ser 20% da população. Qual a nova frequência p, em porcentagem? Use p' = (1 − m) × p + m × pₘ." resposta="50" dica="0,8 × 0,4 + 0,2 × 0,9." resolucao="0,32 + 0,18 = 0,5 = 50%." />
+
+### 5. Cruzamentos não aleatórios
+
+Se as pessoas escolhem parceiros **parecidos** com elas, ou se casam com **parentes** (a **endogamia**), os genótipos se afastam do equilíbrio. A endogamia, em especial, **diminui os heterozigotos** e aumenta os homozigotos, inclusive os aa de doenças recessivas. Ela **não muda** p e q, mas muda como os alelos se arrumam nas pessoas.
+
+<ClassificarCasos
+  titulo="Qual força está agindo?"
+  categorias={['Mutação', 'Seleção natural', 'Deriva genética', 'Fluxo gênico']}
+  casos={[
+    { nome: 'Um alelo novo, que ninguém tinha, aparece num filhote', certa: 0, explica: 'Mutação é a única fonte de alelos realmente novos.' },
+    { nome: 'Bactérias resistentes sobrevivem ao antibiótico e se multiplicam', certa: 1, explica: 'Um genótipo sobrevive mais: seleção natural.' },
+    { nome: 'Uma enchente mata 95% de uma população de sapos, ao acaso', certa: 2, explica: 'Gargalo de garrafa, um tipo de deriva.' },
+    { nome: 'Pólen de um milharal é levado pelo vento até outra plantação', certa: 3, explica: 'Alelos passam de uma população para outra.' },
+    { nome: 'Cinco lagartos chegam a uma ilha num tronco e fundam uma população', certa: 2, explica: 'Efeito fundador, outro tipo de deriva.' },
+    { nome: 'Em áreas de malária, o alelo HbS fica comum', certa: 1, explica: 'Vantagem do heterozigoto: seleção natural.' },
+    { nome: 'Lobos de uma alcateia migram e se juntam a outra', certa: 3, explica: 'Migração leva alelos entre populações.' },
+  ]}
+/>
+
+<Aprofundar titulo="Mais de dois alelos: o sistema ABO">
+
+O equilíbrio também funciona com três alelos. Com p, q e r para IA, IB e i (p + q + r = 1), as frequências ficam (p + q + r)²:
+
+- Tipo O (ii) = r².
+- Tipo A (IAIA ou IAi) = p² + 2pr.
+- Tipo B (IBIB ou IBi) = q² + 2qr.
+- Tipo AB (IAIB) = 2pq.
+
+Se numa população 36% das pessoas são tipo O, então r = raiz de 0,36 = 0,6: o alelo i está em 60% dos cromossomos. No Brasil, o tipo O é o mais comum, e isso combina com o alelo i ter a maior frequência.
+
+</Aprofundar>
+
+## Evolução em uma frase
+
+Juntando tudo: **evolução é a mudança das frequências dos alelos de uma população ao longo das gerações**. O equilíbrio de Hardy-Weinberg é o "nada acontece". Mutação cria alelos novos. Seleção natural, deriva, fluxo gênico e cruzamentos não aleatórios mexem nas frequências. É assim, em pequenas mudanças de p e q, que se escreve toda a história da vida.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é o conjunto gênico de uma população?',
+    opcoes: ['Todos os alelos de todos os indivíduos da população', 'Os genes de um único indivíduo', 'Os genes que causam doenças'],
+    correta: 0,
+    explicacao: 'É o "pote" com todos os alelos, de todos os indivíduos.',
+  },
+  {
+    enunciado: 'Numa população há 30 AA, 40 Aa e 30 aa. Qual a frequência do alelo A?',
+    opcoes: ['0,3', '0,5', '0,7'],
+    correta: 1,
+    explicacao: 'A = 2 × 30 + 40 = 100 de 200 alelos: 0,5.',
+  },
+  {
+    enunciado: 'No equilíbrio de Hardy-Weinberg, o que representa 2pq?',
+    opcoes: ['A frequência dos homozigotos dominantes', 'A frequência dos heterozigotos', 'A frequência do alelo recessivo'],
+    correta: 1,
+    explicacao: 'p² são os AA, 2pq os Aa e q² os aa.',
+  },
+  {
+    enunciado: 'Qual destas NÃO é uma condição do equilíbrio de Hardy-Weinberg?',
+    opcoes: ['População muito grande', 'Cruzamentos ao acaso', 'Seleção natural forte'],
+    correta: 2,
+    explicacao: 'O equilíbrio exige ausência de seleção, de mutação, de migração e de deriva.',
+  },
+  {
+    enunciado: 'Numa população em equilíbrio, q = 0,2. Qual a frequência dos aa?',
+    opcoes: ['0,2', '0,04', '0,32'],
+    correta: 1,
+    explicacao: 'q² = 0,2 × 0,2 = 0,04, ou 4%.',
+  },
+  {
+    enunciado: 'Uma doença recessiva atinge 1 em 400 pessoas. Qual a frequência do alelo da doença?',
+    opcoes: ['1/20', '1/200', '1/400'],
+    correta: 0,
+    explicacao: 'q² = 1/400, então q = 1/20 = 0,05.',
+  },
+  {
+    enunciado: 'Por que alelos recessivos de doenças raras continuam existindo por muitas gerações?',
+    opcoes: ['Porque quase todos estão escondidos em portadores saudáveis', 'Porque a mutação é muito rápida', 'Porque são dominantes'],
+    correta: 0,
+    explicacao: 'Quando q é pequeno, 2pq é muito maior que q². A seleção só "vê" os aa.',
+  },
+  {
+    enunciado: 'Se 4% dos homens têm uma característica recessiva ligada ao X, que porcentagem das mulheres deve tê-la?',
+    opcoes: ['4%', '2%', '0,16%'],
+    correta: 2,
+    explicacao: 'Nos homens, q = 0,04. Nas mulheres, q² = 0,0016 = 0,16%.',
+  },
+  {
+    enunciado: 'Um pequeno grupo funda uma população numa ilha, e um alelo raro fica comum entre seus descendentes. Esse é um exemplo de:',
+    opcoes: ['Efeito fundador', 'Seleção natural', 'Mutação'],
+    correta: 0,
+    explicacao: 'É deriva genética: os fundadores, por acaso, carregavam o alelo raro.',
+  },
+  {
+    enunciado: 'Por que o alelo da anemia falciforme é comum em regiões com malária?',
+    opcoes: ['Porque os heterozigotos resistem melhor à malária', 'Porque a malária causa a mutação', 'Porque os homozigotos doentes têm mais filhos'],
+    correta: 0,
+    explicacao: 'Vantagem do heterozigoto: quem tem uma cópia de HbS sobrevive mais à malária.',
+  },
+  {
+    enunciado: 'A deriva genética tem efeito maior em populações:',
+    opcoes: ['Grandes', 'Pequenas', 'Tanto faz o tamanho'],
+    correta: 1,
+    explicacao: 'Em populações pequenas, cada sorteio pesa muito, e alelos podem sumir por acaso.',
+  },
+  {
+    enunciado: 'O que acontece com uma população que tem muita endogamia (cruzamentos entre parentes)?',
+    opcoes: ['Aumentam os heterozigotos', 'Diminuem os heterozigotos e aumentam os homozigotos', 'Aparecem alelos novos'],
+    correta: 1,
+    explicacao: 'Parentes tendem a ter os mesmos alelos. Os filhos ficam mais homozigotos, inclusive aa.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Conjunto gênico:** todos os alelos da população. **p** é a frequência de A, **q** a de a, e p + q = 1.
+- **Contar alelos:** p = (2 × AA + Aa) / (2 × total).
+- **Hardy-Weinberg:** p² (AA) + 2pq (Aa) + q² (aa) = 1, e p e q não mudam se a população for grande, com cruzamentos ao acaso e sem mutação, seleção ou migração.
+- **Portadores escondidos:** q² é a frequência de afetados. Tire a raiz e calcule 2pq. Em doenças raras, há muito mais portadores que afetados.
+- **Ligados ao X:** homens afetados = q; mulheres afetadas = q².
+- **Forças evolutivas:** mutação (cria alelos), seleção natural, deriva genética (gargalo e efeito fundador), fluxo gênico e cruzamentos não aleatórios.
+- **Evolução** é a mudança das frequências dos alelos ao longo das gerações.
+
+**Um pouco de história.** Em 1902, Yule perguntou por que um alelo dominante não ficava em 3 de cada 4 pessoas. Em 1908, o matemático Hardy, a pedido de Punnett, e o médico Weinberg mostraram que, sem nada mexendo, as frequências ficam paradas. Depois, Fisher, Haldane e Wright transformaram a evolução numa ciência com contas.
+
+</Resumo>
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,558 @@
+import GradeDeInteracao from '../../../components/simulacoes/GradeDeInteracao'
+import CristaDaGalinha from '../../../components/simulacoes/CristaDaGalinha'
+import GenesAditivos from '../../../components/simulacoes/GenesAditivos'
+import TabuleiroDeGalton from '../../../components/simulacoes/TabuleiroDeGalton'
+import DihibridoNaGrade from '../../../components/simulacoes/DihibridoNaGrade'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+import CristasDaGalinha from '../../../components/figuras/CristasDaGalinha'
+import TrigoDeNilssonEhle from '../../../components/figuras/TrigoDeNilssonEhle'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Epistasis, William Bateson, Reginald Punnett, Comb, Labrador coat colour genetics, Herman Nilsson-Ehle, Polygene, Fisher 1918, Pleiotropy, Lethal allele, hh blood group, Himalayan rabbit). Todas as proporções conferidas contando as 16 casas do quadro AaBb x AaBb. */}
+
+<Etapa id="gancho">
+
+Pense na cor dos olhos de uma sala cheia de gente. E agora na altura das mesmas pessoas. Com as ervilhas de Mendel, tudo era "ou um ou outro": lisa **ou** rugosa, amarela **ou** verde. Mas ninguém é "alto ou baixo". As alturas vão de um extremo ao outro **sem degraus**, e a cor da pele humana tem uma infinidade de tons.
+
+Isso quase derrubou a genética no começo do século 20. Se os genes são "pacotinhos" que vêm inteiros, como sai uma escada tão suave?
+
+<Palpite
+  chave="inicial"
+  pergunta="Na altura humana, quantos genes você acha que participam?"
+  opcoes={['Um gene só, com dois alelos', 'Dois ou três genes', 'Muitos genes, cada um com um efeito pequeno']}
+/>
+
+Nesta cápsula você vai ver o que acontece quando **dois ou mais genes** cuidam da **mesma característica**: genes que se completam, genes que escondem outros (a **epistasia**), genes que **somam** (a herança quantitativa) e um gene que mexe em **várias** características ao mesmo tempo (a **pleiotropia**). E ainda os alelos letais e os alelos múltiplos, que também mudam as proporções de Mendel.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Quando Mendel foi redescoberto, em 1900, os cientistas se dividiram em dois times, e a briga durou quase vinte anos.
+
+<LinhaDoTempo marcos={[
+  { ano: '1886', texto: 'Francis Galton mede a altura de pais e filhos e vê que ela varia de modo contínuo.' },
+  { ano: '1900', texto: 'O trabalho de Mendel é redescoberto.' },
+  { ano: '1902 a 1908', texto: 'William Bateson e Reginald Punnett cruzam galinhas e descobrem a crista noz, que nenhum dos pais tinha.' },
+  { ano: '1905', texto: 'Lucien Cuénot nota que camundongos amarelos nunca dão só filhotes amarelos: o primeiro alelo letal.' },
+  { ano: '1906', texto: 'Bateson propõe o nome genética e, com colegas, acha a proporção 9 : 7 na ervilha-de-cheiro.' },
+  { ano: '1907', texto: 'Bateson usa pela primeira vez a palavra epistático, para um gene que encobre outro.' },
+  { ano: '1909', texto: 'Herman Nilsson-Ehle mostra que a cor do grão de trigo depende de vários genes que somam.' },
+  { ano: '1918', texto: 'Ronald Fisher prova, com matemática, que muitos genes mendelianos juntos dão uma variação contínua.' },
+]} />
+
+## Os dois times
+
+De um lado estavam os **biometristas**, como Karl Pearson e Walter Weldon, herdeiros de Galton. Eles mediam alturas, braços e bicos, e viam curvas suaves, sem degraus. Para eles, a herança era uma **mistura**, e as ervilhas de Mendel eram uma curiosidade de jardim.
+
+Do outro lado estavam os **mendelianos**, liderados por **William Bateson**, um inglês teimoso que traduziu Mendel e saiu pelo mundo defendendo as leis do monge. Para eles, a herança vinha em **pacotes** que não se misturam.
+
+## Galinhas que não seguiam o roteiro
+
+Bateson e seu colega **Reginald Punnett** (o do quadro) foram testar Mendel em galinhas. Cruzaram uma raça de crista **rosa** com uma de crista **ervilha**. Os filhotes nasceram todos com uma crista **diferente das duas**, arredondada como uma **noz**. E, cruzando esses filhotes, apareceu até uma quarta crista, a **simples**.
+
+Não era uma derrota de Mendel: eram **dois genes** cuidando da mesma crista. A proporção era a velha **9 : 3 : 3 : 1**, só que com quatro formas de crista. Pouco depois, na ervilha-de-cheiro, eles acharam **9 : 7**, e Bateson inventou uma palavra para um gene que "fica por cima" de outro: **epistasia**.
+
+## O trigo que fez as pazes
+
+A paz veio de um campo de trigo na Suécia. Em 1909, **Herman Nilsson-Ehle** cruzou trigo de grão vermelho com trigo de grão branco e viu, nos netos, **vários tons** de vermelho, do mais escuro ao branco. Contando, percebeu que eram **vários genes**, cada um somando um pouco de cor.
+
+Em 1918, o estatístico **Ronald Fisher** fechou a questão: muitos genes de Mendel, cada um com um efeito pequeno, mais o ambiente, produzem exatamente as **curvas suaves** que os biometristas mediam. Os dois times estavam certos, cada um olhando um pedaço.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Dois genes, uma característica
+
+Nas ervilhas de Mendel, cada característica tinha **um gene**. Mas muitas características dependem de **dois ou mais genes** trabalhando juntos. Isso se chama **interação gênica**.
+
+Os genes ainda seguem as leis de Mendel: se estão em cromossomos diferentes, se separam de modo independente, e o cruzamento AaBb x AaBb continua dando as mesmas **16 casas**. O que muda é a **leitura** dessas casas: como os dois genes juntos decidem o fenótipo.
+
+<Brincando titulo="Interação gênica: a receita de bolo com dois cozinheiros">
+
+Imagine um bolo feito por dois cozinheiros. O primeiro coloca o **fermento**, o segundo liga o **forno**. Sem fermento, o bolo não cresce. Sem forno, nem vira bolo. Só com os dois o bolo sai fofo. Cada cozinheiro é um gene. O resultado final (o fenótipo) depende do que **os dois** fazem, e não de um só.
+
+</Brincando>
+
+## 2. Um gene que esconde outro
+
+Às vezes um gene funciona como um **interruptor geral**. Se ele estiver "desligado", não adianta o que o outro gene diz: o efeito não aparece. Esse gene que esconde o outro é o **epistático**, e o escondido é o **hipostático**.
+
+Não confunda com dominância. Na dominância, um **alelo** esconde outro alelo do **mesmo gene** (A esconde a). Na epistasia, um **gene** esconde outro **gene** diferente.
+
+<Brincando titulo="Epistasia: o disjuntor da casa">
+
+Na sua casa, cada lâmpada tem o próprio interruptor. Mas lá no quadro de luz existe o **disjuntor geral**. Se ele estiver desligado, você pode apertar o interruptor da sala quantas vezes quiser: a lâmpada não acende. O disjuntor é o gene epistático. O interruptor da sala é o gene hipostático: ele tem alguma coisa a dizer, mas só é ouvido quando o disjuntor deixa.
+
+</Brincando>
+
+## 3. Genes que somam
+
+Na altura, na cor da pele e no peso de um fruto, cada gene adiciona **um pouquinho**. Quanto mais alelos que "somam", maior (ou mais escuro) o resultado. Com vários genes e o ambiente ajudando, a variação fica tão fina que parece **contínua**. É a **herança quantitativa**.
+
+<Brincando titulo="Herança quantitativa: gotas de tinta num copo">
+
+Pegue um copo de água e algumas gotas de tinta vermelha. Cada alelo que soma é **uma gota**. Com zero gotas, a água fica branca. Com uma, rosinha. Com quatro, bem vermelha. Se você tiver só duas chances de pingar, há poucos tons. Se tiver vinte, os tons ficam tão próximos que o olho não vê mais degrau. A tinta não se mistura com os alelos: cada gota é uma gota. Só que muitas gotas parecem uma escala contínua.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Num cão labrador, o gene B decide se o pelo é preto (B_) ou chocolate (bb). Um outro gene, E, decide se o pigmento chega ao pelo: quem é ee é amarelo. Cruzando dois BbEe, quantos filhotes em 16 são amarelos?"
+  opcoes={['1 em 16', '3 em 16', '4 em 16']}
+  correta={2}
+  explicacao="Todo filhote ee é amarelo, seja qual for o gene B. A chance de ser ee é 1/4, ou 4 casas em 16. Sobram 9 pretos (B_E_) e 3 chocolates (bbE_): a proporção 9 : 3 : 4."
+>
+
+Escolha um tipo de interação e veja como as mesmas 16 casas viram proporções diferentes:
+
+<GradeDeInteracao />
+
+Agora monte a crista de uma galinha com os dois genes:
+
+<CristaDaGalinha />
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O ponto de partida: 9 : 3 : 3 : 1
+
+Lembre o que Mendel viu com **dois genes independentes**, cada um cuidando de uma característica diferente (forma e cor da ervilha). Cruzando dois di-híbridos AaBb, saem 16 combinações, e as quatro classes aparecem na proporção **9 : 3 : 3 : 1**:
+
+- **9** A_B_ (os dois dominantes aparecem).
+- **3** A_bb (só o primeiro).
+- **3** aaB_ (só o segundo).
+- **1** aabb (nenhum).
+
+O traço (como em A_) quer dizer "tanto faz o segundo alelo": A_ vale AA ou Aa.
+
+<DihibridoNaGrade />
+
+Toda a interação gênica parte dessas **mesmas quatro classes**. O que muda é que, agora, os dois genes cuidam da **mesma característica**, e algumas classes podem se **juntar** (dando 9 : 7, 9 : 3 : 4...) ou virar **fenótipos novos** (como a crista noz).
+
+<Exercicio enunciado="No cruzamento AaBb x AaBb, quantas das 16 casas são aaB_?" resposta="3" dica="aa é 1/4 e B_ é 3/4." resolucao="1/4 × 3/4 = 3/16: são 3 casas." />
+
+## Fenótipos novos: a crista das galinhas
+
+Nas galinhas, dois genes, **R** e **E**, cuidam da forma da crista:
+
+- **R_E_** (os dois dominantes): crista **noz**.
+- **R_ee** (só R): crista **rosa**.
+- **rrE_** (só E): crista **ervilha**.
+- **rree** (nenhum): crista **simples**.
+
+<Figura legenda="As quatro cristas das galinhas. Os genes R e E juntos dão a noz, uma forma que nenhum dos dois produz sozinho.">
+  <CristasDaGalinha />
+</Figura>
+
+A proporção é a mesma de Mendel, **9 : 3 : 3 : 1**, mas há uma diferença importante: as quatro classes são formas de **uma só** característica, e uma delas (a noz) é um fenótipo **novo**, que só aparece quando os dois genes agem juntos.
+
+<ExemploResolvido titulo="Galinha rosa pura (RRee) com galo ervilha puro (rrEE): como são os filhos e os netos?">
+  <Passo>A mãe dá só **Re**, e o pai dá só **rE**. Todos os filhos são **RrEe**: crista **noz**, diferente dos dois pais.</Passo>
+  <Passo>Cruzando dois filhos (RrEe x RrEe), saem as 16 casas de sempre.</Passo>
+  <Passo>**9 noz** (R_E_), **3 rosa** (R_ee), **3 ervilha** (rrE_) e **1 simples** (rree).</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Cruzando RrEe x RrEe, quantos filhotes em 16 têm crista simples?" resposta="1" dica="Simples é rree." resolucao="rr é 1/4 e ee é 1/4: 1/16, uma casa." />
+
+<Exercicio enunciado="Um galo RrEe cruza com uma galinha rree (cruzamento-teste). Que porcentagem dos filhos tem crista noz?" resposta="25" dica="O galo dá RE, Re, rE e re, cada um com 1/4." resolucao="Só o gameta RE dá filho RrEe (noz): 1/4, ou 25%." />
+
+<Exercicio enunciado="Uma galinha de crista rosa (Rree) cruza com um galo ervilha (rrEe). Que porcentagem dos pintinhos tem crista simples?" resposta="25" dica="Precisa receber r da mãe e e do pai." resolucao="A mãe dá r com 1/2, e o pai dá e com 1/2: 1/2 × 1/2 = 1/4 = 25% de rree." />
+
+## Genes complementares: 9 : 7
+
+Na **ervilha-de-cheiro**, a flor só fica **púrpura** se tiver pelo menos um alelo dominante de **dois genes**, C e P. Faltando qualquer um (cc ou pp), ela fica **branca**. Os dois genes se **completam**: cada um cuida de um passo na fabricação do pigmento.
+
+- **C_P_:** púrpura (9 casas).
+- **C_pp, ccP_ e ccpp:** branca (3 + 3 + 1 = 7 casas).
+
+<Brincando titulo="Genes complementares: a linha de montagem">
+
+Pense numa fábrica de tinta com **duas máquinas em fila**. A primeira transforma o pó em massa, e a segunda transforma a massa em tinta roxa. Se a primeira quebrar, a segunda fica sem massa. Se a segunda quebrar, a massa nunca vira tinta. Em qualquer quebra, não sai cor nenhuma. Só com as duas máquinas funcionando (C_P_) sai a tinta: por isso 9 roxas contra 7 sem cor.
+
+</Brincando>
+
+<ExemploResolvido titulo="Duas plantas brancas dão filhos todos púrpuras. Como pode?">
+  <Passo>Uma planta branca é **CCpp** (falta o P). A outra é **ccPP** (falta o C).</Passo>
+  <Passo>Os filhos recebem **Cp** de uma e **cP** da outra: todos são **CcPp**, com os dois genes funcionando. São **púrpuras**.</Passo>
+  <Passo>Cruzando esses filhos: **9 púrpuras para 7 brancas**. Foi exatamente o que Bateson e colegas viram em 1906.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num cruzamento CcPp x CcPp de ervilha-de-cheiro, foram contadas 320 plantas. Quantas você espera que sejam brancas?" resposta="140" dica="7 em cada 16." resolucao="320 × 7/16 = 140 brancas (e 180 púrpuras)." />
+
+<Exercicio enunciado="Uma planta CcPp cruza com uma ccpp. Que porcentagem dos filhos é púrpura?" resposta="25" dica="Só o gameta CP dá um filho com os dois dominantes." resolucao="1/4 dos gametas é CP: 25% de púrpuras e 75% de brancas (proporção 1 : 3)." />
+
+## Epistasia: o gene que esconde outro
+
+Na **epistasia**, um gene (o **epistático**) impede que outro gene (o **hipostático**) se manifeste. Existem dois jeitos de isso acontecer.
+
+### Epistasia recessiva: 9 : 3 : 4
+
+O caso clássico é o pelo do **labrador**. O gene **B** decide a cor do pigmento: B_ dá **preto**, e bb dá **chocolate**. Mas um outro gene, **E**, decide se o pigmento é **depositado** no pelo. Quem é **ee** não deposita, e o cão fica **amarelo**, seja qual for o gene B.
+
+- **B_E_:** preto (9).
+- **bbE_:** chocolate (3).
+- **B_ee e bbee:** amarelo (3 + 1 = 4).
+
+O epistático aqui é o **ee**, ou seja, o gene E em dose **recessiva**. Por isso o nome.
+
+<ExemploResolvido titulo="Um labrador preto BbEe cruza com uma labradora BbEe. Quais as chances de cada cor?">
+  <Passo>Primeiro, separe o filhote **ee**: 1/4 deles, ou 4 em 16. Todos esses são **amarelos**.</Passo>
+  <Passo>Entre os outros (E_), o gene B decide: 3/4 são B_ e 1/4 são bb.</Passo>
+  <Passo>Preto: 3/4 × 3/4 = **9/16**. Chocolate: 1/4 × 3/4 = **3/16**. Amarelo: **4/16**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Em 64 filhotes de labradores BbEe x BbEe, quantos você espera que sejam chocolate?" resposta="12" dica="3 em 16." resolucao="64 × 3/16 = 12 chocolates." />
+
+<Exercicio enunciado="Uma labradora chocolate (bbEe) cruza com um labrador amarelo (Bbee). Que porcentagem dos filhotes é amarela?" resposta="50" dica="Só o gene E importa para saber se é amarelo: Ee x ee." resolucao="Ee x ee dá metade Ee e metade ee. Todo ee é amarelo: 50%." />
+
+<Aprofundar titulo="O falso tipo O: o fenótipo Bombaim">
+
+O sistema sanguíneo ABO também tem um disjuntor. Para colocar o marcador A ou B na hemácia, o corpo primeiro precisa fabricar uma "base" chamada **antígeno H**, feita por um gene **H**. Quem é **hh** (algo muito raro) não fabrica a base, então os alelos IA e IB não têm onde se prender. Essa pessoa tem sangue que reage **como tipo O**, mesmo tendo IA ou IB. Por isso, num heredograma, um "tipo O" pode ter um filho AB, o que parece impossível. O caso foi descrito em 1952 na cidade de Bombaim (hoje Mumbai), na Índia, e é um exemplo clássico de **epistasia recessiva** em humanos.
+
+</Aprofundar>
+
+### Epistasia dominante: 12 : 3 : 1
+
+Na **abóbora**, o alelo **W** basta, com uma cópia só, para deixar o fruto **branco**, escondendo o gene Y. Só quando o fruto é **ww** o gene Y aparece: Y_ dá **amarelo**, e yy dá **verde**.
+
+- **W_Y_ e W_yy:** branco (9 + 3 = 12).
+- **wwY_:** amarelo (3).
+- **wwyy:** verde (1).
+
+<ExemploResolvido titulo="Quantas abóboras verdes saem de WwYy x WwYy?">
+  <Passo>Verde exige **ww** (1/4) e **yy** (1/4).</Passo>
+  <Passo>1/4 × 1/4 = **1/16**.</Passo>
+  <Passo>Proporção final: **12 brancas : 3 amarelas : 1 verde**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num cruzamento WwYy x WwYy, que porcentagem dos frutos é branca?" resposta="75" dica="Branca é todo W_." resolucao="W_ é 3/4 dos frutos, ou 12 em 16: 75%." />
+
+### Dominante e recessiva: 13 : 3
+
+Em galinhas, o gene **C** produz **cor** nas penas, e o gene **I** é um **inibidor**: com um alelo I, a cor não aparece. A galinha só é **colorida** se for **ii** (sem inibidor) **e** tiver C.
+
+- **iiC_:** colorida (3).
+- **Todo o resto** (I_C_, I_cc e iicc): branca (9 + 3 + 1 = 13).
+
+<Exercicio enunciado="Cruzando duas galinhas brancas IiCc x IiCc, quantos pintinhos em 16 são coloridos?" resposta="3" dica="Colorida é iiC_." resolucao="ii é 1/4 e C_ é 3/4: 3/16, ou 3 casas." />
+
+### Genes duplicados: 15 : 1
+
+Na planta **bolsa-de-pastor**, o fruto é **triangular** com **qualquer** alelo dominante, de **qualquer** um dos dois genes. Só a planta **aabb** tem fruto **oval**. Os dois genes fazem a **mesma coisa**, e um substitui o outro.
+
+<Exercicio enunciado="Em 800 plantas de bolsa-de-pastor de um cruzamento AaBb x AaBb, quantas você espera com fruto oval?" resposta="50" dica="Só aabb, 1 em 16." resolucao="800 × 1/16 = 50 plantas ovais." />
+
+## Como reconhecer o tipo pela proporção
+
+Uma dica de prova: se as classes de um cruzamento **somam 16** (ou um múltiplo, numa contagem grande), quase sempre há **dois genes** em jogo. Depois, veja quais classes se juntaram:
+
+- **9 : 3 : 3 : 1** com quatro formas de uma só característica: interação com **fenótipos novos** (crista).
+- **9 : 7:** genes **complementares**.
+- **9 : 3 : 4:** epistasia **recessiva**.
+- **12 : 3 : 1:** epistasia **dominante**.
+- **13 : 3:** epistasia **dominante e recessiva**.
+- **15 : 1:** genes **duplicados**.
+
+<ExemploResolvido titulo="Numa planta, um cruzamento deu 271 flores azuis, 89 roxas e 120 brancas. Que tipo de herança é?">
+  <Passo>Total: 271 + 89 + 120 = **480**. Dividindo por 16: 480 / 16 = **30**.</Passo>
+  <Passo>Cada classe dividida por 30: 271 / 30 ≈ **9**, 89 / 30 ≈ **3**, 120 / 30 = **4**.</Passo>
+  <Passo>A proporção é **9 : 3 : 4**: dois genes com **epistasia recessiva**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um cruzamento deu 450 plantas altas e 30 baixas. Dividindo o total por 16, quantas baixas haveria em cada 16?" resposta="1" dica="O total é 480." resolucao="480 / 16 = 30. As baixas são 30 / 30 = 1 em 16: proporção 15 : 1, de genes duplicados." />
+
+<GradeDeInteracao />
+
+<ClassificarCasos
+  titulo="Qual é o tipo de herança?"
+  categorias={['Complementares', 'Epistasia recessiva', 'Epistasia dominante', 'Genes duplicados']}
+  casos={[
+    { nome: 'F2 com 9 flores coloridas e 7 brancas', certa: 0, explica: '9 : 7. Só com os dois genes dominantes aparece a cor.' },
+    { nome: 'Labradores: 9 pretos, 3 chocolates, 4 amarelos', certa: 1, explica: '9 : 3 : 4. O ee esconde o gene da cor.' },
+    { nome: 'Abóboras: 12 brancas, 3 amarelas, 1 verde', certa: 2, explica: '12 : 3 : 1. Um só alelo W já esconde o outro gene.' },
+    { nome: 'Frutos: 15 triangulares e 1 oval', certa: 3, explica: '15 : 1. Qualquer dominante, de qualquer gene, dá o mesmo efeito.' },
+    { nome: 'Duas plantas brancas puras têm filhos todos coloridos', certa: 0, explica: 'Cada branca tinha um gene diferente faltando, e os filhos ganharam os dois.' },
+    { nome: 'Camundongos: 90 agutis, 30 pretos, 40 albinos', certa: 1, explica: 'Dividindo por 10: 9 : 3 : 4. O albino (cc) esconde o gene da cor.' },
+  ]}
+/>
+
+## Herança quantitativa
+
+Altura, peso, cor da pele, produção de leite de uma vaca, tamanho de uma espiga: essas características não aparecem em "classes" bem separadas. Elas variam de um extremo ao outro de modo **contínuo**. É a **herança quantitativa** (ou **poligênica**).
+
+O modelo para entender é o de **genes aditivos**:
+
+- Vários genes cuidam da característica, cada um com dois alelos.
+- Cada alelo **aditivo** (escrito com letra maiúscula) **soma** o mesmo tanto ao fenótipo.
+- Os alelos não aditivos (minúsculos) não somam nada.
+- Não há dominância: **Aa** fica no meio do caminho entre AA e aa.
+
+### O trigo de Nilsson-Ehle
+
+Nilsson-Ehle cruzou trigo de grão **vermelho-escuro** (AABB) com trigo **branco** (aabb). Os filhos (AaBb) eram de um vermelho **intermediário**. E, cruzando os filhos entre si, saíram **cinco tons**, na proporção **1 : 4 : 6 : 4 : 1**, de acordo com quantos alelos de cor cada grão tinha (de 0 a 4).
+
+<Figura legenda="Os cinco tons de grão de trigo com dois pares de genes. Cada alelo maiúsculo escurece um pouco o grão. O tom do meio é o mais comum.">
+  <TrigoDeNilssonEhle />
+</Figura>
+
+### As três contas da herança quantitativa
+
+Com **n** pares de genes aditivos, num cruzamento de dois heterozigotos (como AaBb x AaBb):
+
+- **Número de classes de fenótipo:** 2n + 1 (de zero a 2n alelos aditivos).
+- **Fração de cada extremo** (o mais baixo ou o mais alto): (1/4) elevado a n, ou 1 em 4ⁿ.
+- **Quanto cada alelo soma:** (fenótipo máximo − fenótipo mínimo) dividido por 2n.
+
+<Formula>
+  <Linha>classes = 2n + 1</Linha>
+  <Linha>extremo = 1 em 4ⁿ</Linha>
+  <Linha>cada alelo = <Fracao cima="máximo − mínimo" baixo="2n" /></Linha>
+</Formula>
+
+<Brincando titulo="Classes e extremos: moedas que caem de cara">
+
+Cada alelo aditivo é como uma **moeda** que pode cair de cara (soma) ou de coroa (não soma). Com 2 pares de genes, cada filho recebe **4 moedas** (2 da mãe, 2 do pai). Pode ter de 0 a 4 caras: **5 classes**. Tirar **4 caras seguidas** é raro, 1 vez em 16. Com 3 pares, são 6 moedas, 7 classes, e 6 caras seguidas só saem 1 vez em 64. Quanto mais moedas, mais raro ficar num extremo, e mais gente se junta no meio.
+
+</Brincando>
+
+<GenesAditivos />
+
+<ExemploResolvido titulo="Numa planta, a altura vai de 60 cm (aabbcc) a 120 cm (AABBCC). Quanto mede uma planta AaBbCc? E uma AABbcc?">
+  <Passo>São **3 pares**, ou 6 alelos. Cada alelo aditivo soma (120 − 60) / 6 = **10 cm**.</Passo>
+  <Passo>AaBbCc tem **3** alelos maiúsculos: 60 + 3 × 10 = **90 cm**.</Passo>
+  <Passo>AABbcc também tem **3** alelos maiúsculos (A, A e B): **90 cm**. Genótipos diferentes, mesmo fenótipo.</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Num cruzamento de dois heterozigotos, 1 planta em 256 tem o fenótipo mais alto. Quantos pares de genes há?">
+  <Passo>O extremo sai 1 vez em **4ⁿ**.</Passo>
+  <Passo>4¹ = 4, 4² = 16, 4³ = 64, 4⁴ = **256**.</Passo>
+  <Passo>Então são **4 pares** de genes, e há 2 × 4 + 1 = **9 classes** de altura.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com 3 pares de genes aditivos, quantas classes de fenótipo aparecem num cruzamento de dois heterozigotos?" resposta="7" dica="2n + 1." resolucao="2 × 3 + 1 = 7 classes (de 0 a 6 alelos aditivos)." />
+
+<Exercicio enunciado="Num cruzamento AaBbCc x AaBbCc, que fração dos filhos tem o fenótipo mais alto? Responda como 1 em quanto." resposta="64" dica="1 em 4 elevado a 3." resolucao="(1/4)³ = 1/64: um em 64." />
+
+<Exercicio enunciado="Uma espiga varia de 10 cm (aabb) a 18 cm (AABB). Quantos centímetros cada alelo aditivo soma?" resposta="2" dica="São 4 alelos." resolucao="(18 − 10) / 4 = 2 cm por alelo." />
+
+<Exercicio enunciado="Na mesma espiga (de 10 a 18 cm, 2 pares), quanto mede uma espiga AaBB?" resposta="16" dica="Conte as letras maiúsculas." resolucao="AaBB tem 3 alelos aditivos: 10 + 3 × 2 = 16 cm." />
+
+<Exercicio enunciado="No trigo AaBb x AaBb, que porcentagem dos grãos tem o tom do meio (2 alelos de cor)?" resposta="37,5" dica="6 em 16." resolucao="6/16 = 0,375 = 37,5%." />
+
+### E a cor da pele?
+
+A cor da pele humana depende da quantidade de **melanina**. Um modelo antigo, de livro, usa **dois pares** de genes aditivos, com 5 tons, igual ao trigo. Ele ajuda a entender a ideia, mas é uma simplificação: hoje se sabe que **dezenas de genes** participam, além do **sol**, que escurece a pele com o bronzeado.
+
+Uma consequência do modelo aditivo surpreende: dois pais de pele intermediária (AaBb) podem ter filhos **mais claros** ou **mais escuros** que os dois. Não há nada de estranho nisso, só o sorteio dos alelos.
+
+<Exercicio enunciado="No modelo de dois pares, dois pais AaBb têm um filho. Qual a chance, em porcentagem, de ele ser mais escuro que os dois pais (3 ou 4 alelos aditivos)?" resposta="31,25" dica="4 em 16 com 3 alelos, mais 1 em 16 com 4." resolucao="(4 + 1)/16 = 5/16 = 31,25%." />
+
+## Genes e ambiente
+
+Na herança quantitativa, o **ambiente** entra forte. A altura depende de genes, mas também de **comida**, saúde na infância e sono. Gêmeos idênticos, com o mesmo DNA, podem ter alturas um pouco diferentes se crescerem em lugares diferentes.
+
+Por isso o gráfico de uma característica quantitativa numa população vira uma **curva em forma de sino** (a **curva normal**): muitos genes com pequenos efeitos e muitos fatores do ambiente se somam, e a maioria fica perto da média. É a mesma ideia do tabuleiro abaixo, em que cada pino é um "empurrão" para um lado ou para o outro:
+
+<TabuleiroDeGalton />
+
+Algumas ideias importantes:
+
+- **Norma de reação:** é a faixa de fenótipos que um mesmo genótipo pode ter em ambientes diferentes. Uma muda de milho com os mesmos genes cresce mais em solo rico do que em solo pobre.
+- **Herdabilidade:** mede quanto da **variação** de uma característica, numa população, vem das diferenças genéticas. Na altura, em populações bem alimentadas, fica perto de **80%**. Na cápsula de seleção natural você viu como ela entra na conta do melhoramento.
+- O ambiente pode mexer até em características "simples". O **coelho himalaia** é branco, com focinho, orelhas, patas e rabo **pretos**. A enzima do pigmento dele só funciona no **frio**, e essas pontas do corpo são as mais frias. Se raspar um pedaço do pelo das costas e manter a pele resfriada, o pelo novo nasce **preto**.
+
+<Aprofundar titulo="Herdabilidade alta não quer dizer destino">
+
+Uma herdabilidade de 80% **não** significa que 80% da sua altura vem dos genes e 20% da comida. Ela fala da **variação numa população**, num ambiente. Se todos comerem bem, as diferenças de altura vêm mais dos genes, e a herdabilidade sobe. Mudando o ambiente, a média muda: a altura média em vários países subiu mais de 10 cm em um século, sem tempo para os genes mudarem. Foi a nutrição e a saúde que mudaram.
+
+</Aprofundar>
+
+## Pleiotropia: um gene, muitos efeitos
+
+A interação gênica é "vários genes, uma característica". A **pleiotropia** é o contrário: **um gene** afetando **várias** características ao mesmo tempo.
+
+- **Anemia falciforme:** uma mudança no gene da hemoglobina deixa as hemácias em forma de foice. Daí vêm anemia, crises de dor, cansaço e danos em vários órgãos.
+- **Fenilcetonúria:** um gene defeituoso impede quebrar a fenilalanina. Sem tratamento, causa atraso no desenvolvimento, pele e cabelo mais claros e um cheiro característico. O teste do pezinho detecta cedo, e uma dieta especial evita os danos.
+- **Síndrome de Marfan:** um gene do tecido conjuntivo afeta altura, dedos longos, coração e olhos.
+
+<Brincando titulo="Pleiotropia: a peça que segura vários móveis">
+
+Imagine um parafuso especial usado em várias peças de uma casa: na cadeira, na porta e na estante. Se o parafuso vier com defeito, **tudo** que depende dele fica bambo. Um gene pleiotrópico é esse parafuso: uma proteína que o corpo usa em vários lugares. Quando ela muda, várias características mudam juntas.
+
+</Brincando>
+
+<ClassificarCasos
+  titulo="Interação, quantitativa ou pleiotropia?"
+  categorias={['Interação gênica', 'Herança quantitativa', 'Pleiotropia']}
+  casos={[
+    { nome: 'Dois genes decidem a cor do pelo do labrador', certa: 0, explica: 'Dois genes, uma característica, com classes bem separadas (preto, chocolate, amarelo).' },
+    { nome: 'A altura de uma turma vai de 1,50 m a 1,90 m sem degraus', certa: 1, explica: 'Muitos genes somando e o ambiente: variação contínua.' },
+    { nome: 'Um gene da hemoglobina causa anemia, dor e danos em órgãos', certa: 2, explica: 'Um gene, vários efeitos no corpo.' },
+    { nome: 'A cor do grão de trigo tem cinco tons de 1 : 4 : 6 : 4 : 1', certa: 1, explica: 'Genes aditivos: cada alelo soma um pouco de cor.' },
+    { nome: 'Crista noz, rosa, ervilha ou simples', certa: 0, explica: 'Dois genes, R e E, decidem a forma da crista.' },
+    { nome: 'Um gene muda a altura, os dedos, o coração e os olhos', certa: 2, explica: 'É a síndrome de Marfan, exemplo clássico de pleiotropia.' },
+  ]}
+/>
+
+## Outras surpresas nas proporções
+
+### Alelos letais: 2 : 1
+
+Em 1905, o francês **Lucien Cuénot** cruzava camundongos **amarelos** entre si e nunca conseguia uma linhagem só de amarelos. Sempre nasciam **2 amarelos para 1 cinza**, em vez de 3 : 1. Depois se descobriu o motivo: o alelo amarelo **A** é **letal** em dose dupla. Os embriões **AA** morrem antes de nascer.
+
+- Cruzamento Aa x Aa: AA (morre), Aa (amarelo), Aa (amarelo), aa (cinza).
+- Entre os que **nascem**: 2 amarelos para 1 cinza.
+
+Em humanos, a **acondroplasia** (a forma mais comum de nanismo) é dominante, e o homozigoto quase sempre não sobrevive.
+
+<ExemploResolvido titulo="Dois camundongos amarelos (Aa) têm 12 filhotes. Quantos são amarelos?">
+  <Passo>Das 4 combinações, a **AA** não nasce. Sobram 3: Aa, Aa e aa.</Passo>
+  <Passo>Dos que nascem, **2/3** são amarelos.</Passo>
+  <Passo>2/3 de 12 = **8 amarelos** e 4 cinzas.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Dois camundongos amarelos (Aa x Aa) têm 18 filhotes vivos. Quantos você espera que sejam cinzas?" resposta="6" dica="1 em cada 3 filhotes vivos." resolucao="1/3 de 18 = 6 cinzas." />
+
+### Alelos múltiplos
+
+No sistema ABO você viu um gene com **três** alelos. Nos coelhos, o gene da cor do pelo tem **quatro**, com uma ordem de dominância:
+
+- **C** (aguti, o selvagem) > **cᶜʰ** (chinchila) > **cʰ** (himalaia) > **c** (albino).
+
+Cada coelho tem só **dois** desses alelos, mas na população existem os quatro. Com **n** alelos, o número de genótipos possíveis é n × (n + 1) / 2.
+
+<Exercicio enunciado="Um gene tem 4 alelos na população. Quantos genótipos diferentes são possíveis?" resposta="10" dica="n × (n + 1) / 2." resolucao="4 × 5 / 2 = 10 genótipos (4 homozigotos e 6 heterozigotos)." />
+
+<Exercicio enunciado="Um coelho chinchila cruza com uma coelha himalaia, e nasce um filhote albino (cc). Que porcentagem dos filhotes desse casal você espera que seja albina?" resposta="25" dica="Se nasceu cc, cada pai tem um c escondido." resolucao="O pai é cᶜʰc e a mãe é cʰc. A chance de os dois passarem c é 1/2 × 1/2 = 25%." />
+
+### Penetrância e expressividade
+
+Nem todo mundo que tem um alelo mostra o efeito do mesmo jeito.
+
+- **Penetrância** é a porcentagem de quem tem o genótipo e **mostra** o fenótipo. Na **polidactilia** (dedos a mais), algumas pessoas com o alelo dominante têm mãos normais: a penetrância é **incompleta**.
+- **Expressividade** é a **intensidade** do fenótipo. Duas pessoas com o mesmo alelo podem ter um dedo a mais numa mão só ou nas duas mãos e nos pés.
+
+<Exercicio enunciado="Um alelo tem penetrância de 80%. Em 50 pessoas que têm o alelo, quantas você espera que mostrem a característica?" resposta="40" dica="80% de 50." resolucao="0,8 × 50 = 40 pessoas." />
+
+<Aprofundar titulo="Como Fisher juntou os dois times">
+
+Fisher partiu de uma conta simples: se cada gene soma um pouquinho, e há **muitos** genes independentes, o total é uma soma de muitas pequenas parcelas sorteadas. A matemática garante (é o **teorema central do limite**) que essa soma tem a forma de um **sino**, não importa como cada parcela é. Ele ainda calculou quanto parentes devem se parecer: irmãos e pais compartilham metade dos alelos, primos um oitavo. As medidas de Pearson e de Galton batiam com as contas. Com isso, a herança "em pacotes" de Mendel e as curvas suaves dos biometristas viraram uma teoria só, base da **teoria sintética da evolução**.
+
+</Aprofundar>
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'O que é interação gênica?',
+    opcoes: ['Dois ou mais genes cuidando da mesma característica', 'Um gene com dois alelos dominantes', 'Dois genes no mesmo cromossomo'],
+    correta: 0,
+    explicacao: 'Na interação gênica, o fenótipo depende do que vários genes fazem juntos.',
+  },
+  {
+    enunciado: 'Galinha rosa pura (RRee) com galo ervilha puro (rrEE). Como é a crista dos filhos?',
+    opcoes: ['Rosa', 'Ervilha', 'Noz'],
+    correta: 2,
+    explicacao: 'Todos são RrEe. Com os dois dominantes, a crista é noz, um fenótipo novo.',
+  },
+  {
+    enunciado: 'Em que proporção aparecem as cristas no cruzamento RrEe x RrEe?',
+    opcoes: ['9 noz : 3 rosa : 3 ervilha : 1 simples', '3 noz : 1 simples', '1 : 2 : 1'],
+    correta: 0,
+    explicacao: 'São as quatro classes de Mendel, cada uma virando uma forma de crista.',
+  },
+  {
+    enunciado: 'A proporção 9 : 7 indica:',
+    opcoes: ['Epistasia dominante', 'Genes complementares', 'Genes duplicados'],
+    correta: 1,
+    explicacao: 'Só com os dois genes dominantes aparece o efeito; as outras 7 casas se juntam.',
+  },
+  {
+    enunciado: 'No labrador, o gene E é epistático sobre o B. O que isso quer dizer?',
+    opcoes: ['Que E é dominante sobre e', 'Que o genótipo ee esconde o efeito do gene B', 'Que E e B estão no mesmo cromossomo'],
+    correta: 1,
+    explicacao: 'Epistasia é um gene escondendo outro gene. Todo cão ee é amarelo, seja qual for o B.',
+  },
+  {
+    enunciado: 'Qual a diferença entre dominância e epistasia?',
+    opcoes: ['Nenhuma, são nomes diferentes da mesma coisa', 'Dominância é entre alelos do mesmo gene; epistasia é entre genes diferentes', 'Epistasia só existe em plantas'],
+    correta: 1,
+    explicacao: 'A esconde a no mesmo gene (dominância). Um gene esconde outro gene (epistasia).',
+  },
+  {
+    enunciado: 'Na abóbora, a proporção 12 brancas : 3 amarelas : 1 verde é exemplo de:',
+    opcoes: ['Epistasia dominante', 'Epistasia recessiva', 'Herança quantitativa'],
+    correta: 0,
+    explicacao: 'Um só alelo W já deixa o fruto branco e esconde o gene Y.',
+  },
+  {
+    enunciado: 'Com 4 pares de genes aditivos, quantas classes de fenótipo aparecem num cruzamento de heterozigotos?',
+    opcoes: ['5', '8', '9'],
+    correta: 2,
+    explicacao: '2n + 1 = 2 × 4 + 1 = 9 classes.',
+  },
+  {
+    enunciado: 'Uma planta varia de 20 cm (aabb) a 40 cm (AABB). Quanto mede uma AaBb?',
+    opcoes: ['25 cm', '30 cm', '35 cm'],
+    correta: 1,
+    explicacao: 'Cada alelo soma (40 − 20)/4 = 5 cm. AaBb tem 2 maiúsculos: 20 + 10 = 30 cm.',
+  },
+  {
+    enunciado: 'Por que a altura humana forma uma curva em sino numa população?',
+    opcoes: ['Porque é decidida por um gene só', 'Porque muitos genes de pequeno efeito e o ambiente se somam', 'Porque os alelos se misturam como tinta'],
+    correta: 1,
+    explicacao: 'Muitas pequenas parcelas somadas dão uma curva em sino. Os alelos não se misturam: cada um continua inteiro.',
+  },
+  {
+    enunciado: 'Um gene que afeta várias características ao mesmo tempo é um exemplo de:',
+    opcoes: ['Pleiotropia', 'Epistasia', 'Polialelia'],
+    correta: 0,
+    explicacao: 'Pleiotropia: um gene, muitos efeitos, como na anemia falciforme.',
+  },
+  {
+    enunciado: 'Camundongos amarelos Aa x Aa dão 2 amarelos para 1 cinza. Por quê?',
+    opcoes: ['O alelo amarelo é recessivo', 'Os embriões AA morrem antes de nascer', 'O gene está no cromossomo X'],
+    correta: 1,
+    explicacao: 'O alelo amarelo é letal em dose dupla. Dos que nascem, 2/3 são Aa (amarelos) e 1/3 aa (cinzas).',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Interação gênica:** dois ou mais genes cuidam da mesma característica. As 16 casas de AaBb x AaBb continuam, mas se juntam de outros jeitos.
+- **Crista das galinhas:** 9 noz : 3 rosa : 3 ervilha : 1 simples, com um fenótipo novo (noz).
+- **Complementares (9 : 7):** só com os dois genes dominantes aparece o efeito.
+- **Epistasia:** um gene esconde outro gene. Recessiva dá 9 : 3 : 4 (labrador); dominante dá 12 : 3 : 1 (abóbora); dominante e recessiva dá 13 : 3 (galinhas). Genes duplicados dão 15 : 1.
+- **Herança quantitativa:** genes aditivos, cada alelo maiúsculo soma o mesmo tanto. Com n pares: 2n + 1 classes, extremo 1 em 4ⁿ, cada alelo vale (máximo − mínimo) / 2n.
+- **Ambiente:** muda o fenótipo (norma de reação, coelho himalaia). A variação contínua vira uma curva em sino.
+- **Pleiotropia:** um gene, vários efeitos (anemia falciforme, fenilcetonúria, Marfan).
+- **Outras surpresas:** alelo letal (2 : 1), alelos múltiplos (n(n + 1)/2 genótipos), penetrância e expressividade.
+
+**Um pouco de história.** Depois de 1900, mendelianos e biometristas brigaram por quase vinte anos. Bateson e Punnett acharam a crista noz e a proporção 9 : 7, e Bateson criou as palavras genética e epistasia. Em 1909, Nilsson-Ehle mostrou genes que somam no trigo, e em 1918 Fisher provou que muitos genes de Mendel dão as curvas suaves medidas por Galton.
+
+</Resumo>
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Um gene só, com dois alelos', 'Dois ou três genes', 'Muitos genes, cada um com um efeito pequeno']}
+  correta={2}
+  seAcertou="Isso mesmo: a altura depende de muitos genes (milhares de pontos do DNA já foram ligados a ela), cada um com um efeito pequeno, além da alimentação e da saúde."
+  seErrou="Na verdade, são muitos genes, cada um com um efeito pequeno. Milhares de pontos do DNA já foram ligados à altura, e a alimentação também pesa muito."
+/>
+
+<Conexoes />
+
+</Etapa>
