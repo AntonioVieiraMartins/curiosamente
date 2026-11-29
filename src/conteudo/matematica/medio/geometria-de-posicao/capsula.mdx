@@ -1,0 +1,529 @@
+import RetasNoCubo from '../../../../components/simulacoes/RetasNoCubo'
+import ClassificarCasos from '../../../../components/simulacoes/ClassificarCasos'
+import DeterminarUmPlano from '../../../../components/figuras/DeterminarUmPlano'
+import RetaEPlano from '../../../../components/figuras/RetaEPlano'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Euclid's Elements, Parallel postulate, Hilbert's axioms, Skew lines, Non-Euclidean geometry) e na BNCC do Ensino Médio. Ângulos e distâncias dos exemplos conferidos com as coordenadas do cubo. */}
+
+<Etapa id="gancho">
+
+Toda lanchonete tem aquela mesa de quatro pés que **balança**: você apoia o cotovelo e o café quase vira. Já um banquinho de **três pés** nunca balança, nem num chão torto. Pode ficar inclinado, mas fica **firme**.
+
+Não é sorte nem marcenaria caprichada. É **geometria**: três pontos que não estão em linha reta sempre cabem num único plano. Quatro pontos, nem sempre.
+
+<Palpite
+  chave="inicial"
+  pergunta="Duas retas no espaço que nunca se encontram são sempre paralelas?"
+  opcoes={['Sim, sempre', 'Não, podem ser de outro tipo', 'Depende do comprimento delas']}
+/>
+
+Nesta cápsula você vai conhecer as peças mais simples da geometria (ponto, reta e plano), as regras que elas seguem, os jeitos de fixar um plano, as posições que retas e planos podem ter uns em relação aos outros, as projeções, as distâncias e os ângulos no espaço. E vai usar um cubo como laboratório para tudo isso.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Há mais de 2.300 anos, um professor grego decidiu que a geometria precisava de **regras escritas**, e uma dessas regras deu trabalho por dois mil anos.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 300 a.C.', texto: 'Euclides escreve os Elementos, com definições, postulados e centenas de teoremas.' },
+  { ano: 'Séculos seguintes', texto: 'Matemáticos tentam provar o quinto postulado, o das paralelas, a partir dos outros. Ninguém consegue.' },
+  { ano: 'Anos 1820 e 1830', texto: 'Gauss, Bolyai e Lobachevsky percebem que dá para fazer uma geometria em que esse postulado é falso.' },
+  { ano: '1899', texto: 'David Hilbert publica os Fundamentos da Geometria, com ponto, reta e plano como noções primitivas.' },
+  { ano: '1915', texto: 'A relatividade geral de Einstein usa uma geometria não euclidiana para descrever a gravidade.' },
+]} />
+
+## O livro de Euclides
+
+Em Alexandria, no Egito, por volta de 300 a.C., **Euclides** juntou tudo o que os gregos sabiam de geometria num livro chamado **Os Elementos**. A ideia era genial: começar com poucas afirmações aceitas sem prova, os **postulados**, e deduzir todo o resto com lógica. *Os Elementos* foi usado para ensinar geometria por mais de dois mil anos.
+
+## O postulado teimoso
+
+Quatro postulados de Euclides pareciam óbvios. O **quinto**, que trata das retas paralelas, era longo e esquisito. Durante séculos, matemáticos tentaram prová-lo usando os outros quatro. No século XIX, **Gauss**, **János Bolyai** e **Nikolai Lobachevsky** chegaram, cada um por seu lado, a uma conclusão surpreendente: dá para trocar o quinto postulado e construir **outras geometrias**, tão coerentes quanto a de Euclides. Cem anos depois, Einstein usaria uma delas para descrever o universo.
+
+## Mesas, cadeiras e canecos
+
+Em 1899, o alemão **David Hilbert** reescreveu a geometria com todo o rigor. Ele deixou **ponto, reta e plano sem definição**: o que importa são as regras que eles obedecem. Conta-se que ele dizia que deveria ser possível trocar essas palavras por "mesas, cadeiras e canecos de cerveja" sem estragar nenhuma prova.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Três peças sem definição
+
+**Ponto**, **reta** e **plano** são as peças mais simples da geometria. Não têm definição: a gente entende pela ideia.
+
+- **Ponto:** uma posição, sem tamanho. Como a ponta de um lápis bem fino.
+- **Reta:** um caminho reto, infinito para os dois lados, sem espessura. Como um fio esticado que nunca acaba.
+- **Plano:** uma superfície plana, infinita em todas as direções, sem espessura. Como o tampo de uma mesa que não termina nunca.
+
+## 2. Juntos ou separados
+
+Pontos na **mesma reta** são **colineares**. Pontos ou retas no **mesmo plano** são **coplanares**. Três pontos quaisquer estão sempre num mesmo plano, mas nem sempre numa mesma reta. Quatro pontos podem não caber num plano só: pense nos quatro cantos de uma pirâmide de base triangular.
+
+## 3. O espaço tem uma direção a mais
+
+No papel, duas retas que não se cruzam são paralelas. No **espaço**, há uma terceira possibilidade: as retas podem passar uma "por cima" da outra, em andares diferentes, sem se tocar e sem ter a mesma direção. Pense num viaduto passando sobre uma avenida.
+
+<Brincando titulo="Retas reversas: o viaduto e a avenida">
+
+Imagine uma avenida que vai de norte a sul e, lá em cima, um viaduto que vai de leste a oeste. Os carros do viaduto nunca batem nos carros da avenida: as duas pistas **não se encontram**.
+
+Mas também não são paralelas: uma vai para o norte, a outra para o leste. E não existe um chão plano que contenha as duas ao mesmo tempo, porque uma está mais alta. Essas retas se chamam **reversas**.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Num cubo ABCDEFGH, a aresta AB fica embaixo, na frente; a aresta CG fica de pé, atrás e à direita. As retas AB e CG são:"
+  opcoes={['Paralelas', 'Concorrentes', 'Reversas']}
+  correta={2}
+  explicacao="AB e CG não têm ponto em comum e não têm a mesma direção (uma é deitada, a outra é de pé). Não há plano que contenha as duas: são reversas."
+>
+
+Escolha duas arestas do cubo e veja como as retas se comportam. Ache pelo menos um par de cada tipo:
+
+<RetasNoCubo />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Sim, sempre', 'Não, podem ser de outro tipo', 'Depende do comprimento delas']}
+  correta={1}
+  seAcertou="Isso: no espaço, retas que não se encontram podem ser paralelas ou reversas."
+  seErrou="Só no plano isso vale. No espaço, retas que nunca se encontram podem ser reversas, como AB e CG no cubo."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Ponto, reta e plano: como escrever
+
+Na geometria de posição, cada peça tem seu jeito de ser escrita:
+
+- **Pontos:** letras maiúsculas, como A, B, P.
+- **Retas:** letras minúsculas, como r, s, t. A reta que passa por A e B também se escreve **AB** (com uma setinha dupla em cima, nos livros).
+- **Planos:** letras gregas, como α (alfa), β (beta), π (pi).
+
+E dois símbolos ajudam a escrever as relações:
+
+- **∈ (pertence):** ponto e reta, ou ponto e plano. **A ∈ r** quer dizer "o ponto A está na reta r".
+- **⊂ (está contida):** reta e plano. **r ⊂ α** quer dizer "a reta r está inteira dentro do plano α".
+
+<Exercicio enunciado="Na expressão P ∈ α, P é um ponto e α é um plano. O símbolo ∈ quer dizer 'pertence' (1) ou 'está contida' (2)?" resposta="1" dica="Ponto com plano usa qual símbolo?" resolucao="Pertence (1). Contida (⊂) é para reta dentro de plano." />
+
+## As regras do jogo: os postulados
+
+Como ponto, reta e plano não têm definição, a geometria diz **como eles se comportam** com algumas regras aceitas sem prova. As principais são estas:
+
+1. **Existência:** numa reta e fora dela há infinitos pontos; num plano e fora dele também.
+2. **Determinação da reta:** por **dois pontos distintos** passa **uma única reta**.
+3. **Determinação do plano:** por **três pontos não colineares** passa **um único plano**.
+4. **Inclusão:** se dois pontos de uma reta estão num plano, a reta **inteira** está nesse plano.
+5. **Postulado de Euclides (das paralelas):** por um ponto fora de uma reta passa **uma única reta paralela** a ela.
+
+<Brincando titulo="Postulados: as regras de um jogo de tabuleiro">
+
+Ninguém prova que o bispo do xadrez anda na diagonal. É a **regra do jogo**: quem joga aceita e, a partir dela, monta suas estratégias. Os postulados são as regras do jogo da geometria.
+
+A diferença é que essas regras foram escolhidas para combinar com o mundo: estique um barbante entre dois pregos e você vai ver que só existe **um** jeito de ele ficar reto.
+
+</Brincando>
+
+<ExemploResolvido titulo="Por que uma régua encostada numa mesa, em dois pontos, fica toda encostada?">
+  <Passo>Pense na borda da régua como uma reta, e no tampo da mesa como um plano.</Passo>
+  <Passo>Se dois pontos da borda tocam o tampo, o postulado da **inclusão** diz que a reta inteira está no plano.</Passo>
+  <Passo>Por isso a régua não fica "arqueada" acima da mesa: se dois pontos encostam, ela encosta inteira (desde que a régua e a mesa sejam retas de verdade). ✓</Passo>
+</ExemploResolvido>
+
+## Jeitos de determinar um plano
+
+**Determinar** um plano é fixá-lo: deixar uma única possibilidade. Há quatro jeitos:
+
+<Figura legenda="Os quatro jeitos de determinar um plano: três pontos não colineares, uma reta e um ponto fora dela, duas retas concorrentes ou duas retas paralelas distintas.">
+  <DeterminarUmPlano />
+</Figura>
+
+- **Três pontos não colineares.** É o postulado. Por isso o banquinho de três pés nunca balança: as três pontas sempre cabem num plano, o do chão, mesmo que ele seja torto.
+- **Uma reta e um ponto fora dela.** Escolha dois pontos na reta e junte com o de fora: são três pontos não colineares.
+- **Duas retas concorrentes** (que se cruzam). O ponto de encontro e mais um ponto em cada reta formam três pontos não colineares.
+- **Duas retas paralelas distintas.** Elas já estão num mesmo plano, e só num.
+
+E com **quatro** pés? As quatro pontas só ficam no mesmo plano se a mesa e o chão forem perfeitos. Basta um pé ser um milímetro mais curto para o quarto ponto ficar fora do plano dos outros três, e a mesa balança.
+
+<Brincando titulo="Três pés: o tripé do fotógrafo">
+
+O fotógrafo monta o tripé numa pedra, num barranco, na areia. Ele abre as três pernas, cada uma apoiada num lugar diferente, e a câmera fica firme.
+
+Com uma perna só, a câmera cai. Com duas, ela tomba para os lados, girando em volta da linha que liga os dois pés. Com três pés fora de uma mesma linha, não sobra nenhum jeito de girar: o plano está **determinado**.
+
+</Brincando>
+
+<ExemploResolvido titulo="Quantos planos ficam determinados por 4 pontos que não estão todos num mesmo plano (os vértices de uma pirâmide de base triangular)?">
+  <Passo>Cada plano é determinado por **3 dos 4 pontos**, e nenhum trio é colinear.</Passo>
+  <Passo>Os trios possíveis são escolhas de 3 entre 4, sem importar a ordem: C(4, 3) = **4**.</Passo>
+  <Passo>São **4 planos**, um para cada face da pirâmide. ✓</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Quantas retas ficam determinadas por 6 pontos, sem três deles alinhados?">
+  <Passo>Cada reta precisa de **2 pontos**.</Passo>
+  <Passo>Escolhas de 2 entre 6: C(6, 2) = (6 × 5) ÷ 2 = **15**.</Passo>
+  <Passo>São **15 retas**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos planos ficam determinados por 5 pontos, sem quatro deles num mesmo plano (e sem três alinhados)?" resposta="10" dica="Escolhas de 3 entre 5." resolucao="C(5, 3) = (5 × 4 × 3) ÷ (3 × 2 × 1) = 10 planos." />
+
+<Exercicio enunciado="Quantas retas ficam determinadas por 5 pontos, sem três alinhados?" resposta="10" dica="Escolhas de 2 entre 5." resolucao="C(5, 2) = (5 × 4) ÷ 2 = 10 retas." />
+
+<ClassificarCasos
+  titulo="Isso determina um único plano?"
+  categorias={['Sim, um único plano', 'Não determina']}
+  casos={[
+    { nome: 'Três pontos não colineares', certa: 0, explica: 'É o postulado da determinação do plano.' },
+    { nome: 'Três pontos numa mesma reta', certa: 1, explica: 'Infinitos planos passam por uma reta, como as páginas de um livro pela lombada.' },
+    { nome: 'Duas retas reversas', certa: 1, explica: 'Não existe nenhum plano que contenha as duas.' },
+    { nome: 'Duas retas concorrentes', certa: 0, explica: 'O ponto de encontro e um ponto de cada reta formam três pontos não colineares.' },
+    { nome: 'Uma reta e um ponto fora dela', certa: 0, explica: 'Dois pontos da reta mais o de fora: três pontos não colineares.' },
+    { nome: 'Uma reta e um ponto dela', certa: 1, explica: 'Ainda é só uma reta: cabem infinitos planos.' },
+    { nome: 'Duas retas paralelas distintas', certa: 0, explica: 'Paralelas são coplanares, e só um plano contém as duas.' },
+  ]}
+/>
+
+## Duas retas no espaço
+
+Duas retas podem ter quatro posições, uma em relação à outra:
+
+| Posição | Pontos em comum | Mesmo plano? |
+|---|---|---|
+| **Coincidentes** | todos (são a mesma reta) | sim |
+| **Concorrentes** | exatamente um | sim |
+| **Paralelas** | nenhum | sim |
+| **Reversas** | nenhum | **não** |
+
+Repare: "não ter ponto em comum" não basta para ser paralela. Paralelas precisam estar no **mesmo plano**. Se não houver plano que contenha as duas, elas são **reversas**.
+
+### Perpendiculares e ortogonais
+
+Duas retas **concorrentes** que formam ângulo de 90° são **perpendiculares**. Duas retas **reversas** também podem "fazer 90°": se você levar uma delas, sem girar, até encostar na outra, elas formam um ângulo reto. Nesse caso elas se chamam **ortogonais**.
+
+No cubo ABCDEFGH (base ABCD e topo EFGH, com E acima de A): AB e AE são perpendiculares (cruzam em A); AB e CG são **ortogonais** (reversas, mas em direções que fazem 90°).
+
+<RetasNoCubo />
+
+<ExemploResolvido titulo="No cubo, quantas arestas são reversas à aresta AB?">
+  <Passo>Além de AB, o cubo tem **11** arestas.</Passo>
+  <Passo>**Paralelas** a AB: CD, EF e GH (3). **Concorrentes** (encostam em A ou B): AD, AE, BC e BF (4).</Passo>
+  <Passo>Sobram 11 − 3 − 4 = **4 reversas**: CG, DH, FG e HE. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No cubo ABCDEFGH, quantas arestas são paralelas à aresta AE (contando com ela)?" resposta="4" dica="As arestas de pé." resolucao="AE, BF, CG e DH: 4 arestas verticais." />
+
+<Exercicio enunciado="No cubo, as retas EF e CG são concorrentes (1), paralelas (2) ou reversas (3)?" resposta="3" dica="Elas têm algum vértice em comum? Têm a mesma direção?" resolucao="Reversas (3): EF está no topo, na frente, deitada; CG está de pé, atrás. Não se tocam e não têm a mesma direção." />
+
+<Exercicio enunciado="Quantas arestas do cubo são concorrentes à aresta BF?" resposta="4" dica="Conte as que saem de B e as que saem de F." resolucao="De B saem AB e BC; de F saem EF e FG: 4 arestas." />
+
+## Reta e plano
+
+Uma reta pode estar em três posições em relação a um plano:
+
+<Figura legenda="Reta e plano: contida (todos os pontos da reta estão no plano), paralela (nenhum ponto em comum) e secante (um único ponto em comum, onde a reta fura o plano).">
+  <RetaEPlano />
+</Figura>
+
+- **Contida:** todos os pontos da reta estão no plano.
+- **Paralela:** a reta não tem nenhum ponto em comum com o plano.
+- **Secante** (ou **concorrente**): a reta fura o plano em **um único ponto**, chamado de **traço** da reta no plano.
+
+Um jeito prático de saber se uma reta fora do plano é paralela a ele: basta que ela seja **paralela a uma reta do plano**. O varal esticado acima do chão é paralelo ao chão porque é paralelo a uma linha desenhada no chão, bem embaixo dele.
+
+### Reta perpendicular ao plano
+
+Uma reta secante é **perpendicular** ao plano quando faz 90° com **todas** as retas do plano que passam pelo ponto onde ela fura. Parece difícil de conferir, mas há um atalho, um teorema famoso: basta ela ser perpendicular a **duas retas concorrentes** do plano.
+
+<Brincando titulo="Reta perpendicular ao plano: o poste e o esquadro">
+
+O pedreiro quer saber se o poste ficou bem de pé. Ele encosta um esquadro no pé do poste, apontando para o norte: deu 90°. Gira o esquadro e encosta de novo, apontando para o leste: 90° de novo.
+
+Pronto, não precisa testar em todas as direções. Se o poste faz ângulo reto com duas linhas diferentes do chão, ele faz ângulo reto com todas. Está perpendicular ao chão.
+
+</Brincando>
+
+<ExemploResolvido titulo="No cubo, por que a aresta AE é perpendicular ao plano da base ABCD?">
+  <Passo>AE fura a base no ponto A.</Passo>
+  <Passo>No ponto A, AE é perpendicular a **AB** e a **AD**, que são duas retas concorrentes da base (as faces do cubo são quadrados).</Passo>
+  <Passo>Pelo teorema, AE é perpendicular ao plano ABCD inteiro. ✓</Passo>
+</ExemploResolvido>
+
+<ClassificarCasos
+  titulo="Reta e plano: qual a posição?"
+  categorias={['Contida', 'Paralela', 'Secante']}
+  casos={[
+    { nome: 'No cubo: a aresta AB e o plano da base ABCD', certa: 0, explica: 'A e B estão na base; pela inclusão, a reta inteira está.' },
+    { nome: 'No cubo: a aresta EF e o plano da base ABCD', certa: 1, explica: 'EF está no topo e é paralela a AB, que está na base.' },
+    { nome: 'No cubo: a aresta AE e o plano da base ABCD', certa: 2, explica: 'Fura a base no ponto A (e é perpendicular a ela).' },
+    { nome: 'Um prego cravado numa tábua', certa: 2, explica: 'O prego atravessa a tábua num ponto.' },
+    { nome: 'Um fio de varal esticado acima do chão', certa: 1, explica: 'Nunca encosta no chão e tem a direção de uma linha do chão.' },
+    { nome: 'Uma linha do caderno e a folha do caderno', certa: 0, explica: 'A linha está desenhada na folha.' },
+  ]}
+/>
+
+<Exercicio enunciado="No cubo, quantas arestas são perpendiculares ao plano da base ABCD?" resposta="4" dica="As que furam a base em ângulo reto." resolucao="AE, BF, CG e DH: as 4 arestas de pé." />
+
+## Dois planos
+
+Dois planos podem ser:
+
+- **Coincidentes:** são o mesmo plano.
+- **Paralelos:** não têm nenhum ponto em comum, como o chão e o teto de uma sala.
+- **Secantes:** se cortam. E o que eles têm em comum é sempre uma **reta**, chamada **interseção**.
+
+Quando dois planos secantes formam ângulo reto, como a parede e o chão, eles são **perpendiculares**. Um jeito de reconhecer: se um plano contém uma reta perpendicular ao outro, os dois são perpendiculares.
+
+<Brincando titulo="Planos secantes: o livro aberto">
+
+Abra um livro e olhe duas páginas. Cada página é um pedaço de plano. Onde elas se encontram? Na **lombada**, que é uma linha reta. Dois planos que se cortam se encontram sempre numa reta, nunca num ponto só.
+
+Agora vá abrindo o livro até as páginas ficarem em ângulo reto, como um L: os dois planos ficaram perpendiculares. E se você abrir uma porta, a porta e a parede são dois planos secantes, e a reta de encontro é a linha das dobradiças.
+
+</Brincando>
+
+<ExemploResolvido titulo="No cubo, qual é a interseção do plano da face ABFE com o plano da face BCGF?">
+  <Passo>As duas faces têm em comum os vértices **B** e **F**.</Passo>
+  <Passo>Dois pontos determinam uma reta, e os dois planos contêm B e F. Pela inclusão, os dois contêm a reta BF.</Passo>
+  <Passo>A interseção é a **reta BF**. E como as faces do cubo fazem 90°, os planos são perpendiculares. ✓</Passo>
+</ExemploResolvido>
+
+<ClassificarCasos
+  titulo="Dois planos: qual a posição?"
+  categorias={['Paralelos', 'Secantes perpendiculares', 'Secantes não perpendiculares']}
+  casos={[
+    { nome: 'O chão e o teto de uma sala', certa: 0, explica: 'Nunca se encontram.' },
+    { nome: 'O chão e uma parede', certa: 1, explica: 'Se cortam numa reta, o rodapé, formando 90°.' },
+    { nome: 'Duas faces opostas de um cubo', certa: 0, explica: 'Como a base e o topo.' },
+    { nome: 'Duas faces vizinhas de um cubo', certa: 1, explica: 'Se cortam numa aresta, a 90°.' },
+    { nome: 'O chão e uma rampa de acessibilidade', certa: 2, explica: 'Se cortam numa reta, mas com um ângulo pequeno.' },
+    { nome: 'Duas faces de um telhado de duas águas', certa: 2, explica: 'Se cortam na cumeeira, com um ângulo que depende da inclinação.' },
+  ]}
+/>
+
+## Algumas propriedades que ajudam
+
+Com os postulados, dá para provar várias propriedades. Estas aparecem muito em exercícios:
+
+- Duas retas **perpendiculares ao mesmo plano** são **paralelas** entre si. (As colunas de um prédio, todas de pé, são paralelas.)
+- Dois planos **perpendiculares à mesma reta** são **paralelos** entre si. (Os andares de um prédio, todos perpendiculares a uma coluna.)
+- Se um plano corta dois planos **paralelos**, as duas retas de corte são **paralelas**. (Uma parede corta o chão e o teto em duas retas paralelas.)
+- Se dois planos são paralelos, toda reta de um deles é paralela ao outro.
+
+<ClassificarCasos
+  titulo="Verdadeiro ou falso?"
+  categorias={['Verdadeiro', 'Falso']}
+  casos={[
+    { nome: 'Duas retas perpendiculares ao mesmo plano são paralelas.', certa: 0, explica: 'Como as arestas AE e BF do cubo, ambas de pé sobre a base.' },
+    { nome: 'Duas retas paralelas ao mesmo plano são paralelas entre si.', certa: 1, explica: 'No cubo, EF e FG são paralelas à base e se cruzam em F.' },
+    { nome: 'Duas retas que não se cruzam são paralelas.', certa: 1, explica: 'No espaço, podem ser reversas.' },
+    { nome: 'Dois planos secantes se cortam numa reta.', certa: 0, explica: 'Como as duas páginas de um livro aberto na lombada.' },
+    { nome: 'Por três pontos quaisquer passa um único plano.', certa: 1, explica: 'Só se não forem colineares. Por três pontos alinhados passam infinitos planos.' },
+    { nome: 'Duas retas perpendiculares à mesma reta são sempre paralelas.', certa: 1, explica: 'No cubo, AB e AD são perpendiculares a AE e se cruzam em A.' },
+  ]}
+/>
+
+## Projeção ortogonal
+
+A **projeção ortogonal** de um ponto sobre um plano é o "pé" da perpendicular que desce do ponto até o plano. É como a **sombra** de uma coisa quando o Sol está **exatamente em cima da cabeça** (o que acontece em alguns dias do ano, ao meio-dia, entre os trópicos): a sombra cai reto para baixo.
+
+- A projeção de um **ponto** é um ponto.
+- A projeção de um **segmento** é, em geral, um segmento, igual ou menor que ele. Se o segmento for paralelo ao plano, a projeção tem o mesmo tamanho. Se for perpendicular ao plano, a projeção é **um ponto só**.
+
+As plantas de uma casa e as vistas de frente, de lado e de cima usadas no desenho técnico são projeções ortogonais.
+
+<ExemploResolvido titulo="Num cubo de aresta 4 cm, qual é a projeção ortogonal do segmento AG (a diagonal do cubo) sobre o plano da base?">
+  <Passo>A projeção de A sobre a base é o próprio A (ele já está na base).</Passo>
+  <Passo>A projeção de G é C, que fica bem embaixo de G. Então a projeção de AG é o segmento **AC**, a diagonal da base.</Passo>
+  <Passo>Pelo teorema de Pitágoras na base quadrada: AC = √(4² + 4²) = 4√2 ≈ **5,66 cm**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um poste de 6 m está de pé (perpendicular ao chão). Sua projeção ortogonal sobre o chão é um ponto (1) ou um segmento de 6 m (2)?" resposta="1" dica="A sombra com o Sol bem em cima." resolucao="Um ponto (1): um segmento perpendicular ao plano se projeta num ponto só." />
+
+<Exercicio enunciado="Um segmento de 10 cm está paralelo a um plano. Qual o comprimento da projeção ortogonal dele sobre esse plano, em cm?" resposta="10" dica="Paralelo ao plano não encurta." resolucao="10 cm: a projeção de um segmento paralelo ao plano tem o mesmo tamanho." />
+
+## Distâncias no espaço
+
+A distância entre duas figuras é sempre o **menor caminho** entre elas, e esse caminho é **perpendicular**:
+
+- **Ponto e plano:** o comprimento do segmento que liga o ponto à sua projeção no plano.
+- **Reta e plano paralelos:** a distância de qualquer ponto da reta ao plano.
+- **Dois planos paralelos:** a distância de qualquer ponto de um ao outro. A altura de um prisma é a distância entre as bases.
+- **Duas retas reversas:** o comprimento do único segmento que é perpendicular às duas ao mesmo tempo.
+
+<ExemploResolvido titulo="Num cubo de aresta 5 cm, qual a distância entre as retas reversas AB e CG?">
+  <Passo>Procure um segmento que encoste nas duas e seja perpendicular às duas.</Passo>
+  <Passo>A aresta **BC** encosta em AB (no ponto B) e em CG (no ponto C). Ela é perpendicular a AB (faces quadradas) e a CG (CG é de pé, BC é deitada na base).</Passo>
+  <Passo>A distância é BC = **5 cm**, uma aresta do cubo. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma sala tem chão e teto paralelos e pé-direito de 2,8 m. Qual a distância entre o plano do chão e o plano do teto, em metros?" resposta="2,8" dica="É a altura da sala." resolucao="2,8 m: a distância entre planos paralelos é medida na perpendicular." />
+
+<Exercicio enunciado="Num cubo de aresta 3 cm, qual a distância do vértice G ao plano da base ABCD, em cm?" resposta="3" dica="Qual vértice fica bem embaixo de G?" resolucao="A projeção de G é C, e GC é uma aresta: 3 cm." />
+
+## Ângulos no espaço
+
+- **Entre duas retas reversas:** leve uma delas, sem girar, até cruzar a outra, e meça o ângulo entre elas.
+- **Entre uma reta e um plano:** é o ângulo entre a reta e a **projeção** dela no plano.
+- **Entre dois planos (diedro):** escolha um ponto da reta de interseção e trace, em cada plano, uma reta perpendicular à interseção. O ângulo entre essas duas retas é o ângulo entre os planos.
+
+<ExemploResolvido titulo="No cubo, qual o ângulo entre a diagonal de face AF e o plano da base?">
+  <Passo>A projeção de A na base é A; a de F é B. Então a projeção de AF é **AB**.</Passo>
+  <Passo>O ângulo procurado é o ângulo entre AF e AB, dentro da face quadrada ABFE.</Passo>
+  <Passo>A diagonal de um quadrado divide o ângulo reto ao meio: **45°**. ✓</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="E o ângulo entre a diagonal do cubo AG e o plano da base?">
+  <Passo>A projeção de AG é AC (diagonal da base). Forma-se o triângulo retângulo ACG, com o ângulo reto em C.</Passo>
+  <Passo>Com aresta a: o cateto GC mede a, e o cateto AC mede a√2. A tangente do ângulo θ em A é a ÷ (a√2) = 1/√2 ≈ 0,707.</Passo>
+  <Passo>θ ≈ **35°**. A diagonal do cubo é "menos inclinada" que a diagonal de face. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="No cubo, as retas reversas EF e BC formam que ângulo, em graus?" resposta="90" dica="Leve EF, sem girar, até encostar em B: ela vira AB." resolucao="EF é paralela a AB, e AB faz 90° com BC. São ortogonais: 90°." />
+
+<Exercicio enunciado="Uma parede é perpendicular ao chão. Qual o ângulo entre os dois planos, em graus?" resposta="90" dica="Perpendicular." resolucao="90°." />
+
+<Aprofundar titulo="Por que três pés nunca balançam, e quatro sim">
+
+Uma mesa "balança" quando dá para girá-la e mudar quais pés tocam o chão. Com **três** pés, se as pontas não estão alinhadas, elas determinam um único plano. Coloque a mesa no chão: o plano das três pontas encosta no chão. Mesmo num chão torto, os três pés encontram apoio, e nenhum fica no ar.
+
+Com **quatro** pés, as quatro pontas só ficam num plano se o marceneiro acertar com perfeição. Se um pé for mais curto, três pontas determinam um plano e a quarta fica fora dele: a mesa apoia em três pés e o quarto fica no ar. Ao empurrar, ela troca de trio, e balança. Há um resultado curioso: num chão que ondula de forma suave, girar a mesa de quatro pés iguais sempre encontra uma posição em que ela para de balançar (o chão precisa ser contínuo e não muito inclinado).
+
+</Aprofundar>
+
+<Aprofundar titulo="Geometrias em que o quinto postulado é falso">
+
+O quinto postulado diz que, por um ponto fora de uma reta, passa **uma única** paralela. Troque essa regra e surgem outras geometrias, todas coerentes:
+
+- **Geometria esférica (ou elíptica):** na superfície de uma esfera, as "retas" são os círculos máximos, como o equador e os meridianos. Dois círculos máximos sempre se cruzam: **não existe paralela**. Num triângulo desenhado na esfera, os ângulos somam **mais** de 180°. Um avião que voa de São Paulo a Tóquio segue um círculo máximo, que no mapa plano parece curvo.
+- **Geometria hiperbólica:** por um ponto fora de uma reta passam **infinitas** paralelas, e os ângulos de um triângulo somam **menos** de 180°.
+
+Euclides não errou: a geometria dele vale no plano e no espaço comum. Mas o universo, em grande escala, é curvado pela gravidade, como mostrou Einstein em 1915.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Móveis e câmeras:** tripés, banquinhos e mesas de três pés não balançam.
+- **Construção:** o **prumo** confere se a parede é perpendicular ao chão, e o **nível**, se o chão é paralelo ao horizonte. Colunas perpendiculares à mesma laje são paralelas entre si.
+- **Portas e janelas:** a porta gira em volta de uma reta, a linha das dobradiças, que é a interseção dos planos da porta e da parede.
+- **Desenho técnico e arquitetura:** plantas e vistas são projeções ortogonais.
+- **Impressão 3D, jogos e robótica:** o computador calcula se retas e planos se cruzam para saber se dois objetos bateram.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Ponto, reta e plano na geometria de Euclides e de Hilbert são:',
+    opcoes: ['Noções primitivas, aceitas sem definição', 'Definidos com fórmulas', 'Sempre finitos'],
+    correta: 0,
+    explicacao: 'Não têm definição; o que importa são as regras que seguem.',
+  },
+  {
+    enunciado: 'Por dois pontos distintos passam quantas retas?',
+    opcoes: ['Uma única', 'Duas', 'Infinitas'],
+    correta: 0,
+    explicacao: 'É o postulado da determinação da reta.',
+  },
+  {
+    enunciado: 'Por que a mesa de três pés não balança?',
+    opcoes: ['Três pontos não colineares determinam um único plano', 'Porque é mais leve', 'Porque três é ímpar'],
+    correta: 0,
+    explicacao: 'As três pontas sempre cabem no plano do chão.',
+  },
+  {
+    enunciado: 'Qual destes NÃO determina um plano?',
+    opcoes: ['Duas retas reversas', 'Duas retas concorrentes', 'Uma reta e um ponto fora dela'],
+    correta: 0,
+    explicacao: 'Não existe plano que contenha duas retas reversas.',
+  },
+  {
+    enunciado: 'Duas retas sem ponto em comum e que não estão num mesmo plano são:',
+    opcoes: ['Reversas', 'Paralelas', 'Concorrentes'],
+    correta: 0,
+    explicacao: 'Paralelas precisam estar no mesmo plano.',
+  },
+  {
+    enunciado: 'No cubo ABCDEFGH, as retas AB e GH são:',
+    opcoes: ['Paralelas', 'Reversas', 'Concorrentes'],
+    correta: 0,
+    explicacao: 'Têm a mesma direção e estão no plano diagonal ABGH.',
+  },
+  {
+    enunciado: 'Duas retas reversas que formam 90° se chamam:',
+    opcoes: ['Ortogonais', 'Perpendiculares', 'Coincidentes'],
+    correta: 0,
+    explicacao: 'Perpendiculares são concorrentes; ortogonais podem ser reversas.',
+  },
+  {
+    enunciado: 'Para uma reta ser perpendicular a um plano, basta ser perpendicular a:',
+    opcoes: ['Duas retas concorrentes do plano', 'Uma reta qualquer do plano', 'Nenhuma reta do plano'],
+    correta: 0,
+    explicacao: 'É o teorema usado pelo pedreiro com o esquadro.',
+  },
+  {
+    enunciado: 'A interseção de dois planos secantes é:',
+    opcoes: ['Uma reta', 'Um ponto', 'Um plano'],
+    correta: 0,
+    explicacao: 'Como a lombada de um livro aberto.',
+  },
+  {
+    enunciado: 'Duas retas perpendiculares ao mesmo plano são:',
+    opcoes: ['Paralelas entre si', 'Reversas', 'Sempre concorrentes'],
+    correta: 0,
+    explicacao: 'Como as colunas de pé de um prédio.',
+  },
+  {
+    enunciado: 'A projeção ortogonal de um segmento perpendicular ao plano é:',
+    opcoes: ['Um ponto', 'Um segmento do mesmo tamanho', 'Um segmento maior'],
+    correta: 0,
+    explicacao: 'A sombra do poste com o Sol bem em cima.',
+  },
+  {
+    enunciado: 'Num cubo de aresta 2, qual a distância entre as retas reversas AB e CG?',
+    opcoes: ['2', '2√2', '0'],
+    correta: 0,
+    explicacao: 'O segmento BC é perpendicular às duas e mede uma aresta.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Noções primitivas:** ponto, reta e plano não têm definição; seguem postulados.
+- **Postulados:** dois pontos determinam uma reta; três não colineares, um plano; dois pontos no plano põem a reta inteira nele; por um ponto fora passa uma única paralela.
+- **Determinar um plano:** três pontos não colineares, reta e ponto fora, duas concorrentes ou duas paralelas distintas. Por isso o tripé não balança.
+- **Duas retas:** coincidentes, concorrentes, paralelas (coplanares) ou reversas (não coplanares). Reversas a 90° são ortogonais.
+- **Reta e plano:** contida, paralela ou secante. Perpendicular ao plano quando faz 90° com duas concorrentes dele.
+- **Dois planos:** coincidentes, paralelos ou secantes; secantes se cortam numa reta.
+- **Propriedades:** duas perpendiculares ao mesmo plano são paralelas; um plano corta dois paralelos em retas paralelas.
+- **Projeção ortogonal:** o pé da perpendicular, como a sombra com o Sol a pino.
+- **Distâncias:** sempre pelo caminho perpendicular; entre reversas, pelo segmento perpendicular às duas.
+- **Ângulos:** entre reta e plano, use a projeção; entre planos, retas perpendiculares à interseção.
+
+**Um pouco de história.** Por volta de 300 a.C., Euclides organizou a geometria em postulados nos Elementos. O quinto, das paralelas, resistiu a dois mil anos de tentativas de prova, até Gauss, Bolyai e Lobachevsky criarem geometrias em que ele é falso. Em 1899, Hilbert deixou ponto, reta e plano sem definição.
+
+</Resumo>
+
+Com retas e planos no lugar, os sólidos ficam mais fáceis de medir:
+
+<Conexoes />
+
+</Etapa>

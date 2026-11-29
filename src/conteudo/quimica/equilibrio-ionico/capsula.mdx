@@ -1,0 +1,520 @@
+import GrauDeIonizacao from '../../../components/simulacoes/GrauDeIonizacao'
+import PrecipitaOuNao from '../../../components/simulacoes/PrecipitaOuNao'
+import EscalaDePh from '../../../components/simulacoes/EscalaDePh'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+import ForteEFraco from '../../../components/figuras/ForteEFraco'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Acid dissociation constant, Ostwald's dilution law, Arrhenius, Ostwald, Salt, Henderson–Hasselbalch, Buffer solution, Common-ion effect, Solubility equilibrium, Barium sulfate, Kidney stone disease). Constantes a 25 °C, arredondadas: Ka do ácido acético 1,8 × 10⁻⁵, Kb da amônia 1,8 × 10⁻⁵, Kps do AgCl 1,8 × 10⁻¹⁰, Kps do BaSO₄ cerca de 1 × 10⁻¹⁰. */}
+
+<Etapa id="gancho">
+
+Dissolva uma colher de **sal de cozinha** em água: o pH continua 7. Dissolva uma colher de **bicarbonato de sódio**: o pH sobe para perto de 8, e a água fica básica. Dissolva **cloreto de amônio**: o pH cai, e a água fica ácida.
+
+Nenhum desses três é ácido ou base. São todos **sais**. Por que, então, cada um mexe de um jeito no pH da água? A resposta está nos **equilíbrios** entre íons e moléculas que acontecem o tempo todo dentro do copo.
+
+<Palpite
+  chave="inicial"
+  pergunta="Uma solução de ácido acético (o ácido do vinagre) é diluída 100 vezes com água. O que acontece com a porcentagem de moléculas de ácido que se ionizam?"
+  opcoes={['Diminui, porque o ácido fica mais fraco', 'Aumenta', 'Fica igual']}
+/>
+
+Nesta cápsula você vai conhecer o **Ka** e o **Kb**, que medem a força de ácidos e bases; o **grau de ionização** e a **lei de Ostwald**; o pH de ácidos fracos; a **hidrólise** dos sais; as **soluções-tampão**, que seguram o pH do seu sangue; o **efeito do íon comum**; e o **Kps**, que explica pedras nos rins, estalactites e o contraste do raio X.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A ideia de que os sais se partem em íons na água foi tão estranha que quase reprovou o aluno que a teve.
+
+<LinhaDoTempo marcos={[
+  { ano: '1884', texto: 'O sueco Svante Arrhenius defende uma tese sobre íons em solução. Recebe uma nota baixa.' },
+  { ano: '1887', texto: 'Arrhenius publica a teoria da dissociação eletrolítica, com o apoio de Wilhelm Ostwald.' },
+  { ano: '1888', texto: 'Ostwald enuncia a lei da diluição, que liga o grau de ionização à concentração.' },
+  { ano: '1903', texto: 'Arrhenius recebe o prêmio Nobel de Química pela teoria que quase o reprovou.' },
+  { ano: '1909', texto: 'Ostwald recebe o Nobel, por seus trabalhos sobre catálise e equilíbrio.' },
+  { ano: '1908 a 1916', texto: 'Lawrence Henderson e Karl Hasselbalch chegam à equação que calcula o pH de um tampão, estudando o sangue.' },
+]} />
+
+## A tese que quase reprovou
+
+Em 1884, na Suécia, o jovem **Svante Arrhenius** defendeu uma ideia esquisita: quando um sal se dissolve em água, ele se **parte em íons**, partículas com carga elétrica, mesmo sem nenhuma corrente passando. Os professores acharam aquilo exagerado. Ele passou, mas com a **nota mais baixa** que permitia aprovar.
+
+Arrhenius enviou o trabalho a vários químicos. Um deles, o alemão **Wilhelm Ostwald**, ficou tão entusiasmado que viajou até a Suécia para conhecê-lo. Juntos, eles e o holandês Van 't Hoff fundaram a **físico-química**. Em 1903, Arrhenius ganhou o prêmio Nobel justamente pela teoria dos íons.
+
+## O pH do sangue
+
+No começo do século XX, o médico americano **Lawrence Henderson** queria entender como o sangue mantém o pH tão estável, mesmo com tanto ácido produzido pelo corpo. Ele escreveu uma equação para os **tampões**. Em 1916, o dinamarquês **Karl Hasselbalch** a reescreveu usando o pH, recém-inventado por Sørensen. A equação de Henderson-Hasselbalch é usada até hoje em laboratórios e hospitais.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Forte e fraco não é concentrado e diluído
+
+Um **ácido forte**, como o clorídrico, se ioniza **quase por completo** na água: praticamente toda molécula vira H⁺ e Cl⁻. Um **ácido fraco**, como o acético, se ioniza **só um pouco**: a maior parte das moléculas fica inteira, em equilíbrio com alguns íons.
+
+<Figura legenda="Mesma concentração, comportamentos diferentes: o ácido forte está quase todo em íons; no ácido fraco, a maior parte das moléculas fica inteira.">
+  <ForteEFraco />
+</Figura>
+
+"Forte" fala do **jeito** do ácido, de quanto ele se ioniza. "Concentrado" fala da **quantidade** de ácido no litro. Dá para ter um ácido forte diluído e um ácido fraco concentrado.
+
+## 2. Um equilíbrio com íons
+
+O ácido fraco vive num **equilíbrio**: moléculas se quebram em íons e íons se juntam de novo, ao mesmo tempo, sem parar. Como em todo equilíbrio, existe uma **constante** que conta quem ganha. Aqui ela se chama **Ka**.
+
+<Brincando titulo="Ácido forte e fraco: o pai que solta a mão e o que segura firme">
+
+Imagine pais atravessando a rua com os filhos (o H⁺). O pai do ácido **forte** solta a mão logo: na água, todos os filhos saem correndo. O pai do ácido **fraco** segura firme: só de vez em quando um filho escapa, e logo outro volta para a mão.
+
+Ter **muitos** pais na rua (concentrado) ou **poucos** (diluído) é outra conversa. Uma rua com poucos pais que soltam a mão (forte e diluído) pode ter tantas crianças soltas quanto uma rua lotada de pais que seguram firme (fraco e concentrado).
+
+</Brincando>
+
+## 3. Íons que mexem com a água
+
+Alguns íons, quando ficam na água, **reagem com ela** e roubam um H⁺ ou devolvem um. Isso muda o pH. É o que acontece com o bicarbonato e o cloreto de amônio do gancho.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Diluindo o ácido acético, o grau de ionização (a porcentagem de moléculas ionizadas):"
+  opcoes={['Diminui', 'Aumenta', 'Não muda']}
+  correta={1}
+  explicacao="É a lei da diluição de Ostwald: com menos moléculas e íons por litro, fica mais difícil um H⁺ reencontrar um acetato para se juntar de novo. Uma fração maior das moléculas fica ionizada."
+>
+
+Mude a concentração do ácido acético e veja o grau de ionização e o pH:
+
+<GrauDeIonizacao />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Diminui, porque o ácido fica mais fraco', 'Aumenta', 'Fica igual']}
+  correta={1}
+  seAcertou="Isso: o grau de ionização aumenta com a diluição. O ácido não ficou mais forte (o Ka é o mesmo), só mais espalhado."
+  seErrou="Diluir aumenta a porcentagem ionizada: é a lei de Ostwald. O Ka não muda, então o ácido continua igualmente fraco."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## A constante de ionização: Ka
+
+Um ácido fraco HA vive em equilíbrio com seus íons:
+
+<Formula>
+  <Linha>HA ⇌ H⁺ + A⁻</Linha>
+  <Linha>Ka = <Fracao cima="[H⁺] · [A⁻]" baixo="[HA]" /></Linha>
+</Formula>
+
+Quanto **maior o Ka**, mais o ácido se ioniza, e mais **forte** ele é. Como os valores são potências de 10 pequenas, também se usa o **pKa = −log Ka**, como no pH: quanto **menor o pKa**, mais forte o ácido.
+
+| Ácido | Ka (25 °C) | Força |
+|---|---|---|
+| clorídrico (HCl) | enorme (ioniza quase tudo) | forte |
+| fluorídrico (HF) | cerca de 7 × 10⁻⁴ | fraco a moderado |
+| acético (CH₃COOH) | 1,8 × 10⁻⁵ | fraco |
+| carbônico (H₂CO₃, 1ª ionização) | cerca de 4 × 10⁻⁷ | fraco |
+| cianídrico (HCN) | cerca de 6 × 10⁻¹⁰ | muito fraco |
+
+### Kb, para as bases fracas
+
+Com as bases fracas é igual. A **amônia** pega um H⁺ da água e solta OH⁻:
+
+<Formula>
+  <Linha>NH₃ + H₂O ⇌ NH₄⁺ + OH⁻</Linha>
+  <Linha>Kb = <Fracao cima="[NH₄⁺] · [OH⁻]" baixo="[NH₃]" /> = 1,8 × 10⁻⁵</Linha>
+</Formula>
+
+A água não entra na conta, porque ela é o solvente e sua concentração quase não muda.
+
+<Brincando titulo="Ka: o placar do cabo de guerra">
+
+Num cabo de guerra, de um lado estão as moléculas inteiras (HA) e do outro os íons (H⁺ e A⁻). O Ka é o placar: se é um número grande, os íons ganham de lavada; se é minúsculo, como 10⁻¹⁰, as moléculas inteiras ganham quase sempre.
+
+E o pKa é o placar "de cabeça para baixo": quanto menor o pKa, maior o Ka, e mais forte o ácido. Um ácido de pKa 3 é mais forte que um de pKa 5, assim como pH 3 é mais ácido que pH 5.
+
+</Brincando>
+
+<ExemploResolvido titulo="Qual ácido é mais forte: o fluorídrico (Ka ≈ 7 × 10⁻⁴) ou o acético (Ka = 1,8 × 10⁻⁵)?">
+  <Passo>Compare as potências de 10: 10⁻⁴ é maior que 10⁻⁵.</Passo>
+  <Passo>7 × 10⁻⁴ = 0,0007, e 1,8 × 10⁻⁵ = 0,000018. O primeiro é quase 40 vezes maior.</Passo>
+  <Passo>O **ácido fluorídrico** é mais forte: ioniza mais. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um ácido tem Ka = 10⁻⁴ e outro tem Ka = 10⁻⁹. Qual é o mais forte? Digite 1 para o primeiro ou 2 para o segundo." resposta="1" dica="Ka maior, ácido mais forte." resolucao="O primeiro (1): 10⁻⁴ é 100 mil vezes maior que 10⁻⁹." />
+
+<Exercicio enunciado="Qual é o pKa de um ácido com Ka = 10⁻⁵?" resposta="5" dica="pKa = −log Ka." resolucao="−log 10⁻⁵ = 5." />
+
+## Grau de ionização (α)
+
+O **grau de ionização** é a fração das moléculas dissolvidas que se ionizaram:
+
+<Formula>
+  <Linha>α = <Fracao cima="moléculas ionizadas" baixo="moléculas dissolvidas" /></Linha>
+</Formula>
+
+Costuma ser dado em porcentagem. Uma classificação usada em muitos livros: α acima de 50%, ácido **forte**; entre 5% e 50%, **moderado**; abaixo de 5%, **fraco**.
+
+<ExemploResolvido titulo="De cada 1.000 moléculas de um ácido dissolvidas, 15 se ionizam. Qual o grau de ionização? O ácido é forte ou fraco?">
+  <Passo>α = 15 ÷ 1.000 = 0,015.</Passo>
+  <Passo>Em porcentagem: **1,5%**.</Passo>
+  <Passo>Abaixo de 5%: é um ácido **fraco**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="De 200 moléculas de um ácido dissolvidas, 180 se ionizam. Qual o grau de ionização, em porcentagem?" resposta="90" dica="180 ÷ 200." resolucao="0,9 = 90%: um ácido forte." />
+
+## A lei da diluição de Ostwald
+
+Ka e α se ligam pela **lei de Ostwald**. Para um ácido de concentração M (em mol/L):
+
+<Formula>
+  <Linha>Ka = <Fracao cima="α² · M" baixo="1 − α" /></Linha>
+  <Linha>para ácidos fracos (α pequeno): Ka ≈ α² · M</Linha>
+</Formula>
+
+O Ka é **constante** (a uma temperatura). Então, se M **diminui** (diluição), α² precisa **aumentar** para o produto continuar igual. **Diluir aumenta o grau de ionização.** Mas cuidado: o pH ainda **sobe**, porque o total de H⁺ por litro (α · M) diminui.
+
+<GrauDeIonizacao />
+
+<Brincando titulo="Lei de Ostwald: o baile que fica vazio">
+
+Imagine um baile em que os pares (as moléculas inteiras) às vezes se separam para dançar sozinhos (os íons). Quando o salão está lotado, quem se separa logo esbarra num parceiro e volta a formar par.
+
+Agora abra as portas e deixe o salão enorme (a diluição). Quem se separa demora muito para reencontrar alguém. Por isso, num salão vazio, uma **fração maior** de dançarinos está sozinha, mesmo que as pessoas sejam as mesmas.
+
+</Brincando>
+
+<ExemploResolvido titulo="Uma solução 0,1 mol/L de ácido acético (Ka = 1,8 × 10⁻⁵). Qual o grau de ionização?">
+  <Passo>Use a forma aproximada: α² = Ka ÷ M = 1,8 × 10⁻⁵ ÷ 0,1 = 1,8 × 10⁻⁴.</Passo>
+  <Passo>α = √(1,8 × 10⁻⁴) ≈ 0,013.</Passo>
+  <Passo>α ≈ **1,3%**: de cada 100 moléculas, pouco mais de uma está ionizada. Como α é pequeno, a aproximação vale. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um ácido fraco tem Ka = 10⁻⁵ e está a 0,1 mol/L. Qual o grau de ionização, em porcentagem? (use Ka ≈ α² · M)" resposta="1" dica="α² = 10⁻⁵ ÷ 10⁻¹ = 10⁻⁴." resolucao="α = √10⁻⁴ = 10⁻² = 0,01 = 1%." />
+
+<Exercicio enunciado="Esse mesmo ácido é diluído para 0,001 mol/L. Qual o novo grau de ionização, em porcentagem?" resposta="10" dica="α² = 10⁻⁵ ÷ 10⁻³." resolucao="α² = 10⁻², α = 0,1 = 10%. Diluir 100 vezes aumentou α 10 vezes." />
+
+## O pH de um ácido fraco
+
+Num ácido **forte**, [H⁺] é a própria concentração do ácido. Num **fraco**, só uma fração α se ioniza:
+
+<Formula>
+  <Linha>[H⁺] = α · M ≈ √(Ka · M)</Linha>
+</Formula>
+
+<ExemploResolvido titulo="Qual o pH de uma solução 0,1 mol/L de um ácido fraco com Ka = 10⁻⁵?">
+  <Passo>[H⁺] ≈ √(Ka · M) = √(10⁻⁵ × 10⁻¹) = √10⁻⁶ = **10⁻³ mol/L**.</Passo>
+  <Passo>pH = −log 10⁻³ = **3**.</Passo>
+  <Passo>Compare: um ácido **forte** a 0,1 mol/L teria pH 1. O fraco, na mesma concentração, tem 100 vezes menos H⁺. ✓</Passo>
+</ExemploResolvido>
+
+<EscalaDePh />
+
+<Exercicio enunciado="Qual o pH de uma solução 0,01 mol/L de um ácido fraco com Ka = 10⁻⁶?" resposta="4" dica="√(10⁻⁶ × 10⁻²)." resolucao="[H⁺] = √10⁻⁸ = 10⁻⁴; pH = 4." />
+
+<Exercicio enunciado="Uma base fraca, 0,1 mol/L, tem Kb = 10⁻⁵. Qual o pOH? (use [OH⁻] ≈ √(Kb · M))" resposta="3" dica="Mesmo raciocínio do ácido, com OH⁻." resolucao="[OH⁻] = √10⁻⁶ = 10⁻³; pOH = 3 (e pH = 11)." />
+
+## Hidrólise salina: sais que mudam o pH
+
+Um sal nasce da reação entre um ácido e uma base. Quando ele se dissolve, seus íons podem **reagir com a água** (é a **hidrólise**), e o pH muda. Quem decide é a **força** do ácido e da base que formaram o sal:
+
+| O sal vem de | Exemplo | A solução fica |
+|---|---|---|
+| ácido forte + base forte | NaCl (de HCl e NaOH) | **neutra** (pH 7) |
+| ácido forte + base fraca | NH₄Cl (de HCl e NH₃) | **ácida** (pH abaixo de 7) |
+| ácido fraco + base forte | CH₃COONa, NaHCO₃, Na₂CO₃ | **básica** (pH acima de 7) |
+| ácido fraco + base fraca | CH₃COONH₄ | depende de Ka e Kb |
+
+**Regra prática:** quem é **mais forte manda**. Ácido forte com base fraca dá solução ácida; base forte com ácido fraco dá solução básica.
+
+### Por que isso acontece
+
+O íon que vem do parceiro **fraco** é o que reage com a água:
+
+- **Acetato** (do ácido acético, fraco) pega H⁺ da água e sobra OH⁻: CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻. A solução fica **básica**.
+- **Amônio** (da amônia, base fraca) solta H⁺ para a água: NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺. A solução fica **ácida**.
+- **Na⁺** e **Cl⁻** vêm de parceiros fortes: não reagem com a água, e o pH fica 7.
+
+<Brincando titulo="Hidrólise: o filho de pai forte não precisa de ajuda">
+
+Pense que cada íon do sal tem um "pai": o ácido ou a base que o formou. O filho de um pai **forte** (como o Cl⁻, filho do HCl) é independente: fica quieto na água. O filho de um pai **fraco** (como o acetato, filho do ácido acético) sente falta do H⁺ que o pai segurava tão bem e vai pegar um da água.
+
+Ao pegar o H⁺ da água, o acetato deixa um OH⁻ sobrando, e a solução fica básica. Quem mexe no pH é sempre o filho do pai fraco.
+
+</Brincando>
+
+<ExemploResolvido titulo="O bicarbonato de sódio (NaHCO₃) deixa a água ácida, neutra ou básica?">
+  <Passo>Ele vem do **ácido carbônico** (H₂CO₃, fraco) e do **hidróxido de sódio** (NaOH, forte).</Passo>
+  <Passo>O íon do parceiro fraco, o **HCO₃⁻**, pega H⁺ da água e sobra OH⁻.</Passo>
+  <Passo>A solução fica **básica** (pH perto de 8). Por isso o bicarbonato funciona como **antiácido**. ✓</Passo>
+</ExemploResolvido>
+
+<ClassificarCasos
+  titulo="A solução desse sal fica ácida, neutra ou básica?"
+  categorias={['Ácida', 'Neutra', 'Básica']}
+  casos={[
+    { nome: 'NaCl (sal de cozinha)', certa: 1, explica: 'HCl e NaOH são fortes: nenhum íon reage com a água.' },
+    { nome: 'NH₄Cl (cloreto de amônio)', certa: 0, explica: 'Ácido forte com base fraca: o NH₄⁺ solta H⁺.' },
+    { nome: 'CH₃COONa (acetato de sódio)', certa: 2, explica: 'Ácido fraco com base forte: o acetato pega H⁺ e sobra OH⁻.' },
+    { nome: 'NaHCO₃ (bicarbonato de sódio)', certa: 2, explica: 'O HCO₃⁻ vem do ácido carbônico, fraco.' },
+    { nome: 'Na₂CO₃ (barrilha, usada em piscinas)', certa: 2, explica: 'O carbonato pega H⁺ da água com força.' },
+    { nome: 'KNO₃ (nitrato de potássio)', certa: 1, explica: 'HNO₃ e KOH são fortes.' },
+    { nome: 'NH₄NO₃ (nitrato de amônio, um adubo)', certa: 0, explica: 'HNO₃ forte com NH₃ fraca.' },
+    { nome: 'KCN (cianeto de potássio)', certa: 2, explica: 'HCN é muito fraco; o CN⁻ pega H⁺ da água.' },
+  ]}
+/>
+
+<Exercicio enunciado="O sulfato de amônio, (NH₄)₂SO₄, é usado como adubo. Ele deixa o solo ácido (1), neutro (2) ou básico (3)?" resposta="1" dica="De que ácido e base ele vem?" resolucao="Ácido (1): vem do ácido sulfúrico (forte) e da amônia (fraca). É por isso que esse adubo acidifica o solo com o tempo." />
+
+## Soluções-tampão
+
+Um **tampão** é uma solução que **resiste** a mudanças de pH quando recebe um pouco de ácido ou de base. Ela é feita de um par:
+
+- um **ácido fraco** e um **sal** com o seu ânion (ex.: ácido acético + acetato de sódio), ou
+- uma **base fraca** e um **sal** com o seu cátion (ex.: amônia + cloreto de amônio).
+
+Se entra **ácido** (H⁺), o ânion do sal o captura: CH₃COO⁻ + H⁺ → CH₃COOH. Se entra **base** (OH⁻), o ácido fraco a neutraliza: CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O. O pH mal se mexe.
+
+### Calculando o pH do tampão
+
+A equação de **Henderson-Hasselbalch**:
+
+<Formula>
+  <Linha>pH = pKa + log <Fracao cima="[sal]" baixo="[ácido]" /></Linha>
+</Formula>
+
+Quando as quantidades de sal e ácido são **iguais**, log 1 = 0, e **pH = pKa**. É aí que o tampão funciona melhor, segurando o pH tanto contra ácidos quanto contra bases.
+
+<ExemploResolvido titulo="Um tampão tem ácido acético 0,1 mol/L e acetato de sódio 0,1 mol/L. Qual o pH? (pKa do ácido acético ≈ 4,7)">
+  <Passo>A razão [sal] ÷ [ácido] = 0,1 ÷ 0,1 = 1.</Passo>
+  <Passo>log 1 = 0.</Passo>
+  <Passo>pH = 4,7 + 0 = **4,7**. ✓</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="E se o tampão tiver 10 vezes mais acetato que ácido acético?">
+  <Passo>[sal] ÷ [ácido] = 10.</Passo>
+  <Passo>log 10 = 1.</Passo>
+  <Passo>pH = 4,7 + 1 = **5,7**. Com mais sal (a parte básica do par), o pH ficou mais alto. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um tampão tem pKa = 6 e quantidades iguais de ácido e sal. Qual o pH?" resposta="6" dica="log 1 = 0." resolucao="pH = pKa = 6." />
+
+<Exercicio enunciado="Um tampão tem pKa = 4,7 e 10 vezes mais ácido que sal. Qual o pH?" resposta="3,7" dica="log (1/10) = −1." resolucao="pH = 4,7 − 1 = 3,7." />
+
+### O tampão do sangue
+
+No sangue, o principal tampão é o par **ácido carbônico e bicarbonato** (H₂CO₃ e HCO₃⁻), ligado ao CO₂ que respiramos. Ele mantém o pH entre **7,35 e 7,45**. Os pulmões ajudam soltando mais ou menos CO₂, e os rins, eliminando mais ou menos bicarbonato.
+
+<ClassificarCasos
+  titulo="Essa mistura é um tampão?"
+  categorias={['É tampão', 'Não é tampão']}
+  casos={[
+    { nome: 'Ácido acético + acetato de sódio', certa: 0, explica: 'Ácido fraco e um sal do seu ânion.' },
+    { nome: 'Amônia + cloreto de amônio', certa: 0, explica: 'Base fraca e um sal do seu cátion.' },
+    { nome: 'Ácido clorídrico + cloreto de sódio', certa: 1, explica: 'O HCl é forte: o Cl⁻ não captura H⁺.' },
+    { nome: 'Ácido carbônico + bicarbonato', certa: 0, explica: 'É o tampão do sangue.' },
+    { nome: 'Hidróxido de sódio + cloreto de sódio', certa: 1, explica: 'Base forte: não há par fraco para segurar o pH.' },
+    { nome: 'Água pura', certa: 1, explica: 'Uma gota de ácido já muda muito o pH da água pura.' },
+  ]}
+/>
+
+## Efeito do íon comum
+
+Junte a um equilíbrio um íon que **já faz parte** dele, e o equilíbrio **recua**, como manda o princípio de Le Chatelier. Esse é o **efeito do íon comum**.
+
+- No ácido acético (CH₃COOH ⇌ H⁺ + CH₃COO⁻), acrescentar **acetato de sódio** joga mais CH₃COO⁻ na solução. O equilíbrio vai para a esquerda: o ácido se ioniza **menos** e o pH **sobe**. É exatamente o que acontece num tampão.
+- Numa solução saturada de sal de cozinha, acrescentar ácido clorídrico concentrado (mais Cl⁻) faz o NaCl **precipitar**.
+
+<Exercicio enunciado="Adicionar acetato de sódio a uma solução de ácido acético faz o grau de ionização do ácido aumentar (1) ou diminuir (2)?" resposta="2" dica="O acetato é um produto da ionização." resolucao="Diminuir (2): com mais acetato, o equilíbrio recua para o lado do ácido inteiro." />
+
+## Produto de solubilidade: Kps
+
+Nada é totalmente insolúvel. Mesmo um sal "insolúvel", como o cloreto de prata (AgCl), se dissolve um pouquinho. Numa solução **saturada**, o sólido que sobra no fundo fica em equilíbrio com os íons dissolvidos:
+
+<Formula>
+  <Linha>AgCl (sólido) ⇌ Ag⁺ + Cl⁻</Linha>
+  <Linha>Kps = [Ag⁺] · [Cl⁻] = 1,8 × 10⁻¹⁰</Linha>
+</Formula>
+
+O sólido não entra na conta. Quanto **menor o Kps**, **menos solúvel** é o sal (quando se comparam sais com a mesma proporção de íons).
+
+### Calculando a solubilidade
+
+Se se dissolvem **s** mols de AgCl por litro, surgem s mols de Ag⁺ e s mols de Cl⁻. Então Kps = s · s = s², e **s = √Kps**.
+
+<ExemploResolvido titulo="Qual a solubilidade do AgCl em água pura, em mol/L? (Kps = 1,8 × 10⁻¹⁰)">
+  <Passo>Kps = s², então s = √(1,8 × 10⁻¹⁰).</Passo>
+  <Passo>√(1,8 × 10⁻¹⁰) = √1,8 × 10⁻⁵ ≈ 1,3 × 10⁻⁵.</Passo>
+  <Passo>s ≈ **1,3 × 10⁻⁵ mol/L**: só uns 2 miligramas por litro. ✓</Passo>
+</ExemploResolvido>
+
+Para sais com proporção diferente, a conta muda. No fluoreto de cálcio (CaF₂ ⇌ Ca²⁺ + 2 F⁻), cada s dissolvido dá s de Ca²⁺ e **2s** de F⁻: Kps = s · (2s)² = **4s³**. E a concentração do íon entra **elevada ao seu coeficiente**.
+
+<Exercicio enunciado="Um sal do tipo AB tem Kps = 10⁻¹⁰. Qual a solubilidade dele? Digite o expoente de 10 (por exemplo, −3 para 10⁻³)." resposta="-5" dica="s = √Kps." resolucao="s = √10⁻¹⁰ = 10⁻⁵ mol/L." />
+
+### Precipita ou não?
+
+Para saber se uma mistura de íons forma um precipitado, calcule o **Q** (o produto das concentrações na hora da mistura) e compare com o Kps:
+
+- **Q menor que Kps:** tudo continua dissolvido.
+- **Q igual a Kps:** solução saturada, no limite.
+- **Q maior que Kps:** **precipita**, até Q baixar ao valor do Kps.
+
+<PrecipitaOuNao />
+
+<Brincando titulo="Kps: o elevador com limite de peso">
+
+Pense no Kps como a plaquinha de um elevador: "carga máxima". Os íons que entram são os passageiros, e o Q é o peso que está lá dentro. Enquanto o peso fica abaixo do limite, o elevador funciona: tudo dissolvido.
+
+Se entra gente demais e o peso passa do limite (Q maior que Kps), alguém precisa sair. Na solução, os íons em excesso se juntam e caem no fundo como sólido: é o precipitado.
+
+</Brincando>
+
+<ExemploResolvido titulo="Mistura-se uma solução com [Ag⁺] = 10⁻⁴ mol/L e [Cl⁻] = 10⁻⁴ mol/L. Precipita AgCl?">
+  <Passo>Q = [Ag⁺] · [Cl⁻] = 10⁻⁴ × 10⁻⁴ = 10⁻⁸.</Passo>
+  <Passo>Compare com o Kps: 10⁻⁸ é maior que 1,8 × 10⁻¹⁰ (cerca de 50 vezes).</Passo>
+  <Passo>Q maior que Kps: **precipita** cloreto de prata. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Com [Ag⁺] = 10⁻⁶ mol/L e [Cl⁻] = 10⁻⁶ mol/L, precipita AgCl (Kps = 1,8 × 10⁻¹⁰)? Digite 1 para sim ou 2 para não." resposta="2" dica="Q = 10⁻¹²." resolucao="Não (2): Q = 10⁻¹² é menor que o Kps." />
+
+### Kps no corpo e na natureza
+
+- **Pedras nos rins:** a maioria é de **oxalato de cálcio**, um sal pouco solúvel. Quando a urina fica concentrada demais (pouca água), Q passa do Kps e cristais começam a se formar. Beber água dilui a urina e baixa o Q.
+- **Contraste do raio X:** o **sulfato de bário** (BaSO₄) é engolido para "pintar" o estômago e o intestino nas imagens. O íon bário é tóxico, mas o BaSO₄ é tão pouco solúvel (Kps perto de 10⁻¹⁰) que quase nada se dissolve no corpo.
+- **Cavernas:** o **carbonato de cálcio** (CaCO₃) das rochas se dissolve em água com CO₂ e precipita de novo quando o CO₂ escapa, formando **estalactites** e **estalagmites**.
+- **Dentes:** o esmalte é **hidroxiapatita**. O flúor da pasta troca o OH por F e forma a **fluorapatita**, ainda menos solúvel e mais resistente aos ácidos da boca.
+
+<Aprofundar titulo="Ka · Kb = Kw: os pares conjugados">
+
+Um ácido fraco e sua base conjugada (como o ácido acético e o acetato) têm constantes ligadas. Multiplique o Ka do ácido pelo Kb da base conjugada e o resultado é sempre o **produto iônico da água**: Ka · Kb = Kw = 10⁻¹⁴ (a 25 °C). Para o acetato: Kb = 10⁻¹⁴ ÷ (1,8 × 10⁻⁵) ≈ 5,6 × 10⁻¹⁰. Isso explica a hidrólise: quanto **mais fraco** o ácido, **mais forte** a sua base conjugada, e mais ela pega H⁺ da água. O cianeto, base conjugada do ácido cianídrico (Ka ≈ 6 × 10⁻¹⁰), tem Kb perto de 2 × 10⁻⁵, e deixa a solução bem básica.
+
+</Aprofundar>
+
+<Aprofundar titulo="Calculando o pH de uma solução de sal">
+
+Dá para calcular o pH de uma solução de acetato de sódio 0,1 mol/L. O acetato é uma base fraca com Kb ≈ 5,6 × 10⁻¹⁰. Pela mesma conta das bases fracas, [OH⁻] ≈ √(Kb · M) = √(5,6 × 10⁻¹¹) ≈ 7,5 × 10⁻⁶ mol/L. Então pOH ≈ 5,1 e pH ≈ **8,9**: levemente básico, como a tabela de hidrólise prevê. Para o cloreto de amônio 0,1 mol/L, o NH₄⁺ tem Ka = 10⁻¹⁴ ÷ (1,8 × 10⁻⁵) ≈ 5,6 × 10⁻¹⁰, e o pH sai perto de **5,1**.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Medicina:** o tampão do sangue, o bicarbonato como antiácido, o sulfato de bário nos exames, a prevenção de pedras nos rins.
+- **Agricultura:** adubos de amônio acidificam o solo; o calcário corrige.
+- **Piscinas:** barrilha (carbonato de sódio) para subir o pH.
+- **Laboratório:** tampões nos experimentos com enzimas, DNA e células; o Kps para separar íons por precipitação.
+- **Natureza:** cavernas, conchas e corais de carbonato de cálcio.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Um ácido fraco é aquele que:',
+    opcoes: ['Se ioniza pouco na água', 'Está muito diluído', 'Não tem hidrogênio'],
+    correta: 0,
+    explicacao: 'Fraco fala do jeito do ácido; diluído fala da quantidade.',
+  },
+  {
+    enunciado: 'Quanto maior o Ka de um ácido:',
+    opcoes: ['Mais forte ele é', 'Mais fraco ele é', 'Maior o pH da solução, sempre'],
+    correta: 0,
+    explicacao: 'Ka grande quer dizer muitos íons no equilíbrio.',
+  },
+  {
+    enunciado: 'Um ácido de pKa 3 comparado a um de pKa 6 é:',
+    opcoes: ['Mais forte', 'Mais fraco', 'Igual'],
+    correta: 0,
+    explicacao: 'Menor pKa, maior Ka.',
+  },
+  {
+    enunciado: 'Pela lei de Ostwald, diluir um ácido fraco:',
+    opcoes: ['Aumenta o grau de ionização', 'Diminui o Ka', 'Diminui o grau de ionização'],
+    correta: 0,
+    explicacao: 'O Ka fica constante; α cresce quando M cai.',
+  },
+  {
+    enunciado: 'Uma solução 0,1 mol/L de ácido fraco com Ka = 10⁻⁵ tem pH:',
+    opcoes: ['3', '1', '5'],
+    correta: 0,
+    explicacao: '[H⁺] = √(10⁻⁵ × 10⁻¹) = 10⁻³.',
+  },
+  {
+    enunciado: 'Uma solução de cloreto de amônio (NH₄Cl) é:',
+    opcoes: ['Ácida', 'Básica', 'Neutra'],
+    correta: 0,
+    explicacao: 'Ácido forte com base fraca: o NH₄⁺ solta H⁺.',
+  },
+  {
+    enunciado: 'Por que o bicarbonato de sódio é usado como antiácido?',
+    opcoes: ['Sua solução é básica, por hidrólise do HCO₃⁻', 'Porque é um ácido forte', 'Porque não se dissolve'],
+    correta: 0,
+    explicacao: 'O HCO₃⁻ pega H⁺ e neutraliza o excesso de ácido.',
+  },
+  {
+    enunciado: 'Uma solução-tampão é formada por:',
+    opcoes: ['Um ácido fraco e um sal do seu ânion', 'Um ácido forte e uma base forte', 'Água e sal de cozinha'],
+    correta: 0,
+    explicacao: 'Ou uma base fraca e um sal do seu cátion.',
+  },
+  {
+    enunciado: 'Num tampão com quantidades iguais de ácido e sal:',
+    opcoes: ['pH = pKa', 'pH = 7', 'pH = 14 − pKa'],
+    correta: 0,
+    explicacao: 'log 1 = 0 na equação de Henderson-Hasselbalch.',
+  },
+  {
+    enunciado: 'Adicionar acetato de sódio a uma solução de ácido acético:',
+    opcoes: ['Diminui a ionização do ácido (efeito do íon comum)', 'Aumenta a ionização', 'Não muda nada'],
+    correta: 0,
+    explicacao: 'O equilíbrio recua, pelo princípio de Le Chatelier.',
+  },
+  {
+    enunciado: 'Um sal AB tem Kps = 10⁻¹². Sua solubilidade é:',
+    opcoes: ['10⁻⁶ mol/L', '10⁻¹² mol/L', '10⁻²⁴ mol/L'],
+    correta: 0,
+    explicacao: 's = √Kps.',
+  },
+  {
+    enunciado: 'Ao misturar dois íons, forma-se um precipitado quando:',
+    opcoes: ['O produto das concentrações passa do Kps', 'O Kps é maior que o produto', 'A solução está diluída'],
+    correta: 0,
+    explicacao: 'Q maior que Kps: os íons em excesso precipitam.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Forte e fraco:** forte ioniza quase tudo; fraco, pouco. Não confunda com concentrado e diluído.
+- **Ka e Kb:** Ka = [H⁺][A⁻]/[HA]; maior Ka, ácido mais forte; pKa = −log Ka. Kb mede bases fracas, como a amônia.
+- **Grau de ionização:** α = ionizadas ÷ dissolvidas; abaixo de 5%, fraco.
+- **Lei de Ostwald:** Ka ≈ α² · M. Diluir aumenta α, mas o pH sobe.
+- **pH de ácido fraco:** [H⁺] ≈ √(Ka · M).
+- **Hidrólise:** quem é mais forte manda. Ácido forte + base fraca dá solução ácida (NH₄Cl); ácido fraco + base forte, básica (NaHCO₃, acetato); forte + forte, neutra (NaCl).
+- **Tampão:** ácido fraco + seu sal (ou base fraca + seu sal); pH = pKa + log([sal]/[ácido]). No sangue, ácido carbônico e bicarbonato.
+- **Íon comum:** acrescentar um íon do equilíbrio faz ele recuar.
+- **Kps:** para AB, Kps = s², s = √Kps. Q maior que Kps, precipita. Pedras nos rins, sulfato de bário, cavernas, flúor nos dentes.
+
+**Um pouco de história.** Em 1884, Svante Arrhenius quase foi reprovado por dizer que os sais se partem em íons na água. Wilhelm Ostwald o apoiou e, em 1888, criou a lei da diluição. Arrhenius ganhou o Nobel em 1903. Henderson e Hasselbalch escreveram a equação dos tampões estudando o sangue.
+
+</Resumo>
+
+O equilíbrio iônico junta o equilíbrio químico, o pH e as funções inorgânicas:
+
+<Conexoes />
+
+</Etapa>

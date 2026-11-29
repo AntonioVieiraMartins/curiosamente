@@ -1,0 +1,453 @@
+import ContaParticulas from '../../../components/simulacoes/ContaParticulas'
+import PanelaDePressao from '../../../components/simulacoes/PanelaDePressao'
+import OsmoseEmU from '../../../components/simulacoes/OsmoseEmU'
+import CelulaEmTresMeios from '../../../components/simulacoes/CelulaEmTresMeios'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+import PressaoDeVapor from '../../../components/figuras/PressaoDeVapor'
+import CurvasDePressaoDeVapor from '../../../components/figuras/CurvasDePressaoDeVapor'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Colligative properties, Vapor pressure, Raoult's law, Freezing-point depression, Boiling-point elevation, Osmotic pressure, Van 't Hoff factor, Reverse osmosis, Antifreeze protein, Saline). Constantes da água: Kc = 1,86 °C·kg/mol e Ke = 0,52 °C·kg/mol. Pressão osmótica do soro conferida: 0,154 mol/L × 2 × 0,082 × 310 K ≈ 7,8 atm. */}
+
+<Etapa id="gancho">
+
+Em países frios, caminhões espalham **sal** nas estradas cobertas de gelo. O gelo derrete, mesmo com o termômetro marcando −5 °C. Na sorveteria antiga, o balde de **gelo com sal** ficava tão frio que congelava o creme do sorvete.
+
+E no mar? A água salgada só congela perto de **−2 °C**. No radiador do carro, um aditivo impede a água de congelar no inverno e de ferver no verão. Tudo isso tem a mesma explicação: o que se dissolve na água muda a temperatura em que ela congela e ferve. E o mais curioso: **não importa o que** se dissolveu, só **quantas partículas**.
+
+<Palpite
+  chave="inicial"
+  pergunta="Você dissolve 1 mol de açúcar num litro de água e 1 mol de sal de cozinha (NaCl) em outro. Qual congela a uma temperatura mais baixa?"
+  opcoes={['O de açúcar', 'O de sal', 'Os dois congelam na mesma temperatura']}
+/>
+
+Nesta cápsula você vai entender a **pressão de vapor** e as quatro **propriedades coligativas**: o abaixamento da pressão de vapor (**tonoscopia**), o aumento da temperatura de ebulição (**ebulioscopia**), o abaixamento da temperatura de congelamento (**crioscopia**) e a **pressão osmótica** (osmoscopia). Com elas, você vai explicar o soro fisiológico, a água do mar que vira água doce e os peixes que não congelam na Antártida.
+
+</Etapa>
+
+<Etapa id="historia">
+
+As propriedades coligativas começaram com uma bexiga de porco e terminaram no primeiro prêmio Nobel de Química.
+
+<LinhaDoTempo marcos={[
+  { ano: '1748', texto: 'O padre francês Jean-Antoine Nollet observa a osmose com uma bexiga de porco cheia de vinho, mergulhada em água.' },
+  { ano: '1877', texto: 'O botânico alemão Wilhelm Pfeffer mede a pressão osmótica com uma membrana de porcelana.' },
+  { ano: '1882 a 1887', texto: 'François-Marie Raoult mede como os solutos abaixam o congelamento e a pressão de vapor.' },
+  { ano: '1886', texto: "Jacobus van 't Hoff mostra que a pressão osmótica segue uma lei parecida com a dos gases." },
+  { ano: '1901', texto: "Van 't Hoff recebe o primeiro prêmio Nobel de Química da história." },
+]} />
+
+## A bexiga que estufou
+
+Em 1748, o padre e físico **Jean-Antoine Nollet** encheu uma bexiga de porco com **vinho**, amarrou bem e a mergulhou num balde de **água**. Horas depois, a bexiga estava estufada, quase estourando. A água tinha **entrado** pela membrana, mas o vinho não tinha saído. Nollet tinha observado a **osmose**, embora ninguém soubesse explicar o porquê.
+
+## O professor que contava partículas
+
+Mais de cem anos depois, o francês **François-Marie Raoult** passou anos dissolvendo substâncias diferentes e medindo, com termômetros precisos, a que temperatura cada solução congelava. Ele percebeu um padrão surpreendente: o abaixamento dependia de **quantas** moléculas de soluto havia, e não de **qual** era a substância. Em 1886, o holandês **Van 't Hoff** juntou tudo numa teoria, comparando as partículas dissolvidas às moléculas de um gás. Foi o primeiro a receber o Nobel de Química, em 1901.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. As moléculas querem fugir
+
+Na superfície de um líquido, algumas moléculas têm energia suficiente para **escapar** e virar vapor. Num recipiente fechado, o vapor se acumula até que o número de moléculas que saem fica igual ao das que voltam. A pressão desse vapor se chama **pressão de vapor**.
+
+<Figura legenda="Na água pura, mais moléculas escapam para o vapor. Na solução, as partículas de soluto atrapalham a fuga, e a pressão de vapor é menor.">
+  <PressaoDeVapor />
+</Figura>
+
+## 2. O soluto atrapalha
+
+Quando se dissolve um soluto **não volátil** (que não evapora), como açúcar ou sal, suas partículas ficam no meio das moléculas de água e também ocupam a superfície. Menos moléculas de água conseguem escapar, e as que estão no líquido ficam mais "presas". Resultado: a solução tem **menor pressão de vapor**, custa mais para **ferver** e custa mais para **congelar**.
+
+<Brincando titulo="Propriedades coligativas: a saída do estádio lotada">
+
+Imagine o fim de um jogo. Os torcedores de azul (as moléculas de água) querem sair pelo portão (a superfície do líquido). Agora encha o estádio de vendedores parados no caminho (as partículas de soluto). Menos torcedores conseguem chegar ao portão por minuto.
+
+Repare: tanto faz se o vendedor vende pipoca ou refrigerante. O que atrapalha é **quantos vendedores** há no caminho. Por isso essas propriedades se chamam coligativas: dependem do número de partículas, não do tipo.
+
+</Brincando>
+
+## 3. Só conta o número
+
+A palavra **coligativa** vem do latim *colligatus*, "ligado ao conjunto". Essas propriedades dependem **só da quantidade de partículas** dissolvidas. Um mol de glicose e um mol de ureia têm o mesmo efeito. Mas um mol de sal de cozinha tem efeito **dobrado**, porque cada NaCl se separa em **dois** íons.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="1 mol de glicose e 1 mol de CaCl₂, cada um em 1 kg de água. Quanto o CaCl₂ abaixa o ponto de congelamento, comparado com a glicose?"
+  opcoes={['O mesmo tanto', 'O dobro', 'O triplo']}
+  correta={2}
+  explicacao="A glicose continua inteira: 1 partícula por molécula. O CaCl₂ se separa em Ca²⁺ e dois Cl⁻: 3 partículas. Três vezes mais partículas, três vezes mais efeito."
+>
+
+Escolha o soluto e a quantidade, e veja onde a água congela e ferve:
+
+<ContaParticulas />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['O de açúcar', 'O de sal', 'Os dois congelam na mesma temperatura']}
+  correta={1}
+  seAcertou="Isso: o sal se separa em Na⁺ e Cl⁻, e 1 mol de sal vira 2 mols de partículas. O efeito é o dobro do açúcar."
+  seErrou="O que conta é o número de partículas. O açúcar dá 1 partícula por molécula; o NaCl se separa em Na⁺ e Cl⁻ e dá 2. A água com sal congela mais baixo."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Pressão de vapor
+
+A **pressão de vapor** de um líquido é a pressão do seu vapor quando ele está em equilíbrio com o líquido, num recipiente fechado. Ela depende de duas coisas:
+
+- **Da substância:** líquidos que evaporam fácil (os **voláteis**), como a acetona e o éter, têm pressão de vapor alta. A água tem uma pressão de vapor menor. As forças entre as moléculas decidem: quanto mais elas se atraem, menor a pressão de vapor.
+- **Da temperatura:** quanto mais quente, mais moléculas escapam, e maior a pressão de vapor.
+
+Ela **não** depende da quantidade de líquido nem do tamanho do recipiente.
+
+### Ferver é empatar com o ar
+
+Um líquido **ferve** quando sua pressão de vapor fica **igual à pressão do ar** em cima dele. Ao nível do mar, a água chega a 1 atm de pressão de vapor a 100 °C. No alto de uma montanha, onde a pressão do ar é menor, ela ferve antes, a uma temperatura mais baixa. Na **panela de pressão**, o contrário: a pressão lá dentro é maior, e a água só ferve perto de 120 °C, cozinhando mais rápido.
+
+<PanelaDePressao />
+
+<ExemploResolvido titulo="Por que o macarrão demora mais para cozinhar em La Paz, na Bolívia, a mais de 3.600 m de altitude?">
+  <Passo>No alto, a pressão do ar é menor (perto de 0,65 atm).</Passo>
+  <Passo>A água ferve quando sua pressão de vapor empata com a do ar, então ela ferve antes, perto de 88 °C.</Passo>
+  <Passo>A água fervendo está mais fria que ao nível do mar, e o macarrão cozinha mais devagar. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A acetona evapora mais fácil que a água. A pressão de vapor da acetona, na mesma temperatura, é maior (1) ou menor (2) que a da água?" resposta="1" dica="Volátil quer dizer que escapa fácil." resolucao="Maior (1): mais moléculas escapam para o vapor." />
+
+## Contando partículas
+
+Como só o número de partículas importa, o primeiro passo de todo problema é **contar** as partículas que o soluto solta na água:
+
+- **Solutos moleculares** (glicose, sacarose, ureia): a molécula continua inteira. **1 mol de soluto = 1 mol de partículas.**
+- **Solutos iônicos** (sais, ácidos e bases fortes): se separam em íons. 1 mol de NaCl dá 2 mols de partículas (Na⁺ e Cl⁻); 1 mol de CaCl₂ dá 3 (Ca²⁺ e 2 Cl⁻); 1 mol de Al₂(SO₄)₃ dá 5 (2 Al³⁺ e 3 SO₄²⁻).
+
+Esse número de partículas por fórmula se chama **fator de Van 't Hoff (i)**. Para quem se separa totalmente, i é a quantidade de íons. Para quem se separa só em parte, com grau de ionização α, e soltaria q íons:
+
+<Formula>
+  <Linha>i = 1 + α · (q − 1)</Linha>
+</Formula>
+
+A concentração usada nas contas é a **molalidade (W)**: mols de soluto por **quilo de solvente** (mol/kg). Para soluções diluídas em água, ela fica muito perto da concentração em mol/L.
+
+<ExemploResolvido titulo="Quantos mols de partículas há em 0,5 mol de Na₂SO₄ dissolvido em água?">
+  <Passo>Na₂SO₄ → 2 Na⁺ + SO₄²⁻: são **3 íons** por fórmula (i = 3).</Passo>
+  <Passo>0,5 mol × 3 = **1,5 mol** de partículas.</Passo>
+  <Passo>Esse sulfato tem o mesmo efeito coligativo que 1,5 mol de glicose. ✓</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Um ácido HX está 40% ionizado (α = 0,4). Qual o fator de Van 't Hoff?">
+  <Passo>HX → H⁺ + X⁻: q = 2 íons.</Passo>
+  <Passo>i = 1 + 0,4 × (2 − 1) = 1 + 0,4.</Passo>
+  <Passo>i = **1,4**: cada 10 moléculas dissolvidas viram 14 partículas (6 inteiras e 4 pares de íons). ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual o fator de Van 't Hoff do MgCl₂, supondo que se separa totalmente?" resposta="3" dica="Mg²⁺ e quantos Cl⁻?" resolucao="Mg²⁺ + 2 Cl⁻ = 3 partículas." />
+
+<Exercicio enunciado="Quantos mols de partículas há em 2 mols de glicose dissolvidos?" resposta="2" dica="A glicose é molecular." resolucao="2 mols: a glicose não se separa." />
+
+<Exercicio enunciado="Um sal AB₂ está 50% dissociado. Qual o fator i? (q = 3)" resposta="2" dica="i = 1 + α(q − 1)." resolucao="i = 1 + 0,5 × 2 = 2." />
+
+## Tonoscopia: menos vapor
+
+A **tonoscopia** é o **abaixamento da pressão de vapor** do solvente provocado pelo soluto. O francês Raoult mostrou que, numa solução ideal, a pressão de vapor cai na mesma proporção em que o solvente é "diluído" pelo soluto:
+
+<Formula>
+  <Linha>P = x(solvente) · P₀</Linha>
+  <Linha><Fracao cima="ΔP" baixo="P₀" /> = x(soluto)</Linha>
+</Formula>
+
+Aqui P₀ é a pressão de vapor do solvente puro, e x é a **fração molar**: a parte dos mols totais que cabe a cada um (soluto mais solvente somam 1).
+
+<ExemploResolvido titulo="A 25 °C, a água pura tem pressão de vapor de 23,8 mmHg. Qual a pressão de vapor de uma solução em que 2% das partículas são de glicose?">
+  <Passo>A fração molar do soluto é 0,02, então ΔP ÷ P₀ = 0,02.</Passo>
+  <Passo>ΔP = 0,02 × 23,8 ≈ 0,48 mmHg.</Passo>
+  <Passo>P = 23,8 − 0,48 ≈ **23,3 mmHg**. A queda é pequena, mas é ela que causa as outras propriedades. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Num solvente com pressão de vapor de 100 mmHg, dissolve-se um soluto não volátil até que ele seja 5% dos mols totais. Qual o abaixamento da pressão de vapor, em mmHg?" resposta="5" dica="ΔP = x(soluto) · P₀." resolucao="0,05 × 100 = 5 mmHg." />
+
+## Ebulioscopia: ferver mais tarde
+
+Com menor pressão de vapor, a solução precisa de uma temperatura **mais alta** para empatar com a pressão do ar e ferver. É a **ebulioscopia**:
+
+<Figura legenda="Esquema fora de escala: a curva da solução fica abaixo da do solvente puro e só chega a 1 atm a uma temperatura maior que 100 °C.">
+  <CurvasDePressaoDeVapor />
+</Figura>
+
+<Formula>
+  <Linha>ΔTe = Ke · W · i</Linha>
+</Formula>
+
+**Ke** é a constante ebulioscópica do solvente. Para a água, **Ke = 0,52 °C·kg/mol**: cada mol de partículas por quilo de água sobe a ebulição em cerca de meio grau.
+
+<ExemploResolvido titulo="A que temperatura ferve, ao nível do mar, uma solução com 1 mol de NaCl em 1 kg de água?">
+  <Passo>NaCl dá 2 partículas: i = 2. W = 1 mol/kg.</Passo>
+  <Passo>ΔTe = 0,52 × 1 × 2 = **1,04 °C**.</Passo>
+  <Passo>A solução ferve a cerca de **101 °C**. É por isso que salgar a água do macarrão quase não muda o tempo de cozimento: o sal de uma panela dá um aumento minúsculo. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto sobe a temperatura de ebulição da água com 2 mols de glicose por quilo de água, em °C? (Ke = 0,52)" resposta="1,04" dica="ΔTe = Ke · W · i, com i = 1." resolucao="0,52 × 2 × 1 = 1,04 °C." />
+
+## Crioscopia: congelar mais tarde
+
+O soluto também atrapalha as moléculas de água de se arrumarem no cristal de gelo. A solução precisa ficar **mais fria** para congelar. É a **crioscopia**:
+
+<Formula>
+  <Linha>ΔTc = Kc · W · i</Linha>
+</Formula>
+
+Para a água, a constante crioscópica é **Kc = 1,86 °C·kg/mol**, mais de três vezes maior que a ebulioscópica. Por isso o efeito no congelamento é bem mais forte que na fervura.
+
+<Brincando titulo="Crioscopia: a dança das cadeiras com intrusos">
+
+Para virar gelo, as moléculas de água precisam se arrumar em fileiras certinhas, como numa formação de desfile. Agora coloque no meio delas convidados de outro tamanho (as partículas de soluto), que não sabem os passos.
+
+Os convidados atrapalham a formação. Para o desfile sair mesmo assim, é preciso deixar as moléculas mais lentas, ou seja, esfriar ainda mais. Quanto mais intrusos, mais frio é preciso para a água conseguir congelar.
+
+</Brincando>
+
+<ExemploResolvido titulo="Em que temperatura congela uma solução de 0,5 mol de CaCl₂ em 1 kg de água?">
+  <Passo>CaCl₂ dá 3 partículas: i = 3. W = 0,5 mol/kg.</Passo>
+  <Passo>ΔTc = 1,86 × 0,5 × 3 ≈ **2,8 °C**.</Passo>
+  <Passo>A solução só congela perto de **−2,8 °C**. O CaCl₂ é usado nas estradas justamente por soltar 3 partículas. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto abaixa o ponto de congelamento da água com 1 mol de glicose por quilo de água, em °C? (Kc = 1,86)" resposta="1,86" dica="i = 1." resolucao="1,86 × 1 × 1 = 1,86 °C: a solução congela a −1,86 °C." />
+
+<Exercicio enunciado="E com 1 mol de NaCl por quilo de água, quanto abaixa, em °C?" resposta="3,72" dica="i = 2." resolucao="1,86 × 1 × 2 = 3,72 °C." />
+
+### A crioscopia no dia a dia
+
+- **Estradas com gelo:** o sal se dissolve na película de água que sempre existe sobre o gelo, e a mistura só congela bem abaixo de 0 °C. O gelo derrete. Na prática, o sal de cozinha funciona bem até uns −10 °C; em frios mais fortes, usa-se cloreto de cálcio.
+- **Sorvete caseiro:** gelo com sal derrete e, para derreter, o gelo tira calor do ambiente. A mistura de gelo e água salgada chega a muitos graus abaixo de zero, e congela o creme do balde de dentro.
+- **Radiador:** o **etilenoglicol** misturado à água abaixa o congelamento e sobe a ebulição. Protege o motor no frio e no calor.
+- **Mar:** a água do mar congela perto de **−2 °C**. Por isso os oceanos polares têm água líquida abaixo de zero.
+- **Peixes da Antártida:** o sangue deles tem **proteínas anticongelantes** e bastante sal, que impedem a formação de cristais de gelo na água de −1,9 °C.
+
+<ClassificarCasos
+  titulo="Qual propriedade coligativa explica?"
+  categorias={['Tonoscopia', 'Ebulioscopia', 'Crioscopia', 'Osmose']}
+  casos={[
+    { nome: 'Sal derrete o gelo da estrada', certa: 2, explica: 'A água salgada só congela abaixo de 0 °C.' },
+    { nome: 'A água com sal ferve um pouco acima de 100 °C', certa: 1, explica: 'O soluto sobe a temperatura de ebulição.' },
+    { nome: 'A salada temperada com sal murcha', certa: 3, explica: 'A água sai das células das folhas para o tempero salgado.' },
+    { nome: 'Uma solução de açúcar evapora mais devagar que a água pura', certa: 0, explica: 'Menos moléculas de água escapam da superfície.' },
+    { nome: 'O aditivo do radiador evita que a água congele no inverno', certa: 2, explica: 'O etilenoglicol abaixa o ponto de congelamento.' },
+    { nome: 'O soro na veia precisa ter a concentração certa', certa: 3, explica: 'Senão as hemácias incham ou murcham.' },
+    { nome: 'A água do mar continua líquida a −1 °C', certa: 2, explica: 'Os sais dissolvidos abaixam o congelamento.' },
+  ]}
+/>
+
+## Osmoscopia: a pressão osmótica
+
+Na **osmose**, o solvente atravessa uma **membrana semipermeável** (que deixa passar a água, mas não o soluto) indo do lado **menos concentrado** para o **mais concentrado**. A água tenta igualar as concentrações dos dois lados.
+
+<OsmoseEmU />
+
+A **pressão osmótica (π)** é a pressão que seria preciso fazer do lado mais concentrado para **impedir** a osmose. Van 't Hoff percebeu que ela segue uma fórmula muito parecida com a dos gases:
+
+<Formula>
+  <Linha>π = M · R · T · i</Linha>
+</Formula>
+
+M é a concentração em mol/L, T a temperatura em kelvin e R = 0,082 atm·L/(mol·K), a mesma constante dos gases.
+
+<Brincando titulo="Pressão osmótica: a porta giratória que só deixa entrar">
+
+Imagine duas salas separadas por uma porta giratória que só deixa passar pessoas magras (as moléculas de água). Numa sala há uma festa animada, cheia de convidados grandes que não passam pela porta (o soluto). As pessoas magras vão entrando na sala da festa, que fica cada vez mais cheia.
+
+Para impedir que entrem, alguém teria de empurrar a porta do lado da festa. A força desse empurrão é a pressão osmótica. Quanto mais convidados grandes, mais forte precisa ser o empurrão.
+
+</Brincando>
+
+<ExemploResolvido titulo="Qual a pressão osmótica do soro fisiológico (NaCl a 0,9%, cerca de 0,154 mol/L) no corpo, a 37 °C?">
+  <Passo>NaCl: i = 2. T = 37 + 273 = 310 K.</Passo>
+  <Passo>π = 0,154 × 0,082 × 310 × 2.</Passo>
+  <Passo>π ≈ **7,8 atm**, quase oito vezes a pressão do ar. É a mesma pressão osmótica do sangue: por isso o soro é **isotônico**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Qual a pressão osmótica, em atm, de uma solução 0,1 mol/L de glicose a 27 °C (300 K)? (R = 0,082)" resposta="2,46" dica="π = M · R · T · i, com i = 1." resolucao="0,1 × 0,082 × 300 × 1 = 2,46 atm." />
+
+### Isotônica, hipotônica e hipertônica
+
+Comparando uma solução com o interior de uma célula:
+
+- **Isotônica:** mesma pressão osmótica. A célula fica como está. É o caso do soro fisiológico.
+- **Hipotônica:** menos concentrada. A água **entra** na célula, que incha e pode estourar. Uma hemácia em água pura estoura.
+- **Hipertônica:** mais concentrada. A água **sai** da célula, que murcha. É por isso que o sal e o açúcar conservam alimentos: os micróbios perdem água e não conseguem crescer.
+
+<CelulaEmTresMeios />
+
+### Osmose reversa: água do mar vira água doce
+
+Se você empurrar o lado da água salgada com uma pressão **maior** que a pressão osmótica, a água passa ao contrário: do lado salgado para o lado doce. É a **osmose reversa**. A água do mar tem pressão osmótica de cerca de 27 atm, e as usinas de **dessalinização** usam bombas fortes e membranas especiais para tirar água doce do mar. Filtros caseiros de osmose reversa usam o mesmo princípio.
+
+<Exercicio enunciado="Uma hemácia é colocada em água destilada. A água entra (1) ou sai (2) da célula?" resposta="1" dica="A água vai para o lado mais concentrado." resolucao="Entra (1): a água pura é hipotônica em relação ao interior da hemácia, que incha e pode estourar." />
+
+## Comparando soluções
+
+Para comparar soluções diferentes, multiplique a concentração pelo **i** e veja quem tem **mais partículas**. Quanto mais partículas:
+
+- **menor** a pressão de vapor;
+- **maior** a temperatura de ebulição;
+- **menor** a temperatura de congelamento;
+- **maior** a pressão osmótica.
+
+<ExemploResolvido titulo="Coloque em ordem crescente de temperatura de congelamento: glicose 0,3 mol/L, NaCl 0,2 mol/L e CaCl₂ 0,2 mol/L">
+  <Passo>Partículas: glicose 0,3 × 1 = **0,3**; NaCl 0,2 × 2 = **0,4**; CaCl₂ 0,2 × 3 = **0,6**.</Passo>
+  <Passo>Mais partículas, congela mais baixo. O CaCl₂ congela na temperatura mais baixa; a glicose, na mais alta.</Passo>
+  <Passo>Ordem crescente: **CaCl₂ < NaCl < glicose**. ✓</Passo>
+</ExemploResolvido>
+
+<ClassificarCasos
+  titulo="Qual das duas soluções ferve a uma temperatura mais alta?"
+  categorias={['A primeira', 'A segunda', 'As duas iguais']}
+  casos={[
+    { nome: 'Glicose 0,1 mol/L ou NaCl 0,1 mol/L', certa: 1, explica: 'NaCl dá 0,2 mol/L de partículas.' },
+    { nome: 'Glicose 0,2 mol/L ou NaCl 0,1 mol/L', certa: 2, explica: 'As duas têm 0,2 mol/L de partículas.' },
+    { nome: 'CaCl₂ 0,1 mol/L ou NaCl 0,1 mol/L', certa: 0, explica: '0,3 contra 0,2 mol/L de partículas.' },
+    { nome: 'Sacarose 0,5 mol/L ou glicose 0,5 mol/L', certa: 2, explica: 'Duas moleculares, mesma concentração.' },
+    { nome: 'Água pura ou NaCl 0,01 mol/L', certa: 1, explica: 'Qualquer soluto não volátil sobe a ebulição.' },
+    { nome: 'NaCl 0,3 mol/L ou CaCl₂ 0,15 mol/L', certa: 0, explica: '0,6 contra 0,45 mol/L de partículas.' },
+  ]}
+/>
+
+<Exercicio enunciado="Quantos mols de partículas por litro há numa solução 0,2 mol/L de Al₂(SO₄)₃? (supondo dissociação total)" resposta="1" dica="Al₂(SO₄)₃ → 2 Al³⁺ + 3 SO₄²⁻." resolucao="5 partículas × 0,2 = 1 mol/L." />
+
+<Aprofundar titulo="Por que o i real é menor que o ideal">
+
+Nas contas da escola, supõe-se que o NaCl se separa **totalmente** em Na⁺ e Cl⁻, com i = 2. Medindo de verdade o congelamento de uma solução 0,1 mol/kg de NaCl, o i sai perto de **1,9**. O motivo: os íons de cargas opostas se atraem, e uma parte deles anda "em pares", agindo como uma partícula só. Quanto mais concentrada a solução e maiores as cargas dos íons, maior a diferença. No MgSO₄ (íons de carga 2), o i medido fica bem abaixo de 2. Por isso as contas com o i ideal são uma aproximação, boa para soluções diluídas.
+
+</Aprofundar>
+
+<Aprofundar titulo="Massa molar pelo congelamento">
+
+Antes dos aparelhos modernos, a crioscopia servia para **descobrir a massa molar** de substâncias novas. Dissolve-se uma massa conhecida da substância num solvente, mede-se quanto o congelamento abaixou e calcula-se W = ΔTc ÷ Kc. Sabendo quantos mols há por quilo e quantos gramas foram usados, sai a massa molar. Exemplo: 18 g de uma substância molecular em 1 kg de água abaixam o congelamento em 0,186 °C. Então W = 0,186 ÷ 1,86 = 0,1 mol/kg, e a massa molar é 18 ÷ 0,1 = **180 g/mol**, a da glicose. Raoult usou esse método nos anos 1880, e ele foi muito útil para químicos orgânicos.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Inverno:** sal e cloreto de cálcio nas estradas, aditivo no radiador.
+- **Cozinha:** sorvete com gelo e sal; conservas em salmoura e doces em calda, que não estragam; a salada que murcha com sal.
+- **Saúde:** soro fisiológico isotônico; colírios e soluções de lentes de contato ajustados para não arder.
+- **Água:** dessalinização por osmose reversa e filtros domésticos.
+- **Natureza:** mares que não congelam a 0 °C, peixes polares, plantas que puxam água do solo por osmose.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Propriedades coligativas dependem:',
+    opcoes: ['Do número de partículas de soluto', 'Do tipo de soluto', 'Da cor da solução'],
+    correta: 0,
+    explicacao: 'Por isso 1 mol de glicose e 1 mol de ureia têm o mesmo efeito.',
+  },
+  {
+    enunciado: 'Um líquido ferve quando:',
+    opcoes: ['Sua pressão de vapor iguala a pressão do ar', 'Chega a 100 °C, sempre', 'Todo o soluto evapora'],
+    correta: 0,
+    explicacao: 'No alto de uma montanha, a água ferve abaixo de 100 °C.',
+  },
+  {
+    enunciado: 'Dissolver açúcar na água faz a pressão de vapor:',
+    opcoes: ['Diminuir', 'Aumentar', 'Ficar igual'],
+    correta: 0,
+    explicacao: 'É a tonoscopia: menos moléculas de água escapam.',
+  },
+  {
+    enunciado: '1 mol de CaCl₂ dissolvido dá quantos mols de partículas (dissociação total)?',
+    opcoes: ['3', '1', '2'],
+    correta: 0,
+    explicacao: 'Ca²⁺ e dois Cl⁻.',
+  },
+  {
+    enunciado: 'Uma solução de NaCl ferve, comparada à água pura:',
+    opcoes: ['Acima de 100 °C', 'Abaixo de 100 °C', 'Exatamente a 100 °C'],
+    correta: 0,
+    explicacao: 'É a ebulioscopia.',
+  },
+  {
+    enunciado: 'Por que se joga sal no gelo das estradas?',
+    opcoes: ['A água salgada só congela abaixo de 0 °C', 'O sal esquenta o gelo por reação química', 'O sal deixa o gelo mais áspero'],
+    correta: 0,
+    explicacao: 'É a crioscopia.',
+  },
+  {
+    enunciado: '1 mol de glicose em 1 kg de água congela a (Kc = 1,86):',
+    opcoes: ['−1,86 °C', '−3,72 °C', '0 °C'],
+    correta: 0,
+    explicacao: 'ΔTc = 1,86 × 1 × 1.',
+  },
+  {
+    enunciado: 'Na osmose, a água passa:',
+    opcoes: ['Do lado menos concentrado para o mais concentrado', 'Do mais concentrado para o menos', 'Nos dois sentidos igualmente, sempre'],
+    correta: 0,
+    explicacao: 'Ela tenta igualar as concentrações.',
+  },
+  {
+    enunciado: 'O soro fisiológico é isotônico porque:',
+    opcoes: ['Tem a mesma pressão osmótica do sangue', 'Não tem sal', 'É mais concentrado que o sangue'],
+    correta: 0,
+    explicacao: 'NaCl a 0,9%, cerca de 7,8 atm a 37 °C.',
+  },
+  {
+    enunciado: 'Uma hemácia em água pura:',
+    opcoes: ['Incha e pode estourar', 'Murcha', 'Não muda'],
+    correta: 0,
+    explicacao: 'A água pura é hipotônica: a água entra na célula.',
+  },
+  {
+    enunciado: 'A osmose reversa é usada para:',
+    opcoes: ['Tirar água doce da água do mar', 'Salgar alimentos', 'Ferver água mais rápido'],
+    correta: 0,
+    explicacao: 'Uma pressão maior que a osmótica força a água no sentido contrário.',
+  },
+  {
+    enunciado: 'Qual solução congela a uma temperatura mais baixa?',
+    opcoes: ['CaCl₂ 0,1 mol/L', 'NaCl 0,1 mol/L', 'Glicose 0,1 mol/L'],
+    correta: 0,
+    explicacao: '0,3 mol/L de partículas, contra 0,2 e 0,1.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Pressão de vapor:** a pressão do vapor em equilíbrio com o líquido; maior nos voláteis e com mais calor. Ferver é empatar com a pressão do ar.
+- **Coligativas:** dependem do número de partículas de soluto não volátil, não do tipo.
+- **Contar partículas:** moleculares dão 1 por molécula; iônicos dão um por íon (NaCl 2, CaCl₂ 3). i = 1 + α(q − 1).
+- **Tonoscopia:** a pressão de vapor cai; ΔP ÷ P₀ = fração molar do soluto (Raoult).
+- **Ebulioscopia:** ΔTe = Ke · W · i; Ke da água = 0,52.
+- **Crioscopia:** ΔTc = Kc · W · i; Kc da água = 1,86. Sal na estrada, radiador, mar a −2 °C.
+- **Osmose:** a água vai do menos para o mais concentrado. π = M · R · T · i.
+- **Células:** isotônica (soro), hipotônica (incha), hipertônica (murcha, conserva alimentos).
+- **Osmose reversa:** pressão maior que a osmótica tira água doce do mar.
+- **Comparar:** multiplique a concentração pelo i; mais partículas, mais efeito.
+
+**Um pouco de história.** Em 1748, o padre Nollet viu uma bexiga cheia de vinho estufar na água. Nos anos 1880, Raoult mediu o efeito dos solutos no congelamento e no vapor, e Van 't Hoff explicou a pressão osmótica, ganhando o primeiro Nobel de Química, em 1901.
+
+</Resumo>
+
+As propriedades coligativas ligam as soluções às células e aos estados da matéria:
+
+<Conexoes />
+
+</Etapa>

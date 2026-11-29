@@ -1,0 +1,458 @@
+import CarbonoQuiral from '../../../components/simulacoes/CarbonoQuiral'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+import CisETrans from '../../../components/figuras/CisETrans'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Isomer, Cis–trans isomerism, Chirality, Louis Pasteur, van 't Hoff, Thalidomide, Carvone, Limonene, Keto–enol tautomerism, Trans fat). Pontos de ebulição do but-2-eno: cis perto de 4 °C, trans perto de 1 °C. */}
+
+<Etapa id="gancho">
+
+Coloque a mão direita sobre a esquerda, palma com palma. Elas são iguais: cinco dedos, mesmo tamanho, mesma forma. Agora tente calçar a luva da mão direita na esquerda. Não serve.
+
+Algumas moléculas são assim: têm **os mesmos átomos**, ligados na **mesma ordem**, mas uma é a **imagem no espelho** da outra. No nariz, uma tem cheiro de **hortelã** e a outra de um tempero parecido com cominho. No corpo, uma pode curar e a outra pode fazer mal.
+
+<Palpite
+  chave="inicial"
+  pergunta="Duas substâncias têm exatamente a mesma fórmula molecular, C₂H₆O. Elas são, obrigatoriamente, a mesma substância?"
+  opcoes={['Sim, mesma fórmula é mesma substância', 'Não, os átomos podem estar arrumados de jeitos diferentes', 'Só se forem gases']}
+/>
+
+Nesta cápsula você vai conhecer a **isomeria**: substâncias diferentes com a mesma fórmula. Vai ver os tipos de **isomeria plana** (cadeia, posição, função, metameria e tautomeria) e de **isomeria espacial**, a **geométrica** (cis e trans) e a **óptica**, das moléculas que são como mãos, com a história trágica da talidomida.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A isomeria nasceu de uma briga entre dois jovens químicos alemães que, no fim, viraram melhores amigos.
+
+<LinhaDoTempo marcos={[
+  { ano: '1824 e 1825', texto: 'Liebig e Wöhler analisam duas substâncias de prata muito diferentes e encontram a mesma composição.' },
+  { ano: '1830', texto: 'O sueco Jöns Jacob Berzelius cria a palavra isomeria, do grego "partes iguais".' },
+  { ano: '1848', texto: 'Louis Pasteur separa com uma pinça cristais de ácido tartárico que são imagens no espelho uns dos outros.' },
+  { ano: '1874', texto: "Van 't Hoff e Le Bel propõem que o carbono tem forma de tetraedro, o que explica a isomeria óptica." },
+  { ano: '1957 a 1961', texto: 'A talidomida é vendida a grávidas contra enjoo e causa malformações em milhares de bebês.' },
+]} />
+
+## O explosivo e o inofensivo
+
+Em 1824, o alemão **Justus von Liebig** estudava o **fulminato de prata**, um pó que explode com um toque. Ao mesmo tempo, **Friedrich Wöhler** estudava o **cianato de prata**, que não explode. Quando os resultados foram publicados, os dois tinham a **mesma composição**: os mesmos átomos, nas mesmas quantidades. Cada um achou que o outro tinha errado a análise. Refizeram tudo, e os dois estavam certos. Liebig e Wöhler ficaram amigos e trabalharam juntos por décadas.
+
+Em 1830, **Berzelius** deu nome ao fenômeno: **isomeria**, do grego *isos* (igual) e *meros* (parte).
+
+## A pinça de Pasteur
+
+Em 1848, o jovem **Louis Pasteur** olhou no microscópio os cristais de um sal do ácido tartárico, que se forma no fundo dos barris de vinho. Viu dois tipos de cristal, iguais, mas espelhados, como mãos direita e esquerda. Com uma **pinça**, separou um a um. Dissolvidos em água, os dois montinhos desviavam a luz para lados **opostos**. Pasteur concluiu que as próprias moléculas deviam ser espelhadas. Faltava explicar como: em 1874, **Van 't Hoff** e **Le Bel** mostraram que o carbono tem forma de **tetraedro**.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Mesma fórmula, outra substância
+
+**Isômeros** são substâncias diferentes que têm a **mesma fórmula molecular**. O etanol e o metoximetano são C₂H₆O. O primeiro é um líquido que se mistura com a água; o segundo é um gás.
+
+<Brincando titulo="Isômeros: as mesmas peças de montar, brinquedos diferentes">
+
+Pegue um saquinho com as mesmas peças de montar: dois blocos pretos (carbonos), seis brancos (hidrogênios) e um vermelho (oxigênio). Com as mesmas peças, uma criança monta um carrinho e outra monta uma casinha.
+
+As peças são as mesmas, a "fórmula" é a mesma, mas os brinquedos são diferentes. Com as moléculas é igual: a fórmula conta as peças, não diz como elas foram encaixadas.
+
+</Brincando>
+
+## 2. Dois grandes grupos
+
+- **Isomeria plana:** a diferença aparece já no desenho no papel, porque os átomos estão ligados em **ordem diferente**.
+- **Isomeria espacial (estereoisomeria):** no papel, as fórmulas parecem iguais. A diferença está na **arrumação no espaço**, em três dimensões.
+
+## 3. Moléculas que são como mãos
+
+Um carbono com **quatro ligantes diferentes** forma uma molécula que não se sobrepõe à sua imagem no espelho, como a mão direita e a esquerda. Esse carbono se chama **quiral** (do grego *kheir*, mão).
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="O carbono 2 do ácido lático tem quatro ligantes: H, CH₃, OH e COOH. A molécula e sua imagem no espelho se encaixam uma na outra?"
+  opcoes={['Sim, são idênticas', 'Não: são como a mão direita e a esquerda', 'Depende da temperatura']}
+  correta={1}
+  explicacao="Os quatro ligantes são diferentes: o carbono é quiral. A imagem no espelho é outra molécula, que não se sobrepõe à original. Por isso existem dois ácidos láticos, os enantiômeros."
+>
+
+Troque os ligantes e compare a molécula com sua imagem no espelho:
+
+<CarbonoQuiral />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Sim, mesma fórmula é mesma substância', 'Não, os átomos podem estar arrumados de jeitos diferentes', 'Só se forem gases']}
+  correta={1}
+  seAcertou="Isso: com C₂H₆O há o etanol (CH₃–CH₂–OH) e o metoximetano (CH₃–O–CH₃), dois isômeros."
+  seErrou="A fórmula só conta os átomos. Com C₂H₆O dá para montar o etanol e o metoximetano, substâncias diferentes: são isômeros."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Isomeria plana
+
+Na isomeria plana, os isômeros têm **fórmulas estruturais planas diferentes**. Há cinco tipos.
+
+### De cadeia
+
+Os isômeros têm a **mesma função**, mas **cadeias** diferentes: uma normal e outra ramificada, ou uma aberta e outra fechada.
+
+- **Butano** (CH₃–CH₂–CH₂–CH₃) e **metilpropano** (CH₃–CH(CH₃)–CH₃): os dois são C₄H₁₀, um de cadeia reta, o outro ramificada.
+- **Propeno** (CH₂=CH–CH₃) e **ciclopropano**: os dois são C₃H₆, um aberto e o outro um anel.
+
+### De posição
+
+Mesma função, mesma cadeia, mas o **grupo funcional**, a **ramificação** ou a **ligação dupla** em **posição diferente**.
+
+- **Propan-1-ol** e **propan-2-ol**: o OH no carbono 1 ou no 2.
+- **But-1-eno** e **but-2-eno**: a dupla começa no carbono 1 ou no 2.
+
+### De função
+
+Os isômeros pertencem a **funções diferentes**. Os pares mais cobrados:
+
+- **Álcool e éter:** etanol e metoximetano (C₂H₆O).
+- **Aldeído e cetona:** propanal e propanona (C₃H₆O).
+- **Ácido carboxílico e éster:** ácido propanoico e etanoato de metila (C₃H₆O₂).
+
+<ExemploResolvido titulo="Quais são os isômeros de fórmula C₃H₈O?">
+  <Passo>Com OH na ponta: **propan-1-ol** (CH₃–CH₂–CH₂–OH).</Passo>
+  <Passo>Com OH no meio: **propan-2-ol** (CH₃–CH(OH)–CH₃). Os dois álcoois são isômeros de **posição**.</Passo>
+  <Passo>Com o O entre carbonos: **metoxietano** (CH₃–O–CH₂–CH₃), um éter, isômero de **função** dos dois álcoois. São **3 isômeros** ao todo. ✓</Passo>
+</ExemploResolvido>
+
+### Metameria (ou compensação)
+
+Mesma função, mas um **heteroátomo** (um átomo que não é carbono, como O ou N, no meio da cadeia) muda de lugar, "compensando" o tamanho dos pedaços dos dois lados.
+
+- **Metoxipropano** (CH₃–O–CH₂–CH₂–CH₃) e **etoxietano** (CH₃–CH₂–O–CH₂–CH₃): os dois são éteres C₄H₁₀O, com o oxigênio em lugares diferentes.
+
+### Tautomeria
+
+Um caso especial: os dois isômeros vivem num **equilíbrio dinâmico**, transformando-se um no outro o tempo todo, pela troca de lugar de um hidrogênio. O mais comum é entre um **enol** e um **aldeído** ou uma **cetona**:
+
+<Formula>
+  <Linha>CH₂=CH–OH (enol) ⇌ CH₃–CHO (etanal)</Linha>
+  <Linha>CH₂=C(OH)–CH₃ (enol) ⇌ CH₃–CO–CH₃ (propanona)</Linha>
+</Formula>
+
+O equilíbrio fica quase todo do lado do aldeído ou da cetona, que são mais estáveis. Por isso os enóis quase nunca são encontrados sozinhos.
+
+<Brincando titulo="Tautomeria: o hidrogênio que não para quieto">
+
+Imagine duas casas vizinhas e um hóspede, o hidrogênio, que ora dorme numa, ora na outra. Quando ele dorme na casa do oxigênio, a molécula é o enol. Quando dorme na casa do carbono, a ligação dupla muda de lugar e a molécula vira a cetona.
+
+Ele passa quase todas as noites na casa da cetona, que é mais confortável (mais estável). Mas, de vez em quando, troca de casa. Por isso enol e cetona vivem em equilíbrio, sempre se transformando um no outro.
+
+</Brincando>
+
+<ClassificarCasos
+  titulo="Que tipo de isomeria plana?"
+  categorias={['Cadeia', 'Posição', 'Função', 'Metameria', 'Tautomeria']}
+  casos={[
+    { nome: 'Butano e metilpropano', certa: 0, explica: 'Mesma função, cadeia reta contra ramificada.' },
+    { nome: 'Propan-1-ol e propan-2-ol', certa: 1, explica: 'O OH muda de carbono.' },
+    { nome: 'Etanol e metoximetano', certa: 2, explica: 'Álcool e éter.' },
+    { nome: 'Metoxipropano e etoxietano', certa: 3, explica: 'O oxigênio do éter muda de lugar.' },
+    { nome: 'Etenol e etanal, em equilíbrio', certa: 4, explica: 'Enol e aldeído se transformam um no outro.' },
+    { nome: 'Propanal e propanona', certa: 2, explica: 'Aldeído e cetona.' },
+    { nome: 'But-1-eno e but-2-eno', certa: 1, explica: 'A dupla muda de posição.' },
+    { nome: 'Ácido propanoico e etanoato de metila', certa: 2, explica: 'Ácido carboxílico e éster.' },
+    { nome: 'Propeno e ciclopropano', certa: 0, explica: 'Cadeia aberta contra fechada.' },
+  ]}
+/>
+
+### Contando isômeros
+
+Quanto mais carbonos, mais jeitos de montar a molécula, e o número de isômeros cresce depressa.
+
+<ExemploResolvido titulo="Quantos alcanos de fórmula C₅H₁₂ existem?">
+  <Passo>Cadeia reta: **pentano**.</Passo>
+  <Passo>Com um ramo no carbono 2: **2-metilbutano**. Com dois ramos no mesmo carbono: **2,2-dimetilpropano**.</Passo>
+  <Passo>Não há outro jeito (um ramo no carbono 3 de 4 é o mesmo que no 2, contando do outro lado): são **3 isômeros**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos isômeros têm a fórmula C₄H₁₀?" resposta="2" dica="Cadeia reta ou com um ramo." resolucao="Dois: butano e metilpropano." />
+
+<Exercicio enunciado="Quantos isômeros têm a fórmula C₂H₆O?" resposta="2" dica="Um álcool e um éter." resolucao="Dois: etanol e metoximetano." />
+
+<Exercicio enunciado="Propanal e propanona são isômeros de cadeia (1), de posição (2) ou de função (3)?" resposta="3" dica="Que funções são?" resolucao="De função (3): um aldeído e uma cetona." />
+
+<Exercicio enunciado="Pentan-2-ona e pentan-3-ona são isômeros de cadeia (1), de posição (2) ou de função (3)?" resposta="2" dica="O que mudou de lugar?" resolucao="De posição (2): a carbonila está no carbono 2 ou no 3." />
+
+## Isomeria geométrica: cis e trans
+
+A ligação **dupla** entre carbonos **não gira**, como uma porta com duas dobradiças. Por isso, os grupos presos aos dois carbonos da dupla ficam **travados** em lados definidos.
+
+<Figura legenda="Isomeria geométrica do but-2-eno: no cis, os dois CH₃ ficam do mesmo lado da ligação dupla; no trans, em lados opostos.">
+  <CisETrans />
+</Figura>
+
+- **Cis** (do latim, "do mesmo lado"): os grupos iguais ficam do **mesmo lado** da dupla.
+- **Trans** ("do outro lado"): ficam em **lados opostos**.
+
+### A condição
+
+Só existe cis e trans se **cada carbono da dupla** tiver **dois ligantes diferentes entre si**. Se um dos carbonos tiver dois ligantes iguais, trocar os lados não muda nada.
+
+- **But-2-eno** (CH₃–CH=CH–CH₃): cada carbono da dupla tem H e CH₃. **Tem** cis e trans.
+- **But-1-eno** (CH₂=CH–CH₂–CH₃): o carbono 1 tem dois H. **Não tem**.
+- **Propeno** (CH₂=CH–CH₃): o carbono 1 tem dois H. **Não tem**.
+
+Também há cis e trans em **anéis**: dois grupos podem ficar do mesmo lado do anel ou em lados opostos, porque o anel também não gira.
+
+<Brincando titulo="Cis e trans: a gangorra travada">
+
+Imagine uma gangorra soldada no chão, que não gira. Em cada ponta sentam duas crianças, uma de boné e outra sem boné. Se as duas de boné ficam do lado de cima, é o **cis**. Se uma de boné fica em cima numa ponta e a outra embaixo na outra ponta, é o **trans**.
+
+Como a gangorra não gira, ninguém troca de lado sozinho: são duas arrumações diferentes. Mas, se numa ponta as duas crianças usarem boné, tanto faz como elas se sentam: não há cis nem trans.
+
+</Brincando>
+
+<ExemploResolvido titulo="O 1,2-dicloroeteno (ClCH=CHCl) tem isomeria cis-trans? E o 1,1-dicloroeteno (Cl₂C=CH₂)?">
+  <Passo>No 1,2-dicloroeteno, cada carbono da dupla tem **H e Cl**, dois ligantes diferentes. **Tem** cis e trans.</Passo>
+  <Passo>No 1,1-dicloroeteno, um carbono tem **dois Cl** e o outro **dois H**. Ligantes iguais no mesmo carbono.</Passo>
+  <Passo>Esse **não tem** cis e trans. ✓</Passo>
+</ExemploResolvido>
+
+### Cis e trans são substâncias diferentes
+
+Os isômeros cis e trans têm **propriedades diferentes**. O cis-but-2-eno ferve perto de 4 °C; o trans, perto de 1 °C. Em geral, o **cis é mais polar** (os grupos ficam do mesmo lado) e o **trans se empilha melhor**, por ser mais "reto".
+
+É o caso das **gorduras trans**. Nas gorduras naturais insaturadas, as duplas são quase sempre **cis**, que dobram a cadeia. Na hidrogenação parcial dos óleos, usada para fazer margarinas e gorduras de biscoito, parte das duplas vira **trans**. Essas cadeias retas se empilham como as das gorduras saturadas e fazem mal ao coração. Por isso muitos países, incluindo o Brasil, restringiram as gorduras trans nos alimentos.
+
+<ClassificarCasos
+  titulo="Tem isomeria cis-trans?"
+  categorias={['Tem', 'Não tem']}
+  casos={[
+    { nome: 'But-2-eno: CH₃–CH=CH–CH₃', certa: 0, explica: 'Cada carbono da dupla tem H e CH₃.' },
+    { nome: 'But-1-eno: CH₂=CH–CH₂–CH₃', certa: 1, explica: 'O carbono 1 tem dois H.' },
+    { nome: 'Propeno: CH₂=CH–CH₃', certa: 1, explica: 'O carbono 1 tem dois H.' },
+    { nome: 'Pent-2-eno: CH₃–CH=CH–CH₂–CH₃', certa: 0, explica: 'Um carbono tem H e CH₃; o outro, H e C₂H₅.' },
+    { nome: '1,2-dicloroeteno: ClCH=CHCl', certa: 0, explica: 'Cada carbono tem H e Cl.' },
+    { nome: '2-metilbut-2-eno: (CH₃)₂C=CH–CH₃', certa: 1, explica: 'O carbono 2 tem dois CH₃.' },
+    { nome: 'Butano: CH₃–CH₂–CH₂–CH₃', certa: 1, explica: 'Não tem dupla nem anel: as ligações simples giram.' },
+  ]}
+/>
+
+<Exercicio enunciado="No cis-but-2-eno, os dois grupos CH₃ ficam do mesmo lado (1) ou em lados opostos (2)?" resposta="1" dica="Cis quer dizer..." resolucao="Mesmo lado (1)." />
+
+<Exercicio enunciado="O 1,1-dicloroeteno tem isomeria cis-trans? Digite 1 para sim ou 2 para não." resposta="2" dica="Veja os dois ligantes de cada carbono da dupla." resolucao="Não (2): um carbono tem dois Cl e o outro, dois H." />
+
+## Isomeria óptica
+
+### A luz polarizada
+
+A luz comum vibra em todas as direções. Passando por um filtro especial, chamado **polarizador** (o mesmo dos óculos de sol polarizados), ela passa a vibrar num **plano só**: é a **luz polarizada**. Algumas substâncias, dissolvidas, **giram** esse plano. Elas são **opticamente ativas**.
+
+- Quem gira para a **direita** é **dextrogira**, indicada por **(+)** ou **d**.
+- Quem gira para a **esquerda** é **levogira**, indicada por **(−)** ou **l**.
+
+O aparelho que mede esse giro se chama **polarímetro**.
+
+### O carbono quiral
+
+A atividade óptica aparece quando a molécula **não é igual à sua imagem no espelho**. O caso mais comum é o **carbono quiral** (ou **assimétrico**, marcado com um asterisco, C*): um carbono com **quatro ligantes diferentes**.
+
+<CarbonoQuiral />
+
+As duas formas espelhadas se chamam <Termo cor="coral">enantiômeros</Termo>. Elas têm o **mesmo** ponto de fusão, o mesmo ponto de ebulição e a mesma densidade. Só diferem em duas coisas: giram a luz polarizada para **lados opostos**, no mesmo ângulo, e reagem de jeitos diferentes com **outras moléculas quirais**, como as enzimas e os receptores do nosso corpo.
+
+<Brincando titulo="Enantiômeros: a luva e a mão">
+
+Uma luva direita e uma luva esquerda pesam o mesmo, têm o mesmo tamanho e a mesma cor: para uma balança ou uma régua, são iguais. Mas experimente calçá-las: na mão direita, só uma serve.
+
+Os receptores do nariz e as enzimas do corpo são como mãos: também são quirais. Por isso uma forma da carvona tem cheiro de hortelã e a outra tem cheiro de alcaravia, um tempero parecido com o cominho. Para o nariz, são luvas diferentes.
+
+</Brincando>
+
+<ExemploResolvido titulo="O butan-2-ol (CH₃–CH(OH)–CH₂–CH₃) tem carbono quiral?">
+  <Passo>Olhe o carbono 2, o do OH. Seus ligantes são: **H**, **OH**, **CH₃** e **CH₂CH₃**.</Passo>
+  <Passo>Os quatro são **diferentes** (CH₃ e CH₂CH₃ não são o mesmo grupo).</Passo>
+  <Passo>Sim: o carbono 2 é quiral, e o butan-2-ol tem dois enantiômeros. ✓</Passo>
+</ExemploResolvido>
+
+### A mistura racêmica
+
+Uma mistura com **quantidades iguais** dos dois enantiômeros não gira a luz: o giro de um cancela o do outro. Ela se chama **mistura racêmica** (ou racemato) e é **opticamente inativa**. Quando se fabrica uma molécula quiral em laboratório sem cuidados especiais, quase sempre se obtém a mistura racêmica.
+
+### Mais de um carbono quiral
+
+Se a molécula tem **n** carbonos quirais diferentes entre si, o número máximo de isômeros opticamente ativos é **2ⁿ**, e eles formam **2ⁿ⁻¹ misturas racêmicas**.
+
+<Formula>
+  <Linha>isômeros ativos = 2ⁿ · misturas racêmicas = 2ⁿ⁻¹</Linha>
+</Formula>
+
+<ExemploResolvido titulo="A glicose, na forma de cadeia aberta, tem 4 carbonos quirais. Quantos isômeros ópticos ativos são possíveis?">
+  <Passo>n = 4.</Passo>
+  <Passo>2⁴ = **16** isômeros ópticos ativos, e 2³ = 8 misturas racêmicas.</Passo>
+  <Passo>A glicose do nosso corpo é só **um** desses 16. Os outros têm nomes próprios, como galactose e manose. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma molécula tem 3 carbonos quirais diferentes. Quantos isômeros ópticos ativos ela pode ter?" resposta="8" dica="2ⁿ." resolucao="2³ = 8." />
+
+<Exercicio enunciado="E quantas misturas racêmicas essa molécula pode formar?" resposta="4" dica="2ⁿ⁻¹." resolucao="2² = 4." />
+
+<Exercicio enunciado="Quantos carbonos quirais tem o propan-2-ol, CH₃–CH(OH)–CH₃?" resposta="0" dica="O carbono 2 tem dois ligantes iguais?" resolucao="Nenhum: o carbono 2 tem dois CH₃." />
+
+<ClassificarCasos
+  titulo="Tem carbono quiral?"
+  categorias={['Tem', 'Não tem']}
+  casos={[
+    { nome: 'Ácido lático: CH₃–CH(OH)–COOH', certa: 0, explica: 'O carbono 2 tem H, CH₃, OH e COOH.' },
+    { nome: 'Etanol: CH₃–CH₂–OH', certa: 1, explica: 'O carbono 1 tem dois H.' },
+    { nome: 'Alanina: CH₃–CH(NH₂)–COOH', certa: 0, explica: 'H, CH₃, NH₂ e COOH, todos diferentes.' },
+    { nome: 'Glicina: CH₂(NH₂)–COOH', certa: 1, explica: 'O carbono tem dois H: é o único aminoácido sem carbono quiral.' },
+    { nome: '2-clorobutano: CH₃–CHCl–CH₂–CH₃', certa: 0, explica: 'H, Cl, CH₃ e C₂H₅.' },
+    { nome: 'Propanona: CH₃–CO–CH₃', certa: 1, explica: 'O carbono do meio tem uma dupla e dois CH₃.' },
+  ]}
+/>
+
+## Moléculas espelhadas no dia a dia
+
+- **Carvona:** uma forma tem cheiro de **hortelã**; a outra, de **alcaravia**, um tempero parecido com o cominho.
+- **Limoneno:** uma forma tem cheiro de **laranja**; a outra, um cheiro mais parecido com o de pinho.
+- **Aminoácidos:** os das proteínas dos seres vivos são quase todos da forma **L**. As enzimas só "encaixam" essa forma.
+- **Remédios:** no **ibuprofeno**, só uma das formas alivia a dor; o corpo transforma parte da outra na forma ativa.
+
+### A tragédia da talidomida
+
+Em **1957**, a **talidomida** começou a ser vendida na Alemanha Ocidental como calmante e remédio contra o **enjoo** das grávidas. Era vendida como mistura racêmica. Em poucos anos, milhares de bebês, em dezenas de países, nasceram com **malformações** graves, sobretudo nos braços e pernas. O remédio foi retirado do mercado a partir de **1961**.
+
+Estudos mostraram que uma das formas tem o efeito calmante e a outra está ligada às malformações. Mas há uma armadilha: **dentro do corpo**, uma forma vira a outra. Então nem a talidomida "pura" seria segura para grávidas. A tragédia mudou para sempre as regras de teste de remédios no mundo. Hoje a talidomida é usada, com controle rigoroso, para tratar a **hanseníase** e alguns tipos de câncer.
+
+<Exercicio enunciado="Uma mistura com 50% de cada enantiômero desvia a luz polarizada? Digite 1 para sim ou 2 para não." resposta="2" dica="Os giros se cancelam." resolucao="Não (2): é uma mistura racêmica, opticamente inativa." />
+
+<Aprofundar titulo="E e Z: quando cis e trans não bastam">
+
+Cis e trans funcionam bem quando há ligantes iguais nos dois carbonos da dupla. Mas e se os quatro ligantes forem diferentes, como em BrClC=CHF? A IUPAC usa um sistema mais geral. Em cada carbono da dupla, dá prioridade ao ligante de **maior número atômico** (Br ganha de Cl, F ganha de H). Se os dois de maior prioridade estão do mesmo lado, a molécula é **Z** (do alemão *zusammen*, juntos); se estão em lados opostos, é **E** (*entgegen*, opostos). No but-2-eno, Z coincide com cis e E com trans, mas nem sempre é assim.
+
+</Aprofundar>
+
+<Aprofundar titulo="R e S: dando nome à mão direita e à esquerda">
+
+Dizer que um enantiômero é dextrogiro (+) é dizer o que ele faz com a luz, medido no polarímetro. Mas isso não conta como os átomos estão arrumados. Para isso, existe o sistema **R e S**. Dê prioridade aos quatro ligantes do carbono quiral pelo número atômico (no ácido lático: OH > COOH > CH₃ > H). Olhe a molécula com o ligante de menor prioridade apontando para trás. Se os outros três, do maior para o menor, giram no sentido do relógio, o carbono é **R** (do latim *rectus*, direito); no sentido contrário, **S** (*sinister*, esquerdo). Não há relação fixa entre R/S e +/−: uma molécula R pode girar a luz para qualquer lado.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Remédios:** muitos são fabricados como um único enantiômero, para ter mais efeito e menos efeitos colaterais.
+- **Perfumes e alimentos:** cheiros e sabores mudam com a forma espelhada.
+- **Nutrição:** gorduras trans e cis; a glicose que o corpo usa é só uma entre 16 formas possíveis.
+- **Combustíveis:** a gasolina de boa qualidade tem mais isômeros **ramificados** do octano, que resistem melhor à compressão no motor. Daí vem a "octanagem".
+- **Visão:** quando a luz chega ao olho, uma molécula chamada retinal passa de **cis** para **trans**, e isso dispara o sinal que vai ao cérebro.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Isômeros são substâncias que têm:',
+    opcoes: ['A mesma fórmula molecular e estruturas diferentes', 'A mesma estrutura e fórmulas diferentes', 'O mesmo ponto de ebulição'],
+    correta: 0,
+    explicacao: 'Mesmas peças, montadas de jeitos diferentes.',
+  },
+  {
+    enunciado: 'Butano e metilpropano são isômeros de:',
+    opcoes: ['Cadeia', 'Função', 'Posição'],
+    correta: 0,
+    explicacao: 'Cadeia reta contra ramificada.',
+  },
+  {
+    enunciado: 'Etanol e metoximetano são isômeros de:',
+    opcoes: ['Função', 'Cadeia', 'Tautomeria'],
+    correta: 0,
+    explicacao: 'Um álcool e um éter.',
+  },
+  {
+    enunciado: 'Propan-1-ol e propan-2-ol são isômeros de:',
+    opcoes: ['Posição', 'Função', 'Metameria'],
+    correta: 0,
+    explicacao: 'O OH muda de carbono.',
+  },
+  {
+    enunciado: 'A tautomeria é:',
+    opcoes: ['Um equilíbrio dinâmico entre dois isômeros, como enol e cetona', 'Um tipo de isomeria óptica', 'A mudança de cadeia aberta para fechada'],
+    correta: 0,
+    explicacao: 'Um H troca de lugar o tempo todo.',
+  },
+  {
+    enunciado: 'Para haver isomeria cis-trans numa ligação dupla, é preciso:',
+    opcoes: ['Que cada carbono da dupla tenha dois ligantes diferentes', 'Que a molécula tenha um anel aromático', 'Que haja carbono quiral'],
+    correta: 0,
+    explicacao: 'Se um carbono tem dois ligantes iguais, trocar os lados não muda nada.',
+  },
+  {
+    enunciado: 'Qual destes tem isomeria cis-trans?',
+    opcoes: ['But-2-eno', 'But-1-eno', 'Propeno'],
+    correta: 0,
+    explicacao: 'Cada carbono da dupla tem H e CH₃.',
+  },
+  {
+    enunciado: 'Um carbono quiral tem:',
+    opcoes: ['Quatro ligantes diferentes', 'Uma ligação dupla', 'Dois hidrogênios'],
+    correta: 0,
+    explicacao: 'É assim que a molécula fica diferente da imagem no espelho.',
+  },
+  {
+    enunciado: 'Enantiômeros diferem em:',
+    opcoes: ['Sentido do desvio da luz polarizada e ação no corpo', 'Ponto de ebulição', 'Fórmula molecular'],
+    correta: 0,
+    explicacao: 'Para medidas físicas comuns, são iguais.',
+  },
+  {
+    enunciado: 'Uma mistura racêmica:',
+    opcoes: ['Não desvia a luz polarizada', 'Desvia a luz para a direita', 'Só tem um enantiômero'],
+    correta: 0,
+    explicacao: '50% de cada: os giros se cancelam.',
+  },
+  {
+    enunciado: 'Com 2 carbonos quirais diferentes, o número de isômeros ópticos ativos é:',
+    opcoes: ['4', '2', '8'],
+    correta: 0,
+    explicacao: '2² = 4.',
+  },
+  {
+    enunciado: 'Por que a talidomida pura também não seria segura para grávidas?',
+    opcoes: ['No corpo, uma forma se transforma na outra', 'Porque não tem carbono quiral', 'Porque é uma mistura de cis e trans'],
+    correta: 0,
+    explicacao: 'Os enantiômeros se interconvertem dentro do organismo.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Isômeros:** mesma fórmula molecular, estruturas e propriedades diferentes.
+- **Plana:** cadeia (reta, ramificada, aberta, fechada), posição (grupo, ramo ou dupla em outro carbono), função (álcool e éter, aldeído e cetona, ácido e éster), metameria (heteroátomo muda de lugar) e tautomeria (enol ⇌ aldeído ou cetona, em equilíbrio).
+- **Contar:** C₄H₁₀ tem 2 isômeros; C₅H₁₂, 3; C₃H₈O, 3.
+- **Geométrica:** a dupla não gira. Cis (mesmo lado) e trans (lados opostos), desde que cada carbono da dupla tenha dois ligantes diferentes. Também em anéis. Gorduras trans.
+- **Óptica:** carbono quiral (quatro ligantes diferentes); enantiômeros giram a luz polarizada para lados opostos (dextrogiro +, levogiro −).
+- **Racêmica:** 50% de cada enantiômero, opticamente inativa.
+- **Conta:** n carbonos quirais diferentes dão até 2ⁿ isômeros ativos e 2ⁿ⁻¹ racêmicas.
+- **No corpo:** carvona (hortelã ou alcaravia), limoneno, aminoácidos L, talidomida.
+
+**Um pouco de história.** Em 1824, Liebig e Wöhler acharam a mesma composição em duas substâncias de prata diferentes, e Berzelius chamou isso de isomeria. Em 1848, Pasteur separou com uma pinça cristais espelhados de ácido tartárico. Em 1874, Van 't Hoff e Le Bel explicaram tudo com o carbono em forma de tetraedro.
+
+</Resumo>
+
+A isomeria liga a química orgânica à biologia e aos remédios:
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,564 @@
+import Pizza from '../../../../components/simulacoes/Pizza'
+import Tira from '../../../../components/simulacoes/Tira'
+import DividirEmPartesIguais from '../../../../components/simulacoes/DividirEmPartesIguais'
+import FracaoNaReta from '../../../../components/simulacoes/FracaoNaReta'
+import FracaoDeQuantidade from '../../../../components/simulacoes/FracaoDeQuantidade'
+import ComparadorFracoes from '../../../../components/simulacoes/ComparadorFracoes'
+import ClassificarCasos from '../../../../components/simulacoes/ClassificarCasos'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Fraction, Rhind Mathematical Papyrus, Egyptian fraction, Liber Abaci) e na BNCC (EF03MA09, EF04MA09, EF05MA03 a EF05MA06). */}
+
+<Etapa id="gancho">
+
+Ana e Beto ganharam uma pizza. Ana cortou: um pedaço **enorme** para ela e um pedaço **pequenininho** para o Beto. "Pronto, dividi em duas partes!", disse ela.
+
+Beto não gostou nada. E ele tem razão: Ana cortou em duas partes, mas **não** dividiu ao meio. Para ser **metade**, as duas partes precisam ser **iguais**.
+
+<Palpite
+  chave="inicial"
+  pergunta="O que é maior: metade de uma pizza ou um terço da mesma pizza?"
+  opcoes={['Metade', 'Um terço, porque 3 é maior que 2', 'São iguais']}
+/>
+
+Nesta cápsula você vai aprender a dividir em **partes iguais**, a ler e escrever frações como **metade**, **um terço** e **três quartos**, a achar a fração de uma quantidade (metade de 10 balas), a comparar frações, a ver que **1/2 e 2/4 são a mesma coisa**, a colocar frações na reta, a somar pedaços e a encontrar frações no relógio, no dinheiro e na receita de bolo.
+
+</Etapa>
+
+<Etapa id="historia">
+
+As frações nasceram de um problema bem antigo: **repartir pão** de um jeito justo.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 1550 a.C.', texto: 'O escriba egípcio Ahmes copia um rolo de papiro com problemas de dividir pães entre trabalhadores.' },
+  { ano: 'Egito antigo', texto: 'Os egípcios escrevem quase tudo com frações de numerador 1, como 1/2, 1/3 e 1/10.' },
+  { ano: 'Babilônia', texto: 'Os babilônios usam frações com base 60. Por isso a hora tem 60 minutos.' },
+  { ano: 'Século XII', texto: 'Matemáticos do mundo árabe usam a barrinha entre os dois números da fração.' },
+  { ano: '1202', texto: 'Fibonacci publica o Liber Abaci, e a barra da fração se espalha pela Europa.' },
+  { ano: '1858', texto: 'O escocês Alexander Rhind compra o papiro de Ahmes, que hoje está no Museu Britânico.' },
+]} />
+
+## O pão dos trabalhadores
+
+No Egito antigo, quem construía templos e túmulos recebia parte do pagamento em **pão** e **cerveja**. Muitas vezes havia menos pães que pessoas. Como dar a cada um a **mesma quantidade**?
+
+Por volta de 1550 a.C., um escriba chamado **Ahmes** copiou um rolo de papiro cheio de problemas assim. Os primeiros problemas do rolo perguntam como dividir 1, 2, 6, 7, 8 ou 9 pães entre **10 homens**. A resposta são **frações**: cada homem recebe um pedaço do pão, todos do mesmo tamanho.
+
+## Do papiro à barrinha
+
+Os egípcios gostavam de frações com **1 em cima**, como 1/2, 1/3 e 1/10. Séculos depois, matemáticos do mundo árabe passaram a escrever um número em cima do outro, separados por uma **barrinha**. Em 1202, o italiano **Fibonacci** usou essa barrinha num livro famoso, e ela se espalhou pela Europa. A palavra "fração" vem do latim *fractus*, que quer dizer **quebrado**.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Partes iguais
+
+Uma fração sempre começa com um **inteiro**: uma pizza, uma barra de chocolate, uma folha de papel, um grupo de balas. Depois, o inteiro é cortado em **partes iguais**.
+
+Se as partes não são iguais, não dá para chamar de fração. A pizza da Ana tinha duas partes, mas nenhuma delas era **metade**.
+
+## 2. Os nomes dos pedaços
+
+O nome do pedaço depende de **em quantas partes iguais** o inteiro foi cortado:
+
+- 2 partes: cada uma é um **meio** (ou **metade**).
+- 3 partes: cada uma é um **terço**.
+- 4 partes: cada uma é um **quarto**.
+- 5 partes: cada uma é um **quinto**.
+- 10 partes: cada uma é um **décimo**.
+
+<div className="flex flex-wrap justify-center gap-6">
+  <Pizza cima={1} baixo={2} tamanho={110} />
+  <Pizza cima={1} baixo={3} tamanho={110} cor="var(--color-azul)" />
+  <Pizza cima={1} baixo={4} tamanho={110} cor="var(--color-verde)" />
+</div>
+
+## 3. Mais cortes, pedaços menores
+
+Repare nas pizzas: quanto **mais** partes, **menor** fica cada pedaço. Um terço é menor que um meio. Um quarto é menor ainda. Dividir a pizza com mais amigos deixa a fatia de cada um menor.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="Uma barra cortada em 5 partes iguais. Você pega 2. Isso é mais ou menos que a metade da barra?"
+  opcoes={['Mais que a metade', 'Menos que a metade', 'Exatamente a metade']}
+  correta={1}
+  explicacao="A metade de 5 pedaços seria 2 pedaços e meio. Com 2 pedaços, falta um pouquinho para chegar na metade."
+>
+
+Corte a barra em 5 partes e pinte 2. Depois, teste outros cortes:
+
+<DividirEmPartesIguais />
+
+Agora ande pela reta numérica. Quantos pedaços de 1/4 cabem até chegar ao 1?
+
+<FracaoNaReta />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Metade', 'Um terço, porque 3 é maior que 2', 'São iguais']}
+  correta={0}
+  seAcertou="Isso: cortando em 3 partes, cada pedaço fica menor do que cortando em 2."
+  seErrou="O 3 de um terço quer dizer que a pizza foi cortada em mais partes. Mais partes, pedaços menores: a metade é maior."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Partes iguais ou não?
+
+Antes de qualquer conta, olhe se as partes são **do mesmo tamanho**. Só assim cada parte é um meio, um terço, um quarto...
+
+<ClassificarCasos
+  titulo="Isso é dividir em partes iguais?"
+  categorias={['Partes iguais', 'Partes diferentes']}
+  casos={[
+    { nome: 'Uma folha dobrada ao meio, com as pontas juntinhas', certa: 0, explica: 'As duas metades ficam uma em cima da outra: são do mesmo tamanho.' },
+    { nome: 'Um bolo cortado em 4 fatias, uma delas bem maior', certa: 1, explica: 'Se uma fatia é maior, elas não são quartos.' },
+    { nome: '12 balas repartidas entre 3 crianças, 4 para cada', certa: 0, explica: 'Cada criança ficou com 4: um terço das balas para cada uma.' },
+    { nome: 'Uma pizza com 2 pedaços, um grande e um pequeno', certa: 1, explica: 'É a pizza da Ana. Duas partes, mas nenhuma é metade.' },
+    { nome: 'Uma barra de chocolate com 10 quadradinhos iguais', certa: 0, explica: 'Cada quadradinho é um décimo da barra.' },
+    { nome: '10 figurinhas: 7 para o Léo e 3 para a Bia', certa: 1, explica: 'Para ser metade, cada um teria de ficar com 5.' },
+  ]}
+/>
+
+## Lendo e escrevendo frações
+
+Uma fração se escreve com **dois números** e uma **barrinha** no meio, como **3/4**.
+
+- O número de **baixo** é o <Termo cor="azul">denominador</Termo>: em quantas partes iguais o inteiro foi cortado.
+- O número de **cima** é o <Termo cor="coral">numerador</Termo>: quantas dessas partes estamos contando.
+
+<Formula>
+  <Linha><Fracao cima="3" baixo="4" /> → 3 partes de um inteiro cortado em 4</Linha>
+</Formula>
+
+<div className="flex flex-wrap justify-center gap-6">
+  <Pizza cima={3} baixo={4} tamanho={110} />
+  <Pizza cima={2} baixo={5} tamanho={110} cor="var(--color-azul)" />
+</div>
+
+### Como se lê
+
+Leia primeiro o número de cima, depois o nome do pedaço:
+
+| Fração | Lê-se |
+|---|---|
+| 1/2 | um meio (ou metade) |
+| 1/3 | um terço |
+| 3/4 | três quartos |
+| 2/5 | dois quintos |
+| 5/6 | cinco sextos |
+| 4/7 | quatro sétimos |
+| 3/8 | três oitavos |
+| 7/9 | sete nonos |
+| 9/10 | nove décimos |
+
+Quando o número de baixo é **maior que 10**, a gente fala o número e a palavra **avos**: 5/12 é "cinco doze avos" e 3/20 é "três vinte avos". Duas exceções: 1/100 é **um centésimo** e 1/1000 é **um milésimo**.
+
+<ExemploResolvido titulo="Uma barra de chocolate tem 8 quadradinhos. Pedro comeu 3. Que fração da barra ele comeu?">
+  <Passo>A barra foi cortada em **8** partes iguais: o número de baixo é 8.</Passo>
+  <Passo>Pedro comeu **3** dessas partes: o número de cima é 3.</Passo>
+  <Passo>Ele comeu **3/8** da barra. Lê-se "três oitavos". ✓</Passo>
+</ExemploResolvido>
+
+<Tira partes={8} pintadas={3} cor="var(--color-coral)" rotulo="3/8 da barra" />
+
+<ExemploResolvido titulo="E que fração da barra sobrou para o Pedro?">
+  <Passo>A barra inteira tem 8 pedaços. Ele comeu 3.</Passo>
+  <Passo>Sobraram 8 − 3 = **5** pedaços.</Passo>
+  <Passo>Sobrou **5/8** da barra, "cinco oitavos". Repare: 3/8 + 5/8 = 8/8, a barra toda. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma pizza foi cortada em 6 pedaços iguais e 1 foi comido. Que fração da pizza foi comida?" resposta="1/6" dica="Quantas partes ao todo? Quantas foram comidas?" resolucao="6 partes ao todo, 1 comida: 1/6, um sexto." />
+
+<Exercicio enunciado="Uma folha foi dobrada em 4 partes iguais e 3 foram pintadas. Que fração foi pintada?" resposta="3/4" dica="O número de baixo é o total de partes." resolucao="3 de 4 partes: 3/4, três quartos." />
+
+<Exercicio enunciado="Na fração 5/9, em quantas partes iguais o inteiro foi cortado?" resposta="9" dica="É o número de baixo, o denominador." resolucao="9 partes. O 5 diz quantas foram contadas." />
+
+<Exercicio enunciado="Um bolo foi cortado em 10 fatias iguais e comeram 7. Que fração do bolo sobrou?" resposta="3/10" dica="Primeiro conte quantas fatias sobraram." resolucao="10 − 7 = 3 fatias: 3/10 do bolo." />
+
+## O inteiro todo e o zero
+
+Quando o número de cima é **igual** ao de baixo, pegamos **todas** as partes: é o **inteiro**. Então 2/2, 4/4 e 10/10 valem **1**.
+
+Quando o número de cima é **zero**, não pegamos nenhuma parte: 0/4 vale **zero**.
+
+<div className="flex flex-wrap justify-center gap-6">
+  <Pizza cima={4} baixo={4} tamanho={110} />
+  <Pizza cima={0} baixo={4} tamanho={110} cor="var(--color-azul)" />
+</div>
+
+<Exercicio enunciado="Quanto vale a fração 6/6?" resposta="1" dica="Pegou todas as partes?" resolucao="6 de 6 partes é o inteiro todo: 6/6 = 1." />
+
+## Fração de uma quantidade
+
+Fração não serve só para pizza. Dá para pegar a fração de um **grupo de coisas**: metade das balas, um terço das figurinhas, um quarto da turma.
+
+O segredo: o número de **baixo** diz em quantos **grupos iguais** dividir. O de **cima** diz quantos grupos **pegar**.
+
+<FracaoDeQuantidade />
+
+<ExemploResolvido titulo="Quanto é 1/3 de 12 balas?">
+  <Passo>O 3 de baixo manda dividir as 12 balas em **3 grupos iguais**.</Passo>
+  <Passo>12 ÷ 3 = **4**: cada grupo tem 4 balas.</Passo>
+  <Passo>O 1 de cima manda pegar **1 grupo**: 1/3 de 12 = **4 balas**. ✓</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Quanto é 3/4 de 20 figurinhas?">
+  <Passo>Divida as 20 figurinhas em **4 grupos iguais**: 20 ÷ 4 = **5** em cada grupo.</Passo>
+  <Passo>Pegue **3 grupos**: 3 × 5 = **15**.</Passo>
+  <Passo>3/4 de 20 = **15 figurinhas**. Confira: sobra 1 grupo de 5, e 15 + 5 = 20. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é a metade de 18?" resposta="9" dica="Metade é dividir por 2." resolucao="18 ÷ 2 = 9." />
+
+<Exercicio enunciado="Quanto é 1/4 de 24 bolinhas de gude?" resposta="6" dica="Divida 24 em 4 grupos iguais." resolucao="24 ÷ 4 = 6." />
+
+<Exercicio enunciado="Quanto é 2/5 de 30 alunos?" resposta="12" dica="Primeiro 30 ÷ 5, depois vezes 2." resolucao="30 ÷ 5 = 6; 2 × 6 = 12 alunos." />
+
+<Exercicio enunciado="Uma turma tem 28 alunos e 3/4 deles vieram de ônibus. Quantos vieram de ônibus?" resposta="21" dica="28 ÷ 4 = 7. Agora pegue 3 grupos." resolucao="28 ÷ 4 = 7; 3 × 7 = 21 alunos." />
+
+<Exercicio enunciado="Quanto é 1/10 de 50 reais?" resposta="5" dica="Um décimo: divida por 10." resolucao="50 ÷ 10 = 5 reais." />
+
+## Fração é uma divisão
+
+Lembra dos pães do Egito? Quando a gente divide **3 pizzas entre 4 amigos**, cada um recebe **3/4** de pizza. A fração é o resultado de uma **divisão**: o número de cima dividido pelo de baixo.
+
+<Formula>
+  <Linha>3 ÷ 4 = <Fracao cima="3" baixo="4" /></Linha>
+</Formula>
+
+Um jeito de ver: corte cada uma das 3 pizzas em 4 pedaços. São 12 pedaços. Repartindo entre 4 amigos, cada um leva 3 pedaços de um quarto: **3/4**.
+
+<ExemploResolvido titulo="2 barras de chocolate foram divididas igualmente entre 5 crianças. Quanto cada uma recebeu?">
+  <Passo>É uma divisão: 2 ÷ 5.</Passo>
+  <Passo>Corte cada barra em 5 partes: são 10 pedaços de 1/5. Cada criança leva 10 ÷ 5 = 2 pedaços.</Passo>
+  <Passo>Cada criança recebeu **2/5** de barra. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="5 pães divididos igualmente entre 8 pessoas. Que fração de pão cada pessoa recebe?" resposta="5/8" dica="Fração é divisão: 5 ÷ 8." resolucao="Cada pessoa recebe 5/8 de pão." />
+
+<Exercicio enunciado="1 pizza dividida igualmente entre 3 amigos. Que fração cada um come?" resposta="1/3" dica="1 ÷ 3." resolucao="Um terço para cada um: 1/3." />
+
+## Frações maiores que o inteiro
+
+E se o número de cima for **maior** que o de baixo? Por exemplo, **5/4**. Quer dizer 5 pedaços de um quarto. Só que uma pizza inteira tem só 4 quartos. Então precisamos de **uma pizza inteira e mais 1 quarto** de outra.
+
+<Tira partes={4} pintadas={5} inteiros={2} cor="var(--color-azul)" rotulo="5/4 = 1 inteiro e 1/4" />
+
+Quem tem 5/4 de pizza tem **mais que uma pizza**. Podemos escrever **1 e 1/4** (lê-se "um inteiro e um quarto"). Esse jeito de escrever se chama **número misto**.
+
+<ExemploResolvido titulo="Quantas pizzas inteiras há em 7/3 de pizza? E quanto sobra?">
+  <Passo>Cada pizza inteira tem 3 terços.</Passo>
+  <Passo>Em 7 terços cabem 2 pizzas inteiras (2 × 3 = 6 terços), e sobra **1 terço**.</Passo>
+  <Passo>7/3 = **2 e 1/3**: duas pizzas inteiras e mais um terço. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantas pizzas inteiras há em 8/4 de pizza?" resposta="2" dica="Cada pizza tem 4 quartos." resolucao="8 ÷ 4 = 2 pizzas inteiras, sem sobra." />
+
+<Exercicio enunciado="Escreva 5/2 como número misto." resposta="2 1/2" dica="Quantas metades formam um inteiro?" resolucao="2 metades formam 1 inteiro. Em 5 metades há 2 inteiros e sobra 1 metade: 2 1/2." />
+
+## Frações na reta numérica
+
+Frações também moram na **reta**, entre os números inteiros. Para marcar 3/4, corte o espaço entre 0 e 1 em **4 pedaços iguais** e ande **3** deles a partir do zero.
+
+<FracaoNaReta />
+
+Na reta dá para ver de uma vez: as frações com o número de cima **menor** que o de baixo ficam **antes do 1**. As com o de cima **maior** ficam **depois do 1**.
+
+<ExemploResolvido titulo="Entre quais números inteiros fica a fração 7/4?">
+  <Passo>4 quartos formam 1 inteiro; 8 quartos formariam 2.</Passo>
+  <Passo>7 quartos passam de 4 e não chegam a 8.</Passo>
+  <Passo>7/4 fica **entre 1 e 2**, mais perto do 2 (falta só 1/4). ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na reta, de 0 a 1 cortado em 5 partes iguais, a bolinha andou 2 partes. Que fração ela marca?" resposta="2/5" dica="Cada parte vale 1/5." resolucao="2 partes de 1/5: 2/5." />
+
+## Comparar frações
+
+### Mesmo número de baixo
+
+Quando os pedaços são do **mesmo tamanho** (mesmo número de baixo), ganha quem tem **mais pedaços**: 3/5 é maior que 2/5.
+
+### Mesmo número de cima
+
+Quando o número de cima é igual, olhe o tamanho dos pedaços. Quanto **maior** o número de baixo, **menor** o pedaço. Por isso **1/2 > 1/3 > 1/4 > 1/5**, e 2/3 é maior que 2/7.
+
+<ComparadorFracoes />
+
+<ExemploResolvido titulo="Quem comeu mais bolo: Lia, que comeu 1/4, ou Davi, que comeu 1/6 de um bolo igual?">
+  <Passo>Os dois comeram **1 pedaço**. Então vence quem comeu o pedaço **maior**.</Passo>
+  <Passo>O bolo da Lia foi cortado em 4; o do Davi, em 6. Mais cortes, pedaços menores.</Passo>
+  <Passo>1/4 > 1/6: **Lia** comeu mais. ✓</Passo>
+</ExemploResolvido>
+
+<ClassificarCasos
+  titulo="Qual fração é maior?"
+  categorias={['A primeira', 'A segunda', 'São iguais']}
+  casos={[
+    { nome: '3/8 ou 5/8', certa: 1, explica: 'Mesmo tamanho de pedaço (oitavos): 5 pedaços ganham de 3.' },
+    { nome: '1/3 ou 1/5', certa: 0, explica: 'Um pedaço cada. Cortando em 3, o pedaço é maior que cortando em 5.' },
+    { nome: '2/4 ou 1/2', certa: 2, explica: 'Dois quartos ocupam o mesmo espaço que uma metade.' },
+    { nome: '4/9 ou 7/9', certa: 1, explica: 'Mesmos pedaços (nonos): 7 ganha de 4.' },
+    { nome: '3/4 ou 3/10', certa: 0, explica: 'Três pedaços cada. Quartos são maiores que décimos.' },
+    { nome: '5/5 ou 1', certa: 2, explica: 'Cinco quintos formam o inteiro.' },
+  ]}
+/>
+
+<Exercicio enunciado="Qual é maior, 1/2 ou 1/8? Digite o número de baixo da fração maior." resposta="2" dica="Mais cortes, pedaços menores." resolucao="1/2 é maior: o pedaço de uma pizza cortada em 2 é muito maior que o de uma cortada em 8." />
+
+<Exercicio enunciado="Qual é maior, 4/7 ou 6/7? Digite o número de cima da fração maior." resposta="6" dica="Os pedaços são do mesmo tamanho." resolucao="6/7: são 6 pedaços contra 4, todos sétimos." />
+
+## Frações equivalentes
+
+Corte uma pizza ao meio e pegue uma metade. Agora corte **cada metade em duas**: a pizza fica com 4 pedaços, e a sua metade virou **2 pedaços de um quarto**. Você continua com a **mesma quantidade** de pizza!
+
+<div className="flex flex-wrap justify-center gap-6">
+  <Pizza cima={1} baixo={2} tamanho={100} />
+  <Pizza cima={2} baixo={4} tamanho={100} />
+  <Pizza cima={4} baixo={8} tamanho={100} />
+</div>
+
+Frações que valem a mesma coisa se chamam <Termo cor="verde">equivalentes</Termo>: **1/2 = 2/4 = 4/8**. Para achar uma, **multiplique** o número de cima e o de baixo **pelo mesmo número**.
+
+<Formula>
+  <Linha><Fracao cima="1" baixo="2" /> = <Fracao cima="1 × 3" baixo="2 × 3" /> = <Fracao cima="3" baixo="6" /></Linha>
+</Formula>
+
+<Tira partes={3} pintadas={2} cor="var(--color-verde)" rotulo="2/3" />
+<Tira partes={6} pintadas={4} cor="var(--color-verde)" rotulo="4/6, o mesmo tamanho" />
+
+<ExemploResolvido titulo="Complete: 3/4 = ?/8">
+  <Passo>De 4 para 8, o número de baixo foi **multiplicado por 2**.</Passo>
+  <Passo>O de cima precisa ser multiplicado pelo mesmo número: 3 × 2 = **6**.</Passo>
+  <Passo>3/4 = **6/8**. Cada quarto foi cortado em dois oitavos. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Complete: 1/3 = ?/6. Digite o número de cima." resposta="2" dica="De 3 para 6, multiplicou por quanto?" resolucao="3 × 2 = 6, então 1 × 2 = 2: 1/3 = 2/6." />
+
+<Exercicio enunciado="Complete: 2/5 = ?/10. Digite o número de cima." resposta="4" dica="De 5 para 10 é vezes 2." resolucao="2 × 2 = 4: 2/5 = 4/10." />
+
+<Exercicio enunciado="Quantos oitavos cabem numa metade?" resposta="4" dica="1/2 = ?/8." resolucao="1/2 = 4/8: quatro oitavos." />
+
+## Somar e subtrair pedaços do mesmo tamanho
+
+Quando os pedaços têm o **mesmo nome** (mesmo número de baixo), somar é fácil: some os pedaços e **mantenha o nome**. 1 quarto mais 2 quartos são 3 quartos, do mesmo jeito que 1 maçã mais 2 maçãs são 3 maçãs.
+
+<Formula>
+  <Linha><Fracao cima="1" baixo="4" /> + <Fracao cima="2" baixo="4" /> = <Fracao cima="3" baixo="4" /></Linha>
+</Formula>
+
+Cuidado com o erro mais comum: **não** se soma o número de baixo. 1/4 + 2/4 **não** é 3/8, porque os pedaços continuam sendo quartos.
+
+<ExemploResolvido titulo="Mariana comeu 2/8 de uma torta no almoço e 3/8 no jantar. Quanto ela comeu? Quanto sobrou?">
+  <Passo>Os pedaços são oitavos: 2/8 + 3/8 = **5/8**.</Passo>
+  <Passo>A torta inteira é 8/8. Sobrou 8/8 − 5/8 = **3/8**.</Passo>
+  <Passo>Confira: 5 pedaços comidos e 3 sobrando dão os 8 pedaços da torta. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é 2/7 + 3/7?" resposta="5/7" dica="Some só os de cima." resolucao="2 + 3 = 5 sétimos: 5/7." />
+
+<Exercicio enunciado="Quanto é 9/10 − 4/10?" resposta="5/10" dica="Tire só os de cima." resolucao="9 − 4 = 5 décimos: 5/10, que é a metade." />
+
+<Exercicio enunciado="Quanto é 1/3 + 1/3 + 1/3?" resposta="1" dica="Quantos terços formam o inteiro?" resolucao="3/3 = 1 inteiro." />
+
+## Frações, décimos e centésimos
+
+Os **décimos** e os **centésimos** são frações especiais, porque viram números com **vírgula**:
+
+- 1/10 = **0,1** (um décimo)
+- 3/10 = **0,3** (três décimos)
+- 1/100 = **0,01** (um centésimo)
+- 25/100 = **0,25** (vinte e cinco centésimos)
+
+E a metade? 1/2 = 5/10 = **0,5**. Por isso **meio litro** é 0,5 litro e **R$ 0,50** é metade de um real.
+
+<Exercicio enunciado="Escreva 7/10 com vírgula." resposta="0,7" dica="Sete décimos." resolucao="7/10 = 0,7." />
+
+## Frações e porcentagem
+
+**Por cento** quer dizer "de cada 100". As porcentagens mais usadas são frações que você já conhece:
+
+| Porcentagem | Fração | Quer dizer |
+|---|---|---|
+| 100% | 1 | o inteiro todo |
+| 75% | 3/4 | três quartos |
+| 50% | 1/2 | metade |
+| 25% | 1/4 | um quarto |
+| 10% | 1/10 | um décimo |
+
+<ExemploResolvido titulo="Uma camiseta custa R$ 40 e está com 25% de desconto. Quanto é o desconto?">
+  <Passo>25% é **1/4**.</Passo>
+  <Passo>1/4 de 40: divida em 4 partes iguais, 40 ÷ 4 = **10**.</Passo>
+  <Passo>O desconto é **R$ 10**, e a camiseta sai por R$ 30. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quanto é 50% de 60?" resposta="30" dica="50% é a metade." resolucao="Metade de 60 = 30." />
+
+<Exercicio enunciado="Quanto é 10% de 80 reais?" resposta="8" dica="10% é um décimo." resolucao="80 ÷ 10 = 8 reais." />
+
+<Exercicio enunciado="Quanto é 75% de 20?" resposta="15" dica="75% = 3/4. Primeiro 20 ÷ 4." resolucao="20 ÷ 4 = 5; 3 × 5 = 15." />
+
+## Frações no relógio, no dinheiro e na cozinha
+
+As frações estão escondidas em muitas palavras do dia a dia:
+
+- **Meia hora** = 1/2 de 60 minutos = **30 minutos**.
+- **Um quarto de hora** = 1/4 de 60 minutos = **15 minutos**. "Três quartos de hora" são 45 minutos.
+- **Meio litro** = 500 mL; **um quarto de litro** = 250 mL.
+- **Meia dúzia** = 1/2 de 12 = **6**.
+- **50 centavos** = metade de um real; **25 centavos** = um quarto de real.
+- Na receita: **meia xícara**, **um terço de xícara**, **um quarto de colher**.
+
+<ExemploResolvido titulo="Um filme começou às 3 horas e durou duas horas e um quarto. A que horas terminou?">
+  <Passo>Um quarto de hora são 60 ÷ 4 = **15 minutos**.</Passo>
+  <Passo>Duas horas e um quarto = 2 horas e 15 minutos.</Passo>
+  <Passo>3h + 2h15 = **5h15**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos minutos tem três quartos de hora?" resposta="45" dica="Um quarto de hora tem 15 minutos." resolucao="3 × 15 = 45 minutos." />
+
+<Exercicio enunciado="Quantos ovos tem uma dúzia e meia?" resposta="18" dica="Uma dúzia são 12; meia dúzia são 6." resolucao="12 + 6 = 18 ovos." />
+
+<Exercicio enunciado="Uma garrafa de 2 litros está com 3/4 cheios. Quantos mililitros de suco tem? (2 litros = 2.000 mL)" resposta="1500" dica="Primeiro 2.000 ÷ 4." resolucao="2.000 ÷ 4 = 500; 3 × 500 = 1.500 mL." />
+
+<ClassificarCasos
+  titulo="Que fração é essa?"
+  categorias={['1/2', '1/4', '3/4']}
+  casos={[
+    { nome: '30 minutos de uma hora', certa: 0, explica: '30 é metade de 60.' },
+    { nome: '15 minutos de uma hora', certa: 1, explica: '60 ÷ 4 = 15: um quarto de hora.' },
+    { nome: '75 centavos de um real', certa: 2, explica: '25 centavos é um quarto; três desses são 75.' },
+    { nome: '6 ovos de uma dúzia', certa: 0, explica: 'Meia dúzia.' },
+    { nome: '25% de desconto', certa: 1, explica: '25 de cada 100 é um quarto.' },
+    { nome: '9 meses de um ano', certa: 2, explica: 'Um quarto do ano são 3 meses; 9 meses são 3 quartos.' },
+  ]}
+/>
+
+<Aprofundar titulo="Por que os egípcios só usavam frações com 1 em cima?">
+
+Os egípcios escreviam quase todas as frações como soma de frações **unitárias** (com 1 em cima), sem repetir nenhuma. Em vez de 3/4, escreviam 1/2 + 1/4. Em vez de 2/5, escreviam 1/3 + 1/15. Parece estranho, mas ajuda a repartir pão: para dividir 3 pães entre 4 pessoas, dá meio pão para cada uma (usa 2 pães) e corta o último pão em quartos. Cada pessoa leva 1/2 + 1/4, que é exatamente 3/4, e ninguém fica com um monte de pedacinhos. Até hoje matemáticos estudam essas "frações egípcias", e há perguntas sobre elas que ninguém conseguiu responder.
+
+</Aprofundar>
+
+<Aprofundar titulo="Simplificar: o caminho de volta">
+
+Se multiplicar em cima e embaixo pelo mesmo número dá uma fração equivalente, **dividir** pelo mesmo número também dá. 6/8 dividido por 2 em cima e embaixo vira **3/4**. Isso se chama **simplificar**: escrever a mesma quantidade com números menores. Você vai treinar muito isso na cápsula de Frações do Fundamental, junto com somas de frações com números de baixo diferentes, como 1/2 + 1/3.
+
+</Aprofundar>
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Para ser metade, as duas partes precisam ser:',
+    opcoes: ['Do mesmo tamanho', 'De cores diferentes', 'Uma grande e uma pequena'],
+    correta: 0,
+    explicacao: 'Fração sempre usa partes iguais.',
+  },
+  {
+    enunciado: 'Na fração 3/5, o 5 quer dizer:',
+    opcoes: ['Em quantas partes iguais o inteiro foi cortado', 'Quantas partes foram pegas', 'Quantas pizzas existem'],
+    correta: 0,
+    explicacao: 'O número de baixo é o denominador; o de cima, o numerador.',
+  },
+  {
+    enunciado: 'Como se lê 2/3?',
+    opcoes: ['Dois terços', 'Dois três', 'Três meios'],
+    correta: 0,
+    explicacao: 'Primeiro o número de cima, depois o nome do pedaço.',
+  },
+  {
+    enunciado: 'O que é maior: 1/2 ou 1/4 da mesma pizza?',
+    opcoes: ['1/2', '1/4', 'São iguais'],
+    correta: 0,
+    explicacao: 'Mais cortes, pedaços menores.',
+  },
+  {
+    enunciado: 'Quanto é 1/3 de 15?',
+    opcoes: ['5', '3', '45'],
+    correta: 0,
+    explicacao: '15 ÷ 3 = 5.',
+  },
+  {
+    enunciado: 'Quanto é 2/3 de 12?',
+    opcoes: ['8', '4', '6'],
+    correta: 0,
+    explicacao: '12 ÷ 3 = 4; 2 × 4 = 8.',
+  },
+  {
+    enunciado: 'Quanto vale 7/7?',
+    opcoes: ['1', '7', '0'],
+    correta: 0,
+    explicacao: 'Todas as partes formam o inteiro.',
+  },
+  {
+    enunciado: 'Qual fração é igual a 1/2?',
+    opcoes: ['3/6', '1/3', '2/3'],
+    correta: 0,
+    explicacao: '1 × 3 = 3 e 2 × 3 = 6.',
+  },
+  {
+    enunciado: 'Quanto é 3/8 + 4/8?',
+    opcoes: ['7/8', '7/16', '12/8'],
+    correta: 0,
+    explicacao: 'Os pedaços continuam sendo oitavos.',
+  },
+  {
+    enunciado: '3 pizzas divididas igualmente entre 4 amigos. Quanto cada um come?',
+    opcoes: ['3/4 de pizza', '4/3 de pizza', '1/4 de pizza'],
+    correta: 0,
+    explicacao: 'Fração é divisão: 3 ÷ 4 = 3/4.',
+  },
+  {
+    enunciado: 'A fração 9/4 é:',
+    opcoes: ['Maior que 1 inteiro', 'Menor que 1 inteiro', 'Igual a 1'],
+    correta: 0,
+    explicacao: '9/4 = 2 e 1/4: mais de duas pizzas.',
+  },
+  {
+    enunciado: '25% de 80 reais é:',
+    opcoes: ['20 reais', '25 reais', '40 reais'],
+    correta: 0,
+    explicacao: '25% = 1/4, e 80 ÷ 4 = 20.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Partes iguais:** fração só existe quando o inteiro é cortado em partes do mesmo tamanho.
+- **Os dois números:** o de baixo (denominador) diz em quantas partes; o de cima (numerador), quantas foram pegas.
+- **Nomes:** meio, terço, quarto, quinto, sexto, sétimo, oitavo, nono, décimo; acima de 10, "avos".
+- **Inteiro e zero:** 4/4 = 1 e 0/4 = 0.
+- **Fração de quantidade:** divida pelo de baixo e multiplique pelo de cima. 3/4 de 20 = 15.
+- **Fração é divisão:** 3 pizzas para 4 amigos dá 3/4 para cada.
+- **Maiores que o inteiro:** 5/4 = 1 e 1/4 (número misto).
+- **Reta numérica:** corte o espaço entre 0 e 1 pelo número de baixo e ande o número de cima.
+- **Comparar:** mesmo de baixo, vence o maior de cima; mesmo de cima, vence o menor de baixo.
+- **Equivalentes:** 1/2 = 2/4 = 4/8; multiplique em cima e embaixo pelo mesmo número.
+- **Somar e subtrair:** com o mesmo de baixo, some os de cima e mantenha o de baixo.
+- **No dia a dia:** 1/10 = 0,1; 50% = 1/2; 25% = 1/4; meia hora = 30 min; um quarto de hora = 15 min.
+
+**Um pouco de história.** Há mais de 3.500 anos, o escriba egípcio Ahmes copiou problemas de dividir pães entre trabalhadores, resolvidos com frações. A barrinha da fração veio do mundo árabe e chegou à Europa com Fibonacci, em 1202.
+
+</Resumo>
+
+Com as primeiras frações na mão, você já pode seguir para os decimais e para as frações do Fundamental:
+
+<Conexoes />
+
+</Etapa>

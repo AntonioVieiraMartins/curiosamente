@@ -1,0 +1,527 @@
+import OxidaOAlcool from '../../../components/simulacoes/OxidaOAlcool'
+import SaboELimpa from '../../../components/simulacoes/SaboELimpa'
+import CorrenteDeMonomeros from '../../../components/simulacoes/CorrenteDeMonomeros'
+import QueimaDoMetano from '../../../components/simulacoes/QueimaDoMetano'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+import Esterificacao from '../../../components/figuras/Esterificacao'
+import Triglicerideo from '../../../components/figuras/Triglicerideo'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Organic reaction, Markovnikov's rule, Fischer esterification, Saponification, Chevreul, Margarine, Paul Sabatier, Breathalyzer, Biodiesel, Electrophilic aromatic substitution). Temperaturas da desidratação do etanol são as dos livros didáticos (cerca de 170 °C e 140 °C, com ácido sulfúrico). */}
+
+<Etapa id="gancho">
+
+Abra uma garrafa de vinho e esqueça na mesa por uns dias. O vinho fica **azedo**: virou vinagre. Ninguém colocou nada nele. O ar e umas bactérias transformaram o **etanol** em **ácido acético**.
+
+Na casa da avó, a gordura de porco fervida com **soda cáustica** virava **sabão**. Na fábrica, o óleo de soja vira **margarina** e **biodiesel**. No bafômetro, um pó laranja fica **verde** quando o motorista bebeu. Tudo isso são **reações orgânicas**, e quase todas seguem meia dúzia de padrões.
+
+<Palpite
+  chave="inicial"
+  pergunta="O álcool etílico de uma bebida, quando oxidado, vira vinagre. E a acetona, que vem de outro álcool, o propan-2-ol: se a gente continuar oxidando, ela vira ácido também?"
+  opcoes={['Sim, todo álcool acaba virando ácido', 'Não, ela para na cetona', 'Ela vira de novo álcool']}
+/>
+
+Nesta cápsula você vai ver os grandes tipos de reação orgânica: **substituição**, **adição**, **eliminação**, **oxidação e redução**, **combustão**, **esterificação**, **saponificação**, **transesterificação** e **polimerização**. E vai entender o vinagre, o sabão, a margarina, o bafômetro e o biodiesel.
+
+</Etapa>
+
+<Etapa id="historia">
+
+O sabão é uma das reações orgânicas mais antigas da humanidade, mas só foi explicado no século XIX.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Cerca de 2800 a.C.', texto: 'Na Babilônia, gordura fervida com cinzas já produz uma espécie de sabão.' },
+  { ano: '1823', texto: 'O francês Michel Chevreul explica que a gordura é feita de ácidos graxos e glicerol, e entende a saponificação.' },
+  { ano: '1869', texto: 'Hippolyte Mège-Mouriès inventa a margarina, num concurso aberto por Napoleão III.' },
+  { ano: '1897 a 1902', texto: 'Paul Sabatier hidrogena moléculas orgânicas com níquel; Wilhelm Normann aplica a técnica aos óleos.' },
+  { ano: '1900', texto: 'Na Exposição de Paris, um motor de Rudolf Diesel funciona com óleo de amendoim.' },
+  { ano: '1954', texto: 'Robert Borkenstein inventa o bafômetro, que usa a oxidação do álcool pelo dicromato.' },
+]} />
+
+## O homem que viveu mais de cem anos
+
+**Michel Eugène Chevreul** nasceu em 1786 e morreu em 1889, aos 102 anos. Passou boa parte da vida estudando **gorduras**. Ele descobriu que, ao ferver gordura com uma base, ela se separava em duas coisas: o **glicerol** e os **ácidos graxos**, que viravam sabão. Era a primeira vez que alguém entendia a química do sabão, usado havia milênios. Chevreul também ajudou a criar as **velas** de ácido esteárico, que queimavam melhor e com menos fumaça que as de sebo.
+
+## A manteiga de Napoleão
+
+Em 1869, a França precisava de uma gordura barata para os soldados e os pobres, que durasse mais que a manteiga. O imperador **Napoleão III** ofereceu um prêmio. Quem ganhou foi o químico **Hippolyte Mège-Mouriès**, com uma mistura de sebo de boi e leite: a primeira **margarina**. Décadas depois, a margarina passou a ser feita de óleos vegetais **hidrogenados**, uma reação de adição que você vai ver aqui.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. Quebrar e refazer ligações
+
+Toda reação química quebra algumas ligações e forma outras. Nas moléculas orgânicas, as ligações C–C e C–H são fortes e pouco polares, por isso os hidrocarbonetos reagem pouco. As reações costumam acontecer **nos grupos funcionais** e nas **ligações duplas e triplas**, que são os pontos fracos e reativos da molécula.
+
+## 2. Quatro jeitos de mexer numa molécula
+
+Quase toda reação orgânica é de um destes tipos:
+
+- **Substituição:** um átomo **sai** e outro **entra no lugar**.
+- **Adição:** uma ligação dupla ou tripla **se abre** e dois pedaços **se juntam** à molécula.
+- **Eliminação:** o contrário da adição: dois pedaços **saem** e se forma uma **ligação dupla**.
+- **Oxirredução:** a molécula **ganha oxigênio** ou **perde hidrogênio** (oxidação), ou o contrário (redução).
+
+<Brincando titulo="Tipos de reação: a mesa do restaurante">
+
+Imagine uma mesa de restaurante. Na **substituição**, uma pessoa se levanta e outra senta no lugar: o número de cadeiras ocupadas não muda. Na **adição**, o casal que estava de mãos dadas (a ligação dupla) solta uma das mãos para receber dois amigos novos na mesa.
+
+Na **eliminação**, dois clientes vão embora, e os que ficam dão as mãos de novo (forma-se a dupla). E na **oxidação**, a mesa ganha mais um prato de oxigênio, ou alguém leva embora os hidrogênios.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="O bafômetro antigo tem um pó laranja (dicromato) que fica verde quando oxida um álcool. Se alguém soprar um álcool terciário, o pó muda de cor?"
+  opcoes={['Sim, fica verde', 'Não, continua laranja', 'Fica azul']}
+  correta={1}
+  explicacao="O álcool terciário não tem H no carbono que segura o OH. O dicromato não consegue oxidá-lo, então não é reduzido e continua laranja."
+>
+
+Escolha um álcool e oxide passo a passo:
+
+<OxidaOAlcool />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Sim, todo álcool acaba virando ácido', 'Não, ela para na cetona', 'Ela vira de novo álcool']}
+  correta={1}
+  seAcertou="Isso: o álcool secundário vira cetona e para. Só o primário vai até ácido."
+  seErrou="Só o álcool primário passa por aldeído e chega ao ácido. O propan-2-ol é secundário: vira cetona (a acetona) e para."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Substituição
+
+Na substituição, um **átomo ou grupo da molécula é trocado** por outro. É típica dos **alcanos** e dos **aromáticos**, que não têm ligações duplas "abertas" para adição.
+
+### Halogenação de alcanos
+
+Metano e cloro, no escuro, não reagem. Com **luz** ou calor, um H do metano é trocado por Cl, e sai HCl:
+
+<Formula>
+  <Linha>CH₄ + Cl₂ → CH₃Cl + HCl (com luz)</Linha>
+</Formula>
+
+E a reação pode continuar: o CH₃Cl troca outro H, e assim por diante, formando CH₂Cl₂, CHCl₃ (clorofórmio) e CCl₄. Em alcanos maiores, o halogênio pode entrar em carbonos diferentes, e forma-se uma **mistura** de produtos. O carbono **terciário** é o mais fácil de substituir, depois o secundário, depois o primário.
+
+<ExemploResolvido titulo="Quantos produtos clorados diferentes podem se formar a partir do metano, trocando um H de cada vez?">
+  <Passo>1 H trocado: **CH₃Cl** (clorometano).</Passo>
+  <Passo>2: **CH₂Cl₂**; 3: **CHCl₃** (triclorometano, o clorofórmio); 4: **CCl₄** (tetraclorometano).</Passo>
+  <Passo>São **4 produtos** clorados. Em todos os passos sai uma molécula de HCl. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na cloração do propano, trocando só um H, quantos produtos diferentes podem se formar? (o Cl pode entrar num carbono da ponta ou no do meio)" resposta="2" dica="As duas pontas são equivalentes." resolucao="Dois: 1-cloropropano e 2-cloropropano." />
+
+### Substituição em aromáticos
+
+O anel do **benzeno** é muito estável e **não** faz adição com facilidade: prefere trocar um H por outro grupo, mantendo o anel. As quatro substituições mais cobradas:
+
+| Reação | Reagente (e catalisador) | O que entra no anel | Produto |
+|---|---|---|---|
+| **Halogenação** | Cl₂ ou Br₂ (com FeCl₃ ou FeBr₃) | –Cl ou –Br | clorobenzeno |
+| **Nitração** | HNO₃ (com H₂SO₄) | –NO₂ | nitrobenzeno |
+| **Sulfonação** | H₂SO₄ concentrado | –SO₃H | ácido benzenossulfônico |
+| **Alquilação de Friedel-Crafts** | haleto de alquila (com AlCl₃) | –R | metilbenzeno (tolueno) |
+
+A nitração do tolueno, três vezes seguidas, dá o **TNT**. A sulfonação de aromáticos com cadeias longas dá a base dos **detergentes**.
+
+<Exercicio enunciado="Na nitração do benzeno, o grupo que entra no anel tem quantos oxigênios?" resposta="2" dica="O grupo nitro é NO₂." resolucao="Dois: o grupo nitro, –NO₂." />
+
+## Adição
+
+Na adição, uma **ligação dupla ou tripla se abre**, e cada carbono dela ganha um átomo novo. É a reação típica de **alcenos** e **alcinos**.
+
+<Brincando titulo="Adição: abrir um dos braços do abraço">
+
+Dois carbonos de uma ligação dupla estão "abraçados com os dois braços". Na adição, cada um solta **um** braço, mas continua de mãos dadas pelo outro. Os braços livres seguram, cada um, um átomo novo.
+
+No fim, a molécula ficou com uma ligação simples entre os carbonos e dois átomos a mais. Nada saiu: tudo o que entrou ficou. Por isso só existe um produto.
+
+</Brincando>
+
+### Hidrogenação: de óleo a margarina
+
+Com **gás hidrogênio** e um catalisador metálico (**níquel**, platina ou paládio), a dupla vira simples:
+
+<Formula>
+  <Linha>CH₂=CH₂ + H₂ → CH₃–CH₃ (com Ni)</Linha>
+</Formula>
+
+Os **óleos** vegetais são líquidos porque suas cadeias têm muitas duplas, que as dobram. Hidrogenando parte delas, as cadeias ficam mais retas e se empilham: o óleo vira uma **gordura sólida**, como a margarina. Na hidrogenação parcial, algumas duplas cis viram **trans** (veja a cápsula de Isomeria), e por isso hoje se prefere outros processos.
+
+### Halogenação: o teste da água de bromo
+
+O bromo (Br₂) dissolvido em água é **castanho-avermelhado**. Ao entrar em contato com um alceno, ele se adiciona à dupla, e a cor **some**:
+
+<Formula>
+  <Linha>CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br</Linha>
+</Formula>
+
+É um teste de laboratório para saber se uma substância tem **ligações duplas**: se descorar a água de bromo, tem.
+
+### Adição de HX e a regra de Markovnikov
+
+Com um ácido como HCl ou HBr, o H vai para um carbono da dupla e o halogênio para o outro. Mas, se a dupla não for simétrica, para qual lado vai cada um? Em 1870, o russo **Vladimir Markovnikov** observou a regra:
+
+**O hidrogênio entra no carbono da dupla que já tem mais hidrogênios.**
+
+<Formula>
+  <Linha>CH₂=CH–CH₃ + HCl → CH₃–CHCl–CH₃ (2-cloropropano)</Linha>
+</Formula>
+
+<Brincando titulo="Markovnikov: quem tem mais, ganha mais">
+
+Pense no ditado "dinheiro chama dinheiro". Na dupla do propeno, o carbono 1 já tem **dois** hidrogênios, e o carbono 2 só tem **um**. Quando chega o HCl, o H novo vai para o mais "rico" em hidrogênio, o carbono 1.
+
+O cloro fica com o carbono 2, o do meio. Por isso o produto principal é o 2-cloropropano, e não o 1-cloropropano.
+
+</Brincando>
+
+<ExemploResolvido titulo="Qual o produto principal da adição de HBr ao but-1-eno (CH₂=CH–CH₂–CH₃)?">
+  <Passo>A dupla está entre o carbono 1 (com 2 H) e o carbono 2 (com 1 H).</Passo>
+  <Passo>Pela regra de Markovnikov, o **H** vai para o carbono 1, e o **Br** para o carbono 2.</Passo>
+  <Passo>Produto principal: CH₃–CHBr–CH₂–CH₃, o **2-bromobutano**. ✓</Passo>
+</ExemploResolvido>
+
+### Hidratação: álcool a partir de alceno
+
+Com **água** e um ácido como catalisador, o alceno ganha um H e um OH, e vira **álcool**. Também segue Markovnikov: o OH vai para o carbono com menos hidrogênios.
+
+<Formula>
+  <Linha>CH₂=CH₂ + H₂O → CH₃–CH₂–OH (com H⁺)</Linha>
+</Formula>
+
+Em muitos países, o etanol industrial é feito assim, a partir do eteno do petróleo. No Brasil, a maior parte vem da fermentação da cana.
+
+### E os alcinos?
+
+A ligação tripla pode receber **duas** adições seguidas: primeiro vira dupla, depois simples. Com H₂ em excesso, o etino (acetileno) vira etano. Com água, o produto é um enol, que pela **tautomeria** vira aldeído ou cetona.
+
+<ClassificarCasos
+  titulo="Qual o produto principal?"
+  categorias={['Etano', 'Etanol', '1,2-dibromoetano', '2-cloropropano']}
+  casos={[
+    { nome: 'Eteno + H₂ (com níquel)', certa: 0, explica: 'Hidrogenação: a dupla vira simples.' },
+    { nome: 'Eteno + H₂O (com ácido)', certa: 1, explica: 'Hidratação: entram H e OH.' },
+    { nome: 'Eteno + Br₂', certa: 2, explica: 'Um Br em cada carbono da antiga dupla.' },
+    { nome: 'Propeno + HCl', certa: 3, explica: 'Markovnikov: o H vai para o carbono 1, o Cl para o 2.' },
+    { nome: 'Etino + 2 H₂ (com níquel)', certa: 0, explica: 'A tripla recebe duas adições de H₂.' },
+  ]}
+/>
+
+<Exercicio enunciado="Na adição de HCl ao propeno, em que carbono fica o cloro no produto principal?" resposta="2" dica="O H vai para o carbono com mais H." resolucao="No carbono 2: forma-se o 2-cloropropano." />
+
+<Exercicio enunciado="Uma substância descora a água de bromo. Ela tem ligação dupla (1) ou só ligações simples (2)?" resposta="1" dica="O bromo se adiciona onde?" resolucao="Tem ligação dupla (1): o bromo se adicionou a ela." />
+
+<Exercicio enunciado="Quantos mols de H₂ são necessários para transformar 1 mol de etino (HC≡CH) em etano?" resposta="2" dica="A tripla vira dupla, a dupla vira simples." resolucao="2 mols: um para cada adição." />
+
+## Eliminação
+
+A eliminação **tira** dois pedaços de carbonos vizinhos e **cria uma ligação dupla**. A mais cobrada é a **desidratação de álcoois**, feita com ácido sulfúrico concentrado e aquecimento.
+
+### Intramolecular: álcool vira alceno
+
+Sai uma molécula de água **de dentro da mesma molécula** de álcool (o OH de um carbono e um H do vizinho):
+
+<Formula>
+  <Linha>CH₃–CH₂–OH → CH₂=CH₂ + H₂O (com H₂SO₄, cerca de 170 °C)</Linha>
+</Formula>
+
+Quando há mais de um jeito de formar a dupla, forma-se mais o alceno com a dupla **mais "no meio"**, ligada a mais carbonos (a **regra de Zaitsev**). O butan-2-ol dá mais but-2-eno do que but-1-eno.
+
+### Intermolecular: dois álcoois viram éter
+
+A uma temperatura mais baixa, a água sai de **duas moléculas** de álcool, que se juntam pelo oxigênio:
+
+<Formula>
+  <Linha>2 CH₃–CH₂–OH → CH₃–CH₂–O–CH₂–CH₃ + H₂O (com H₂SO₄, cerca de 140 °C)</Linha>
+</Formula>
+
+<ExemploResolvido titulo="O que se forma ao aquecer propan-1-ol com ácido sulfúrico a temperatura alta (desidratação intramolecular)?">
+  <Passo>Sai o OH do carbono 1 e um H do carbono 2.</Passo>
+  <Passo>Entre os carbonos 1 e 2 forma-se uma ligação dupla.</Passo>
+  <Passo>Produto: CH₂=CH–CH₃, o **propeno**, mais água. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na desidratação intermolecular do etanol forma-se o etoxietano. Quantos carbonos ele tem?" resposta="4" dica="Duas moléculas de etanol se juntam." resolucao="2 + 2 = 4 carbonos." />
+
+<Exercicio enunciado="A desidratação intramolecular do etanol forma qual gás? Digite 1 para eteno ou 2 para etano." resposta="1" dica="A eliminação cria uma dupla." resolucao="Eteno (1), CH₂=CH₂." />
+
+## Oxidação e redução
+
+Na química orgânica, um jeito simples de pensar: **oxidar** é **ganhar oxigênio** ou **perder hidrogênio**; **reduzir** é o contrário. Os oxidantes mais usados são o **permanganato de potássio** (KMnO₄, roxo) e o **dicromato de potássio** (K₂Cr₂O₇, laranja).
+
+### Oxidação de álcoois
+
+Tudo depende do carbono que segura o OH. O oxidante arranca um **H desse carbono** (e o H do OH):
+
+- **Primário → aldeído → ácido carboxílico.** O carbono tem 2 H; dá para oxidar duas vezes.
+- **Secundário → cetona.** O carbono tem 1 H; oxida uma vez e para.
+- **Terciário → não oxida.** O carbono não tem H.
+
+<OxidaOAlcool />
+
+<Brincando titulo="Oxidação de álcoois: o carbono com bolsos de hidrogênio">
+
+Imagine que o carbono do OH tem **bolsos**, e em cada bolso há um hidrogênio. O oxidante é um ladrão que só consegue agir se achar um H no bolso.
+
+No álcool primário há dois bolsos cheios: o ladrão age duas vezes, e o álcool vira aldeído e depois ácido. No secundário há um bolso só: vira cetona e acabou. No terciário, os bolsos estão vazios: o ladrão vai embora sem levar nada.
+
+</Brincando>
+
+**O vinho que vira vinagre.** Bactérias do gênero *Acetobacter* usam o oxigênio do ar para oxidar o etanol a ácido acético. É assim que se fabrica o vinagre de vinho.
+
+**O bafômetro.** O modelo antigo tinha **dicromato** laranja: o etanol do hálito o reduzia a Cr³⁺, **verde**, e quanto mais verde, mais álcool. Os bafômetros de hoje usam uma célula eletroquímica que mede a corrente gerada ao oxidar o etanol, mas o princípio é o mesmo: oxidar o álcool.
+
+### Redução
+
+É o caminho de volta: com H₂ e catalisador, um **aldeído vira álcool primário** e uma **cetona vira álcool secundário**. A propanona reduzida vira propan-2-ol.
+
+<ExemploResolvido titulo="Que produto se forma na oxidação do butan-1-ol com excesso de dicromato?">
+  <Passo>O butan-1-ol é **primário** (o OH está na ponta).</Passo>
+  <Passo>Primeiro vira o aldeído, **butanal**.</Passo>
+  <Passo>Com excesso de oxidante, o butanal vira **ácido butanoico**, aquele do cheiro de manteiga rançosa. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A oxidação do propan-2-ol produz um aldeído (1), uma cetona (2) ou um ácido (3)?" resposta="2" dica="Ele é um álcool secundário." resolucao="Cetona (2): a propanona." />
+
+<Exercicio enunciado="O 2-metilpropan-2-ol é oxidado pelo dicromato? Digite 1 para sim ou 2 para não." resposta="2" dica="É terciário." resolucao="Não (2): o carbono do OH não tem hidrogênio." />
+
+<Aprofundar titulo="Oxidação de alcenos: branda, enérgica e ozonólise">
+
+A ligação dupla também pode ser oxidada. Com **permanganato diluído e frio** (a oxidação **branda**, ou reação de Baeyer), cada carbono da dupla ganha um OH, e se forma um **diol**: o eteno vira etano-1,2-diol, o etilenoglicol do radiador. A solução roxa fica marrom, outro teste de insaturação. Com **permanganato concentrado e quente** (oxidação **enérgica**), a dupla **se parte**: cada carbono vira uma carbonila. Se o carbono da dupla tinha H, vira ácido carboxílico; se tinha dois carbonos, vira cetona; um CH₂ da ponta vira CO₂ e água. Na **ozonólise**, o ozônio também parte a dupla, mas os carbonos com H param no aldeído. Analisando os pedaços, os químicos descobrem onde estava a dupla.
+
+</Aprofundar>
+
+## Combustão
+
+A **combustão** é uma oxidação total. Na **completa**, com oxigênio suficiente, o carbono vira **CO₂** e o hidrogênio vira **H₂O**, liberando muita energia:
+
+<Formula>
+  <Linha>CH₄ + 2 O₂ → CO₂ + 2 H₂O</Linha>
+  <Linha>C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O</Linha>
+</Formula>
+
+Com **pouco oxigênio**, a combustão é **incompleta**: forma-se **monóxido de carbono (CO)**, um gás tóxico, ou **fuligem** (carbono puro). É por isso que não se deve deixar o fogão ou o aquecedor a gás ligado num lugar fechado.
+
+<QueimaDoMetano />
+
+<ExemploResolvido titulo="Balanceie a combustão completa do propano (C₃H₈), o gás de cozinha">
+  <Passo>3 carbonos viram **3 CO₂**; 8 hidrogênios viram **4 H₂O**.</Passo>
+  <Passo>Oxigênios nos produtos: 3 × 2 + 4 × 1 = 10 átomos, ou seja, **5 O₂**.</Passo>
+  <Passo>C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na combustão completa do butano (C₄H₁₀), quantas moléculas de CO₂ se formam por molécula de butano?" resposta="4" dica="Cada carbono vira um CO₂." resolucao="4 CO₂ (e 5 H₂O)." />
+
+## Esterificação e hidrólise
+
+Um **ácido carboxílico** reage com um **álcool** e forma um **éster** e **água**. A reação é lenta, precisa de um ácido forte como catalisador (H₂SO₄) e é **reversível**: chega a um equilíbrio.
+
+<Figura legenda="Esterificação: o OH do ácido e o H do álcool, destacados, saem juntos como água; o resto se une no éster.">
+  <Esterificacao />
+</Figura>
+
+A reação de volta, o éster reagindo com água e se partindo em ácido e álcool, é a **hidrólise**. Para tirar mais éster, retira-se a água ou se usa um dos reagentes em excesso (o princípio de Le Chatelier, da cápsula de Equilíbrio químico).
+
+<ExemploResolvido titulo="Que éster se forma entre o ácido metanoico e o etanol?">
+  <Passo>A parte do ácido (1 carbono) vira **metanoato**.</Passo>
+  <Passo>A parte do álcool (2 carbonos) vira **etila**.</Passo>
+  <Passo>Forma-se o **metanoato de etila** (H–COO–CH₂–CH₃), que tem cheiro de rum e framboesa, e água. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Na esterificação de 1 molécula de ácido etanoico com 1 de etanol, quantas moléculas de água se formam?" resposta="1" dica="Sai um OH e um H." resolucao="Uma molécula de água." />
+
+## Saponificação: gordura vira sabão
+
+As gorduras e os óleos são **triglicerídeos**: ésteres do **glicerol** com três **ácidos graxos**.
+
+<Figura legenda="Um triglicerídeo: o glicerol, à esquerda, preso a três cadeias longas de ácidos graxos por ligações de éster.">
+  <Triglicerideo />
+</Figura>
+
+Na **saponificação**, a gordura é aquecida com uma **base forte**, como a soda cáustica (NaOH). As três ligações de éster se quebram (é uma hidrólise em meio básico), e saem:
+
+<Formula>
+  <Linha>triglicerídeo + 3 NaOH → glicerol + 3 sabão (sais de ácidos graxos)</Linha>
+</Formula>
+
+O **sabão** tem uma cabeça iônica, que gosta de água, e uma cauda comprida de carbonos, que gosta de gordura. As caudas entram na sujeira gordurosa e as cabeças ficam viradas para a água, formando bolinhas (micelas) que a água leva embora.
+
+<SaboELimpa />
+
+<Brincando titulo="Saponificação: a fazenda de três vacas">
+
+Imagine o glicerol como uma cerca com três postes. Em cada poste está amarrada uma vaca comprida, o ácido graxo: é o triglicerídeo. A soda cáustica chega e corta as três cordas.
+
+As vacas soltas, agora com uma coleira de sódio, viram sabão. E a cerca fica sozinha: é o glicerol, que sobra como subproduto e vai para cremes e sabonetes. Três cordas cortadas, por isso são precisos três NaOH.
+
+</Brincando>
+
+<Exercicio enunciado="Quantas moléculas de NaOH são necessárias para saponificar uma molécula de triglicerídeo?" resposta="3" dica="Quantas ligações de éster ele tem?" resolucao="Três: uma para cada ligação de éster." />
+
+## Transesterificação: o biodiesel
+
+Na **transesterificação**, um éster troca a sua parte do álcool por outro álcool. Para fazer **biodiesel**, o óleo vegetal (um triglicerídeo) reage com **metanol** ou **etanol**, com um catalisador básico. Saem **ésteres** mais leves, que são o biodiesel, e **glicerol**.
+
+<Formula>
+  <Linha>triglicerídeo + 3 metanol → 3 ésteres metílicos (biodiesel) + glicerol</Linha>
+</Formula>
+
+O óleo puro é grosso demais para os motores de hoje. Os ésteres de cadeia menor escorrem melhor e queimam bem. No Brasil, o biodiesel é feito principalmente de **soja** e é misturado ao diesel vendido nos postos.
+
+## Polimerização
+
+Muitas moléculas pequenas (os **monômeros**) se ligam em cadeia e formam um **polímero**:
+
+- **Por adição:** monômeros com ligação dupla se abrem e se ligam, sem perder nenhum átomo. Eteno vira **polietileno**; cloreto de vinila vira **PVC**.
+- **Por condensação:** cada ligação nova solta uma molécula pequena, geralmente água. Assim se formam o **PET** (um poliéster) e o **náilon** (uma poliamida).
+
+<CorrenteDeMonomeros />
+
+<ClassificarCasos
+  titulo="Que tipo de reação é essa?"
+  categorias={['Substituição', 'Adição', 'Eliminação', 'Oxidação', 'Esterificação']}
+  casos={[
+    { nome: 'CH₄ + Cl₂ → CH₃Cl + HCl (com luz)', certa: 0, explica: 'Um H sai e um Cl entra.' },
+    { nome: 'Óleo + H₂ → margarina', certa: 1, explica: 'Hidrogenação: as duplas recebem H₂.' },
+    { nome: 'Etanol → eteno + água', certa: 2, explica: 'Desidratação: sai água e forma-se a dupla.' },
+    { nome: 'Vinho → vinagre', certa: 3, explica: 'O etanol vira ácido acético.' },
+    { nome: 'Ácido acético + etanol → etanoato de etila + água', certa: 4, explica: 'Ácido + álcool dão éster + água.' },
+    { nome: 'Benzeno + HNO₃ → nitrobenzeno + água', certa: 0, explica: 'Nitração: um H do anel é trocado por NO₂.' },
+    { nome: 'Eteno + Br₂ → 1,2-dibromoetano', certa: 1, explica: 'O bromo se adiciona à dupla.' },
+    { nome: 'Propan-2-ol → propanona', certa: 3, explica: 'Álcool secundário vira cetona.' },
+  ]}
+/>
+
+<Aprofundar titulo="Orto, meta e para: onde entra o segundo grupo no benzeno">
+
+Se o benzeno já tem um grupo, o segundo não entra em qualquer lugar. Os grupos que **empurram elétrons** para o anel (como –CH₃, –OH, –NH₂ e os halogênios) mandam o novo grupo para as posições **orto** (vizinha) e **para** (oposta): são os orto-para dirigentes. Os que **puxam elétrons** (como –NO₂, –COOH, –SO₃H e –CHO) mandam para a posição **meta** (uma casa de distância) e ainda deixam a reação mais lenta. Por isso a nitração do tolueno dá TNT com os três grupos nitro nas posições 2, 4 e 6, em volta do CH₃.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Cozinha:** vinagre (oxidação), margarina (adição), sabão caseiro (saponificação).
+- **Postos de combustível:** biodiesel (transesterificação), etanol e gasolina (combustão).
+- **Polícia:** bafômetro (oxidação do etanol).
+- **Indústria:** plásticos (polimerização), aromas de frutas (esterificação), detergentes e remédios (substituição em aromáticos).
+- **Segurança:** a combustão incompleta produz CO, por isso aquecedores a gás precisam de ventilação.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Na reação CH₄ + Cl₂ → CH₃Cl + HCl, ocorre:',
+    opcoes: ['Substituição', 'Adição', 'Eliminação'],
+    correta: 0,
+    explicacao: 'Um H é trocado por Cl.',
+  },
+  {
+    enunciado: 'O benzeno prefere fazer substituição, e não adição, porque:',
+    opcoes: ['Assim mantém o anel aromático, que é muito estável', 'Não tem ligações duplas', 'É um gás'],
+    correta: 0,
+    explicacao: 'Abrir o anel custaria muita energia.',
+  },
+  {
+    enunciado: 'A hidrogenação de óleos vegetais produz:',
+    opcoes: ['Gorduras sólidas, como a margarina', 'Sabão', 'Vinagre'],
+    correta: 0,
+    explicacao: 'As duplas viram simples e as cadeias se empilham.',
+  },
+  {
+    enunciado: 'Uma substância descora a água de bromo. Isso indica:',
+    opcoes: ['Ligação dupla ou tripla', 'Só ligações simples', 'Um ácido'],
+    correta: 0,
+    explicacao: 'O bromo se adiciona à insaturação.',
+  },
+  {
+    enunciado: 'Propeno + HBr dá como produto principal:',
+    opcoes: ['2-bromopropano', '1-bromopropano', 'Propano'],
+    correta: 0,
+    explicacao: 'Markovnikov: o H vai para o carbono com mais hidrogênios.',
+  },
+  {
+    enunciado: 'A desidratação intramolecular do etanol produz:',
+    opcoes: ['Eteno e água', 'Etoxietano e água', 'Ácido acético'],
+    correta: 0,
+    explicacao: 'O éter sai da desidratação intermolecular, a temperatura mais baixa.',
+  },
+  {
+    enunciado: 'A oxidação de um álcool primário, com oxidante em excesso, leva a:',
+    opcoes: ['Ácido carboxílico', 'Cetona', 'Nenhum produto'],
+    correta: 0,
+    explicacao: 'Passa pelo aldeído e chega ao ácido.',
+  },
+  {
+    enunciado: 'Um álcool terciário, com dicromato:',
+    opcoes: ['Não é oxidado', 'Vira cetona', 'Vira ácido'],
+    correta: 0,
+    explicacao: 'O carbono do OH não tem hidrogênio.',
+  },
+  {
+    enunciado: 'A combustão incompleta de um combustível pode produzir:',
+    opcoes: ['Monóxido de carbono e fuligem', 'Só gás carbônico e água', 'Oxigênio'],
+    correta: 0,
+    explicacao: 'Falta oxigênio para oxidar tudo.',
+  },
+  {
+    enunciado: 'Ácido carboxílico + álcool produzem:',
+    opcoes: ['Éster + água', 'Sabão + glicerol', 'Éter + oxigênio'],
+    correta: 0,
+    explicacao: 'É a esterificação, que é reversível.',
+  },
+  {
+    enunciado: 'Na saponificação, a gordura reage com:',
+    opcoes: ['Uma base forte, como NaOH', 'Um ácido forte', 'Gás hidrogênio'],
+    correta: 0,
+    explicacao: 'Saem sabão e glicerol.',
+  },
+  {
+    enunciado: 'O biodiesel é obtido por:',
+    opcoes: ['Transesterificação de óleos com metanol ou etanol', 'Hidrogenação do petróleo', 'Fermentação da cana'],
+    correta: 0,
+    explicacao: 'O óleo vira ésteres mais leves e glicerol.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Onde reage:** nos grupos funcionais e nas ligações duplas e triplas.
+- **Substituição:** um átomo sai, outro entra. Alcanos com halogênio e luz (CH₄ + Cl₂); aromáticos: halogenação, nitração, sulfonação, Friedel-Crafts.
+- **Adição:** a dupla ou tripla se abre. Hidrogenação (margarina), halogenação (descora o bromo), HX e hidratação, com a regra de Markovnikov (o H vai para o carbono mais hidrogenado).
+- **Eliminação:** desidratação de álcoois; intramolecular dá alceno (cerca de 170 °C), intermolecular dá éter (cerca de 140 °C).
+- **Oxidação de álcoois:** primário → aldeído → ácido; secundário → cetona; terciário não oxida. Vinagre e bafômetro.
+- **Redução:** aldeído → álcool primário; cetona → álcool secundário.
+- **Combustão:** completa dá CO₂ e H₂O; incompleta dá CO e fuligem.
+- **Esterificação:** ácido + álcool ⇌ éster + água; a volta é a hidrólise.
+- **Saponificação:** triglicerídeo + 3 NaOH → glicerol + 3 sabão.
+- **Transesterificação:** óleo + metanol ou etanol → biodiesel + glicerol.
+- **Polimerização:** por adição (polietileno, PVC) ou por condensação (PET, náilon).
+
+**Um pouco de história.** O sabão é feito há quase 5 mil anos, mas só em 1823 Chevreul explicou a saponificação. A margarina nasceu de um concurso de Napoleão III, em 1869, e o bafômetro de Borkenstein, de 1954, usava a oxidação do álcool.
+
+</Resumo>
+
+As reações orgânicas fabricam os plásticos, os combustíveis e as moléculas da vida:
+
+<Conexoes />
+
+</Etapa>

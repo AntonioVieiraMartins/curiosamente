@@ -1,0 +1,530 @@
+import TrocaOGrupo from '../../../components/simulacoes/TrocaOGrupo'
+import NomeOrganico from '../../../components/simulacoes/NomeOrganico'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+import FamiliaDaCarbonila from '../../../components/figuras/FamiliaDaCarbonila'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Functional group, IUPAC nomenclature, History of aspirin, Joseph Lister, Ester, Isoamyl acetate, Trimethylamine, Amine). Pontos de ebulição a 1 atm, arredondados. */}
+
+<Etapa id="gancho">
+
+O **etanol** do posto de gasolina, o **ácido acético** do vinagre e o **etanoato de etila** do removedor de esmalte têm quase os mesmos átomos: carbono, hidrogênio e oxigênio. Um você põe no carro, o outro na salada, o terceiro na unha.
+
+O que muda é **um pedacinho** da molécula, um pequeno grupo de átomos que decide como ela se comporta. Troque esse pedacinho e o cheiro, o gosto, o ponto de ebulição e as reações mudam por completo. Esse pedacinho se chama **grupo funcional**.
+
+<Palpite
+  chave="inicial"
+  pergunta="O etanol (C₂H₆O) e o metoximetano (também C₂H₆O) têm exatamente os mesmos átomos. Eles fervem na mesma temperatura?"
+  opcoes={['Sim, os átomos são os mesmos', 'Não, a diferença chega a cerca de 100 °C', 'Não, mas a diferença é de 1 ou 2 °C']}
+/>
+
+Nesta cápsula você vai conhecer as principais **funções orgânicas** (álcool, fenol, éter, aldeído, cetona, ácido carboxílico, éster, amina, amida, haletos e outras), aprender a **dar nome** a cada uma, reconhecê-las em moléculas famosas, como a aspirina e a glicose, e entender por que umas fervem a 200 °C e outras viram gás na sua mão.
+
+</Etapa>
+
+<Etapa id="historia">
+
+Uma das moléculas mais vendidas do mundo nasceu da casca de uma árvore, e foi melhorada trocando um único grupo funcional.
+
+<LinhaDoTempo marcos={[
+  { ano: 'Antiguidade', texto: 'Textos do Egito e da Grécia antigos citam o salgueiro contra dores e febres.' },
+  { ano: '1828', texto: 'Friedrich Wöhler fabrica ureia, uma amida, a partir de substâncias minerais.' },
+  { ano: '1853', texto: 'O francês Charles Gerhardt prepara pela primeira vez o ácido acetilsalicílico, ainda impuro.' },
+  { ano: '1867', texto: 'O cirurgião Joseph Lister usa fenol para limpar feridas e instrumentos, e as infecções caem.' },
+  { ano: '1892', texto: 'Um congresso em Genebra cria as primeiras regras internacionais para dar nome às moléculas orgânicas.' },
+  { ano: '1897', texto: 'Felix Hoffmann, na empresa Bayer, obtém o ácido acetilsalicílico puro: nasce a aspirina.' },
+]} />
+
+## A casca do salgueiro
+
+Há milhares de anos, curandeiros usavam **casca de salgueiro** contra febre e dor. No século XIX, químicos descobriram o responsável: uma substância que, no corpo, vira **ácido salicílico**. Ela funcionava, mas tinha um defeito: irritava muito o estômago, e muita gente não aguentava tomar.
+
+## Um grupo funcional a mais
+
+Os químicos tiveram uma ideia: pegar o grupo **OH** da molécula e transformá-lo num **éster**, prendendo nele um pedaço do ácido acético. O francês **Charles Gerhardt** fez isso em 1853, mas o produto saiu impuro. Em 1897, **Felix Hoffmann**, químico da Bayer, conseguiu fazê-lo puro. Era o **ácido acetilsalicílico**, vendido a partir de 1899 com o nome de **Aspirina**. Mesma base, um grupo funcional diferente, e um remédio muito mais fácil de tomar.
+
+## Dar nome às coisas
+
+No século XIX, cada substância tinha um nome inventado por quem a achava, e o mesmo composto chegava a ter vários nomes. Em **1892**, químicos de vários países se reuniram em **Genebra** e criaram regras para que o nome **descrevesse a molécula**. Essas regras cresceram e hoje são mantidas pela **IUPAC**, a União Internacional de Química Pura e Aplicada.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O esqueleto e o grupo funcional
+
+Uma molécula orgânica tem um **esqueleto** de carbonos e hidrogênios, que quase não reage, e às vezes um **grupo funcional**: um conjunto pequeno de átomos (geralmente com O, N ou um halogênio) que concentra o "jeito de ser" da molécula. Moléculas com o mesmo grupo funcional formam uma **função orgânica** e se comportam de modo parecido.
+
+## 2. O R da história
+
+Para falar de uma função inteira de uma vez, os químicos chamam o esqueleto de **R** (de radical). Assim, **R–OH** quer dizer "qualquer esqueleto com um OH": vale para o metanol, o etanol, o propanol...
+
+<Brincando titulo="Grupo funcional: o acessório que muda o personagem">
+
+Imagine um boneco de massinha, sempre igual: é o esqueleto de carbonos. Coloque nele um **capacete** e ele vira bombeiro. Troque por um **jaleco**: virou médico. Uma **coroa**: rei.
+
+O boneco é o mesmo, mas cada acessório dá a ele um papel diferente. Na química, o OH faz o boneco virar álcool, o COOH faz virar ácido, o NH₂ faz virar amina. E, como os personagens de um filme, cada função tem seus "gestos" típicos: ponto de ebulição, cheiro, reações.
+
+</Brincando>
+
+## 3. Tudo gira em torno de O e N
+
+A maior parte das funções orgânicas tem **oxigênio** (as funções oxigenadas) ou **nitrogênio** (as nitrogenadas). Esses átomos puxam elétrons, deixam a molécula **polar** e, quando estão ligados a um H, permitem **ligações de hidrogênio**, que seguram as moléculas umas nas outras. É por isso que o grupo funcional muda tanto o ponto de ebulição.
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="O etano (CH₃–CH₃) ferve a −89 °C. Trocando um H por OH, ele vira etanol. O etanol ferve:"
+  opcoes={['Ainda abaixo de 0 °C', 'Perto de 78 °C', 'Acima de 300 °C']}
+  correta={1}
+  explicacao="O OH faz ligações de hidrogênio entre as moléculas. Elas grudam umas nas outras, e é preciso muito mais calor para separá-las: o etanol ferve a 78 °C."
+>
+
+Troque o grupo funcional e veja o nome, o uso e o ponto de ebulição mudarem:
+
+<TrocaOGrupo />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Sim, os átomos são os mesmos', 'Não, a diferença chega a cerca de 100 °C', 'Não, mas a diferença é de 1 ou 2 °C']}
+  correta={1}
+  seAcertou="Isso: o etanol ferve a 78 °C e o metoximetano a −24 °C. O etanol tem OH e faz ligações de hidrogênio; o éter, não."
+  seErrou="Mesmos átomos, arrumação diferente. O etanol tem um OH, que faz ligações de hidrogênio, e ferve a 78 °C. O metoximetano tem o O no meio, sem H, e ferve a −24 °C."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## Os hidrocarbonetos, o ponto de partida
+
+Os **hidrocarbonetos** têm só carbono e hidrogênio, sem grupo funcional. Você os viu na cápsula de Química do carbono: alcanos (só simples), alcenos (uma dupla), alcinos (uma tripla), ciclos e aromáticos, como o benzeno. Eles são o esqueleto em que os grupos funcionais se prendem.
+
+O nome de quase toda molécula orgânica usa três pedaços: **prefixo** (quantos carbonos), **infixo** (tipo de ligação) e **sufixo** (a função):
+
+| Carbonos | Prefixo | | Ligação | Infixo |
+|---|---|---|---|---|
+| 1 | met | | só simples | an |
+| 2 | et | | uma dupla | en |
+| 3 | prop | | uma tripla | in |
+| 4 | but | | | |
+| 5 | pent | | | |
+| 6 | hex | | | |
+
+<NomeOrganico />
+
+## Álcoois: R–OH
+
+Um <Termo cor="azul">álcool</Termo> tem o grupo **hidroxila (–OH)** preso a um carbono **saturado** (que só faz ligações simples). O nome termina em **-ol**.
+
+- **Metanol (CH₃OH):** já foi o combustível dos carros da Fórmula Indy e é matéria-prima do biodiesel. É **tóxico**: poucos mililitros podem cegar.
+- **Etanol (CH₃CH₂OH):** o álcool do carro, das bebidas e do álcool em gel.
+- **Glicerol (propano-1,2,3-triol):** três OH; está nas gorduras e em cremes para a pele.
+
+Quando a cadeia tem 3 carbonos ou mais, o OH pode estar em lugares diferentes, e o número da posição entra no nome, logo antes do sufixo. Numere a cadeia pela ponta **mais perto do OH**.
+
+<ExemploResolvido titulo="Dê nome a CH₃–CH(OH)–CH₃">
+  <Passo>A cadeia tem **3 carbonos**, só com ligações simples: prop + an.</Passo>
+  <Passo>O OH está no carbono **2** (contando de qualquer ponta, dá 2).</Passo>
+  <Passo>Nome: **propan-2-ol**. É o álcool isopropílico, usado para limpar telas e placas eletrônicas. ✓</Passo>
+</ExemploResolvido>
+
+### Primário, secundário ou terciário
+
+Olhe o carbono que segura o OH e conte **quantos outros carbonos** estão ligados a ele:
+
+- **Primário:** 1 carbono vizinho (ou nenhum, no metanol). Exemplo: etanol.
+- **Secundário:** 2 carbonos vizinhos. Exemplo: propan-2-ol.
+- **Terciário:** 3 carbonos vizinhos. Exemplo: 2-metilpropan-2-ol.
+
+Essa classificação importa muito nas reações: o vinho vira vinagre porque o etanol é primário (veja a cápsula de Reações orgânicas).
+
+<Exercicio enunciado="Quantos carbonos tem o butan-1-ol?" resposta="4" dica="O prefixo but quer dizer quantos carbonos?" resolucao="but = 4 carbonos; o OH está no carbono 1." />
+
+<Exercicio enunciado="O butan-2-ol é um álcool primário (1), secundário (2) ou terciário (3)?" resposta="2" dica="O carbono 2 de uma cadeia de 4 tem quantos carbonos vizinhos?" resolucao="Secundário (2): o carbono 2 está ligado ao carbono 1 e ao carbono 3." />
+
+<Exercicio enunciado="Quantos grupos OH tem o glicerol (propano-1,2,3-triol)?" resposta="3" dica="Tri quer dizer três." resolucao="Três: um em cada carbono." />
+
+## Fenóis: OH no anel
+
+Quando o OH está preso **direto num anel aromático** (como o do benzeno), a função é outra: <Termo cor="verde">fenol</Termo>. O mais simples se chama justamente **fenol** (ou hidroxibenzeno). Foi o antisséptico de Joseph Lister. Fenóis estão no **cravo** (eugenol), no **tomilho** (timol) e no chá verde.
+
+O anel muda o comportamento do OH: os fenóis são **ácidos fracos**, um pouco mais ácidos que os álcoois, e reagem com soda cáustica, o que os álcoois quase não fazem.
+
+<Exercicio enunciado="Num composto, o OH está preso a um carbono de um anel benzênico. É álcool (1) ou fenol (2)?" resposta="2" dica="OH direto no anel aromático." resolucao="Fenol (2)." />
+
+### E os enóis?
+
+Se o OH estiver preso a um carbono com **ligação dupla** (C=C–OH), temos um **enol**. Enóis são instáveis e se transformam sozinhos em aldeídos ou cetonas, como você vai ver na cápsula de Isomeria.
+
+## Éteres: R–O–R'
+
+No <Termo cor="azul">éter</Termo>, o oxigênio fica **no meio**, entre dois esqueletos. Sem H preso no O, os éteres **não** fazem ligações de hidrogênio entre si e fervem bem abaixo dos álcoois de mesma fórmula.
+
+O nome oficial junta o menor pedaço com **-oxi** ao nome do hidrocarboneto do pedaço maior:
+
+- CH₃–O–CH₃: **metoximetano**.
+- CH₃–CH₂–O–CH₂–CH₃: **etoxietano**, o "éter comum". Em 1846, foi usado numa das primeiras cirurgias com anestesia, em Boston.
+
+<ExemploResolvido titulo="Dê nome a CH₃–O–CH₂–CH₃">
+  <Passo>Os dois pedaços ligados ao O são CH₃ (1 carbono) e CH₂CH₃ (2 carbonos).</Passo>
+  <Passo>O menor vira **metoxi**; o maior é o hidrocarboneto **etano**.</Passo>
+  <Passo>Nome: **metoxietano**. Repare: tem a mesma fórmula (C₃H₈O) que o propan-1-ol, mas é outra substância. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos carbonos tem o etoxietano?" resposta="4" dica="Etoxi (2) + etano (2)." resolucao="2 + 2 = 4 carbonos." />
+
+## A família da carbonila
+
+Muitas funções importantes têm o grupo <Termo cor="coral">carbonila</Termo>: um carbono com **ligação dupla para um oxigênio (C=O)**. O que as diferencia é o que está preso ao carbono:
+
+<Figura legenda="A família da carbonila: o mesmo C=O, preso a um H (aldeído), a outro esqueleto R' (cetona), a um OH (ácido carboxílico), a um O–R' (éster) ou a um NH₂ (amida).">
+  <FamiliaDaCarbonila />
+</Figura>
+
+<Brincando titulo="Carbonila: o mesmo sobrenome, primos diferentes">
+
+Pense na carbonila como um **sobrenome de família**: todos os primos se chamam "C=O". O que muda é quem está de mãos dadas com o carbono.
+
+Se ele dá a mão para um **H**, é o primo aldeído, que sempre mora na ponta da rua (da cadeia). Se dá a mão para **outro esqueleto**, é a cetona, que mora no meio. Se dá a mão para um **OH**, é o ácido. Para um **O com outro esqueleto**, é o éster. Para um **NH₂**, a amida.
+
+</Brincando>
+
+### Aldeídos: R–CHO
+
+O <Termo cor="coral">aldeído</Termo> tem a carbonila **na ponta** da cadeia, com um H. O nome termina em **-al**, e o carbono do CHO é sempre o carbono 1, por isso não precisa de número.
+
+- **Metanal (HCHO):** dissolvido em água é o **formol**, que conserva peças de anatomia. É tóxico.
+- **Etanal:** se forma no fígado quando o corpo digere o álcool e tem papel na ressaca.
+- **Vanilina** (baunilha) e **cinamaldeído** (canela) são aldeídos com cheiros conhecidos.
+
+### Cetonas: R–CO–R'
+
+A <Termo cor="coral">cetona</Termo> tem a carbonila **no meio** da cadeia, entre dois carbonos. O nome termina em **-ona**. A mais famosa é a **propanona**, a acetona. Com 5 carbonos ou mais, a posição entra no nome: **pentan-2-ona** e **pentan-3-ona** são substâncias diferentes.
+
+<ExemploResolvido titulo="CH₃–CO–CH₂–CH₃: aldeído ou cetona? Qual o nome?">
+  <Passo>A carbonila está no carbono 2, **entre dois carbonos**: é uma **cetona**.</Passo>
+  <Passo>A cadeia tem **4 carbonos** com ligações simples: but + an + ona.</Passo>
+  <Passo>Nome: **butanona** (não precisa de número: numa cadeia de 4, a única posição possível para uma cetona é a 2). É um solvente de tintas. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos carbonos tem a pentan-3-ona?" resposta="5" dica="pent." resolucao="5 carbonos, com a carbonila no carbono 3, bem no meio." />
+
+<Exercicio enunciado="O propanal e a propanona têm a mesma fórmula, C₃H₆O. Qual dos dois tem a carbonila na ponta da cadeia? Digite 1 para propanal ou 2 para propanona." resposta="1" dica="Sufixo -al." resolucao="Propanal (1): aldeídos têm a carbonila na ponta." />
+
+### Ácidos carboxílicos: R–COOH
+
+O <Termo cor="coral">ácido carboxílico</Termo> tem o grupo **carboxila (–COOH)**, que é uma carbonila e uma hidroxila no mesmo carbono. O nome é **ácido** + prefixo + infixo + **-oico**. O carbono do COOH é o carbono 1.
+
+| Nome oficial | Nome comum | Onde está |
+|---|---|---|
+| ácido metanoico | ácido fórmico | picada de formiga |
+| ácido etanoico | ácido acético | vinagre (cerca de 4% a 6%) |
+| ácido butanoico | ácido butírico | manteiga rançosa, chulé |
+| ácido octadecanoico | ácido esteárico | gorduras e velas |
+
+São ácidos **fracos**, mas são os mais ácidos das funções orgânicas comuns: o H do COOH sai com facilidade na água. Os de cadeia longa (12 a 20 carbonos) se chamam **ácidos graxos** e formam as gorduras.
+
+<Exercicio enunciado="Quantos carbonos tem o ácido butanoico?" resposta="4" dica="but." resolucao="4 carbonos, contando o do COOH." />
+
+### Ésteres: R–COO–R'
+
+O <Termo cor="coral">éster</Termo> parece um ácido carboxílico em que o H do OH foi trocado por um esqueleto. Ele nasce da reação de um ácido com um álcool. O nome tem duas partes: a do lado do ácido, terminada em **-oato**, e a do lado do álcool, terminada em **-ila**.
+
+<Formula>
+  <Linha>CH₃–COO–CH₂–CH₃ → etanoato de etila</Linha>
+</Formula>
+
+Ésteres pequenos têm **cheiro de fruta**, e a indústria os usa como aromatizantes:
+
+- **Etanoato de 3-metilbutila** (acetato de isoamila): **banana**.
+- **Butanoato de etila:** **abacaxi**.
+- **Etanoato de octila:** **laranja**.
+
+E as **gorduras e óleos** são ésteres grandes: três ácidos graxos presos ao glicerol.
+
+<Brincando titulo="Éster: o casamento do ácido com o álcool">
+
+O éster é o filho de um casamento: o **ácido** dá o sobrenome que termina em "-oato" e o **álcool** dá o que termina em "-ila". Do ácido etanoico com o álcool etanol nasce o etanoato de etila, o cheiro do removedor de esmalte.
+
+Na cerimônia, sai um convidado: uma molécula de **água**, formada pelo OH do ácido e o H do álcool. Por isso o éster não tem mais o OH de nenhum dos pais.
+
+</Brincando>
+
+<ExemploResolvido titulo="Dê nome ao éster CH₃–CH₂–COO–CH₃">
+  <Passo>O lado do ácido é CH₃–CH₂–COO: **3 carbonos** (contando o da carbonila). Vira **propanoato**.</Passo>
+  <Passo>O lado do álcool, preso ao O, é CH₃: **1 carbono**. Vira **metila**.</Passo>
+  <Passo>Nome: **propanoato de metila**. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quantos carbonos tem o etanoato de etila?" resposta="4" dica="Etanoato (2) + etila (2)." resolucao="2 + 2 = 4 carbonos." />
+
+<Exercicio enunciado="Quantos carbonos tem o butanoato de etila, o cheiro de abacaxi?" resposta="6" dica="Butanoato (4) + etila (2)." resolucao="4 + 2 = 6 carbonos." />
+
+### Sais de ácido carboxílico: o sabão
+
+Se o H do COOH sai e no lugar entra um metal, como o sódio, temos um **sal orgânico**: R–COO⁻ Na⁺. O nome troca o "ácido ...-oico" por "...-oato de sódio". O **sabão** é isso: sais de sódio de ácidos graxos, como o octadecanoato de sódio. A cabeça COO⁻Na⁺ gosta de água e a cauda comprida gosta de gordura.
+
+<ClassificarCasos
+  titulo="Qual é a função?"
+  categorias={['Álcool', 'Aldeído', 'Cetona', 'Ácido carboxílico', 'Éster']}
+  casos={[
+    { nome: 'CH₃–CH₂–CH₂–OH', certa: 0, explica: 'OH num carbono saturado: propan-1-ol.' },
+    { nome: 'CH₃–CH₂–CHO', certa: 1, explica: 'CHO na ponta: propanal.' },
+    { nome: 'CH₃–CO–CH₃', certa: 2, explica: 'C=O entre dois carbonos: propanona.' },
+    { nome: 'CH₃–COOH', certa: 3, explica: 'Carboxila: ácido etanoico, o do vinagre.' },
+    { nome: 'CH₃–COO–CH₂–CH₃', certa: 4, explica: 'O do meio preso a outro esqueleto: etanoato de etila.' },
+    { nome: 'H–CHO', certa: 1, explica: 'Metanal, o formol.' },
+    { nome: 'H–COOH', certa: 3, explica: 'Ácido metanoico, o da formiga.' },
+    { nome: 'CH₃–CH(OH)–CH₃', certa: 0, explica: 'OH no carbono 2: propan-2-ol, um álcool secundário.' },
+  ]}
+/>
+
+## Funções nitrogenadas
+
+### Aminas: derivadas da amônia
+
+Pegue a amônia (NH₃) e troque um, dois ou três H por esqueletos de carbono: são as <Termo cor="verde">aminas</Termo>. O nome é o do esqueleto + **amina**: metanamina (CH₃NH₂), etanamina...
+
+- **Primária:** 1 esqueleto no N (R–NH₂).
+- **Secundária:** 2 esqueletos (R–NH–R').
+- **Terciária:** 3 esqueletos (o N sem nenhum H).
+
+Aminas pequenas têm cheiro forte. A **trimetilamina**, (CH₃)₃N, é o cheiro de **peixe**. A **putrescina** e a **cadaverina**, de nomes bem sugestivos, aparecem quando a carne apodrece.
+
+As aminas são **bases**, como a amônia. Por isso o **limão** tira o cheiro de peixe: o ácido do limão reage com a amina e forma um sal, que não evapora e não chega ao nariz.
+
+<ExemploResolvido titulo="Por que lavar as mãos com limão ou vinagre tira o cheiro de peixe?">
+  <Passo>O cheiro vem de aminas, como a trimetilamina, que são **bases** e evaporam fácil.</Passo>
+  <Passo>O ácido do limão ou do vinagre doa H⁺ para o N da amina, e ela vira um íon, preso num **sal**.</Passo>
+  <Passo>Sais não evaporam: o cheiro some. É uma neutralização de ácido com base. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="A trimetilamina tem três grupos CH₃ presos ao nitrogênio. Ela é primária (1), secundária (2) ou terciária (3)?" resposta="3" dica="Conte os esqueletos presos ao N." resolucao="Terciária (3): três esqueletos e nenhum H no N." />
+
+### Amidas: R–CONH₂
+
+A <Termo cor="verde">amida</Termo> tem a carbonila presa a um nitrogênio. O nome é o do hidrocarboneto + **amida**: etanamida (CH₃CONH₂). Exemplos importantes:
+
+- **Ureia**, CO(NH₂)₂: sai na urina e é muito usada como adubo. Foi a molécula de Wöhler.
+- **Proteínas:** os aminoácidos se ligam entre si por **ligações peptídicas**, que são grupos amida.
+- **Náilon** e **kevlar** (dos coletes à prova de bala) são cadeias longas de amidas.
+- O **paracetamol** tem um grupo amida.
+
+### Nitrilas e nitrocompostos
+
+- **Nitrilas (R–C≡N):** carbono com ligação tripla para o nitrogênio. A acrilonitrila é usada para fazer fibras acrílicas, como as de cobertores.
+- **Nitrocompostos (R–NO₂):** o grupo nitro tem dois oxigênios no nitrogênio. O **TNT** (trinitrotolueno), um explosivo, tem três grupos nitro.
+
+## Haletos orgânicos
+
+Nos **haletos orgânicos**, um ou mais H foram trocados por **halogênios** (F, Cl, Br, I). O nome usa o halogênio como prefixo: **clorometano**, **triclorometano** (o clorofórmio, anestésico antigo), **cloroetano** (o spray que gela a pele). Os **CFCs** (clorofluorcarbonos), que estragavam a camada de ozônio, e o plástico **PVC** (policloreto de vinila) são haletos.
+
+<ClassificarCasos
+  titulo="Que função é essa?"
+  categorias={['Amina', 'Amida', 'Éter', 'Fenol', 'Haleto']}
+  casos={[
+    { nome: 'CH₃–NH₂', certa: 0, explica: 'Esqueleto preso a NH₂: metanamina.' },
+    { nome: 'CH₃–CO–NH₂', certa: 1, explica: 'Carbonila presa ao N: etanamida.' },
+    { nome: 'CH₃–O–CH₂–CH₃', certa: 2, explica: 'O no meio de dois esqueletos: metoxietano.' },
+    { nome: 'C₆H₅–OH', certa: 3, explica: 'OH direto no anel aromático.' },
+    { nome: 'CHCl₃', certa: 4, explica: 'Triclorometano, o clorofórmio.' },
+    { nome: '(CH₃)₃N', certa: 0, explica: 'Trimetilamina, uma amina terciária.' },
+    { nome: 'CO(NH₂)₂', certa: 1, explica: 'Ureia, uma amida com dois NH₂.' },
+  ]}
+/>
+
+## Funções mistas
+
+Muitas moléculas importantes têm **mais de um** grupo funcional. É só procurar cada um:
+
+| Molécula | Grupos funcionais |
+|---|---|
+| **Glicose** | aldeído + cinco OH de álcool |
+| **Frutose** | cetona + cinco OH de álcool |
+| **Aminoácidos** | amina + ácido carboxílico |
+| **Aspirina** (ácido acetilsalicílico) | ácido carboxílico + éster |
+| **Paracetamol** | fenol + amida |
+| **Vanilina** | aldeído + fenol + éter |
+| **Ácido lático** (do músculo e do iogurte) | ácido carboxílico + álcool |
+
+<ExemploResolvido titulo="Quais funções há no ácido lático, CH₃–CH(OH)–COOH?">
+  <Passo>Procure o **COOH**: está na ponta. É um **ácido carboxílico**.</Passo>
+  <Passo>Procure **OH** em carbono saturado: está no carbono 2. É um **álcool** (secundário).</Passo>
+  <Passo>O ácido lático é ácido carboxílico + álcool. Seu nome oficial é ácido 2-hidroxipropanoico. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Um aminoácido tem quantos grupos funcionais diferentes, no mínimo?" resposta="2" dica="O próprio nome diz." resolucao="Dois: amina (amino) e ácido carboxílico." />
+
+## Grupos funcionais e propriedades
+
+### Ponto de ebulição
+
+Moléculas de tamanho parecido fervem em temperaturas bem diferentes por causa do grupo funcional. A ordem, do que ferve mais baixo ao mais alto, costuma ser esta:
+
+**hidrocarboneto < éter < aldeído e cetona < álcool < ácido carboxílico**
+
+- Hidrocarbonetos são apolares: as moléculas mal se atraem.
+- Éteres, aldeídos e cetonas são polares, mas não têm H preso ao O.
+- Álcoois fazem **ligações de hidrogênio** pelo OH.
+- Ácidos carboxílicos fazem ligações de hidrogênio **duplas**, em pares de moléculas.
+
+E, dentro da mesma função, quanto **maior a cadeia**, maior o ponto de ebulição.
+
+<Brincando titulo="Ponto de ebulição: moléculas de mãos dadas">
+
+Ferver é separar as moléculas de um líquido e mandá-las para o ar. Imagine pessoas numa festa: as do hidrocarboneto só ficam lado a lado, sem se segurar, e saem fácil. As do éter dão um esbarrão de vez em quando.
+
+As do álcool andam de **mãos dadas** (a ligação de hidrogênio), e é preciso puxar com força para separá-las. As do ácido andam de mãos dadas **em dupla, com as duas mãos**, e são as mais difíceis de separar.
+
+</Brincando>
+
+<ExemploResolvido titulo="Coloque em ordem crescente de ponto de ebulição: propan-1-ol, butano e ácido etanoico (massas parecidas, perto de 60 g/mol)">
+  <Passo>O **butano** é um hidrocarboneto, apolar: ferve mais baixo (cerca de 0 °C).</Passo>
+  <Passo>O **propan-1-ol** faz ligações de hidrogênio: ferve a cerca de 97 °C.</Passo>
+  <Passo>O **ácido etanoico** faz ligações de hidrogênio em pares: ferve a cerca de 118 °C. Ordem: butano, propan-1-ol, ácido etanoico. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Quem ferve a uma temperatura mais alta: etanol (1) ou metoximetano (2)?" resposta="1" dica="Quem tem H preso ao O?" resolucao="Etanol (1), a 78 °C; o metoximetano ferve a −24 °C." />
+
+### Solubilidade em água
+
+O OH e o COOH "conversam" com a água pelas ligações de hidrogênio. Por isso **álcoois e ácidos pequenos** (até uns 3 carbonos) se misturam com a água em qualquer proporção. Com a cadeia longa, a parte apolar ganha: o octan-1-ol quase não se mistura com a água. O mesmo vale para o vinagre (se mistura) e para os ácidos graxos (não se misturam).
+
+### Acidez e basicidade
+
+Do mais ácido ao menos ácido: **ácido carboxílico > fenol > água > álcool**. O álcool é tão pouco ácido que, na prática, é neutro. Já as **aminas** são **bases** fracas, como a amônia.
+
+<Exercicio enunciado="Quem é mais ácido: ácido etanoico (1), fenol (2) ou etanol (3)?" resposta="1" dica="O COOH solta H⁺ com mais facilidade." resolucao="Ácido etanoico (1). Depois vem o fenol, e o etanol é praticamente neutro." />
+
+<Aprofundar titulo="Por que o ácido carboxílico é ácido e o álcool não?">
+
+Os dois têm um O–H. A diferença está no que acontece **depois** que o H⁺ sai. No álcool, a carga negativa fica presa num único oxigênio, e esse íon é instável: o H⁺ volta logo. No ácido carboxílico, a carga negativa se **espalha** pelos dois oxigênios do COO⁻, por causa da carbonila vizinha (os químicos chamam isso de **ressonância**). Carga espalhada é carga estável, então o íon fica, e o ácido solta H⁺ mais fácil. No fenol, a carga se espalha pelo anel aromático, mas não tão bem: por isso ele fica no meio do caminho.
+
+</Aprofundar>
+
+<Aprofundar titulo="A ordem de prioridade nos nomes">
+
+Quando uma molécula tem vários grupos, a IUPAC escolhe um como **principal**, que vai para o sufixo; os outros viram **prefixos**. A ordem de prioridade começa assim: ácido carboxílico > éster > amida > nitrila > aldeído > cetona > álcool > amina. Por isso o ácido lático, que tem COOH e OH, se chama ácido **2-hidroxi**propanoico: o ácido ganha o sufixo, e o OH vira o prefixo "hidroxi". Do mesmo jeito, um álcool com um grupo amina se chama, por exemplo, 2-aminoetanol.
+
+</Aprofundar>
+
+## Onde isso aparece na vida
+
+- **Combustíveis:** etanol (álcool) e o biodiesel (ésteres).
+- **Cozinha:** ácido acético no vinagre, vanilina na baunilha, ésteres nos sucos artificiais.
+- **Saúde:** aspirina, paracetamol, formol (proibido em alisantes de cabelo pela toxicidade), álcool em gel.
+- **Corpo:** glicose, aminoácidos e proteínas, gorduras, ureia na urina.
+- **Casa:** acetona, sabão, éter, PVC.
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Um grupo funcional é:',
+    opcoes: ['Um pequeno conjunto de átomos que decide o comportamento da molécula', 'Toda a cadeia de carbonos', 'Só os hidrogênios da molécula'],
+    correta: 0,
+    explicacao: 'Moléculas com o mesmo grupo formam uma função orgânica.',
+  },
+  {
+    enunciado: 'O sufixo -ol indica:',
+    opcoes: ['Álcool', 'Aldeído', 'Ácido'],
+    correta: 0,
+    explicacao: 'Etanol, metanol, propan-2-ol.',
+  },
+  {
+    enunciado: 'O fenol se diferencia do álcool porque:',
+    opcoes: ['O OH está preso direto num anel aromático', 'Não tem oxigênio', 'Tem nitrogênio'],
+    correta: 0,
+    explicacao: 'Por isso também é um pouco mais ácido.',
+  },
+  {
+    enunciado: 'A propanona (acetona) é:',
+    opcoes: ['Uma cetona', 'Um aldeído', 'Um éter'],
+    correta: 0,
+    explicacao: 'C=O no meio da cadeia, sufixo -ona.',
+  },
+  {
+    enunciado: 'O formol é uma solução de:',
+    opcoes: ['Metanal, um aldeído', 'Metanol, um álcool', 'Ácido metanoico'],
+    correta: 0,
+    explicacao: 'HCHO dissolvido em água.',
+  },
+  {
+    enunciado: 'O vinagre contém:',
+    opcoes: ['Ácido etanoico', 'Etanoato de etila', 'Etanal'],
+    correta: 0,
+    explicacao: 'O ácido acético, cerca de 4% a 6%.',
+  },
+  {
+    enunciado: 'Ésteres pequenos são conhecidos por:',
+    opcoes: ['Cheiro de frutas', 'Cheiro de peixe', 'Serem explosivos'],
+    correta: 0,
+    explicacao: 'O acetato de isoamila tem cheiro de banana.',
+  },
+  {
+    enunciado: 'O cheiro de peixe vem de:',
+    opcoes: ['Aminas, como a trimetilamina', 'Ésteres', 'Cetonas'],
+    correta: 0,
+    explicacao: 'O limão, ácido, neutraliza essas bases.',
+  },
+  {
+    enunciado: 'As proteínas são unidas por ligações do tipo:',
+    opcoes: ['Amida (ligação peptídica)', 'Éter', 'Éster'],
+    correta: 0,
+    explicacao: 'O COOH de um aminoácido reage com o NH₂ do outro.',
+  },
+  {
+    enunciado: 'Qual tem o maior ponto de ebulição: butano, metoxietano ou ácido etanoico?',
+    opcoes: ['Ácido etanoico', 'Butano', 'Metoxietano'],
+    correta: 0,
+    explicacao: 'O ácido faz ligações de hidrogênio em pares.',
+  },
+  {
+    enunciado: 'A aspirina tem quais funções?',
+    opcoes: ['Ácido carboxílico e éster', 'Amina e amida', 'Só álcool'],
+    correta: 0,
+    explicacao: 'O OH do ácido salicílico virou um éster.',
+  },
+  {
+    enunciado: 'O nome do éster formado por ácido etanoico e metanol é:',
+    opcoes: ['Etanoato de metila', 'Metanoato de etila', 'Etoximetano'],
+    correta: 0,
+    explicacao: 'A parte do ácido vira -oato; a do álcool, -ila.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Grupo funcional:** o pedacinho da molécula que decide seu comportamento; R é o resto do esqueleto.
+- **Nome:** prefixo (met, et, prop, but...) + infixo (an, en, in) + sufixo da função; o número diz a posição.
+- **Álcool (R–OH, -ol):** OH em carbono saturado; primário, secundário ou terciário. Etanol, metanol, glicerol.
+- **Fenol:** OH direto no anel aromático; ácido fraco. **Enol:** OH em C=C, instável.
+- **Éter (R–O–R', -oxi):** O no meio; ferve baixo. Metoximetano, etoxietano.
+- **Carbonila (C=O):** aldeído (-al, na ponta), cetona (-ona, no meio), ácido carboxílico (ácido ...-oico), éster (...-oato de ...-ila), amida (-amida).
+- **Sabão:** sal de ácido graxo, R–COO⁻Na⁺.
+- **Nitrogenadas:** aminas (bases; cheiro de peixe), amidas (ureia, proteínas, náilon), nitrilas e nitrocompostos.
+- **Haletos:** halogênio no lugar de H; clorofórmio, CFCs, PVC.
+- **Funções mistas:** glicose, aminoácidos, aspirina, vanilina.
+- **Propriedades:** ebulição hidrocarboneto < éter < aldeído/cetona < álcool < ácido; pequenos com OH se misturam com água; acidez ácido > fenol > água > álcool.
+
+**Um pouco de história.** A casca de salgueiro aliviava dores há milênios. Em 1897, Felix Hoffmann, da Bayer, transformou o OH do ácido salicílico num éster e criou a aspirina. As regras para dar nome às moléculas orgânicas nasceram num congresso em Genebra, em 1892.
+
+</Resumo>
+
+Conhecendo as funções, dá para entender isômeros e reações orgânicas:
+
+<Conexoes />
+
+</Etapa>

@@ -1,0 +1,544 @@
+import SerieDoUranio from '../../../components/simulacoes/SerieDoUranio'
+import DecaimentoRadioativo from '../../../components/simulacoes/DecaimentoRadioativo'
+import DatandoUmFossil from '../../../components/simulacoes/DatandoUmFossil'
+import IsotoposDoCarbono from '../../../components/simulacoes/IsotoposDoCarbono'
+import ClassificarCasos from '../../../components/simulacoes/ClassificarCasos'
+import PoderDePenetracao from '../../../components/figuras/PoderDePenetracao'
+import FissaoNuclear from '../../../components/figuras/FissaoNuclear'
+
+{/* Fatos conferidos nas fontes do meta.ts (Wikipedia em inglês: Radioactive decay, Fajans e Soddy, Decay chain, Becquerel, Marie Curie, Discovery of nuclear fission, Chicago Pile-1, Nuclear fusion, Goiânia accident, Chernobyl disaster, Angra, Enriched uranium). Meias-vidas e energias arredondadas. Comparação com o carvão: cerca de 8 × 10¹³ J por quilo de urânio-235 fissionado contra cerca de 29 milhões de J por quilo de carvão. */}
+
+<Etapa id="gancho">
+
+Uma pastilha de combustível nuclear tem o tamanho da ponta de um dedo. Ela gera tanta energia quanto **uma tonelada de carvão**. Como algo tão pequeno guarda tanta energia?
+
+A resposta está num lugar que as reações químicas comuns nem tocam: o **núcleo** do átomo. Queimar carvão mexe só nos elétrons. Partir um núcleo de urânio mexe no coração do átomo, e transforma um pouquinho de **massa** em uma quantidade enorme de **energia**.
+
+<Palpite
+  chave="inicial"
+  pergunta="Quando um átomo de urânio solta radiação alfa, o que acontece com ele?"
+  opcoes={['Continua sendo urânio, só perde energia', 'Vira outro elemento químico', 'Some por completo']}
+/>
+
+Nesta cápsula você vai conhecer as radiações **alfa, beta e gama**, as regras que dizem em que elemento um átomo se transforma, a **meia-vida**, a datação por carbono-14, a **fissão** que move usinas e bombas, a **fusão** que acende o Sol, os usos na medicina e os acidentes que ensinaram a ter cuidado, como o de Goiânia.
+
+</Etapa>
+
+<Etapa id="historia">
+
+A química nuclear começou com uma gaveta escura em Paris, e com uma cientista que pagou caro por estudar o que ninguém entendia.
+
+<LinhaDoTempo marcos={[
+  { ano: '1896', texto: 'Henri Becquerel descobre que sais de urânio mancham chapas fotográficas guardadas no escuro.' },
+  { ano: '1898', texto: 'Marie e Pierre Curie descobrem dois elementos novos, o polônio e o rádio.' },
+  { ano: '1899 a 1903', texto: 'Ernest Rutherford separa as radiações em alfa e beta; a gama ganha nome logo depois.' },
+  { ano: '1913', texto: 'Frederick Soddy e Kasimir Fajans escrevem as leis que dizem em que elemento o átomo se transforma.' },
+  { ano: '1919', texto: 'Rutherford transforma nitrogênio em oxigênio: a primeira transmutação feita pelo ser humano.' },
+  { ano: '1938', texto: 'Otto Hahn e Fritz Strassmann partem o urânio; Lise Meitner e Otto Frisch explicam a fissão.' },
+  { ano: '1942', texto: 'Enrico Fermi faz funcionar, em Chicago, o primeiro reator nuclear.' },
+  { ano: '1985', texto: 'Angra 1, a primeira usina nuclear do Brasil, entra em operação comercial.' },
+  { ano: '1987', texto: 'Uma cápsula de césio-137 abandonada é aberta em Goiânia: o maior acidente radioativo do Brasil.' },
+]} />
+
+## A gaveta de Becquerel
+
+Em 1896, o físico francês **Henri Becquerel** achava que os sais de urânio só brilhavam depois de tomar sol. Num dia nublado, guardou os sais numa gaveta, em cima de uma chapa fotográfica embrulhada em papel preto. Dias depois, revelou a chapa por curiosidade: ela estava **manchada**. O urânio soltava, sozinho e sem luz nenhuma, uma radiação invisível que atravessava o papel.
+
+## Marie Curie e o brilho do rádio
+
+A polonesa **Marie Curie**, que trabalhava em Paris com o marido **Pierre**, decidiu estudar essa radiação. Ela inventou a palavra **radioatividade** e percebeu que um minério de urânio era mais ativo do que o urânio que ele tinha. Devia haver outra coisa ali. Depois de processar toneladas de minério num galpão, o casal descobriu, em 1898, dois elementos novos: o **polônio** (homenagem à Polônia) e o **rádio**, que brilhava no escuro.
+
+Marie ganhou dois prêmios Nobel, de Física (1903) e de Química (1911). Ninguém sabia ainda que a radiação faz mal: ela carregava tubos de rádio nos bolsos, e seus cadernos são radioativos até hoje.
+
+## O átomo que se parte
+
+Em dezembro de 1938, em Berlim, **Otto Hahn** e **Fritz Strassmann** bombardearam urânio com nêutrons e encontraram **bário**, um elemento com quase metade do tamanho. Hahn escreveu para **Lise Meitner**, sua antiga parceira, que tinha fugido da Alemanha nazista por ser judia. Num passeio pela neve na Suécia, Meitner e o sobrinho **Otto Frisch** fizeram as contas: o núcleo de urânio tinha se **partido em dois**, soltando uma energia enorme. Eles chamaram isso de **fissão**.
+
+</Etapa>
+
+<Etapa id="intuicao">
+
+## 1. O núcleo também pode mudar
+
+Nas reações químicas comuns, os átomos trocam e dividem **elétrons**, mas o **núcleo** fica igual: um átomo de carbono entra e sai como carbono. Nas reações **nucleares**, é o núcleo que muda. E como o número de **prótons** decide qual é o elemento, mudar o núcleo pode transformar um elemento em **outro**.
+
+## 2. Núcleos instáveis soltam pedaços
+
+Alguns núcleos têm prótons e nêutrons numa combinação "desconfortável". Eles se acalmam soltando radiação. É isso que se chama **radioatividade**. As três radiações principais são:
+
+- **Alfa (α):** um pedacinho do núcleo com 2 prótons e 2 nêutrons, igual a um núcleo de hélio.
+- **Beta (β):** um elétron que nasce dentro do núcleo, quando um nêutron vira próton.
+- **Gama (γ):** uma onda de energia, como a luz, mas invisível e muito mais forte.
+
+## 3. Um pouco de massa vira muita energia
+
+Einstein mostrou que massa e energia são duas formas da mesma coisa: **E = m · c²**, em que c é a velocidade da luz, um número enorme. Nas reações nucleares, os produtos pesam **um pouquinho menos** que os reagentes. Essa massa sumida vira energia, e por causa do c² ao quadrado, um pouquinho de massa vale **muita** energia.
+
+<Brincando titulo="Energia nuclear: o cofrinho com moedas gigantes">
+
+Imagine dois cofrinhos. No primeiro, cada moeda vale 1 centavo: são os **elétrons**, a energia das reações químicas, como queimar carvão. No segundo, cada moeda vale 1 milhão de reais: é o **núcleo**.
+
+Tirar uma moeda do segundo cofrinho rende mais que esvaziar milhares do primeiro. Por isso uma pastilha de urânio do tamanho da ponta de um dedo gera tanta energia quanto uma tonelada de carvão.
+
+</Brincando>
+
+</Etapa>
+
+<Etapa id="simulacao">
+
+<Previsao
+  pergunta="O urânio-238 (92 prótons, número de massa 238) vira chumbo-206 (82 prótons) depois de uma série de emissões. Quantas emissões alfa são necessárias?"
+  opcoes={['8', '10', '32']}
+  correta={0}
+  explicacao="Só a alfa muda o número de massa, sempre em 4. De 238 para 206 faltam 32: 32 ÷ 4 = 8 alfas."
+>
+
+Emita alfas e betas até chegar ao chumbo-206, que é estável:
+
+<SerieDoUranio />
+
+Agora veja o ritmo do decaimento: a cada meia-vida, o que acontece com os átomos instáveis?
+
+<DecaimentoRadioativo />
+
+Volte ao palpite do começo:
+
+<LembrarPalpite
+  chave="inicial"
+  opcoes={['Continua sendo urânio, só perde energia', 'Vira outro elemento químico', 'Some por completo']}
+  correta={1}
+  seAcertou="Isso: ao soltar uma alfa, o urânio perde 2 prótons e vira tório."
+  seErrou="A alfa leva 2 prótons embora. Com 90 prótons em vez de 92, o átomo deixou de ser urânio: virou tório."
+/>
+
+</Previsao>
+
+</Etapa>
+
+<Etapa id="pratica">
+
+## O núcleo e a notação
+
+Lembre da cápsula do Átomo: o **número atômico (Z)** é o número de prótons e decide o elemento. O **número de massa (A)** é prótons mais nêutrons. Na química nuclear, escrevemos os dois junto do símbolo, com A em cima e Z embaixo:
+
+<Formula>
+  <Linha>²³⁸₉₂U → A = 238, Z = 92, nêutrons = 238 − 92 = 146</Linha>
+</Formula>
+
+Átomos com o mesmo Z e A diferente são **isótopos**: o urânio-235 e o urânio-238 são o mesmo elemento, mas só o 235 serve bem para usinas.
+
+<IsotoposDoCarbono />
+
+<Exercicio enunciado="O cobalto-60 tem Z = 27. Quantos nêutrons tem o núcleo dele?" resposta="33" dica="Nêutrons = A − Z." resolucao="60 − 27 = 33 nêutrons." />
+
+## As três radiações
+
+| Radiação | O que é | Carga | Massa | Para em |
+|---|---|---|---|---|
+| **Alfa (α)** | 2 prótons + 2 nêutrons (núcleo de hélio) | +2 | 4 | uma folha de papel ou a pele |
+| **Beta (β)** | um elétron que sai do núcleo | −1 | quase zero | alguns milímetros de alumínio |
+| **Gama (γ)** | onda eletromagnética | 0 | 0 | chumbo grosso ou concreto |
+
+<Figura legenda="Poder de penetração: a alfa para no papel, a beta no alumínio, e a gama só é bem freada por um bloco grosso de chumbo.">
+  <PoderDePenetracao />
+</Figura>
+
+A alfa é **pesada e lenta**: esbarra em tudo e para logo. A gama não tem massa nem carga e atravessa quase tudo. Mas cuidado: "para no papel" não quer dizer "inofensiva". Se um emissor alfa é **engolido** ou **respirado**, ele solta toda a sua energia dentro do corpo, bem perto das células. É por isso que o gás **radônio**, que sai do solo em alguns lugares, é perigoso dentro de casas fechadas.
+
+<Brincando titulo="Alfa, beta e gama: a bola de boliche, a bolinha de gude e o raio de luz">
+
+Jogue uma **bola de boliche** numa cortina grossa: ela bate e para. É a alfa, pesada e com muita carga. Jogue uma **bolinha de gude**: ela passa pela cortina, mas para na porta de madeira. É a beta, leve.
+
+Agora acenda uma lanterna muito, muito forte, que atravessa a cortina e a porta e só é barrada por uma parede grossa de concreto. É a gama, que nem é bolinha: é uma onda de energia.
+
+</Brincando>
+
+<ClassificarCasos
+  titulo="Alfa, beta ou gama?"
+  categorias={['Alfa', 'Beta', 'Gama']}
+  casos={[
+    { nome: 'É igual a um núcleo de hélio', certa: 0, explica: '2 prótons e 2 nêutrons.' },
+    { nome: 'É um elétron que sai do núcleo', certa: 1, explica: 'Nasce quando um nêutron vira próton.' },
+    { nome: 'Não tem massa nem carga', certa: 2, explica: 'É uma onda eletromagnética, como a luz.' },
+    { nome: 'Para numa folha de papel', certa: 0, explica: 'É a de menor poder de penetração.' },
+    { nome: 'Precisa de chumbo grosso para ser freada', certa: 2, explica: 'É a de maior poder de penetração.' },
+    { nome: 'Tem carga −1', certa: 1, explica: 'É um elétron.' },
+    { nome: 'Faz o número de massa cair 4', certa: 0, explica: 'Leva 4 partículas do núcleo.' },
+  ]}
+/>
+
+## As leis de Soddy
+
+Em 1913, Soddy e Fajans perceberam um padrão: cada radiação muda o núcleo de um jeito fixo.
+
+### Primeira lei: emissão alfa
+
+O núcleo perde 2 prótons e 2 nêutrons. O **número de massa cai 4** e o **número atômico cai 2**. O elemento "anda duas casas para trás" na tabela periódica.
+
+<Formula>
+  <Linha>²³⁸₉₂U → ⁴₂α + ²³⁴₉₀Th</Linha>
+</Formula>
+
+### Segunda lei: emissão beta
+
+Dentro do núcleo, um **nêutron vira um próton** e solta um elétron (a beta). O **número de massa não muda** (a soma de prótons e nêutrons é a mesma), e o **número atômico sobe 1**. O elemento "anda uma casa para a frente".
+
+<Formula>
+  <Linha>²³⁴₉₀Th → ⁰₋₁β + ²³⁴₉₁Pa</Linha>
+</Formula>
+
+### Gama não muda nada
+
+A gama é só energia saindo. Ela costuma vir junto com uma alfa ou uma beta, mas sozinha não muda nem A nem Z.
+
+<Brincando titulo="Leis de Soddy: o elevador da tabela periódica">
+
+Pense na tabela periódica como um prédio em que cada andar é um número atômico. Soltar uma **alfa** é descer **dois andares** e ainda deixar 4 quilos de bagagem (a massa cai 4). Soltar uma **beta** é subir **um andar** sem mexer na bagagem: um nêutron só trocou de roupa e virou próton.
+
+A gama é como suspirar no elevador: sai energia, mas você continua no mesmo andar, com a mesma bagagem.
+
+</Brincando>
+
+### Equilibrando equações nucleares
+
+Numa equação nuclear, duas somas precisam fechar dos dois lados: a dos números de massa (em cima) e a dos números atômicos (embaixo).
+
+<ExemploResolvido titulo="O rádio-226 (Z = 88) emite uma alfa. Em que ele se transforma?">
+  <Passo>Massa: 226 = 4 + A, então A = **222**.</Passo>
+  <Passo>Número atômico: 88 = 2 + Z, então Z = **86**.</Passo>
+  <Passo>O elemento de Z = 86 é o **radônio**: ²²⁶₈₈Ra → ⁴₂α + ²²²₈₆Rn. É o gás que sai de rochas com rádio. ✓</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="O carbono-14 (Z = 6) emite uma beta. Em que ele se transforma?">
+  <Passo>Massa: a beta tem massa 0, então A continua **14**.</Passo>
+  <Passo>Número atômico: 6 = −1 + Z, então Z = **7**.</Passo>
+  <Passo>Z = 7 é o **nitrogênio**: ¹⁴₆C → ⁰₋₁β + ¹⁴₇N. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="O polônio-210 (Z = 84) emite uma alfa. Qual o número de massa do átomo formado?" resposta="206" dica="A alfa leva 4 de massa." resolucao="210 − 4 = 206 (é o chumbo-206, com Z = 82)." />
+
+<Exercicio enunciado="O iodo-131 (Z = 53) emite uma beta. Qual o número atômico do átomo formado?" resposta="54" dica="A beta sobe Z em 1." resolucao="53 + 1 = 54: é o xenônio-131." />
+
+<Exercicio enunciado="O estrôncio-90 (Z = 38) emite uma beta. Qual o número de massa do átomo formado?" resposta="90" dica="A beta não muda a massa." resolucao="Continua 90 (vira ítrio-90, Z = 39)." />
+
+## Séries radioativas
+
+Um núcleo muito grande nem sempre se acalma de uma vez. O urânio-238 solta uma alfa, vira tório, que solta uma beta, vira protactínio... e assim por diante, numa **série** de 14 passos, até chegar ao **chumbo-206**, que é estável. No caminho aparecem o rádio e o radônio. Para descobrir quantas alfas e betas foram emitidas, use um truque em dois passos:
+
+1. Só a alfa muda a massa: **número de alfas = (queda da massa) ÷ 4**.
+2. Veja onde as alfas deixaram o número atômico e complete com **betas**, que sobem Z de 1 em 1.
+
+<ExemploResolvido titulo="O tório-232 (Z = 90) vira chumbo-208 (Z = 82). Quantas alfas e quantas betas?">
+  <Passo>A massa caiu 232 − 208 = 24. Alfas: 24 ÷ 4 = **6**.</Passo>
+  <Passo>Seis alfas tiram 6 × 2 = 12 do número atômico: 90 − 12 = 78.</Passo>
+  <Passo>Mas o chumbo tem Z = 82. Faltam 82 − 78 = 4, que vêm de **4 betas**. ✓</Passo>
+</ExemploResolvido>
+
+<SerieDoUranio />
+
+<Exercicio enunciado="O urânio-235 (Z = 92) vira chumbo-207 (Z = 82). Quantas emissões alfa acontecem nessa série?" resposta="7" dica="(235 − 207) ÷ 4." resolucao="28 ÷ 4 = 7 alfas." />
+
+<Exercicio enunciado="Na mesma série (urânio-235 a chumbo-207), quantas emissões beta acontecem?" resposta="4" dica="7 alfas levam Z de 92 para quanto?" resolucao="92 − 14 = 78. Até 82 faltam 4: são 4 betas." />
+
+## Meia-vida
+
+Não dá para saber **quando** um núcleo instável vai se transformar: é como uma moeda que ninguém sabe quando vai cair. Mas, com bilhões de núcleos, há uma regra firme: depois de certo tempo, sempre **metade** deles já se transformou. Esse tempo se chama **meia-vida** (ou período de semidesintegração).
+
+<DecaimentoRadioativo />
+
+| Isótopo | Meia-vida |
+|---|---|
+| Tecnécio-99m (exames de imagem) | cerca de 6 horas |
+| Radônio-222 | cerca de 3,8 dias |
+| Iodo-131 (tireoide) | cerca de 8 dias |
+| Cobalto-60 (radioterapia) | cerca de 5,3 anos |
+| Césio-137 (Goiânia) | cerca de 30 anos |
+| Carbono-14 | cerca de 5.730 anos |
+| Urânio-238 | cerca de 4,5 bilhões de anos |
+
+A conta: a cada meia-vida, a quantidade é **dividida por 2**. Depois de n meias-vidas, sobra a massa inicial dividida por 2ⁿ.
+
+<Formula>
+  <Linha>m = <Fracao cima="m₀" baixo="2ⁿ" /></Linha>
+</Formula>
+
+<Brincando titulo="Meia-vida: a pizza que alguém sempre divide ao meio">
+
+Toda noite, alguém come **metade** da pizza que sobrou na geladeira. Na primeira noite, some meia pizza. Na segunda, some um quarto (metade da metade). Na terceira, um oitavo.
+
+A pizza vai ficando cada vez menor, mas nunca acaba de vez: sempre sobra a metade do que havia. Com o átomo é igual. Por isso a gente fala em "meia-vida", e não em "vida inteira".
+
+</Brincando>
+
+<ExemploResolvido titulo="Um hospital recebe 80 mg de iodo-131 (meia-vida de 8 dias). Quanto resta depois de 24 dias?">
+  <Passo>24 dias ÷ 8 dias = **3 meias-vidas**.</Passo>
+  <Passo>80 → 40 → 20 → **10 mg**. Ou, pela fórmula: 80 ÷ 2³ = 80 ÷ 8 = 10.</Passo>
+  <Passo>Resta **10 mg**, um oitavo do começo. ✓</Passo>
+</ExemploResolvido>
+
+<ExemploResolvido titulo="Quanto tempo leva para uma amostra de césio-137 (meia-vida de 30 anos) cair a 1/16 do que era?">
+  <Passo>1/16 = 1/2⁴: são **4 meias-vidas**.</Passo>
+  <Passo>4 × 30 anos = **120 anos**.</Passo>
+  <Passo>Por isso o lixo radioativo de Goiânia vai ficar guardado por muito tempo. ✓</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Uma amostra de 64 g de um isótopo tem meia-vida de 2 horas. Quanto resta, em gramas, depois de 8 horas?" resposta="4" dica="8 horas são quantas meias-vidas?" resolucao="4 meias-vidas: 64 ÷ 16 = 4 g." />
+
+<Exercicio enunciado="Depois de 3 meias-vidas, que fração da amostra ainda não se transformou?" resposta="1/8" dica="Metade da metade da metade." resolucao="1/2³ = 1/8." />
+
+<Exercicio enunciado="O tecnécio-99m tem meia-vida de 6 horas. Um paciente recebe uma dose de manhã. Depois de quantas horas a quantidade cai a um quarto?" resposta="12" dica="Um quarto = 2 meias-vidas." resolucao="2 × 6 = 12 horas." />
+
+## Datação por carbono-14
+
+Os seres vivos absorvem carbono o tempo todo, e uma partezinha dele é **carbono-14**, radioativo. Enquanto o ser está vivo, a proporção de carbono-14 fica constante. Quando ele **morre**, para de absorver, e o carbono-14 vai decaindo, com meia-vida de cerca de **5.730 anos**. Medindo quanto sobrou, dá para calcular há quanto tempo ele morreu.
+
+<DatandoUmFossil />
+
+<ExemploResolvido titulo="Um pedaço de madeira tem 25% do carbono-14 de uma árvore viva. Qual a idade aproximada?">
+  <Passo>25% = 1/4 = 1/2²: passaram **2 meias-vidas**.</Passo>
+  <Passo>2 × 5.730 = **11.460 anos**.</Passo>
+  <Passo>A madeira tem cerca de 11 mil anos. ✓</Passo>
+</ExemploResolvido>
+
+O carbono-14 serve até uns 50 mil anos; depois disso, sobra tão pouco que fica difícil medir. Para rochas e fósseis de dinossauros, usam-se isótopos de meia-vida muito longa, como o urânio-238 e o potássio-40.
+
+<Exercicio enunciado="Um osso tem 12,5% do carbono-14 de um osso atual. Quantas meias-vidas se passaram?" resposta="3" dica="12,5% = 1/8." resolucao="1/8 = 1/2³: 3 meias-vidas, cerca de 17 mil anos." />
+
+## Transmutação artificial
+
+Em 1919, Rutherford bombardeou **nitrogênio** com partículas alfa e viu sair **prótons**. O nitrogênio tinha virado **oxigênio**: foi a primeira vez que alguém transformou um elemento em outro de propósito, o velho sonho dos alquimistas.
+
+<Formula>
+  <Linha>¹⁴₇N + ⁴₂α → ¹⁷₈O + ¹₁p</Linha>
+</Formula>
+
+Confira as somas: em cima, 14 + 4 = 17 + 1; embaixo, 7 + 2 = 8 + 1. Hoje, aceleradores e reatores fabricam assim os elementos artificiais da tabela, depois do urânio, e isótopos usados na medicina.
+
+<Exercicio enunciado="Na reação ⁹₄Be + ⁴₂α → ¹²₆C + X, a partícula X tem número de massa 1 e número atômico 0. Ela é um próton (1) ou um nêutron (2)?" resposta="2" dica="Z = 0 quer dizer sem carga." resolucao="Nêutron (2). Foi essa reação que levou James Chadwick a descobrir o nêutron, em 1932." />
+
+## Fissão nuclear
+
+Na **fissão**, um núcleo grande, como o urânio-235, é atingido por um **nêutron** e se **parte em dois** núcleos médios, soltando **2 ou 3 nêutrons** novos e muita energia.
+
+<Figura legenda="Fissão do urânio-235: o nêutron parte o núcleo em bário-141 e criptônio-92, e saem 3 nêutrons novos e energia.">
+  <FissaoNuclear />
+</Figura>
+
+<Formula>
+  <Linha>¹₀n + ²³⁵₉₂U → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n + energia</Linha>
+</Formula>
+
+### Reação em cadeia
+
+Cada fissão solta nêutrons, e cada nêutron pode partir **outro** núcleo. Uma fissão vira três, três viram nove, nove viram 27... Isso é a **reação em cadeia**. Ela só se sustenta se houver urânio suficiente junto, a chamada **massa crítica**.
+
+- Na **bomba atômica**, a reação em cadeia é **descontrolada**: em menos de um segundo, a energia escapa toda de uma vez.
+- No **reator** de uma usina, a reação é **controlada**: barras de controle (de boro ou cádmio) engolem os nêutrons que sobram, para que cada fissão provoque, em média, só **mais uma**.
+
+<Brincando titulo="Reação em cadeia: a fileira de dominós que se multiplica">
+
+Imagine dominós arrumados de um jeito que cada peça, ao cair, derruba **três** outras. Uma vira três, três viram nove, nove viram 27. Em poucos passos, milhares de peças caem quase ao mesmo tempo: é a bomba.
+
+Agora imagine que alguém tira duas de cada três peças da frente, sempre. Cada peça derruba só uma. Os dominós caem num ritmo constante, sem parar e sem explodir: é o reator da usina, onde as barras de controle fazem o papel de quem tira as peças.
+
+</Brincando>
+
+### Como funciona uma usina nuclear
+
+O calor das fissões **ferve água**, o vapor gira uma **turbina** e a turbina move um **gerador**, igual numa usina a carvão. A diferença está só na fonte de calor. O urânio natural tem só **0,7%** de urânio-235; para usinas, ele é **enriquecido** até 3% a 5%. No Brasil, as usinas de **Angra 1 e Angra 2**, no Rio de Janeiro, geram uma pequena parte da energia elétrica do país.
+
+<ExemploResolvido titulo="Na fissão ¹₀n + ²³⁵₉₂U → ¹⁴⁰₅₄Xe + ⁹⁴₃₈Sr + x ¹₀n, quantos nêutrons saem?">
+  <Passo>Massa antes: 1 + 235 = 236.</Passo>
+  <Passo>Massa depois: 140 + 94 + x = 234 + x. Então 236 = 234 + x, e x = **2**.</Passo>
+  <Passo>Confira o número atômico: 92 = 54 + 38. ✓ Saem **2 nêutrons**.</Passo>
+</ExemploResolvido>
+
+<Exercicio enunciado="Numa reação em cadeia em que cada fissão provoca 3 novas, quantas fissões acontecem na 4ª geração, começando com 1?" resposta="27" dica="1, 3, 9, ..." resolucao="1 → 3 → 9 → 27." />
+
+<Exercicio enunciado="Numa fissão do urânio-235 com um nêutron, saem bário-144 e criptônio-89. Quantos nêutrons sobram? (236 = 144 + 89 + x)" resposta="3" dica="Some as massas dos dois lados." resolucao="236 − 144 − 89 = 3 nêutrons." />
+
+## Fusão nuclear
+
+Na **fusão**, acontece o contrário: núcleos **pequenos** se **juntam** para formar um maior. No **Sol**, núcleos de hidrogênio se fundem em hélio. É assim que as estrelas brilham, e é a fusão que libera a maior energia por quilo de combustível.
+
+<Formula>
+  <Linha>²₁H + ³₁H → ⁴₂He + ¹₀n + energia</Linha>
+</Formula>
+
+Por que não temos usinas de fusão? Para dois núcleos positivos se juntarem, eles precisam vencer a repulsão elétrica, e isso exige temperaturas de **milhões de graus**. O Sol consegue com sua gravidade gigante. Aqui, projetos como o **ITER**, na França, tentam segurar esse gás quentíssimo com ímãs enormes. A fusão quase não gera lixo radioativo de vida longa, por isso é tão desejada.
+
+<ClassificarCasos
+  titulo="Fissão ou fusão?"
+  categorias={['Fissão', 'Fusão']}
+  casos={[
+    { nome: 'Um núcleo grande se parte em dois', certa: 0, explica: 'Fissão quer dizer divisão.' },
+    { nome: 'Acontece no centro do Sol', certa: 1, explica: 'Hidrogênio vira hélio.' },
+    { nome: 'É o que gera energia em Angra 1 e Angra 2', certa: 0, explica: 'As usinas atuais partem urânio-235.' },
+    { nome: 'Precisa de milhões de graus para começar', certa: 1, explica: 'Os núcleos positivos têm de vencer a repulsão.' },
+    { nome: 'Usa urânio-235 ou plutônio-239', certa: 0, explica: 'São núcleos grandes, que se partem.' },
+    { nome: 'Junta hidrogênio para formar hélio', certa: 1, explica: 'Núcleos pequenos se unem.' },
+  ]}
+/>
+
+## Para onde vai a massa: E = mc²
+
+Se você pesar com precisão tudo o que entra e tudo o que sai de uma fissão, vai notar que os produtos pesam **um pouco menos**. Essa diferença é o **defeito de massa**, e ela vira energia pela fórmula de Einstein. Como c vale 300 mil quilômetros por segundo, c² é um número gigante: **um grama** de massa vira cerca de **90 trilhões de joules**, um pouco mais que a energia liberada pela bomba de Hiroshima.
+
+<ExemploResolvido titulo="Quanta energia corresponde a 1 grama de massa?">
+  <Passo>m = 1 g = 0,001 kg; c = 3 × 10⁸ m/s.</Passo>
+  <Passo>E = m · c² = 0,001 × (3 × 10⁸)² = 0,001 × 9 × 10¹⁶.</Passo>
+  <Passo>E = **9 × 10¹³ J**, ou 90 trilhões de joules. ✓</Passo>
+</ExemploResolvido>
+
+## Radiação a favor da vida
+
+- **Medicina nuclear:** o **tecnécio-99m** é injetado para fazer imagens de ossos e órgãos (a meia-vida curta faz ele sumir logo do corpo). O **iodo-131** trata doenças da tireoide, que juntam iodo.
+- **Radioterapia:** feixes de radiação, de aparelhos de **cobalto-60** ou de aceleradores, destroem células de câncer.
+- **PET:** um exame que usa açúcar com flúor-18, um emissor de **pósitrons** (veja o Aprofundar).
+- **Alimentos:** a radiação gama mata micróbios e aumenta a validade. O alimento **não** fica radioativo, assim como você não fica radioativo depois de um raio X.
+- **Esterilização** de seringas e luvas, e **datação** de fósseis e obras de arte.
+
+<ClassificarCasos
+  titulo="Qual isótopo é usado aqui?"
+  categorias={['Iodo-131', 'Carbono-14', 'Cobalto-60', 'Tecnécio-99m']}
+  casos={[
+    { nome: 'Tratar a tireoide, que absorve iodo', certa: 0, explica: 'A tireoide junta o iodo, e a radiação age ali.' },
+    { nome: 'Saber a idade de uma múmia', certa: 1, explica: 'Datação de restos de seres vivos.' },
+    { nome: 'Radioterapia com fonte de raios gama', certa: 2, explica: 'Usado em aparelhos de teleterapia.' },
+    { nome: 'Exame de imagem que some do corpo em um dia', certa: 3, explica: 'Meia-vida de cerca de 6 horas.' },
+    { nome: 'Saber se um tecido antigo é da época que dizem', certa: 1, explica: 'Fibras como linho vêm de plantas.' },
+  ]}
+/>
+
+## Riscos e acidentes
+
+A radiação de alta energia arranca elétrons das moléculas (por isso se chama **ionizante**) e pode quebrar o **DNA**. Doses altas causam queimaduras e a **síndrome aguda da radiação**; doses menores, repetidas, aumentam o risco de câncer. A proteção usa três ideias: **tempo** (ficar pouco perto da fonte), **distância** (ficar longe) e **blindagem** (chumbo, concreto, água).
+
+- **Chernobyl (1986):** um teste mal feito num reator da então União Soviética, hoje Ucrânia, causou uma explosão e um incêndio que espalhou material radioativo por boa parte da Europa.
+- **Goiânia (1987):** catadores levaram um aparelho de radioterapia abandonado num hospital desativado e abriram a cápsula de **cloreto de césio-137**, um pó que brilhava azul. Encantadas pelo brilho, pessoas levaram o pó para casa e o mostraram a parentes. **Quatro pessoas morreram**, centenas foram contaminadas e toneladas de lixo radioativo foram guardadas em Abadia de Goiás.
+- **Fukushima (2011):** um terremoto e um tsunami no Japão derrubaram o resfriamento de uma usina, e três reatores derreteram.
+
+O **lixo nuclear** de usinas continua radioativo por milhares de anos e precisa ficar guardado em lugares isolados. É o maior desafio da energia nuclear, ao lado do risco de acidentes. Em troca, ela quase não solta gás carbônico enquanto funciona.
+
+<Exercicio enunciado="O césio-137 tem meia-vida de cerca de 30 anos. Do césio espalhado em Goiânia em 1987, que porcentagem ainda existia em 2017?" resposta="50" dica="Quantas meias-vidas há entre 1987 e 2017?" resolucao="30 anos = 1 meia-vida: restava 50%." />
+
+<Aprofundar titulo="Beta mais, captura eletrônica e o exame de PET">
+
+Além da beta comum (β⁻, um elétron), existe a **beta mais (β⁺)**: um **próton** vira nêutron e o núcleo solta um **pósitron**, a antipartícula do elétron, com carga +1. Aí o número atômico **cai 1** e a massa não muda: ¹⁸₉F → ⁰₊₁β + ¹⁸₈O. No exame de **PET**, o pósitron do flúor-18 encontra um elétron do corpo, os dois se aniquilam e viram dois raios gama em direções opostas, que a máquina detecta. Como o flúor vem grudado num açúcar, as regiões que gastam muito açúcar, como tumores, aparecem acesas na imagem. Há ainda a **captura eletrônica**: o núcleo "engole" um elétron da camada mais interna, e um próton vira nêutron.
+
+</Aprofundar>
+
+<Aprofundar titulo="Por que alguns núcleos são instáveis?">
+
+Os prótons do núcleo se **repelem**, porque têm carga positiva. Quem segura o núcleo é a **força nuclear forte**, que atrai prótons e nêutrons, mas só funciona a distâncias minúsculas. Nos núcleos pequenos, prótons e nêutrons aparecem em número parecido. Nos grandes, é preciso **mais nêutrons** para "diluir" a repulsão: o chumbo-208 tem 82 prótons e 126 nêutrons. Depois do chumbo (Z = 82), nenhum elemento tem isótopo estável (o bismuto-209 decai, mas tão devagar que parece estável): a repulsão sempre acaba ganhando, e o núcleo solta alfas para encolher. Núcleos com nêutrons demais tendem a emitir beta (nêutron vira próton); com prótons demais, beta mais.
+
+</Aprofundar>
+
+</Etapa>
+
+<Etapa id="desafio">
+
+<Quiz perguntas={[
+  {
+    enunciado: 'Quem descobriu a radioatividade, com sais de urânio guardados numa gaveta?',
+    opcoes: ['Henri Becquerel', 'Albert Einstein', 'Dmitri Mendeleiev'],
+    correta: 0,
+    explicacao: 'Foi em 1896, com chapas fotográficas.',
+  },
+  {
+    enunciado: 'A partícula alfa é formada por:',
+    opcoes: ['2 prótons e 2 nêutrons', '1 elétron', 'Nenhuma partícula: é uma onda'],
+    correta: 0,
+    explicacao: 'É igual a um núcleo de hélio.',
+  },
+  {
+    enunciado: 'Qual radiação tem o maior poder de penetração?',
+    opcoes: ['Gama', 'Alfa', 'Beta'],
+    correta: 0,
+    explicacao: 'Só chumbo grosso ou concreto a freiam bem.',
+  },
+  {
+    enunciado: 'Ao emitir uma alfa, o número atômico:',
+    opcoes: ['Cai 2', 'Sobe 1', 'Não muda'],
+    correta: 0,
+    explicacao: 'Saem 2 prótons. E a massa cai 4.',
+  },
+  {
+    enunciado: 'Ao emitir uma beta, o número de massa:',
+    opcoes: ['Não muda', 'Cai 4', 'Sobe 1'],
+    correta: 0,
+    explicacao: 'Um nêutron virou próton: a soma continua igual.',
+  },
+  {
+    enunciado: 'O ²²⁶₈₈Ra emite uma alfa. Forma-se:',
+    opcoes: ['²²²₈₆Rn', '²²⁶₈₉Ac', '²²²₉₀Th'],
+    correta: 0,
+    explicacao: '226 − 4 = 222; 88 − 2 = 86, o radônio.',
+  },
+  {
+    enunciado: 'Uma amostra de 100 g com meia-vida de 5 anos. Quanto resta depois de 15 anos?',
+    opcoes: ['12,5 g', '25 g', '33 g'],
+    correta: 0,
+    explicacao: '3 meias-vidas: 100 → 50 → 25 → 12,5.',
+  },
+  {
+    enunciado: 'A datação por carbono-14 funciona porque:',
+    opcoes: ['Depois da morte, o carbono-14 decai e não é reposto', 'O carbono-14 aumenta depois da morte', 'Fósseis absorvem carbono do solo'],
+    correta: 0,
+    explicacao: 'Medindo quanto sobrou, calcula-se o tempo.',
+  },
+  {
+    enunciado: 'Na fissão nuclear:',
+    opcoes: ['Um núcleo grande se parte e solta nêutrons', 'Núcleos pequenos se juntam', 'Só elétrons mudam de lugar'],
+    correta: 0,
+    explicacao: 'Os nêutrons soltos podem partir outros núcleos: reação em cadeia.',
+  },
+  {
+    enunciado: 'O que as barras de controle fazem num reator?',
+    opcoes: ['Absorvem nêutrons para controlar a reação em cadeia', 'Aquecem a água', 'Produzem urânio'],
+    correta: 0,
+    explicacao: 'Assim cada fissão provoca, em média, só mais uma.',
+  },
+  {
+    enunciado: 'A energia do Sol vem de:',
+    opcoes: ['Fusão de hidrogênio em hélio', 'Fissão de urânio', 'Queima de carvão'],
+    correta: 0,
+    explicacao: 'A gravidade enorme cria as temperaturas da fusão.',
+  },
+  {
+    enunciado: 'No acidente de Goiânia, em 1987, o material radioativo era:',
+    opcoes: ['Césio-137 de um aparelho de radioterapia abandonado', 'Urânio de uma usina', 'Carbono-14 de um museu'],
+    correta: 0,
+    explicacao: 'O pó de cloreto de césio brilhava azul e foi espalhado pela cidade.',
+  },
+]} />
+
+</Etapa>
+
+<Etapa id="conexoes">
+
+<Resumo>
+
+- **Reação nuclear:** muda o núcleo, e pode transformar um elemento em outro; a química comum só mexe em elétrons.
+- **Notação:** em ²³⁸₉₂U, A = 238 em cima e Z = 92 embaixo; nêutrons = A − Z; isótopos têm o mesmo Z.
+- **Radiações:** alfa (núcleo de hélio, para no papel), beta (elétron, para no alumínio), gama (onda, precisa de chumbo).
+- **Leis de Soddy:** alfa tira 4 da massa e 2 do número atômico; beta soma 1 ao número atômico e mantém a massa; gama não muda nada.
+- **Equações:** as somas de A e de Z fecham dos dois lados.
+- **Séries:** alfas = queda da massa ÷ 4; complete o número atômico com betas. U-238 → Pb-206 com 8 α e 6 β.
+- **Meia-vida:** m = m₀ ÷ 2ⁿ. Iodo-131, 8 dias; césio-137, 30 anos; carbono-14, 5.730 anos.
+- **Carbono-14:** data restos de seres vivos até uns 50 mil anos.
+- **Transmutação artificial:** Rutherford, 1919, nitrogênio em oxigênio.
+- **Fissão:** núcleo grande se parte e solta nêutrons; reação em cadeia controlada (usina) ou descontrolada (bomba).
+- **Fusão:** núcleos pequenos se unem, como no Sol; exige milhões de graus.
+- **E = mc²:** a massa que some vira energia; 1 g equivale a 9 × 10¹³ J.
+- **Usos e riscos:** medicina, alimentos, datação; tempo, distância e blindagem; Chernobyl, Goiânia e Fukushima.
+
+**Um pouco de história.** Becquerel descobriu a radioatividade numa gaveta em 1896. Marie e Pierre Curie acharam o polônio e o rádio em 1898. Em 1938, Hahn e Strassmann partiram o urânio, e Lise Meitner explicou a fissão. Quatro anos depois, Fermi ligou o primeiro reator.
+
+</Resumo>
+
+A química nuclear conversa com a física das radiações e com a idade das rochas e dos fósseis:
+
+<Conexoes />
+
+</Etapa>
