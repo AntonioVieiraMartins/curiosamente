@@ -43,6 +43,15 @@ export const componentesMdx: MDXComponents = {
   strong: (props) => <strong className="font-semibold" {...props} />,
   a: (props) => <a className="text-azul-texto underline underline-offset-4" target="_blank" rel="noreferrer" {...props} />,
   blockquote: (props) => <blockquote className="max-w-[65ch] border-l-4 border-amarelo pl-4 italic text-suave" {...props} />,
+  // Tabelas: rolam para o lado dentro da própria caixa no celular, sem empurrar a página
+  table: (props) => (
+    <div className="max-w-full overflow-x-auto rounded-2xl border border-borda">
+      <table className="w-full border-collapse text-left text-[15px] [&_tr:last-child_td]:border-b-0" {...props} />
+    </div>
+  ),
+  thead: (props) => <thead className="bg-fundo" {...props} />,
+  th: (props) => <th className="whitespace-nowrap border-b border-borda px-3 py-2 font-semibold" {...props} />,
+  td: (props) => <td className="border-b border-borda px-3 py-2 align-top" {...props} />,
   code: (props) => <code className="rounded-md bg-fundo px-1.5 py-0.5 text-[0.92em]" {...props} />,
   pre: (props) => <pre className="overflow-x-auto rounded-2xl bg-fundo p-4 text-[15px] leading-relaxed" {...props} />,
 }
