@@ -39,7 +39,7 @@ export function MenuDeBaixo({ pendentes }: { pendentes: number }) {
   return (
     <nav
       aria-label="Principal (celular)"
-      className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-borda bg-superficie pb-[env(safe-area-inset-bottom)] pt-1.5 sm:hidden"
+      className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-borda bg-superficie pb-[env(safe-area-inset-bottom)] pt-1.5 sm:hidden"
     >
       {itensDoMenu.map((item) => (
         <NavLink key={item.para} to={item.para} end className="relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs">

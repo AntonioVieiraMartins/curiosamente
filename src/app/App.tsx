@@ -8,6 +8,7 @@ import NaoEncontrada from './paginas/NaoEncontrada'
 import Entrar from './paginas/Entrar'
 import Caderno from './paginas/Caderno'
 import Revisar from './paginas/Revisar'
+import Ligacoes from './paginas/Ligacoes'
 
 const rotas = createBrowserRouter([
   {
@@ -16,6 +17,7 @@ const rotas = createBrowserRouter([
       { path: '/', element: <Inicio /> },
       { path: '/mapa', element: <Mapa /> },
       { path: '/capsula/:id', element: <Capsula /> },
+      { path: '/ligacoes', element: <Ligacoes /> },
       { path: '/caderno', element: <Caderno /> },
       { path: '/revisar', element: <Revisar /> },
       { path: '/perfil', element: <Perfil /> },
